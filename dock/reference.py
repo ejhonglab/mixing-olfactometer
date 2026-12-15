@@ -1,0 +1,209 @@
+"""Simplified models of everything that is bought or already on the rig.
+
+Sizes were measured from the FreeCAD models in the ``11channel_olfactometer``
+and ``6channel_quick_disconnect`` repos, moved to this project's coordinates
+(see :mod:`dock.params`).  They are for pictures and clearance checks, not for
+making anything.
+"""
+
+from __future__ import annotations
+
+import math
+
+from build123d import Circle, Plane, Pos, Spline, Torus, mirror, sweep
+from cad_build.geom import box, cyl_x, cyl_y, cyl_z, hex_x, hex_y, hex_z, hexagon, prism_xy, prism_yz, revolve_rz
+
+from .params import NUT_AF, NUT_H, PIN_HEAD_H, PIN_HEAD_R, PIN_LEN, PIN_R, PIN_THREAD_LEN, THREAD_R, Geometry
+
+# 10-32 x 1/16 in barb fittings.  The plain one is McMaster 2974K123; the
+# orifice (O'Keefe M-4-BR and so on) is 0.530 in long with the same 1/4 in hex.
+BARB_HEX = 6.35
+BARB_LEN = 8.4  # above the port
+TUBE_R = 1.2
+
+
+# ----------------------------------------------------------------------
+# Dock hardware
+# ----------------------------------------------------------------------
+def block(g: Geometry, z0: float):
+    """6-port junction block (5091K61) with its underside at z0."""
+    b = g.p.block
+    h = b.size / 2
+    part = box(-b.length / 2, b.length / 2, -h, h, z0, z0 + b.size)
+    for x in g.port_x:
+        part -= cyl_z(1.9, z0 - 1, z0 + b.size + 1, x=x)
+        part -= revolve_rz([(0, z0 - 0.01), (b.port_d / 2, z0 - 0.01), (1.9, z0 + 0.3), (0, z0 + 0.3)]).moved(Pos(x, 0, 0))
+        top = z0 + b.size
+        part -= revolve_rz([(0, top + 0.01), (b.port_d / 2, top + 0.01), (1.9, top - 0.3), (0, top - 0.3)]).moved(Pos(x, 0, 0))
+    for s in (-1, 1):
+        part -= cyl_y(b.mount_d / 2, -h - 1, h + 1, x=s * b.mount_x, z=z0 + h)
+    return part
+
+
+def fitting(orifice: bool = False):
+    """Screw-to-barb fitting standing on z = 0, thread down."""
+    bore = 0.6
+    body = cyl_z(THREAD_R - 0.5, -3.2, 0.0) + hex_z(BARB_HEX, 0.0, 3.2)
+    body += revolve_rz([(0, 3.2), (0.95, 3.2), (0.95, 6.4), (1.25, 6.4), (0.85, BARB_LEN), (0, BARB_LEN)])
+    if not orifice:
+        return body - cyl_z(bore, -4, BARB_LEN + 1)
+    # the orifice itself is drawn about four times too wide, to be visible
+    body += cyl_z(THREAD_R - 0.5, -5.06, -3.2)
+    return body - cyl_z(bore, -6, -1.5) - cyl_z(0.2, -1.6, -0.9) - cyl_z(bore, -1.0, BARB_LEN + 1)
+
+
+def oring(g: Geometry, x: float, shut: bool):
+    """O-ring in the seal plate, squeezed to the plate's thickness if ``shut``."""
+    s = g.p.seal
+    r, c = (s.oring_id + s.oring_cs) / 2, s.oring_cs / 2
+    if not shut:
+        return Pos(x, 0, g.p.block.size + s.plate_t / 2) * Torus(r, c)
+    h = s.plate_t / 2
+    flat = (math.pi * c * c - math.pi * h * h) / (2 * h) / 2  # same area
+    pts = [(r + flat + h * math.cos(math.radians(a)), h * math.sin(math.radians(a))) for a in range(-90, 91, 15)]
+    pts += [(r - flat - h * math.cos(math.radians(a)), h * math.sin(math.radians(a))) for a in range(90, -91, -15)]
+    return Pos(x, 0, g.p.block.size + h) * revolve_rz(pts)
+
+
+def shoulder_screw(g: Geometry, side: int, z: float):
+    x = g.x_out
+    part = cyl_x(PIN_R, x, x + PIN_LEN, z=z) + cyl_x(PIN_HEAD_R, x + PIN_LEN, x + PIN_LEN + PIN_HEAD_H, z=z)
+    part += cyl_x(THREAD_R, x - PIN_THREAD_LEN, x, z=z)
+    part -= hex_x(3.2, x + PIN_LEN + PIN_HEAD_H - 2.5, x + PIN_LEN + PIN_HEAD_H + 1, z=z)
+    return part if side > 0 else mirror(part, Plane.YZ)
+
+
+def nut_x(g: Geometry, side: int, z: float):
+    x0, x1 = sorted((side * (g.x_in + 0.5), side * (g.x_in + 0.5 + NUT_H)))
+    pts = [(v, z + u) for u, v in hexagon(NUT_AF)]
+    return prism_yz(pts, x0, x1) - cyl_x(THREAD_R, x0 - 1, x1 + 1, z=z)
+
+
+def mount_screw(g: Geometry, side: int, z: float, length: float, nut_y: float):
+    """10-32 screw from the front through a frame and its block, with its nut."""
+    x, y = side * g.p.block.mount_x, g.y_front
+    part = cyl_y(THREAD_R, y, y + length, x=x, z=z) + cyl_y(4.3, y - 3.0, y, x=x, z=z)
+    part -= hex_y(3.9, y - 4, y - 1.0, x=x, z=z)
+    return part + hex_y(NUT_AF, nut_y, nut_y + NUT_H, x=x, z=z)
+
+
+def handle_screw(g: Geometry, side: int, y: float, z: float, length: float = 25.4):
+    x = g.x_arm[1]
+    part = cyl_x(THREAD_R, x - length, x, y=y, z=z) + cyl_x(4.3, x, x + 3.0, y=y, z=z)
+    part -= hex_x(3.2, x + 1.0, x + 4, y=y, z=z)
+    return part if side > 0 else mirror(part, Plane.YZ)
+
+
+# ----------------------------------------------------------------------
+# The 6-vial carrier
+# ----------------------------------------------------------------------
+Z0 = -224.2  # bottom of the carrier's model, below the block
+VIAL_Y = -3.76
+VIAL_PITCH = 29.4
+EXTRUSION_Y = 22.44
+
+
+def vial_x(n: int = 6) -> list[float]:
+    return [(i - (n - 1) / 2) * VIAL_PITCH for i in range(n)]
+
+
+def extrusion(z0: float, z1: float, y: float = EXTRUSION_Y):
+    """20 mm aluminum extrusion, as drawn in the carrier's model."""
+    q = [(5, -3.5), (5, 3.5), (7.5, 6), (9, 6), (9, 3), (10, 3), (10, 8.5), (8.5, 10), (3, 10), (3, 9), (6, 9), (6, 7.5), (3.5, 5)]
+    q = q[1:]
+    pts = q + [(-a, b) for a, b in reversed(q)] + [(-a, -b) for a, b in q] + [(a, -b) for a, b in reversed(q)]
+    return prism_xy([(a, b + y) for a, b in pts], z0, z1) - cyl_z(2.25, z0 - 1, z1 + 1, y=y)
+
+
+def block_mount():
+    """The printed plate that already holds the block on the extrusion."""
+    part = box(-50.8, 50.8, 7.94, 11.94, 0, 15.88) + box(-23, 23, 11.94, 14.5, 0, 15.88)
+    part -= box(-10.2, 10.2, 12.2, 15, -1, 17)
+    for s in (-1, 1):
+        part -= cyl_y(2.81, 7, 15, x=s * 44.45, z=7.94)
+    return part
+
+
+def vial_holder():
+    z0, z1 = Z0 + 12.7, Z0 + 31.2
+    part = box(-89.2, 89.2, VIAL_Y - 15.7, VIAL_Y + 15.7, z0, z1)
+    for x in vial_x():
+        part -= cyl_z(14.0, z0 + 1.5, z1 + 1, x=x, y=VIAL_Y)
+    return part
+
+
+def vial(x: float):
+    """Glass, with a shoulder and neck."""
+    z = Z0 + 14.2
+    return Pos(x, VIAL_Y, z) * revolve_rz([(0, 0), (13.7, 0), (13.7, 39), (10.2, 44), (10.2, 47.1), (0, 47.1)])
+
+
+def cap(x: float):
+    z = Z0 + 14.2
+    return cyl_z(12.25, z + 47.13, z + 58.93, x=x, y=VIAL_Y)
+
+
+# The input needle goes into the cap 6 mm off centre, and the outlet needle on
+# the other side.
+IN_X, OUT_X = 6.0, -6.0
+FILTER_TOP = Z0 + 14.2 + 123.0
+IN_TOP = Z0 + 14.2 + 140.0
+
+
+def needles(x: float):
+    z = Z0 + 14.2
+    part = cyl_z(0.83, z + 34, z + 60, x=x + IN_X, y=VIAL_Y) + cyl_z(2.8, z + 60, z + 77, x=x + IN_X, y=VIAL_Y)
+    part += cyl_z(2.8, FILTER_TOP, IN_TOP - 12, x=x + IN_X, y=VIAL_Y) + cyl_z(0.83, IN_TOP - 12, IN_TOP, x=x + IN_X, y=VIAL_Y)
+    return part
+
+
+def outlet_needle(x: float):
+    z = Z0 + 14.2
+    return cyl_z(0.83, z + 34, z + 72, x=x + OUT_X, y=VIAL_Y)
+
+
+def air_filter(x: float):
+    z = Z0 + 14.2
+    c = x + IN_X
+    return cyl_z(3.5, z + 77, FILTER_TOP, x=c, y=VIAL_Y) + cyl_z(8.0, z + 94, z + 106, x=c, y=VIAL_Y)
+
+
+def tube(points, start, end, r: float = TUBE_R):
+    """Round tube along a spline, leaving and arriving in the given directions."""
+    path = Spline(*points, tangents=(start, end))
+    return sweep(Plane(origin=points[0], z_dir=start) * Circle(r), path=path)
+
+
+def carrier_tube(g: Geometry, i: int):
+    """From a barb under the carrier's block down to the needle of vial i."""
+    x0, x1 = g.port_x[i], vial_x()[i] + IN_X
+    return tube([(x0, 0, -4.0), (x1, VIAL_Y, IN_TOP - 6)], (0, 0, -1), (0, 0, -1))
+
+
+# ----------------------------------------------------------------------
+# Valve manifold (Clippard 15482-12): 12 valves, outlets in two rows of six
+# ----------------------------------------------------------------------
+MAN_L, MAN_W, MAN_H = 141.66, 22.2, 15.88
+MAN_PORT_X = [11.27 + 23.8 * i - MAN_L / 2 for i in range(6)]
+MAN_ROW = 7.95 / 2
+
+
+def manifold(g: Geometry, z: float, y: float):
+    """Outlet ports facing down at height z, one row in front and one behind."""
+    part = box(-MAN_L / 2, MAN_L / 2, y - MAN_H / 2, y + MAN_H / 2, z, z + MAN_W)
+    part -= cyl_x(4.28, -MAN_L / 2 - 1, MAN_L / 2 - 8, y=y, z=z + 11.1)
+    for x in MAN_PORT_X:
+        for s in (-1, 1):
+            part -= cyl_z(1.9, z - 1, z + 6, x=x, y=y + s * MAN_ROW)
+    return part
+
+
+def valves(z: float, y: float):
+    """The twelve valves, six on each side."""
+    part = None
+    for x in MAN_PORT_X:
+        for s in (-1, 1):
+            a, b = sorted((y + s * (MAN_H / 2), y + s * (MAN_H / 2 + 43.6)))
+            body = cyl_y(11.0, a, b, x=x, z=z + 11.1)
+            part = body if part is None else part + body
+    return part

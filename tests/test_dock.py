@@ -1,0 +1,125 @@
+import dataclasses
+import math
+
+import numpy as np
+import pytest
+from cad_build import checks
+from cad_build.geom import to_print
+
+from dock import assembly as A
+from dock import build, flow, parts, report, verify
+from dock.params import Geometry, load
+
+
+def geometry(*overrides):
+    return Geometry(load(None, list(overrides)))
+
+
+def meshes(g):
+    return {n: checks.print_mesh(to_print(parts.part(g, n), parts.PRINT_UP[n])) for n in parts.PART_NAMES}
+
+
+def failures(g):
+    return [(name, detail) for name, ok, detail in verify.run(g, meshes(g)) if not ok]
+
+
+def solid(items):
+    return [p for p in items if not p.name.startswith("oring")]
+
+
+def test_params_file_loads():
+    load(build.ROOT / "params.toml")  # known names, values in range
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        (),
+        ("restrictor.at=dock", "restrictor.part=M-5"),
+        ("lever.handle_radius=80", "lever.handle_open_deg=160", "lever.hook_w=10"),
+        ("block.ports=8", "block.length=127", "block.mount_x=57.15"),
+        ("seal.oring_modulus=5.5", "lever.hook_w=14", "lever.travel_deg=110"),
+    ],
+)
+def test_all_checks_pass(overrides):
+    assert failures(geometry(*overrides)) == []
+
+
+def test_clearance_check_notices_a_jammed_lever():
+    g = geometry()
+    fixed = A.carrier_half(g)
+    # turned shut without the rig half coming down: the slot runs into the pins
+    stuck = checks.cross_interferences(solid(A.rig_half(g, g.shut_deg, 1.6)), fixed)
+    assert {(a, b) for a, b, _ in stuck} >= {("lever_arm_left", "pin_left"), ("lever_arm_right", "pin_right")}
+    # and shut, it cannot be lifted off
+    held = checks.cross_interferences(solid(A.rig_half(g, g.shut_deg, 8.0)), fixed)
+    assert ("lever_arm_left", "pin_left") in {(a, b) for a, b, _ in held}
+
+
+def test_only_goes_on_one_way_round():
+    from build123d import Rot
+
+    g = geometry()
+    turned = [dataclasses.replace(p, shape=Rot(0, 0, 180) * p.shape) for p in A.rig_half(g, 0.0) if p.name == "rig_frame"]
+    assert checks.cross_interferences(turned, [p for p in A.carrier_half(g) if p.name == "carrier_frame"])
+
+
+def test_lever_path():
+    g = geometry()
+    assert g.cam_r(g.shut_deg) == pytest.approx(g.D)
+    lifts = [g.rig_lift(a) for a in np.linspace(0, g.shut_deg, 8)]
+    assert lifts == sorted(lifts, reverse=True) and lifts[0] == pytest.approx(g.p.lever.lift) and lifts[-1] == pytest.approx(0)
+
+
+def test_plate_fits_and_parts_do_not_touch():
+    g = geometry()
+    m = meshes(g)
+    at = build.plate(g, m)
+    boxes = []
+    for n, (v, _) in m.items():
+        lo, hi = v.min(axis=0)[:2] + at[n], v.max(axis=0)[:2] + at[n]
+        assert (lo > 0).all() and hi[0] < g.p.printer.bed_x and hi[1] < g.p.printer.bed_y
+        boxes.append((lo, hi))
+    for i, (a0, a1) in enumerate(boxes):
+        for b0, b1 in boxes[i + 1 :]:
+            assert (a1 < b0).any() or (b1 < a0).any()
+    with pytest.raises(ValueError, match="bed depth"):
+        build.plate(geometry("printer.bed_y=120"), m)
+
+
+@pytest.mark.parametrize("override", ["seal.plate_t=1.9", "restrictor.part=M-7", "restrictor.at=vial", "block.pitch=8", "lever.lift=0.5"])
+def test_unusable_parameters(override):
+    with pytest.raises(ValueError):
+        load(None, [override])
+
+
+# ----------------------------------------------------------------------
+def test_flow_follows_the_catalogue():
+    for part, scfh in flow.TABLE.items():
+        for psi, q in zip(flow.PSIG, scfh):
+            assert flow.flow_at(part, psi) == pytest.approx(q * flow.SCFH)
+            assert flow.psi_for(part, q * flow.SCFH) == pytest.approx(psi, rel=1e-6)
+    assert flow.psi_for("M-4", 80) == pytest.approx(4.5, abs=0.1)
+
+
+def test_split():
+    same = flow.split_errors(load(None, ["restrictor.matched=0"]), 1.0, 0.0, runs=5)
+    assert np.abs(same).max() < 1e-6
+
+    p = load()
+    with_, without = flow.split_errors(p, 1.0, 0.5), flow.split_errors(p, 1.0, 0.5, restrictors=False)
+    assert np.abs(with_.mean(axis=1)).max() < 1e-9
+    assert with_.std() < 0.2 * without.std()
+
+
+def test_tail_is_stored_gas():
+    p = load()
+    litres = (flow.PORT_VOLUME + math.pi / 4 * 1.59**2 * 0.5) * flow.psi_for("M-4", 80) * 6.895 / 101.3
+    assert flow.tail_ms(p, "dock") == pytest.approx(litres / (80 / 60) * 1000)
+    assert flow.tail_ms(p, "valve") < 10 < flow.tail_ms(p, "dock")
+
+
+def test_report(tmp_path):
+    g = geometry("restrictor.at=dock")
+    text = report.write(g, [("a check", False, "why")], tmp_path / "r.md").read_text()
+    assert "| **FAIL** | a check | why |" in text and "M-4-BR" in text

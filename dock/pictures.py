@@ -1,0 +1,126 @@
+"""The pictures a build draws."""
+
+from __future__ import annotations
+
+import dataclasses
+from pathlib import Path
+
+from build123d import Pos
+from cad_build.geom import box, to_print
+from cad_render import contact_sheet, mesh_of, render, save
+
+from . import assembly as A
+from . import parts
+from .params import Geometry
+
+FRONT = (-0.55, 1.0, -0.45)
+
+
+def draw(items, view=FRONT, size=(1000, 800), tolerance=0.08):
+    return render([mesh_of(p.shape, A.PALETTE[p.color], tolerance) for p in items], view_dir=view, size=size)
+
+
+def cut_front(items, y: float, zlim=None, xlim=None):
+    """Solid section: what is left behind the plane at ``y``."""
+    z0, z1 = zlim or (-1000, 1000)
+    x0, x1 = xlim or (-1000, 1000)
+    keep = box(x0, x1, y, 1000, z0, z1)
+    out = []
+    for p in items:
+        common = p.shape & keep
+        solids = common.solids() if common is not None else []
+        out += [dataclasses.replace(p, shape=s) for s in solids]
+    return out
+
+
+def whole(g: Geometry):
+    items = A.carrier_half(g) + A.mount(g) + A.vials(g) + A.rig_half(g, g.shut_deg) + A.valve_manifold(g)
+    return draw(items, (-0.5, 1, -0.3), (1100, 1500))
+
+
+def steps(g: Geometry):
+    """Lowering the rig half on, and shutting the lever."""
+    still = A.carrier_half(g) + A.mount(g)
+    short = box(-200, 200, -200, 200, -45, 200)  # leave out the long extrusion
+    still = [dataclasses.replace(p, shape=p.shape & short) if p.name == "extrusion" else p for p in still]
+    poses = [("1. Lower it on, lever up", 0.0, 34.0), ("2. Resting on the ramps", 0.0, None), ("3. Push the lever down", g.shut_deg / 2, None), ("4. Shut", g.shut_deg, None)]
+    return contact_sheet([draw(still + A.rig_half(g, t, z)) for _, t, z in poses], [n for n, _, _ in poses], 2)
+
+
+def section(g: Geometry):
+    """Through the middle of the ports, dock shut."""
+    items = A.carrier_half(g) + A.mount(g) + A.rig_half(g, g.shut_deg)
+    return draw(cut_front(items, 0.0, (-12, 60)), (0, 1, 0), (1500, 600), 0.03)
+
+
+def restrictors(g: Geometry):
+    """Both places the orifices can go, each from outside and cut through."""
+    views = []
+    for at, label in (("valve", 'at = "valve": in the valve manifold'), ("dock", 'at = "dock": in the dock\'s upper block')):
+        gg = A.Geometry(dataclasses.replace(g.p, restrictor=dataclasses.replace(g.p.restrictor, at=at)))
+        items = A.valve_manifold(gg, tubes=False) if at == "valve" else A.rig_half(gg, gg.shut_deg) + A.carrier_half(gg) + A.mount(gg)
+        if at == "dock":
+            short = box(-200, 200, -200, 200, -30, 200)
+            items = [dataclasses.replace(p, shape=p.shape & short) if p.name == "extrusion" else p for p in items]
+        views.append((draw(items, (-0.4, 1, 0.75) if at == "valve" else (-0.4, 1, -0.9)), label))
+        lim = (A.MANIFOLD_Z - 12, 1000) if at == "valve" else (-12, 60)
+        side = 75 if at == "valve" else 48
+        views.append((draw(cut_front(items, 0.0, lim, (-side, side)), (0, 1, 0), tolerance=0.02), "Cut through the ports (orifice drawn wider than it is)"))
+    return contact_sheet([v for v, _ in views], [n for _, n in views], 2)
+
+
+def exploded(g: Geometry):
+    """Every part of the dock, pulled apart."""
+    shift = {
+        "rig_frame": (0, -45, 100), "rig_block": (0, 0, 100), "seal_plate": (0, 0, 62), "handle": (0, -50, 75),
+        "carrier_frame": (0, -45, 0), "carrier_block": (0, 0, 0),
+    }
+    out = []
+    for p in A.carrier_half(g) + A.rig_half(g, 0.0):
+        s = -1 if p.name.endswith("left") else 1
+        if p.name in shift:
+            d = shift[p.name]
+        elif p.name.startswith("oring"):
+            d = (0, 0, 48)
+        elif p.name.startswith("rig_barb"):
+            d = (0, 0, 118)
+        elif p.name.startswith("carrier_barb"):
+            d = (0, 0, -16)
+        elif p.name.startswith("lever_arm"):
+            d = (s * 40, -50, 75)
+        elif p.name.startswith("handle_screw"):
+            d = (s * 70, -50, 75)
+        elif p.name.startswith("pivot_nut"):
+            d = (s * 14, -45, 100)
+        elif p.name.startswith("pivot"):
+            d = (s * 45, -45, 100)
+        elif p.name.startswith("pin_nut"):
+            d = (s * 14, -45, 0)
+        elif p.name.startswith("pin"):
+            d = (s * 25, -45, 0)
+        elif p.name.startswith("rig_screw"):
+            d = (0, -75, 100)
+        else:  # carrier screws
+            d = (0, -75, 0)
+        out.append(p.moved(*d))
+    return draw(out, FRONT, (1300, 1100))
+
+
+def print_plate(g: Geometry, positions: dict):
+    colors = {"carrier_frame": "carrier", "rig_frame": "rig", "seal_plate": "seal"}
+    items = [
+        A.Placed(n, Pos(x, y, 0) * to_print(parts.part(g, n), parts.PRINT_UP[n]), colors.get(n, "lever"), "") for n, (x, y) in positions.items()
+    ]
+    bed = A.Placed("bed", box(0, g.p.printer.bed_x, 0, g.p.printer.bed_y, -2, 0), "extrusion", "")
+    return draw([bed] + items, (-0.4, 1, -1.3), (1000, 750))
+
+
+def draw_all(g: Geometry, positions: dict, out: Path) -> list[Path]:
+    files = []
+    for name, make in (
+        ("whole", whole), ("steps", steps), ("section", section), ("restrictors", restrictors), ("exploded", exploded),
+        ("plate", lambda g: print_plate(g, positions)),
+    ):
+        files.append(save(make(g), out / f"{name}.png"))
+        print(f"  {name}.png", flush=True)
+    return files

@@ -1,0 +1,80 @@
+# Parameters for the lever dock.  All lengths in millimetres.
+# Edit, then run `make`.  Every value can also be overridden for one build:
+#   make ARGS="--set lever.handle_radius=70"
+
+[block]
+# The 6-port junction blocks (McMaster 5091K61) already used on the vial
+# carriers.  Measured from the model in the 6channel_quick_disconnect repo.
+ports = 6
+pitch = 12.7
+length = 101.6
+size = 15.875
+# The two mounting holes: distance from the middle, and diameter.
+mount_x = 44.45
+mount_d = 5.59
+# Widest the 10-32 port gets where it meets the sealing face.
+port_d = 4.22
+
+[seal]
+# One O-ring per port: -009, 50A (soft) silicone.
+oring_id = 5.28
+oring_cs = 1.78
+# Young's modulus, MPa, for the force estimate (50A about 2.5, 70A about 5.5).
+oring_modulus = 2.5
+# Thickness of the plate between the blocks.  It is the hard stop that sets the
+# squeeze: 1.4 (seven 0.2 mm layers) is 21%.
+plate_t = 1.4
+# How much smaller than the O-ring its hole is, so the rings stay in the plate.
+grip = 0.1
+
+[lever]
+# How far the lever lifts the rig half clear of the hard stop when open, and how
+# much further than the hard stop it could pull (this takes up tolerances).
+lift = 1.6
+overtravel = 0.7
+# Rotation from open to the end of the slot.
+travel_deg = 100.0
+# Handle: distance from the pivot, and direction when open (90 = straight up,
+# 180 = straight out to the front).  Pushing it down locks the dock.
+handle_radius = 62.0
+handle_open_deg = 145.0
+# Thickness of the printed arms, and width of the hook around the slot.
+arm_t = 8.5
+hook_w = 8.0
+# Lowest friction (steel on PETG) at which it must stay shut by itself.
+friction_min = 0.12
+
+[frame]
+# Front wall, end walls, and the lips that hold onto the blocks.
+wall = 5.0
+end = 10.0
+lip = 8.0
+
+[fit]
+# Gap per side around the bought blocks, between the two halves' alignment
+# tongues, and of the seal plate in its grooves.
+block = 0.3
+tongue = 0.2
+groove = 0.1
+# Radial gap of the lever's slot and pivot around the shoulder screws.
+pin = 0.2
+
+[restrictor]
+# O'Keefe Controls 10-32 x 1/16 in barb orifice: "M-4", "M-5" or "M-6".
+part = "M-4"
+# "valve": in the valve manifold's outlets, in place of the plain barbs.
+# "dock": in the rig half's block, which turns that into a restrictor plate.
+at = "valve"
+# Lines open at once, flow through each (mL/min), and how closely the orifices
+# are matched after sorting (fraction, one standard deviation).
+slots = 5
+slot_flow = 80.0
+matched = 0.03
+# Tubing from the valve manifold to the dock.
+tube_length = 500.0
+
+[printer]
+# Only used to lay out the print plate (an Original Prusa i3 MK3S).
+bed_x = 250.0
+bed_y = 210.0
+nozzle = 0.4
