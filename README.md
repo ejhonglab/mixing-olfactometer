@@ -64,7 +64,7 @@ total = $135.21 x systems
 **How many orifices:** one is fitted per odor valve, which is every valve except
 the normally open one: 11, 17 or 28. If O'Keefe can supply matched groups, buy
 those plus about 3 spares. If not, buy the number in the table, measure them, and
-use the ones that match, which should then be within about ±3% (an estimate).
+[use the ones that match](#restrictors), which should then be within about ±3% (an estimate).
 O'Keefe takes no returns, so first check that their threads are not longer than
 the valve block's outlets are deep.
 
@@ -118,8 +118,11 @@ manifold's ends. They are only sketched, and any valve may be the normally open 
 
 ![Orifices in the valve manifold or in the dock](docs/restrictors.png)
 
-As sold, their holes vary by up to 10% in diameter, so measure the flow through
-each at one pressure, and use the ones that match.
+As sold, their holes vary by up to 10% in diameter, so measure them and use the
+ones that match. `olf-match-orifices` (in
+[olfactometer](https://github.com/tom-f-oconnell/olfactometer)) does this with
+the valve manifold and the odor flow controller, before the regulator is added:
+it says which orifice to screw in where, measures them, and lists the best set.
 
 ## Changing the design
 
