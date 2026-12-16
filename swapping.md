@@ -30,6 +30,14 @@ automatically, and how to make that. Known so far:
   connections by hand".
 * **Vials do not stay in the rig, or in a fixed place.** There is not enough space to keep
   all odors in there, so they are loaded for an experiment and stored elsewhere.
+* **What is done by hand now, which ideally would all go away:**
+  * Outside the rig, per cassette: put in the vials, connect up to 6 luer locks, and slot
+    each outlet needle into the clamp.
+  * In the rig, per cassette: disconnect the last one (release bar, and pull the 6 needles in
+    their clamp out of the carrier tube), take it out of the box, press in the 6 quick
+    connects of the next one, and insert its row of 6 needles.
+* The filters are **mainly to keep odor out of the tubing and valves**. One big filter just
+  after the house air handles most of the cleaning of the supply.
 * **Filters should be connected to their vials no longer than needed**, since odor diffuses
   back into them. Tom thinks this part of the design should probably be improved too.
 * Lines are flushed at the end of the day, typically not between recordings.
@@ -128,6 +136,27 @@ Design for 5 positions, even if the first one built has fewer.
   1 m/s, so 10 cm further from the animal is about 95 ms later. Keep the rows of holes
   close together, and measure the delay for each set.
 
+## No loading steps in the rig
+
+Option A removes the steps between recordings, but if cassettes are loaded one at a time, the
+same steps are still needed 10 times before the first one. **So try to make everything after
+the valves one removable unit**, a "magazine", that is loaded outside the rig:
+
+* It holds all the cassettes, the selectors, and the carrier tube with all outlet needles.
+  The clamps are then inserted at the bench, with good access, rather than in the box.
+* The only connections in the rig are the 11 air lines, the carrier air, the stepper's plug,
+  and the end of the carrier tube at the animal. The **lever dock of the current design**
+  suits the air lines: two of them, for 6 and 5 lines, however many sets there are.
+* It slides onto a rail or pins, so that the carrier tube's end returns to the same place.
+  The thinner tube that slides inside its end now can stay, to adjust the distance.
+* A second magazine could be loaded while the first is in use.
+
+Check early whether it is too big or heavy: at the space assumed below, both sides together
+are over 200 mm deep, plus the tube between them, 356 mm wide and 480 mm high. It has to
+pass through the opening of the enclosure, without bumping the animal's setup. If that does
+not work, make one magazine per side, or per level, each with its own piece of carrier tube
+or with needle rows that go in together.
+
 ## Fewer connections by hand
 
 Tom sees it as a flaw that each vial needs two connections. Now they are:
@@ -158,14 +187,32 @@ Since vials are loaded for each experiment, what counts is the work to load and 
 Random assignment of odors to pins, as the `basic` generator in olfactometer does, then
 costs nothing extra.
 
-## Keeping odor out of the filters
+## Keeping odor out of the filters, and whether they are needed
 
 A filter is open to its vial through a needle for as long as the two are joined. As a rough
 idea, a 21 gauge needle 25 mm long (a guess, check the real ones) lets through about as much
 odor per day as 5 mL of the vial's headspace holds. Wider or shorter is worse. With all 5
 sets loaded before the first recording, they also sit joined for most of a day.
 
-**Idea to try first: separate tops, closed by one lid per cassette.** This would replace the
+**Could check valves replace the filters?** The filters are there mostly to stop odor from
+going back up. A check valve right before each vial might do that instead, and then there
+would be no filter to saturate, lean, or connect. Cassettes could also be shorter and less
+deep, which would help most with the space.
+
+* It must open at a low pressure, the same for every line. Small differences matter little
+  next to the orifice's 56 kPa.
+* It touches odor, so its material matters, and it should stay with its odor or be cleaned.
+* It has to seal well against diffusion with hardly any pressure to hold it shut, which many
+  do not. **Test it**: leave one on a strong odor for a day, then check the air side with a
+  PID, against a filter and against nothing.
+* The selector already helps. Tubes of unselected sets are pinched shut, so odor from them
+  can only reach as far as the selector, not the valves. The tubing after the selector
+  would still see different odors from day to day. One small filter per line just before the
+  selector could protect the valves further.
+
+If that fails, keep one filter per odor, as follows.
+
+**With filters: separate tops, closed by one lid per cassette.** This would replace the
 glued caps, and could make the connections above part of the same action:
 
 * Each odor has its own top, with its filter, a short passage into the vial, and the outlet
@@ -183,13 +230,11 @@ first, since the lid needs the same joint to the filters.
 
 **To limit diffusion while loaded,** which the lid does not:
 
-* A check valve with a low opening pressure between filter and vial. It would touch odor, so
-  its material matters, and its pressure drop has to be small next to the orifice's 56 kPa.
-  It might allow shorter passages too.
+* A check valve between filter and vial, as above.
 * Or a longer, narrower passage, as long as its pressure drop stays small too.
 * Loading sets just before they are needed would also work, but needs someone there.
 
-The pinch selector does not help: it shuts the tube before the filter, not after it.
+The pinch selector does not help the filters: it shuts the tube before them, not after.
 
 ## Options
 
@@ -336,10 +381,9 @@ so that the motor does not set the O-ring squeeze.
 
 ## Still to find out from Tom
 
-1. How are vials loaded now? In `vials.jpg`, filters are glued into caps, while other vials
-   have plain caps. Are the caps with filters screwed on for each experiment?
-2. What are the filters mainly for: cleaning the supply air, or keeping odor out of the
-   tubing and valves?
+1. Do filters stay on their vials in storage now, or are caps with filters put on for each
+   experiment?
+2. How big is the opening of the enclosure, and what is in the way when reaching in?
 3. What has to be done by hand between recordings now, other than changing vials? Does
    anything else limit how short the gap can be?
 4. Could the vials be smaller, or the outlet tubes longer, if 55 do not fit? Could
@@ -352,12 +396,13 @@ so that the motor does not set the O-ring squeeze.
 ## Suggested next steps
 
 1. Sketch how 5 sets, or else 3, could fit in the assumed space, in levels on either side
-   of the carrier tube.
+   of the carrier tube, as one magazine that can be taken out.
 2. Get a valve price, to confirm that B costs too much.
 3. For A, test one line on the bench before any CAD: an orifice, a Y, two soft tubes, and
    a clamp. Measure the force to close at 8 psi, leakage, and flow after a few days pinched.
-4. Test a bar of luer slip tips on the 6 filters of one cassette. Then make one separate
-   top, and compare how well it seals and how much odor gets into its filter over a day.
+4. Test whether a check valve can replace the filter. The shape of the vials' tops, and so
+   of the cassettes, depends on it. If not, test a bar of luer slip tips on the 6 filters of
+   one cassette, then a separate top.
 5. Check onset timing with and without the extra branches, ideally with a PID
    (photoionization detector) if the lab has one.
 6. Then add the selector to this repo: sizes in `params.toml` and `dock/params.py`, parts
