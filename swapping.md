@@ -13,9 +13,7 @@ Tom asked whether the current design needs much rework to exchange a few cassett
 automatically, and how to make that. Known so far:
 
 * Tom has a bunch of stepper motors and drivers, maybe not all of the right kind.
-* Space inside the recording rigs is somewhat constrained.
-* Tom can upload photos of the rigs. None turned up in the repos, but that was only a
-  search of `~/src` by file name, 5 folders deep.
+* Space inside the recording rigs is somewhat constrained. See "What the photos show".
 * Sets switch **between recordings, within one animal**. So the animal is in place,
   and ideally nobody has to do anything in between (now, that gap usually needs manual
   work). The gap should be as short as possible without causing other problems.
@@ -45,6 +43,47 @@ automatically, and how to make that. Known so far:
 The recommendation is option A: leave all outlets connected and **do not move the
 cassettes at all**, only switch which set gets air. The open question is whether 55 vials
 fit close enough to the animal. If they do not, see "If they do not fit".
+
+## What the photos show
+
+Tom sent photos of a rig, an empty cassette, vials and needle clamps. They are only on
+Tom's computer, in `photos/` in this repo's folder, and not in git, since the repo is
+public. All sizes here are read off the photos, so measure before relying on them.
+
+**The rig** (`rig.jpg`)
+
+* It has **two 12-valve manifolds**, not the one 12-valve, or 12 + 6, described so far. Each
+  seems to have 11 normally closed valves (yellow caps) and one normally open (bare metal).
+  Ask which rig this is. If all 22 odor valves are wired and free to use, **two sets would
+  need no selector at all**.
+* Everything stands on a black breadboard, about 12 in (305 mm) wide going by the 1 in hole
+  spacing of the table. The enclosure's opening is not much wider.
+* The carrier tube is clamped to a horizontal post, parallel to the front edge, above
+  about the middle of the breadboard. One row of 6 holes is visible in its side.
+* One manifold is at the left end of the tube, and the other behind it. So the free floor is
+  mainly in front of the tube, and there is hardly any behind it.
+* There seems to be a lot of free height above.
+* The walls are metal mesh, perhaps a Faraday cage. Ask, because a stepper and its driver
+  inside it could then be a source of electrical noise.
+
+So 5 sets as they are can not stand on this breadboard: the two areas of 180 x 260 mm
+below are wider together than it is. Even 3 sets probably need the rear manifold moved.
+Look at **stacking cassettes in levels** first, or putting them outside the enclosure.
+
+**The cassette and vials** (`cassette.jpg`, `vials.jpg`)
+
+* The filters are 5 mL syringe barrels with black filling, glued into the vial caps. They
+  lean, differently on each vial, and their flanges are wide. The CAD model draws a much
+  slimmer, upright filter. So the depth of a loaded cassette is more than the model's, and
+  the 35 mm spacing guessed below is probably too tight. Measure a loaded one.
+* The block's tubes end in luer locks, which go on the needle at the top of each filter.
+  They have to be connected by hand for each vial, as well as the outlets.
+* The cassette is labeled with a number, and its places with valve pins.
+
+**The needle clamps** (`needle_clamps.jpg`, and on the tubes in `vials.jpg`) are as in the
+`6channel_quick_disconnect` repo.
+
+Steppers and drivers were not in the photos.
 
 ## Layout, with both cassettes of a set swapped at once
 
@@ -149,11 +188,12 @@ before any mechanism:
 | 5 sets | 2 areas of 180 x 260 mm | 2 areas of 180 x 180 mm |
 | 3 sets | 2 areas of 180 x 160 mm | 2 areas of 180 x 110 mm |
 
-Whether that fits is the first thing to find out from the photos.
+The photographed rig has about 305 x 305 mm, partly taken by valves and posts.
 
 ### If they do not fit
 
-* Build fewer sets, or stack cassettes in two levels (each is about 240 mm tall now).
+* Stack cassettes in two or more levels (each is about 240 mm tall now, plus room to reach
+  in), or build fewer sets.
 * Put them further away, with longer outlet tubes of equal length. 50 cm delays every
   odor by about 200 ms, which can be corrected for if it is the same for all. Longer
   tubes also hold on to more odor, so check onset sharpness and carry-over.
@@ -196,21 +236,22 @@ so that the motor does not set the O-ring squeeze.
 
 ## Still to find out from Tom
 
-Tom will get back with the photos.
-
-1. What has to be done by hand between recordings now, other than changing vials? Does
+1. Is the rig in the photo the one to start with? Are both of its manifolds in use, and all
+   24 valves wired?
+2. What has to be done by hand between recordings now, other than changing vials? Does
    anything else limit how short the gap can be?
-2. Could the vials be smaller, or the outlet tubes longer, if 55 do not fit?
-3. Photos: the space around the current vials from the front, side and above, with a
-   ruler in view; both cassettes and the carrier tube between them, and where it ends at
-   the animal; anything that moves or must stay reachable (objective, stage, doors, light
-   shielding).
-4. A photo of the labels on the steppers and drivers, and which power supplies there are.
+3. Could the vials be smaller, or the outlet tubes longer, if 55 do not fit? Could
+   cassettes be outside the enclosure?
+4. Measurements: free width, depth and height in the enclosure; height of the carrier tube
+   above the breadboard; width, depth and height of a cassette loaded with vials.
+5. A photo of the rig with vials connected, as used, and where the carrier tube ends at the
+   animal. What must stay reachable, or moves?
+6. A photo of the labels on the steppers and drivers, and which power supplies there are.
 
 ## Suggested next steps
 
-1. Get the answers and photos, and check whether 5 sets fit, or else 3, with one
-   cassette of each on either side of the carrier tube.
+1. Get the answers and measurements, and sketch how 5 sets, or else 3, could fit in levels
+   on either side of the carrier tube.
 2. Get a valve price, to confirm that B costs too much.
 3. For A, test one line on the bench before any CAD: an orifice, a Y, two soft tubes, and
    a clamp. Measure the force to close at 8 psi, leakage, and flow after a few days pinched.
