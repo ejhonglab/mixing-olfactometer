@@ -85,8 +85,10 @@ photos, so measure before relying on them.
 * One manifold is at the left end of the tube, and the other behind it. So the free floor is
   mainly in front of the tube, and there is hardly any behind it.
 * There seems to be a lot of free height above.
-* The walls are metal mesh, perhaps a Faraday cage. Ask, because a stepper and its driver
-  inside it could then be a source of electrical noise.
+* The walls are metal mesh. Tom's boxes are mainly to keep light out. One has mesh to also
+  block electrical noise, but electrical recordings have hardly been done at the same time,
+  if ever. So **noise from a stepper is not a main concern**, but the box must stay dark:
+  cover any LEDs on boards inside it, and make new doors light-tight.
 
 **The cassette and vials** (`cassette.jpg`, `vials.jpg`)
 
@@ -196,8 +198,11 @@ idea, a 21 gauge needle 25 mm long (a guess, check the real ones) lets through a
 odor per day as 5 mL of the vial's headspace holds. Wider or shorter is worse.
 
 Now they are joined for an hour at most before use. **Loading all 5 sets before the first
-recording makes this worse**: the last set would sit joined until all earlier recordings
-are done.
+recording makes this worse**: a recording takes about 30 minutes, 45 at most, so the last
+set would wait 2 to 3 hours for the four before it, plus gaps and loading. By the rough
+number above, 3 hours is about 0.6 mL of headspace, against 0.2 mL for one hour. So a
+check valve or passage that cuts diffusion to about a third would match the worst case now.
+To replace the filters, it would have to do much better than that.
 
 **Could check valves replace the filters?** The filters are there mostly to stop odor from
 going back up. A check valve right before each vial might do that instead, and then there
@@ -387,16 +392,14 @@ so that the motor does not set the O-ring squeeze.
 
 ## Still to find out from Tom
 
-1. How long is one recording, so how long would the last of 5 sets wait?
-2. Are the box's walls needed as a shield against electrical noise, or only against light?
-3. What has to be done by hand between recordings now, other than changing vials? Does
+1. What has to be done by hand between recordings now, other than changing vials? Does
    anything else limit how short the gap can be?
-4. Could the vials be smaller, or the outlet tubes longer, if 55 do not fit? Could
+2. Could the vials be smaller, or the outlet tubes longer, if 55 do not fit? Could
    cassettes be outside the enclosure?
-5. Measurements, before building: the real free space, and a cassette loaded with vials.
-6. A photo of the rig with vials connected, as used, and where the carrier tube ends at the
+3. Measurements, before building: the real free space, and a cassette loaded with vials.
+4. A photo of the rig with vials connected, as used, and where the carrier tube ends at the
    animal. What must stay reachable, or moves?
-7. Which steppers, drivers and power supplies there are. Not needed to start.
+5. Which steppers, drivers and power supplies there are. Not needed to start.
 
 ## Suggested next steps
 
