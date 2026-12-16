@@ -1,7 +1,8 @@
 # Handoff: exchanging a few vial cassettes automatically
 
 Notes for whoever continues this. **Option A below is now designed, as the pinch
-selector in the [README](README.md). Nothing is built or tested yet.** Read
+selector and the magazine in the [README](README.md). Nothing is built or tested
+yet.** Read
 [design.md](design.md) first. "What is designed now" says where the design ended
 up, and "Suggested next steps" what to do first. The rest is as it was written
 before the design, and still holds unless one of those two says otherwise.
@@ -19,6 +20,7 @@ automatically, and how to make that. Known so far:
   standard, suitably sized ones** for now. Tom does not expect this to be a problem.
 * Space inside the recording rigs is somewhat constrained. **Assume twice the dimensions
   of a cassette on each side** of the carrier tube for now. See "Space to design for".
+  Later: **there is more height than that, about a meter**, particularly in front.
 * Start with the rig in `photos/rig.jpg`. Both of its manifolds are in use, but **it can be
   reorganized**.
 * Sets switch **between recordings, within one animal**. So the animal is in place,
@@ -74,12 +76,21 @@ fit close enough to the animal. If they do not, see "If they do not fit".
   for one cassette of each set. It is built from `params.toml` for 6 or 5 lines
   and 2 to 5 sets, and a build checks it: nothing collides as the shaft turns,
   only one set is open at a position, the springs and the motor are strong enough.
-* **Its control** (`control/`): firmware for a separate Arduino, and
-  `select_set.py`, which opens a set and fails unless the encoders confirm it. It
+  A rack in front of it holds each line's tees.
+* **Its control** (`control/`): firmware for a separate Arduino, `select_set.py`,
+  which opens a set and fails unless the encoders confirm it, and `run_sets.py`,
+  which runs one `olf` config per set, or `olf-flush` on every set. The firmware
   has only run on a computer, against a simulated motor and encoder.
-* **A sketch of the magazine** (`dock/magazine.py`, last picture in the README):
-  where ten cassettes, the carrier tube and both selectors could go, and the tube
-  lengths and delays that follow. Its frame is only drawn.
+* **The magazine** (`dock/magazine.py`, `dock/frame.py`): a frame of 20 mm
+  extrusion that holds ten cassettes, the carrier tube, both selectors and the
+  lower halves of two docks. Printed hangers and cradles hold the cassettes, a
+  printed bed holds the carrier tube and guides the needle clamps, and two
+  locators on the breadboard bring it back to the same place.
+* **The filter bar** (`dock/tops.py`): one per cassette, in place of the luer
+  locks. It follows "Fewer connections by hand" below, with an O-ring on each
+  filter's hub rather than a slip tip. Its sizes are guesses about the filters.
+* **Parts with sources and prices**, in the README, including two check valves
+  to test in place of filters.
 
 Where it differs from the notes below:
 
@@ -90,19 +101,25 @@ Where it differs from the notes below:
   for both would be 380 mm long.
 * **All cassettes face outwards**, in one layer: 6-vial ones on the front, 5-vial
   ones on the back, and the fifth set on one end. Two deep, the back row could
-  not be reached, and the dock's lever would have no room.
-* **The assumed space is not enough in height.** Two levels come to 595 mm, not
-  475: each needs about 60 mm above its cassettes for the connector and tubing.
-  Width is as assumed (357 mm), and the depth is 286 mm (370 with the docks'
-  levers), so the two sides are 79 mm apart. The selectors add 51 mm on top.
-  Three sets fit in one level, 297 mm high, using both ends.
+  not be reached.
+* **It uses the height.** Two levels of cassettes, the selectors and the docks
+  come to 810 mm, of the meter there is. It is 368 mm wide and 323 mm deep with
+  the filter bars, so the two sides are 182 mm apart, and weighs roughly 11 kg.
+  Three levels (`magazine.levels=3`) would free the end, but make the outlet
+  tubes longer.
+* **Fewer sets do not save a level.** One level holds two sets. Three or four
+  sets need two levels, and then leave the end free.
 * **Sets differ in onset** by where their needles are along the carrier tube: up
   to 137 ms between the first and last of five rows, 36 mm apart. Outlet tubes
-  are 300 mm, about 120 ms, for every vial.
+  are 340 mm, about 135 ms, for every vial.
+* **The cassettes' blocks and a dock per cassette are not used.** A cassette's
+  tubes come straight from the selector to its filter bar. Two docks join the
+  whole magazine to the valves.
+* **A magazine holds its cassettes' vials in place, not the vials of a day.**
+  Cassettes are still loaded with vials one by one, on the bench.
 
-Not designed: the magazine's frame and how a cassette hangs on it, something to
-hold the tees, anything about the vials' tops (filter bar, lid, check valves),
-and the changes to the olfactometer software.
+Not designed: a top that replaces the glued filter (lid, check valve), which
+waits for the check valve test, and where the selectors' electronics go.
 
 ## What the photos show
 
@@ -309,8 +326,9 @@ To work out: pinch force and life of the tubing (measure, do not guess), whether
 left pinched for days reopen fully, the added volume and its effect on onsets, whether
 that is equal across lines, and contamination from 55 rather than 11 outlets on the
 carrier tube, which stay open to it all day. `out/report.md` now estimates the added
-volume (about 1.5 mL) and what it does to onsets (1 to 13 ms, the same for every
-line). The rest still has to be measured.
+volume (up to about 2.8 mL in the magazine, where the tubes to the lower cassettes
+are almost a meter long) and what it does to onsets (3 to 25 ms, the same for every
+line of a cassette). The rest still has to be measured.
 
 ### B. No mechanism: a valve and orifice per vial
 
@@ -379,6 +397,7 @@ about **356 x 104 x 480 mm** (width, depth, height) per side:
   the selector, tubing, and room to reach in.
 * It is tight. The real filters need more depth than the model's, and lower cassettes have
   to be loaded under the upper ones. Consider having each level slide out.
+* Since then: about a meter of height is free. The magazine as designed is 810 mm high.
 * The two sides are in front of and behind the carrier tube, so the rear manifold has to
   move. Two cassettes side by side are also wider than the breadboard (about 305 mm).
 
@@ -421,6 +440,8 @@ so that the motor does not set the O-ring squeeze.
   odors over several when there are more than valves. One config per set fits that. It
   needs a set name in each config, and a step before `run` that selects it. `run`
   waits for Enter before each config, unless `olf` is passed `-y`.
+  (`control/run_sets.py` now does this from outside: the set is the number a
+  config's file name ends in.)
 * `olf-flush`, for the end of the day, opens each valve in turn, about 22 minutes for 11
   valves by default. It would need to repeat that for every set: almost 2 hours for 5.
   It could run unattended, or be sped up by opening several valves at once.
@@ -461,19 +482,30 @@ so that the motor does not set the O-ring squeeze.
 4. Check onset timing with and without the extra branches, and for each row of
    needles on the carrier tube, ideally with a PID (photoionization detector) if
    the lab has one. Check carry-over with 55 outlets on the tube.
-5. Measure the rig, and decide whether the magazine is worth building: its
-   frame, how cassettes hang on it, and how it returns to the same place are
-   not designed. The first selector can be used without it, as these notes
-   suggest: on the 6-vial side only, with the cassettes where there is room.
-6. Test whether a check valve can replace the filter. The shape of the vials' tops, and so
-   of the cassettes, depends on it. If not, test a bar of luer slip tips on the 6 filters of
-   one cassette, then a separate top.
-7. In the olfactometer software: a set in each config, a call to
-   `control/select_set.py` before `run`, and a flush for every set.
-8. Get a valve price, to confirm that B costs too much.
+5. **Measure the filters, then test one filter bar on one cassette**, before
+   anything else of the magazine: the height of the hubs' rims above the vials'
+   bottoms and how much it varies, the rims' diameter, and how far hubs lean.
+   Put those in `[tops]`, print one `filter_bar`, and check for leaks with soapy
+   water at 8 psi behind an orifice. If O-rings do not seal on the rims, try
+   male luer slip tips in the same bar (ISM CIMLSA-116-PP), which will need
+   something to hold the vials down when the bar is lifted.
+6. Measure the rig: whether 370 x 325 x 810 mm and 11 kg can be carried in, and
+   where it would stand. Then print one hanger and cradle to check the fit on
+   real extrusion, and build the frame. The first selector can be used without
+   it, as these notes suggest: on the 6-vial side only, with the cassettes
+   where there is room.
+7. Test whether a check valve can replace the filter, with the two in the
+   README. The shape of the vials' tops, and so of the cassettes, depends on it.
+   If one works, the filter bar's job becomes easier too: valves can be made
+   equally high.
+8. With the olfactometer software: `control/run_sets.py` runs a config per set
+   and flushes every set, without changes to `olf`. Check on a rig that `olf`
+   leaves every valve shut between configs, and when it is interrupted.
+9. Get a valve price, to confirm that B costs too much.
 
-To change the selector: sizes are in `params.toml` and `dock/params.py`, parts in
-`dock/selector.py`, bought parts in `dock/reference.py`, checks in `dock/verify.py`,
+To change the design: sizes are in `params.toml` and `dock/params.py`, parts in
+`dock/selector.py`, `dock/frame.py` and `dock/tops.py`, the layout in
+`dock/magazine.py`, bought parts in `dock/reference.py`, checks in `dock/verify.py`,
 and tests in `tests/test_selector.py` and `tests/test_control.py`. `make` builds it,
 `make test` runs the tests.
 

@@ -2,8 +2,9 @@
 
 A lever-operated dock that connects all six lines of a 6-vial carrier at once,
 a matched flow restrictor for every line, so that flow splits evenly between
-whichever odors are open, and a motorized selector that lets the same valves
-serve several sets of vials, one after the other. It is a demo design for the
+whichever odors are open, a motorized selector that lets the same valves
+serve several sets of vials, one after the other, and a frame that holds all of
+those vials around one carrier tube. It is a demo design for the
 olfactometer in
 [11channel_olfactometer](https://github.com/ejhonglab/11channel_olfactometer):
 it reuses that carrier, its junction blocks and its valve manifold.
@@ -43,6 +44,7 @@ all stay on the carrier tube, as the outlet of a vial behind a shut valve does n
 * A magnetic encoder on the far end of the shaft tells where it really is.
 * The motor is off except while it moves: a set stays open, or shut, by itself.
 * The number on top of the coupler is the set that is open.
+* Each line's tees sit behind a plate in front of the selector, one row per line.
 
 One selector serves one cassette of each set: 6 lines for the 6-vial cassettes,
 and a second one, built with `selector.lines=5`, for the others.
@@ -54,21 +56,60 @@ control/select_set.py /dev/ttyUSB0 3
 ```
 
 That takes a second or two per set passed, and fails unless both selectors
-report the set asked for. [control/README.md](control/README.md) has the wiring,
-the firmware and the calibration.
+report the set asked for. To run one config of the olfactometer software per
+set, each on its own set:
+
+```sh
+control/run_sets.py /dev/ttyUSB0 configs/
+```
+
+[control/README.md](control/README.md) has the wiring, the firmware, the
+calibration and both commands.
+
+### The magazine
 
 ![Ten cassettes around one carrier tube](docs/magazine.png)
 
-The last picture is only a sketch of how ten cassettes (five sets) could stand
-around one carrier tube, as a frame that is loaded on the bench and carried to
-the rig. Every cassette faces outwards, and the selectors sit on top.
-`out/report.md` has its size, the length of the outlet tubes and the delays that
-follow. [swapping.md](swapping.md) says what it assumes and what is still open.
+All ten cassettes of five sets hang on one frame of 20 mm extrusion, around the
+carrier tube, with both selectors on top. It is loaded on the bench and carried
+to the rig, where two docks join it to the valves. It is 368 mm wide, 323 mm
+deep and 810 mm high with its docks, for a rig with about a meter of height,
+and weighs roughly 11 kg loaded.
+
+![The frame without cassettes](docs/frame.png)
+
+* Every cassette faces outwards: 6-vial ones on the front, 5-vial ones on the
+  back, and the last set on one end. The other end is open, for the carrier tube.
+* A cassette hangs by a dovetail on the back of its post, which drops into a
+  cradle with its set's number. Lift it 40 mm to take it off.
+* The carrier tube lies on a bed between the two levels. The bed is also the
+  table that each row of outlet needles slides on, with a fence between rows.
+* Two locators on the rig's breadboard take the ends of the frame's base, so
+  that the carrier tube's end comes back to the same place.
+
+![A cassette on its cradle, and its filter bar](docs/cassette.png)
+
+**The filter bar** replaces the luer lock on each vial: one bar per cassette
+presses a tube onto the top of every filter at once. Each tube ends in an
+O-ring, a printed leaf spring presses it onto the rim of the filter's hub, and
+a funnel around it catches a hub that leans. The bar slides on the cassette's
+post and is held down by one wing nut. Its sizes are guesses about the filters
+(`[tops]` in `params.toml`), so print one and try it on a cassette first.
+
+To load a cassette: put in the vials, hang it on its cradle, push the bar down
+onto the filters and tighten its wing nut, and push the row of outlet needles
+into the carrier tube. In the rig: slide the frame into its locators, shut the
+two docks, and connect the carrier air, the carrier tube's end and the
+selectors' cable.
+
+`out/report.md` has the frame's cut list, every count, the tube lengths and the
+delays that follow from them. [swapping.md](swapping.md) says what is still open.
 
 ## Parts to order
 
-This is for the restrictors only, which work with the current quick disconnects.
-The dock and the selector can come later; `out/report.md` lists their parts.
+The first table is for the restrictors only, which work with the current quick
+disconnects. The dock, the selectors and the magazine can come later:
+[their parts](#for-the-selectors-and-the-magazine) are below.
 
 Both MFCs feed the valve blocks, and a regulator at the far end holds the blocks
 at about 8 psi. Every open odor line then gets 200 mL/min, however many are
@@ -129,6 +170,41 @@ larger orifice:
 Each system uses one of these, whichever keeps the pressure closer to the same
 with the odor lines open and shut. The odor MFC has to supply 1 L/min.
 
+### For the selectors and the magazine
+
+For two selectors (6 and 5 lines) and a magazine of five sets. `out/report.md`
+has every count, also for other sizes. Prices were read on 2026-12-16, without
+shipping; "about" marks one that was only seen in search results. Screws,
+nuts, the PTFE tubes and the docks' parts are not listed: the rigs use them
+already, or any hardware supplier has them.
+
+| Part | What it is for | Price | How many | Total |
+|---|---|---|---|---|
+| Hex bar, 1/4 in, 12L14 steel, 12 in: [Speedy Metals](https://www.speedymetals.com/p-207-14-hex-cold-finished-12l14.aspx) | Selector shaft, cut to 208 mm (6 lines) and 178 mm (5 lines) | $1.24 | 2 | $2.48 |
+| Compression spring: [Lee Spring LC 029C 07 M](https://www.leespring.com/product/compression-spring-lc029c07m-music-wire) | Two per pinch bar. **Order after measuring `tube.force`** | $4.84 (20 to 49) | 20 | $96.80 |
+| NEMA 17 stepper, 0.59 N m, 5 mm shaft with flat: [StepperOnline 17HS19-2004S1](https://www.omc-stepperonline.com/nema-17-bipolar-59ncm-84oz-in-2a-42x48mm-4-wires-w-1m-cable-connector-17hs19-2004s1) | One per selector, if none of the lab's is strong enough | about $9.62 | 2 | about $19.24 |
+| Stepper driver: [TMC2209 SilentStepStick](https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/TMC2209SILENTSTEPSTICK/10232488) | One per selector | $15.44 | 2 | $30.88 |
+| AS5600 encoder board, 23 x 23 mm, with its magnet (many sellers; no US listing could be read) | One per selector. [Adafruit 6357](https://www.digikey.com/en/products/detail/adafruit-industries-llc/6357/26832926) ($5.95) has the same pins, but check its size against `encoder.board` | about $7 | 2 | about $14 |
+| Magnet, 6 x 2.5 mm, magnetized across: [Radial Magnets 8995](https://www.digikey.com/en/products/detail/radial-magnets-inc/8995/5126077) | Only if the board comes without one | $0.40 | 2 | $0.80 |
+| [Arduino Nano](https://www.digikey.com/en/products/detail/arduino/A000005/2638989) | Runs both selectors | $25.70 | 1 | $25.70 |
+| Power supply, 12 V 3 A: [Pololu 1774](https://www.pololu.com/product/1774) | Motors | $21.95 | 1 | $21.95 |
+| Silicone tube, 1/16 in ID x 1/8 in OD, 50A: [US Plastic 56948](https://www.usplastic.com/catalog/item.aspx?itemid=23884) | Everything after the tees: about 47 m | $0.64 per ft, less 10% | 160 ft | $92.16 |
+| Barbed tee, 1/16 in: [US Plastic 65629](https://www.usplastic.com/catalog/item.aspx?itemid=114560) (Eldon James T0-1-200PP) | Four per line | $0.79 | 44 | $34.76 |
+| 20 x 20 mm extrusion, 610 mm: [Adafruit 1221](https://www.adafruit.com/products/1221) | The frame: 5.8 m, cut from ten pieces | $7.50 | 10 | $75.00 |
+| 20 corner brackets, 40 M5 x 8 screws and 40 T-nuts: [VXB](https://vxb.com/products/pack-of-20-aluminum-profile-2020-series-corner-bra) | 52 brackets and 161 screws with nuts are needed: one screw and nut more than four packs hold | $18.94 | 4 | $75.76 |
+| Barbed elbow, 1/4 in: [US Plastic 64406](https://www.usplastic.com/catalog/item.aspx?itemid=35010) | Carrier air into the carrier tube | $1.06 | 1 | $1.06 |
+| **Total** | | | | **about $491** |
+
+Not found with a readable price: -006 O-rings (55, soft silicone or EPDM), M5
+T-bolts with wing nuts (10), and the smaller screws.
+
+**To test whether a check valve can replace a filter** ([swapping.md](swapping.md)):
+
+| Part | Notes | Price |
+|---|---|---|
+| [Air Logic F2804401B80](https://www.industrialspec.com/shop/brands/f2804401b80.html), 1/16 in barbs | Opens below 0.03 psi. Polysulfone with an acetal disk and no rubber, but it may leak backwards (up to about 49 mL/min at 1 psi), so it may not stop diffusion | $6.63 |
+| [Smart Products series 500](https://smartproducts.com/check_valves_series_500_miniature.php), #500 with 1/16 in barbs | Ask for a PVDF body, a Viton or fluorosilicone O-ring, and the 0.09 psi spring | quote |
+
 ## Making one
 
 Print everything in `out/dock.3mf` in PETG, without supports, with 0.2 mm
@@ -172,16 +248,19 @@ it says which orifice to screw in where, measures them, and lists the best set.
 `params.toml`, now a guess of 3 N): the springs, the lid and the motor all follow
 from it. [swapping.md](swapping.md) says how.
 
-Print everything in `out/selector.3mf` in PETG, without supports, with 0.2 mm
-layers. It holds one selector. `out/report.md` lists what else it needs: a
-hexagonal steel rod, springs, tubing, tees, screws, a stepper and an encoder.
+Print everything in `out/selector.3mf` and `out/tee_rack.3mf` in PETG, without
+supports, with 0.2 mm layers. They hold one selector. `out/report.md` lists
+what else it needs: a hexagonal steel rod, springs, tubing, tees, screws, a
+stepper and an encoder.
 
 ![Every part of the selector, pulled apart](docs/selector_exploded.png)
 
 1. Push an M3 nut into each slot in the outside of the long walls, and into
    the two in the sides of the end wall at the encoder's end.
-2. Thread a tube through each window in the front wall and out of the one
-   behind it. This has to be done before the bars go in.
+2. Push a tube through each hole of the tee rack, from the side its arms are
+   on, then through its window in the front wall and out of the one behind it.
+   The rack's rows are the lines, numbered on its other side, and each group
+   of windows is a set. This has to be done before the bars go in.
 3. Grease the cams' lobes a little. Put a cam into each bar, with its round end
    sticking out towards the encoder's end, and lower each bar into a bay, onto
    its tubes. The round ends drop into the notches in the walls.
@@ -201,9 +280,44 @@ hexagonal steel rod, springs, tubing, tees, screws, a stepper and an encoder.
 9. Screw the foot onto a 20 mm extrusion, and calibrate the encoder
    ([control/README.md](control/README.md)).
 
-Each line then needs one tee less than there are sets: its tube from the valve
-runs past them, and each branch is one of the tubes under a bar, which goes on
-to its vial.
+10. Screw the tee rack onto the strip in front of the windows, with a nut
+    under each end. Behind it, push each tube of a row onto the branch of a
+    tee, and join the tees of that row with short pieces of tube. The last
+    tube of a row needs no tee: it is the end of the row. The line from the
+    valve goes on the first tee.
+
+### Magazine
+
+Print `out/magazine.3mf` (hangers, cradles, the tube bed and two locators), and
+`out/filter_bars.3mf` as often as needed: it holds three bars, and each
+cassette needs one. Build with `selector.lines=5` for the bars and the selector
+of the 5-vial cassettes. `out/report.md` has the cut list, the heights and the
+positions of the holes in the carrier tube.
+
+![The frame's printed parts on the print bed](docs/magazine_plate.png)
+
+1. Cut the extrusion. Join it with two corner brackets at each joint: the two
+   long base bars with the two ties between them, the posts on the base bars,
+   the two bars across the tops of the posts, and the three rails on those.
+2. Fit the cross bar between the two posts at the open end, and the bar under
+   the carrier tube on top of it, from the post on the other end.
+3. Screw a cradle onto each post for each level, set numbers as in the
+   picture, and a hanger onto the back of each cassette's post, level with
+   its top. All take M5 x 8 screws into T-nuts.
+4. Screw the tube bed onto the bar under the carrier tube. Drill the carrier
+   tube's holes with the drill guide of `6channel_quick_disconnect`, lay the
+   tube in the bed with its holes to the sides, and close the bed's two
+   end blocks on it.
+5. Stand the selectors on the outer rails, their tee racks towards the middle,
+   and the lower halves of the two docks on short posts at the ends of the
+   middle rail.
+6. Run a tube from each dock port to its row of tees, and from each pinched
+   tube to its cassette's place. Cut the tubes of one cassette to one length.
+7. For each cassette, push its tubes through the holes of a filter bar from
+   above until 3 mm show, and roll an O-ring onto each end. Put a stop screw
+   in the front of the cassette's post at the height the report gives. The bar
+   goes on with a T-bolt and wing nut, and rests on that screw.
+8. Screw the locators to the breadboard, around the back ends of the base bars.
 
 ## Changing the design
 
@@ -211,8 +325,8 @@ to its vial.
 CAD tools into `venv`; after that, it only builds if something changed.
 
 ```sh
-make                                        # build everything into out/ (about 10 minutes)
-make ARGS="--no-previews"                   # skip the pictures (about 30 seconds)
+make                                        # build everything into out/ (about 15 minutes)
+make ARGS="--no-previews"                   # skip the pictures (under a minute)
 make ARGS="--set lever.handle_radius=80"    # change one value for one build
 make docs                                   # also update the pictures on this page
 ```
@@ -233,13 +347,17 @@ change:
 | `tube.force` | 3 | Newtons to pinch one tube shut: a guess, to be measured |
 | `spring.*` | | The springs you bought; `spring.margin` is how much harder they push than needed |
 | `motor.torque` | 0.59 | Holding torque of the stepper, N m |
-| `magazine.levels`, `.head` | 2, 60 | Levels of cassettes in the layout sketch, and the room above each |
+| `magazine.levels`, `.head` | 2, 60 | Levels of cassettes in the magazine, and the room above each |
+| `magazine.room_h` | 1000 | Height available in the rig; a check fails if the magazine is taller |
+| `tops.rim_h`, `.rim_d`, `.lean`, `.tolerance` | 128, 7, 4, 1.5 | The filters' hubs, for the filter bar: guesses, to be measured |
+| `rack.level`, `.reach` | 7, 27 | Tee rack: distance between rows, and from the selector |
 
-A build writes STL and STEP files, a PrusaSlicer plate for the dock and one for
-the selector, `report.md` and the pictures to `out/`. It fails if any check
-does: parts that run into each other anywhere along the lever's travel or as the
-selector's shaft turns, O-ring squeeze, hand force, stress, more than one set
-open at a time, a motor that is too weak, and so on.
+A build writes STL and STEP files, PrusaSlicer plates for the dock, the
+selector, the magazine and the filter bars, `report.md` and the pictures to
+`out/`. It fails if any check does: parts that run into each other anywhere
+along the lever's travel or as the selector's shaft turns, O-ring squeeze, hand
+force, stress, more than one set open at a time, a motor that is too weak, a
+magazine that is too tall, and so on.
 
 ## Development
 
@@ -250,8 +368,9 @@ and the pictures are drawn by
 [design.md](design.md) explains why the dock, the restrictors and the selector are
 the way they are. [swapping.md](swapping.md) has the notes that led to the
 selector, and what is still to find out. `control/` holds the selector's firmware
-and the command that selects a set; `make test` also runs the firmware on this
-computer, against a simulated motor and encoder (it needs `g++`).
+and the commands that select a set and run a config per set; `make test` also
+runs the firmware on this computer, against a simulated motor and encoder (it
+needs `g++`).
 
 ```sh
 make test

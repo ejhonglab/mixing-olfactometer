@@ -159,23 +159,76 @@ outlets on the carrier tube, and only switches which set gets air:
   is a strong NEMA 17. Greased cams, or weaker springs once the tube's force is
   known, would do with a common 0.4 N m one.
 
+### A rack for the tees
+
+* Each line needs one tee less than there are sets, 24 for a selector of six
+  lines. They are too small to hold by themselves (a 1/16 in tee is 13 mm
+  long), so the rack holds the tubes instead: a plate in front of the inlets,
+  with a hole for every tube, in one row per line. A tee is pushed onto its
+  tube behind the plate and cannot come through.
+* The rows are one above the other, so each line's tees and the pieces of tube
+  between them run straight along the back of its row, clear of the others.
+* A printed manifold would save the tees, but its small barbs would have to be
+  airtight, and a leak after the orifice takes odor flow away. A bought manifold
+  with 10-32 ports holds several mL per line.
+
 ### The magazine
 
-It is a sketch (`dock/magazine.py`), to see whether ten cassettes fit near one
-carrier tube and what that does to delays:
+All cassettes hang on one frame, which is loaded on the bench and carried to
+the rig (`dock/magazine.py`, `dock/frame.py`):
 
-* Every cassette faces outwards, in one layer, so each vial, lever and row of
-  needles can be reached with the others in place. Two deep would fit the space
-  assumed in swapping.md better, but the back row could only be loaded first,
-  and the dock's lever needs the room in front of a cassette.
-* That gives four places on the front and four on the back in two levels, and
-  the fifth set goes on one end. The other end stays open, for the carrier tube
-  and for a hand to reach the needle clamps.
-* A level needs room above its cassettes for the connectors, which is why two
-  levels come to 595 mm rather than the 475 mm assumed.
+* Every cassette faces outwards, in one layer, so each vial and row of needles
+  can be reached with the others in place. Two deep, the back row could only be
+  loaded first.
+* Two levels give four places on the front and four on the back, and the fifth
+  set goes on one end. The other end stays open for the carrier tube. Three
+  levels would hold five sets on the front and back alone, and fit a rig with a
+  meter of height (`magazine.levels=3`), but the outlet tubes get longer, and
+  those carry odor. So the height is used for the selectors and docks instead.
+* The frame is 20 mm extrusion with bought corner brackets: a post behind each
+  column of cassettes, and one behind those on the end. Only the parts that
+  touch a cassette or a tube are printed.
+* A cassette hangs by a dovetail on the back of its own post, in a cradle on
+  the frame's post. Both are plain extrusions of one section, printed standing
+  up, so the dovetail's faces are smooth and the load is across the layers
+  only in the screws' counterbores. The cradle carries its set's number, since
+  a cassette in the wrong place means mislabeled odors.
 * Both cassettes of a set meet the carrier tube at the same place, on opposite
-  sides, as now. The sets differ in onset by their place along the tube, by up
-  to about 140 ms, which has to be measured and corrected for.
+  sides, as now. The tube lies on a bed whose top is the table the needle
+  clamps slide on, with a fence between rows, so a row goes in straight next to
+  nine others.
+* The post behind the end cassettes stands where the carrier tube would
+  otherwise start, so the rows of needles are not in the middle of the frame.
+  That costs about 40 mm of outlet tube (340 mm rather than 300). The rows are
+  ordered to keep the longest tube as short as it can be.
+* The sets differ in onset by their place along the tube, by up to about
+  140 ms, which has to be measured and corrected for.
+* The selectors are on top, so tubes to the lower cassettes are almost a meter
+  long. That is clean air before the filters, and adds up to about 25 ms before
+  an odor starts to move (`report.md`), which differs between cassettes by up
+  to 9 ms.
+* The existing lever dock joins the magazine to the valves: two of them,
+  whatever the number of sets. The cassettes' own blocks are not used.
+
+### The filter bar
+
+It replaces the luer lock of each vial, which is the connection that had to be
+made by hand most often:
+
+* The seal is an O-ring on the end of each tube, pressed onto the rim of the
+  hub on top of a filter. A luer taper would seal better, but it wedges: lifting
+  a bar of six tapers would lift the vials with it. Only clean air passes here,
+  so a soft seal is acceptable.
+* Each seal has its own leaf spring, printed as part of the bar, since filters
+  glued into caps by hand will not be equally high. A spring is bent 3 mm by a
+  hub of nominal height, so 1.5 mm either way changes the force by half. The
+  springs are long and thin enough to stay below about 1% strain.
+* The force is low, 1.5 N, because that is what a PETG spring of this size
+  gives without creeping, and a filter only drops a few kPa. A blocked line
+  lifts its seal at about 40 kPa and vents, rather than reach the full 8 psi.
+* A funnel around each seal catches a hub that leans by up to 4 mm.
+* **All of this rests on the shape of the filters' tops, which was not
+  measured.** It is a first piece to print and try on one cassette.
 
 ## Not settled
 
@@ -198,7 +251,13 @@ carrier tube and what that does to delays:
   disconnect does. An orange frame screwed to the rack would give it a place to park.
 * The yellow plate is held in its grooves by friction only.
 * The selector: whether silicone tubes seal at the force assumed, and open again
-  after days of being pinched. How to hold the 24 tees of a selector, which now
-  just hang in the tubing. The firmware has only run against a simulation.
-* The magazine: how a cassette hangs on the frame, how the frame goes into the
-  rig and comes back to the same place, and whether there is room for it at all.
+  after days of being pinched. The firmware has only run against a simulation.
+* The filter bar: the height, diameter and lean of the filters' hubs are
+  guesses, and so is whether an O-ring seals on their rims with 1 to 2 N.
+  Syringe flanges may also be in the way of the part that slides on the post.
+* The magazine: the frame's stiffness was not calculated, only its size, and
+  two brackets per joint are assumed to do. Whether 11 kg and 0.8 m can be
+  carried into the rig past what is there. A cassette hangs from the top of its
+  post only, so its lower end can swing a few mm.
+* Where the selectors' driver, Arduino and cables go, and a cover that keeps
+  the driver's LEDs dark.
