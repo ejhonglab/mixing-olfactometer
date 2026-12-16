@@ -1,1 +1,1 @@
-"""Lever dock and line restrictors for a mixing olfactometer."""
+"""Lever dock, line restrictors and pinch selector for a mixing olfactometer."""

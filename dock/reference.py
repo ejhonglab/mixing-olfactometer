@@ -233,3 +233,80 @@ def regulator_end(z: float, y: float) -> dict:
     x, zc = MAN_L / 2, z + MAN_AXIS
     body = cyl_z(13.0, zc - 9, zc + 18, x=x + 18, y=y) + cyl_z(9.0, zc + 18, zc + 36, x=x + 18, y=y)
     return {"nipple": cyl_x(5.0, x, x + 8, y=y, z=zc), "regulator": body, "carrier_barb": _barb_x(x + 30, x + 54, y, zc, 3.6)}
+
+
+# ----------------------------------------------------------------------
+# The pinch selector (see :mod:`dock.selector` for its coordinates).  ``sg`` is
+# a :class:`dock.selector.Geometry`.
+# ----------------------------------------------------------------------
+def hex_shaft(sg):
+    """The steel shaft, on its own axis, from the bush to the coupler."""
+    af = sg.p.selector.shaft_af
+    return prism_yz([(v, u) for u, v in hexagon(af)], sg.x_socket + 0.3, sg.x1 + 0.7)
+
+
+def spring(sg, lift: float = 0.0):
+    """One spring at x = y = 0, with its bar lifted this far."""
+    od = sg.p.spring.od
+    z0, z1 = sg.z_bar_top + lift, sg.z_seat
+    return cyl_z(od / 2, z0, z1) - cyl_z(od / 2 - 0.8, z0 - 1, z1 + 1)
+
+
+def pinch_tube(sg, gap: float, reach: float = 34.0):
+    """A tube along Y at x = 0, lying on z = 0, squeezed to ``gap`` under the bar."""
+    t = sg.p.tube
+    r = t.od / 2
+    gap = min(gap, t.od)
+    # as wide as it has to be for its wall to stay as long as it is
+    w = t.od + (sg.flat_w - t.od) * (t.od - gap) / (t.od - sg.wall2)
+    part = cyl_y(r, -reach, -4.0, z=r) + cyl_y(r, 4.0, reach, z=r)
+    return part + box(-w / 2, w / 2, -4.0, 4.0, 0.0, gap)
+
+
+def nema17(sg):
+    """The stepper on the selector's plate, with its shaft on the selector's axis."""
+    m, zs = sg.p.motor, sg.zs
+    h = m.face / 2
+    body = box(sg.x_end, sg.x_end + m.length, -h, h, zs - h, zs + h)
+    body += cyl_x(m.pilot_d / 2, sg.x_end - 2.0, sg.x_end, z=zs)
+    for sy in (-1, 1):
+        for sz in (-1, 1):
+            body -= cyl_x(1.5, sg.x_end - 1, sg.x_end + 4.5, y=sy * m.holes / 2, z=zs + sz * m.holes / 2)
+    shaft = cyl_x(m.shaft_d / 2, sg.x_end - m.shaft_len, sg.x_end - 2.0, z=zs)
+    if m.flat > 0:  # below, with the selector's shaft at 0 degrees
+        shaft -= box(sg.x_end - m.shaft_len - 1, sg.x_end - 5.0, -m.shaft_d, m.shaft_d, zs - m.shaft_d, zs - m.shaft_d / 2 + m.flat)
+    return body, shaft
+
+
+def encoder_board(sg):
+    """AS5600 board in the cap, its chip facing the magnet."""
+    e, zs = sg.p.encoder, sg.zs
+    b = e.board / 2
+    board = box(sg.x_cap, sg.x_board, -b, b, zs - b, zs + b)
+    return board + box(sg.x_board, sg.x_board + e.chip_h, -2.5, 2.5, zs - 2.0, zs + 2.0)
+
+
+def magnet(sg):
+    """On the shaft's axis, in the end of the bush."""
+    e = sg.p.encoder
+    return cyl_x(e.magnet_d / 2, sg.x_magnet, sg.x_magnet + e.magnet_t)
+
+
+def m3_screw(length: float):
+    """Socket head screw pointing down, the underside of its head on z = 0."""
+    return cyl_z(1.5, -length, 0.0) + cyl_z(2.75, 0.0, 3.0) - hex_z(2.5, 1.0, 4.0)
+
+
+def m3_set_screw(length: float):
+    """Headless screw pointing up, its lower end on z = 0."""
+    return cyl_z(1.5, 0.0, length) - hex_z(1.5, -1, 2.0)
+
+
+def m3_nut():
+    """Nut on a vertical screw, centred on the origin."""
+    return hex_z(5.5, -1.2, 1.2) - cyl_z(1.5, -2, 2)
+
+
+def rail(x0: float, x1: float, y: float, z_top: float):
+    """20 mm extrusion along X, drawn as a plain bar with its slot on top."""
+    return box(x0, x1, y - 10, y + 10, z_top - 20, z_top) - box(x0 - 1, x1 + 1, y - 3.1, y + 3.1, z_top - 6, z_top + 1)

@@ -10,7 +10,10 @@ from cad_build.geom import box, to_print
 from cad_render import contact_sheet, mesh_of, render, save
 
 from . import assembly as A
+from . import magazine as M
 from . import parts
+from . import reference as ref
+from . import selector as S
 from .params import Geometry
 
 FRONT = (-0.55, 1.0, -0.45)
@@ -117,12 +120,110 @@ def print_plate(g: Geometry, positions: dict):
     return draw([bed] + items, (-0.4, 1, -1.3), (1000, 750))
 
 
-def draw_all(g: Geometry, positions: dict, out: Path) -> list[Path]:
-    files = []
-    for name, make in (
+# ----------------------------------------------------------------------
+# The pinch selector
+# ----------------------------------------------------------------------
+def cut_side(items, x0: float, x1: float = 1000.0):
+    """Solid section: what is between the planes at ``x0`` and ``x1``."""
+    keep = box(x0, x1, -1000, 1000, -1000, 1000)
+    out = []
+    for p in items:
+        common = p.shape & keep
+        solids = common.solids() if common is not None else []
+        out += [dataclasses.replace(p, shape=s) for s in solids]
+    return out
+
+
+def _on_rail(sg: S.Geometry) -> list[A.Placed]:
+    y = (sg.yo + sg.foot_y) / 2
+    return [A.Placed("rail", ref.rail(sg.x_cap - 15, sg.x_end + sg.p.motor.length + 15, y, -sg.p.selector.floor), "extrusion", "fixed")]
+
+
+def selector_whole(sg: S.Geometry):
+    """One selector on its rail, with set 1 open."""
+    return draw(A.selector(sg, S.STEP_DEG) + _on_rail(sg), (-0.5, 1, -0.5), (1500, 800))
+
+
+def selector_inside(sg: S.Geometry):
+    """How it works: a bar that pinches, one that is lifted, the row of bars, and the motor's end."""
+    items = A.selector(sg, S.STEP_DEG)
+    views = []
+    for n, label in ((2, "Set 2 is shut: springs push its bar onto the tubes"), (1, "Set 1 is open: its cam has lifted the bar")):
+        x = sg.bay_x[n - 1] + sg.tube_dx[len(sg.tube_dx) // 2]
+        views.append((draw(cut_side(items, x, x + 12.0), (1, 0, 0), (1000, 800), 0.03), label))
+    lifted = cut_side([p for p in items if not p.name.startswith(("selector_lid", "lid_", "spring"))], sg.x0 - 30, sg.bay_x[1] + sg.bay / 2)
+    views.append((draw(lifted, (-0.45, 1, -0.9), (1000, 800)), "Without the lid: a bar for each set, and the cams between the walls"))
+    end = cut_side(A.selector(sg, S.STEP_DEG, key=True), sg.x1 - 5.0, sg.x_end + 8.0)
+    views.append((draw(end, (-0.45, 0.7, -1.0), (1000, 800), 0.03), "The number on top is the open set; the key (green) holds the shaft to set the encoder"))
+    return contact_sheet([v for v, _ in views], [n for _, n in views], 2)
+
+
+def selector_exploded(sg: S.Geometry):
+    """Every part of one selector, pulled apart."""
+    out = []
+    for p in A.selector(sg, 0.0, tubes=False):
+        n = p.name
+        if n.startswith(("selector_lid", "lid_screw")):
+            d = (0, 0, 95)
+        elif n.startswith("spring"):
+            d = (0, 0, 62)
+        elif n.startswith("pinch_bar"):
+            d = (0, 0, 38)
+        elif n.startswith("lid_nut"):
+            d = (0, -22 if n.endswith("front") else 22, 0)
+        elif n == "encoder_cap":
+            d = (-28, -75, 0)
+        elif n.startswith(("encoder_board", "cap_screw")):
+            d = (-48, -75, 0)
+        elif n.startswith("cap_nut"):
+            d = (0, -22 if n.endswith("front") else 22, 0)
+        elif n in ("motor", "motor_shaft"):
+            d = (42, 0, 0)
+        elif n.startswith("motor_screw"):
+            d = (-12, 0, 0)
+        elif n in ("end_bush", "magnet"):
+            d = (-14, -75, 0)
+        elif n in ("coupler", "coupler_screw", "coupler_nut"):
+            d = (14, -75, 0)
+        elif p.half == "shaft":  # cams and shaft, in front
+            d = (0, -75, 0)
+        else:
+            d = (0, 0, 0)
+        out.append(p.moved(*d))
+    return draw(out, (-0.5, 1, -0.75), (1600, 1100))
+
+
+def selector_plate(sg: S.Geometry, positions: dict):
+    colors = {"selector_base": "base", "selector_lid": "lid", "pinch_bar": "bar", "cam": "cam", "encoder_cap": "encoder", "zero_key": "key"}
+    items = []
+    for n, places in positions.items():
+        shape = to_print(S.part(sg, n), S.PRINT_UP[n])
+        items += [A.Placed(n, Pos(x, y, 0) * shape, colors.get(n, "coupler"), "") for x, y in places]
+    bed = A.Placed("bed", box(0, sg.p.printer.bed_x, 0, sg.p.printer.bed_y, -2, 0), "extrusion", "")
+    return draw([bed] + items, (-0.4, 1, -1.3), (1000, 750))
+
+
+def magazine(g: Geometry):
+    """The layout sketch, from the open end and from the end that holds the last set."""
+    items = A.magazine(g, M.Layout(g.p))
+    views = [draw(items, (-0.75, 1, -0.5), (1100, 1250), 0.15), draw(items, (1, 0.35, -0.4), (1100, 1250), 0.15)]
+    labels = ["The 6-vial cassettes are on the front; the carrier tube leaves by the open end", "The other end holds both cassettes of the last set; the selectors are on top"]
+    return contact_sheet(views, labels, 2)
+
+
+def draw_all(g: Geometry, positions: dict, out: Path, sg: S.Geometry | None = None, selector_positions: dict | None = None) -> list[Path]:
+    pictures = [
         ("whole", whole), ("steps", steps), ("section", section), ("restrictors", restrictors), ("exploded", exploded),
         ("plate", lambda g: print_plate(g, positions)),
-    ):
+    ]
+    if sg is not None:
+        pictures += [
+            ("selector", lambda g: selector_whole(sg)), ("selector_inside", lambda g: selector_inside(sg)),
+            ("selector_exploded", lambda g: selector_exploded(sg)), ("selector_plate", lambda g: selector_plate(sg, selector_positions)),
+            ("magazine", magazine),
+        ]
+    files = []
+    for name, make in pictures:
         files.append(save(make(g), out / f"{name}.png"))
         print(f"  {name}.png", flush=True)
     return files

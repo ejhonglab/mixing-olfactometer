@@ -83,6 +83,74 @@ class Printer:
 
 
 @dataclass
+class Tube:
+    od: float = 3.18
+    bore: float = 1.59
+    force: float = 3.0
+    squeeze: float = 0.15
+    max_squeeze: float = 0.30
+
+
+@dataclass
+class Selector:
+    lines: int = 6
+    sets: int = 5
+    pitch: float = 6.0
+    partition: float = 3.0
+    wall: float = 7.0
+    floor: float = 5.0
+    dwell_deg: float = 12.0
+    free_deg: float = 54.0
+    clearance: float = 0.5
+    lobe_r: float = 1.0
+    friction: float = 0.25
+    shaft_af: float = 6.35
+    shaft_fit: float = 0.1
+
+
+@dataclass
+class Spring:
+    rate: float = 2.5
+    free: float = 19.0
+    solid: float = 9.0
+    od: float = 6.0
+    per_bar: int = 2
+    margin: float = 1.5
+
+
+@dataclass
+class Motor:
+    face: float = 42.3
+    holes: float = 31.0
+    pilot_d: float = 22.0
+    shaft_d: float = 5.0
+    shaft_len: float = 24.0
+    flat: float = 0.5
+    length: float = 48.0
+    torque: float = 0.59
+
+
+@dataclass
+class Encoder:
+    board: float = 23.0
+    board_t: float = 1.6
+    chip_h: float = 1.5
+    magnet_d: float = 6.0
+    magnet_t: float = 2.5
+    gap: float = 1.5
+
+
+@dataclass
+class Magazine:
+    levels: int = 2
+    head: float = 60.0
+    row_pitch: float = 36.0
+    needle_pitch: float = 5.0
+    outlet_bore: float = 1.3
+    slack: float = 1.15
+
+
+@dataclass
 class Params(ParamSet):
     block: Block = field(default_factory=Block)
     seal: Seal = field(default_factory=Seal)
@@ -91,6 +159,12 @@ class Params(ParamSet):
     fit: Fit = field(default_factory=Fit)
     restrictor: Restrictor = field(default_factory=Restrictor)
     printer: Printer = field(default_factory=Printer)
+    tube: Tube = field(default_factory=Tube)
+    selector: Selector = field(default_factory=Selector)
+    spring: Spring = field(default_factory=Spring)
+    motor: Motor = field(default_factory=Motor)
+    encoder: Encoder = field(default_factory=Encoder)
+    magazine: Magazine = field(default_factory=Magazine)
 
     def validate(self) -> "Params":
         b, s, v, f = self.block, self.seal, self.lever, self.frame
@@ -121,7 +195,49 @@ class Params(ParamSet):
             raise ValueError(f"restrictor.part = {self.restrictor.part!r} must be M-4, M-5 or M-6")
         if self.restrictor.at not in ("valve", "dock"):
             raise ValueError(f"restrictor.at = {self.restrictor.at!r} must be valve or dock")
+        self._validate_selector()
         return self
+
+    def _validate_selector(self) -> None:
+        t, c, k, m, e, z = self.tube, self.selector, self.spring, self.motor, self.encoder, self.magazine
+        in_range("tube.od", t.od, 2.0, 8.0)
+        in_range("tube.bore", t.bore, 0.5, t.od - 0.8)
+        in_range("tube.force", t.force, 0.2, 30.0)
+        in_range("tube.squeeze", t.squeeze, 0.0, 0.3)
+        in_range("tube.max_squeeze", t.max_squeeze, t.squeeze + 0.05, 0.6)
+        in_range("selector.lines", c.lines, 1, 8)
+        # a hexagonal shaft has six positions, and one of them shuts every set
+        in_range("selector.sets", c.sets, 2, 5)
+        in_range("selector.pitch", c.pitch, math.pi * t.bore / 2 + t.od - t.bore + 1.4, 12.0)
+        in_range("selector.partition", c.partition, 2.4, 6.0)
+        in_range("selector.wall", c.wall, 6.6, 10.0)
+        in_range("selector.floor", c.floor, 4.0, 10.0)
+        in_range("selector.dwell_deg", c.dwell_deg, 6.0, 20.0)
+        in_range("selector.free_deg", c.free_deg, 40.0, 60.0 - c.dwell_deg / 2)
+        in_range("selector.clearance", c.clearance, 0.3, 1.5)
+        in_range("selector.lobe_r", c.lobe_r, 0.5, 3.0)
+        in_range("selector.friction", c.friction, 0.05, 0.6)
+        in_range("selector.shaft_af", c.shaft_af, 5.0, 10.0)
+        in_range("selector.shaft_fit", c.shaft_fit, 0.05, 0.4)
+        in_range("spring.rate", k.rate, 0.3, 20.0)
+        in_range("spring.od", k.od, 3.0, 8.0)
+        in_range("spring.per_bar", k.per_bar, 1, 2)
+        in_range("spring.margin", k.margin, 1.0, 4.0)
+        in_range("spring.solid", k.solid, 2.0, k.free - 2.0)
+        in_range("motor.face", m.face, 35.0, 60.0)
+        in_range("motor.holes", m.holes, 20.0, m.face - 6.0)
+        in_range("motor.pilot_d", m.pilot_d, 2 * (c.shaft_af / math.sqrt(3) + 4.5), m.holes)
+        in_range("motor.shaft_d", m.shaft_d, 4.0, 6.35)
+        in_range("motor.shaft_len", m.shaft_len, 18.0, 30.0)
+        in_range("motor.flat", m.flat, 0.0, 1.0)
+        in_range("encoder.board", e.board, 15.0, 26.0)
+        in_range("encoder.magnet_d", e.magnet_d, 4.0, 8.0)
+        in_range("encoder.gap", e.gap, 0.5, 3.0)
+        in_range("magazine.levels", z.levels, 1, 3)
+        in_range("magazine.head", z.head, 0.0, 150.0)
+        in_range("magazine.row_pitch", z.row_pitch, 25.0, 80.0)
+        in_range("magazine.outlet_bore", z.outlet_bore, 0.5, 3.0)
+        in_range("magazine.slack", z.slack, 1.0, 2.0)
 
 
 def load(path: str | Path | None = None, overrides: list[str] | None = None) -> Params:
