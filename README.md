@@ -36,18 +36,20 @@ listed.
 
 | Part | What it is for | Price | How many | 12-valve | 18-valve | Both |
 |---|---|---|---|---|---|---|
-| Orifice, 0.0051 in, 10-32 to 1/16 in barb: [O'Keefe M-5-BR](https://catalog.okeefecontrols.com/item/precision-metal-orifices-barb-connections/precision-metal-orifices-adapter-barb-x-10-32-unf/m-5-br) | Replaces the barb in every odor valve outlet | quote | see below | 30 | 50 | 50 |
+| Orifice, 0.0051 in, 10-32 to 1/16 in barb: [O'Keefe M-5-BR](https://catalog.okeefecontrols.com/item/precision-metal-orifices-barb-connections/precision-metal-orifices-adapter-barb-x-10-32-unf/m-5-br) | Replaces the barb in every odor valve outlet | $13.10 for 30, $12.21 for 50 | see below | 30 | 50 | 50 |
 | Back-pressure regulator, **0.5 to 10 psi range**: [McMaster 99045K11](https://www.mcmaster.com/product/99045K11) | Far end of a valve block, in place of the plug | ~$36.00 [^1] | 1 per system | 1 | 1 | 2 |
+| The same regulator, **0.5 to 30 psi range** | To test against the other one, [see below](#which-regulator) | ~$34.20 [^1] | 1 | 1 | 1 | 1 |
 | Nipple, 1/8 NPT male: [McMaster 50785K151](https://www.mcmaster.com/product/50785K151) | Joins the regulator to the block | ~$1.15 [^1] | 1 per system | 1 | 1 | 2 |
 | Barb, 1/8 NPT male to 1/4 in ID tube, pack of 10: [McMaster 5116K145](https://www.mcmaster.com/product/5116K145) | Regulator outlet to the carrier line | not found | 1 pack | 1 | 1 | 1 |
 | Y, 1/8 in ID tube, pack of 10: [McMaster 5463K113](https://www.mcmaster.com/product/5463K113) | Joins the outlets of the two MFCs | not found | 1 pack | 1 | 1 | 1 |
 | Plug with gasket, 10-32, pack of 10: [McMaster 5483T15](https://www.mcmaster.com/product/5483T15) | Caps the normally open valve's outlet | not found | 1 pack | 1 | 1 | 1 |
 | Pressure sensor, 0 to 15 psi: [SSI P51-15-G-UB-I36-4.5V-000-000](https://www.digikey.com/en/products/detail/amphenol-ssi-technologies/P51-15-G-UB-I36-4-5V-000-000/1665766) | Shows whether the pressure holds; read by the Arduino ([wiring](https://github.com/tom-f-oconnell/olfactometer#pressure-sensor)) | $98.06 | 1 per system | 1 | 1 | 2 |
 | Tee, 1/8 NPT, two female ends and one male: [Parker VS2225P-2](https://zoro.com/parker-brass-street-tee-fnpt-x-mnpt-x-fnpt-18-pipe-size-vs2225p-2/i/G4582103) | Fits the sensor at the air inlet if there is only one valve block ([McMaster 9171K31](https://www.mcmaster.com/product/9171K31) also fits, but is $41.62) | $4.95 | 1 per system with one block | 1 | 0 | 1 |
-| **Total of the prices above** |  |  |  | **$140.16** | **$135.21** | **$275.37** |
+| **Total of the prices above** |  |  |  | **$567.36** | **$779.91** | **$920.07** |
 
 [^1]: Price of a similar part, as McMaster's could not be read:
-    [regulator](https://www.smcpneumatics.com/RVMW-5300-Series_c_2139.html),
+    [regulator, 10 psi](https://www.smcpneumatics.com/RVMW-5300-Series_c_2139.html),
+    [regulator, 30 psi](https://ocpneumatics.com/airtrol-relief-valve-w-1-8port-rv-5300-30-w-k/),
     [nipple](https://www.zoro.com/parker-18-mnpt-x-34-tbe-brass-close-pipe-nipple-vs215pn-2/i/G4556666/).
 
 For any other setup, before shipping and tax:
@@ -55,16 +57,37 @@ For any other setup, before shipping and tax:
 ```
 total = $135.21 x systems
       + $4.95 x systems with only one valve block
-      + orifice price x orifices bought
+      + $34.20 for one 30 psi regulator
+      + orifices: $17.95 each for 20, $13.10 for 30, $12.21 for 50
       + one pack each of barbs, Ys and plugs
 ```
 
 **How many orifices:** one is fitted per odor valve, which is every valve except
-the normally open one: 11, 17 or 28. If O'Keefe can supply matched groups, buy
-those plus about 3 spares. If not, buy the number in the table, measure them, and
-[use the ones that match](#restrictors), which should then be within about ±3% (an estimate).
-O'Keefe takes no returns, so first check that their threads are not longer than
-the valve block's outlets are deep.
+the normally open one: 11, 17 or 28. Buy the number in the table, measure them, and
+[use the ones that match](#restrictors). Estimated from O'Keefe's typical ±9% within a
+batch, the flows of a group should then typically be within this much of its middle, not
+counting errors in measuring them:
+
+| Bought | Best 11 | Best 17 | Both groups |
+|---|---|---|---|
+| 20 | ±1.6 to 3.2% | ±3.5 to 6.4% | not enough |
+| 30 | ±0.9 to 1.9% | ±1.9 to 3.7% | ±2.4 to 4.0% |
+| 50 | ±0.5 to 1.0% | ±1.0 to 2.0% | ±1.0 to 2.0% |
+
+O'Keefe can also match them to 2%, for $100 each plus a $450 setup charge. Prices are from
+their quote of December 2026. They take 6 to 8 weeks to make, and shipping from Connecticut
+is extra.
+
+**Before ordering them**, check that the valve block's outlets are deeper than their
+0.155 in threads, as O'Keefe takes no returns. If not, a 0.031 in nylon gasket (Clippard
+11761-4) or two in place of their seal should make up for it.
+
+<a name="which-regulator"></a>
+**Which regulator:** the orifices should need about 8.2 psi, but up to about 10 if a batch
+flows 9% less than usual, and 12 at the limit of their tolerance. The 10 psi one should
+repeat more closely (±0.1 rather than ±0.3 psi, going by a similar one). Once the orifices are
+measured, use it if they need less than about 9 psi, and the 30 psi one if not. Two systems
+may then need a second 30 psi one. Stay under 15 psi, the limit of the sensor.
 
 **Only if the regulator's rubber seals add a smell:** a charcoal filter after it,
 1 per system ([Whatman Carbon Cap 75, 6704-7500](https://tischscientific.com/whatman/filtration-devices-capsule-filters-carbon-cap-6704-7500),
@@ -79,8 +102,8 @@ larger orifice:
 
 | Part | Price | How many |
 |---|---|---|
-| Orifice, 0.011 in: [O'Keefe M-11-BR](https://catalog.okeefecontrols.com/item/precision-metal-orifices-barb-connections/precision-metal-orifices-adapter-barb-x-10-32-unf/m-11-br) | quote | 2 |
-| Orifice, 0.0122 in: [O'Keefe M-12-BR](https://catalog.okeefecontrols.com/item/precision-metal-orifices-barb-connections/precision-metal-orifices-adapter-barb-x-10-32-unf/m-12-br) | quote | 2 |
+| Orifice, 0.011 in: [O'Keefe M-11-BR](https://catalog.okeefecontrols.com/item/precision-metal-orifices-barb-connections/precision-metal-orifices-adapter-barb-x-10-32-unf/m-11-br) | not quoted yet | 2 |
+| Orifice, 0.0122 in: [O'Keefe M-12-BR](https://catalog.okeefecontrols.com/item/precision-metal-orifices-barb-connections/precision-metal-orifices-adapter-barb-x-10-32-unf/m-12-br) | not quoted yet | 2 |
 
 Each system uses one of these, whichever keeps the pressure closer to the same
 with the odor lines open and shut. The odor MFC has to supply 1 L/min.
