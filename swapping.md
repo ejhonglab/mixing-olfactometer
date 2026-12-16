@@ -1,7 +1,10 @@
 # Handoff: exchanging a few vial cassettes automatically
 
-Notes for whoever continues this. **Nothing here is designed, built or tested yet.**
-Read [design.md](design.md) first.
+Notes for whoever continues this. **Option A below is now designed, as the pinch
+selector in the [README](README.md). Nothing is built or tested yet.** Read
+[design.md](design.md) first. "What is designed now" says where the design ended
+up, and "Suggested next steps" what to do first. The rest is as it was written
+before the design, and still holds unless one of those two says otherwise.
 
 * A **cassette** is the 6-vial carrier of the current design.
 * A **set** is everything connected during one recording: on the 12-valve system, two
@@ -64,6 +67,42 @@ automatically, and how to make that. Known so far:
 The recommendation is option A: leave all outlets connected and **do not move the
 cassettes at all**, only switch which set gets air. The open question is whether 55 vials
 fit close enough to the animal. If they do not, see "If they do not fit".
+
+## What is designed now
+
+* **The pinch selector** (`dock/selector.py`, pictures in the README): option A,
+  for one cassette of each set. It is built from `params.toml` for 6 or 5 lines
+  and 2 to 5 sets, and a build checks it: nothing collides as the shaft turns,
+  only one set is open at a position, the springs and the motor are strong enough.
+* **Its control** (`control/`): firmware for a separate Arduino, and
+  `select_set.py`, which opens a set and fails unless the encoders confirm it. It
+  has only run on a computer, against a simulated motor and encoder.
+* **A sketch of the magazine** (`dock/magazine.py`, last picture in the README):
+  where ten cassettes, the carrier tube and both selectors could go, and the tube
+  lengths and delays that follow. Its frame is only drawn.
+
+Where it differs from the notes below:
+
+* **No home switch.** An absolute magnetic encoder on each shaft gives the
+  position at power-up, and after every move. It does not see a bar that fails
+  to come down (design.md).
+* **A motor per selector**, and the firmware checks that both agree. One shaft
+  for both would be 380 mm long.
+* **All cassettes face outwards**, in one layer: 6-vial ones on the front, 5-vial
+  ones on the back, and the fifth set on one end. Two deep, the back row could
+  not be reached, and the dock's lever would have no room.
+* **The assumed space is not enough in height.** Two levels come to 595 mm, not
+  475: each needs about 60 mm above its cassettes for the connector and tubing.
+  Width is as assumed (357 mm), and the depth is 286 mm (370 with the docks'
+  levers), so the two sides are 79 mm apart. The selectors add 51 mm on top.
+  Three sets fit in one level, 297 mm high, using both ends.
+* **Sets differ in onset** by where their needles are along the carrier tube: up
+  to 137 ms between the first and last of five rows, 36 mm apart. Outlet tubes
+  are 300 mm, about 120 ms, for every vial.
+
+Not designed: the magazine's frame and how a cassette hangs on it, something to
+hold the tees, anything about the vials' tops (filter bar, lid, check valves),
+and the changes to the olfactometer software.
 
 ## What the photos show
 
@@ -249,9 +288,7 @@ The pinch selector does not help the filters: it shuts the tube before them, not
 
 ## Options
 
-## Options
-
-### A. Fixed cassettes, with a motorized pinch selector (recommended first)
+### A. Fixed cassettes, with a motorized pinch selector (designed: see the README)
 
 Split each line after its orifice into one soft tube per set. One bar per set pinches its
 tubes shut, held by springs. A camshaft turned by a stepper lifts one bar at a time, with
@@ -271,7 +308,9 @@ in all (30 on one side, 25 on the other).
 To work out: pinch force and life of the tubing (measure, do not guess), whether tubes
 left pinched for days reopen fully, the added volume and its effect on onsets, whether
 that is equal across lines, and contamination from 55 rather than 11 outlets on the
-carrier tube, which stay open to it all day.
+carrier tube, which stay open to it all day. `out/report.md` now estimates the added
+volume (about 1.5 mL) and what it does to onsets (1 to 13 ms, the same for every
+line). The rest still has to be measured.
 
 ### B. No mechanism: a valve and orifice per vial
 
@@ -376,6 +415,7 @@ so that the motor does not set the O-ring squeeze.
   the objective. Check that a move does not shift the field of view.
 * Home against a switch at power-up, and confirm each position with a sensor, on both
   sides. If it is not confirmed, refuse to start: a wrong set means mislabeled odors.
+  (Done with an absolute encoder per shaft instead of a switch: `control/`.)
 * In [olfactometer](https://github.com/tom-f-oconnell/olfactometer), `main` in
   `olfactometer/olf.py` already runs several configs in turn, and generators can split
   odors over several when there are more than valves. One config per set fits that. It
@@ -403,19 +443,39 @@ so that the motor does not set the O-ring squeeze.
 
 ## Suggested next steps
 
-1. Sketch how 5 sets, or else 3, could fit in the assumed space, in levels on either side
-   of the carrier tube, as one magazine that can be taken out.
-2. Get a valve price, to confirm that B costs too much.
-3. For A, test one line on the bench before any CAD: an orifice, a Y, two soft tubes, and
-   a clamp. Measure the force to close at 8 psi, leakage, and flow after a few days pinched.
-4. Test whether a check valve can replace the filter. The shape of the vials' tops, and so
+1. **Measure the force to pinch a tube**, before printing a selector. Print one
+   `pinch_bar`, lay a piece of the silicone tube on something flat and hard, and
+   stand the bar's edge across it. Feed the tube 8 psi, with its far end under
+   water, and load the bar until the bubbles stop: with weights, or by pressing
+   it down on a kitchen scale. Put that force in `tube.force`, and the springs
+   that can be bought in `[spring]`. Leave one pinched for a few days, and check
+   that it still seals and opens again.
+2. Print a selector with `make ARGS="--set selector.sets=2"`, which is quick, to
+   check the fits: bars slide in their bays, cams on the shaft, the bush and the
+   coupler are tight on it, the zero key goes in. Turn it by hand with a 17 mm
+   wrench on the coupler, and measure the torque with a weight on the wrench.
+3. Compile the firmware for an Arduino, calibrate, and run it. Check that it
+   reports a stall when the shaft is held. Then one full selector on one line of
+   a rig, with a flow meter after it: flow with each set open, and none with all
+   shut.
+4. Check onset timing with and without the extra branches, and for each row of
+   needles on the carrier tube, ideally with a PID (photoionization detector) if
+   the lab has one. Check carry-over with 55 outlets on the tube.
+5. Measure the rig, and decide whether the magazine is worth building: its
+   frame, how cassettes hang on it, and how it returns to the same place are
+   not designed. The first selector can be used without it, as these notes
+   suggest: on the 6-vial side only, with the cassettes where there is room.
+6. Test whether a check valve can replace the filter. The shape of the vials' tops, and so
    of the cassettes, depends on it. If not, test a bar of luer slip tips on the 6 filters of
    one cassette, then a separate top.
-5. Check onset timing with and without the extra branches, ideally with a PID
-   (photoionization detector) if the lab has one.
-6. Then add the selector to this repo: sizes in `params.toml` and `dock/params.py`, parts
-   in `dock/parts.py`, bought parts in `dock/reference.py`, checks in `dock/verify.py`,
-   and tests in `tests/test_dock.py`. `make` builds it, `make test` runs the tests.
+7. In the olfactometer software: a set in each config, a call to
+   `control/select_set.py` before `run`, and a flush for every set.
+8. Get a valve price, to confirm that B costs too much.
+
+To change the selector: sizes are in `params.toml` and `dock/params.py`, parts in
+`dock/selector.py`, bought parts in `dock/reference.py`, checks in `dock/verify.py`,
+and tests in `tests/test_selector.py` and `tests/test_control.py`. `make` builds it,
+`make test` runs the tests.
 
 The restrictors and regulator have not been tested on a rig either. Settle those first,
 since every option builds on them.

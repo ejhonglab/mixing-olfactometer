@@ -1,8 +1,10 @@
 # mixing-olfactometer
 
 A lever-operated dock that connects all six lines of a 6-vial carrier at once,
-and a matched flow restrictor for every line, so that flow splits evenly
-between whichever odors are open. It is a demo design for the olfactometer in
+a matched flow restrictor for every line, so that flow splits evenly between
+whichever odors are open, and a motorized selector that lets the same valves
+serve several sets of vials, one after the other. It is a demo design for the
+olfactometer in
 [11channel_olfactometer](https://github.com/ejhonglab/11channel_olfactometer):
 it reuses that carrier, its junction blocks and its valve manifold.
 **Nothing here has been printed or tested yet.**
@@ -21,10 +23,52 @@ To swap carriers, shut the valves, lift the handle, and lift the blue half off.
 Lifting the handle also pushes the halves apart. The vials, their filters and
 their outlet tubes stay with the carrier.
 
+## Swapping sets of vials
+
+![The pinch selector](docs/selector.png)
+
+After its valve and orifice, each odor line splits into one soft tube per set of
+vials. The pinch selector keeps the tubes of every set but one pinched shut. So
+the same valves reach up to five sets, one at a time, and nothing has to be
+connected by hand between recordings: all vials are loaded before the first one.
+Only clean air passes the selector, and only inside tubing. The vials' outlets
+all stay on the carrier tube, as the outlet of a vial behind a shut valve does now.
+
+![A bar that pinches, one that is lifted, the row of bars, and the coupler](docs/selector_inside.png)
+
+* Each set has a bar that two springs push onto its tubes.
+* A hexagonal shaft passes through all the bars, with one cam per bar, each
+  turned 60 degrees further than the last. So a stepper lifts one bar at a time,
+  and in the sixth position every set is shut.
+* A magnetic encoder on the far end of the shaft tells where it really is.
+* The motor is off except while it moves: a set stays open, or shut, by itself.
+* The number on top of the coupler is the set that is open.
+
+One selector serves one cassette of each set: 6 lines for the 6-vial cassettes,
+and a second one, built with `selector.lines=5`, for the others.
+
+To change sets, shut every odor valve, then:
+
+```sh
+control/select_set.py /dev/ttyUSB0 3
+```
+
+That takes a second or two per set passed, and fails unless both selectors
+report the set asked for. [control/README.md](control/README.md) has the wiring,
+the firmware and the calibration.
+
+![Ten cassettes around one carrier tube](docs/magazine.png)
+
+The last picture is only a sketch of how ten cassettes (five sets) could stand
+around one carrier tube, as a frame that is loaded on the bench and carried to
+the rig. Every cassette faces outwards, and the selectors sit on top.
+`out/report.md` has its size, the length of the outlet tubes and the delays that
+follow. [swapping.md](swapping.md) says what it assumes and what is still open.
+
 ## Parts to order
 
 This is for the restrictors only, which work with the current quick disconnects.
-The dock can come later; `out/report.md` lists its parts.
+The dock and the selector can come later; `out/report.md` lists their parts.
 
 Both MFCs feed the valve blocks, and a regulator at the far end holds the blocks
 at about 8 psi. Every open odor line then gets 200 mL/min, however many are
@@ -122,13 +166,52 @@ ones that match. `olf-match-orifices` (in
 the valve manifold and the odor flow controller, before the regulator is added:
 it says which orifice to screw in where, measures them, and lists the best set.
 
+### Selector
+
+**First measure how hard a tube has to be pinched** (`tube.force` in
+`params.toml`, now a guess of 3 N): the springs, the lid and the motor all follow
+from it. [swapping.md](swapping.md) says how.
+
+Print everything in `out/selector.3mf` in PETG, without supports, with 0.2 mm
+layers. It holds one selector. `out/report.md` lists what else it needs: a
+hexagonal steel rod, springs, tubing, tees, screws, a stepper and an encoder.
+
+![Every part of the selector, pulled apart](docs/selector_exploded.png)
+
+1. Push an M3 nut into each slot in the outside of the long walls, and into
+   the two in the sides of the end wall at the encoder's end.
+2. Thread a tube through each window in the front wall and out of the one
+   behind it. This has to be done before the bars go in.
+3. Grease the cams' lobes a little. Put a cam into each bar, with its round end
+   sticking out towards the encoder's end, and lower each bar into a bay, onto
+   its tubes. The round ends drop into the notches in the walls.
+4. Push the magnet into the end bush and the bush into the end wall, from
+   outside. Lay the encoder board in the cap, chip towards the magnet, and
+   screw the cap on: the heads of its two screws hold the board.
+5. Push the shaft in from the motor's end, through its plate. Before it enters
+   a cam, turn that cam until the groove on its round end is on top. Once it is
+   through, turn the shaft by one flat, its top going towards the back (where
+   the foot is), before the next cam. Push its end into the bush.
+6. Bar 1 is now the one that is lifted. Push the coupler on through the hole in
+   the plate, with **1** on top. Check it: with 2 on top, bar 2 has to be the
+   lifted one, and with 0 none.
+7. Screw the motor onto the plate, its shaft in the coupler and the flat of its
+   shaft towards the coupler's set screw. Tighten that screw.
+8. Stand two springs on each bar, put the lid on, and screw it down.
+9. Screw the foot onto a 20 mm extrusion, and calibrate the encoder
+   ([control/README.md](control/README.md)).
+
+Each line then needs one tee less than there are sets: its tube from the valve
+runs past them, and each branch is one of the tubes under a bar, which goes on
+to its vial.
+
 ## Changing the design
 
 `make` needs Python 3.12 to 3.14, `make` and `git`. The first run installs the
 CAD tools into `venv`; after that, it only builds if something changed.
 
 ```sh
-make                                        # build everything into out/ (about 5 minutes)
+make                                        # build everything into out/ (about 10 minutes)
 make ARGS="--no-previews"                   # skip the pictures (about 30 seconds)
 make ARGS="--set lever.handle_radius=80"    # change one value for one build
 make docs                                   # also update the pictures on this page
@@ -146,10 +229,17 @@ change:
 | `seal.plate_t` | 1.4 | Thickness of the yellow plate, which sets how far the O-rings are squeezed |
 | `fit.*` | | Clearances, if parts come out too tight or too loose |
 | `lever.handle_radius` | 62 | Length of the lever |
+| `selector.lines`, `.sets` | 6, 5 | Tubes per set, and sets (at most 5) |
+| `tube.force` | 3 | Newtons to pinch one tube shut: a guess, to be measured |
+| `spring.*` | | The springs you bought; `spring.margin` is how much harder they push than needed |
+| `motor.torque` | 0.59 | Holding torque of the stepper, N m |
+| `magazine.levels`, `.head` | 2, 60 | Levels of cassettes in the layout sketch, and the room above each |
 
-A build writes STL and STEP files, a PrusaSlicer plate, `report.md` and the
-pictures to `out/`. It fails if any check does: parts that run into each other
-anywhere along the lever's travel, O-ring squeeze, hand force, stress and so on.
+A build writes STL and STEP files, a PrusaSlicer plate for the dock and one for
+the selector, `report.md` and the pictures to `out/`. It fails if any check
+does: parts that run into each other anywhere along the lever's travel or as the
+selector's shaft turns, O-ring squeeze, hand force, stress, more than one set
+open at a time, a motor that is too weak, and so on.
 
 ## Development
 
@@ -157,9 +247,11 @@ anywhere along the lever's travel, O-ring squeeze, hand force, stress and so on.
 geometry helpers are in [cad-build](https://github.com/tom-f-oconnell/cad-build),
 and the pictures are drawn by
 [cad-render](https://github.com/tom-f-oconnell/cad-render).
-[design.md](design.md) explains why the dock and restrictors are the way they are.
-[swapping.md](swapping.md) has notes on exchanging vials automatically, which is not
-designed yet.
+[design.md](design.md) explains why the dock, the restrictors and the selector are
+the way they are. [swapping.md](swapping.md) has the notes that led to the
+selector, and what is still to find out. `control/` holds the selector's firmware
+and the command that selects a set; `make test` also runs the firmware on this
+computer, against a simulated motor and encoder (it needs `g++`).
 
 ```sh
 make test

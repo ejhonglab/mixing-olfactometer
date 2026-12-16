@@ -91,6 +91,92 @@ an orifice its pressure drop hardly matters (roughly 0.3 kPa for 30 cm at
 keep the tubes short and equal. A loose sleeve over the middle protects a thin
 tube without making the ends harder to push onto the needle.
 
+## Swapping sets: pinched tubes, rather than cassettes that move
+
+[swapping.md](swapping.md) compares the ways to exchange cassettes by machine.
+The one that is designed here leaves every cassette where it is, with its
+outlets on the carrier tube, and only switches which set gets air:
+
+* Each line splits after its orifice into one soft tube per set, and a bar per
+  set pinches its tubes shut. Nothing docks or undocks, the vials' outlets are
+  not touched, and the moving part only meets clean air, through a tube's wall.
+* A vial of a set that is shut is in the state a vial behind a shut valve is in
+  now: inlet closed, outlet open to the carrier.
+* The orifice is before the split, so a pinched tube only has to hold the
+  pressure of filter and vial, and the evenness between lines is not affected:
+  an open tube's drop is small next to the orifice's.
+* Only odors within a set can be mixed.
+
+### The cams
+
+* The shaft is hexagonal, so every cam is the same part, put on one flat further
+  round than the last, and cannot slip. Six flats are five sets and a position
+  that shuts them all.
+* Each bar is a closed frame around the shaft, and its cam lifts it by the
+  inside of its top. The pinching edge, the springs and the cam are then all in
+  one plane, and the bar is one section that prints standing on its end.
+* A cam against a flat face has to be convex, which fixes its shape: the round
+  part, and a lobe whose top is an arc around the shaft, joined by straight
+  flanks. With only 60 degrees between positions it is as gentle as it can be.
+  Most of the torque is needed at the start of a lift, where the flank is
+  steepest. Friction adds about a third to that, and more while the bar of the
+  set before is still up on its cam.
+* On the arc, a bar pushes straight at the shaft and does not turn it. So a set
+  stays open with the motor off, anywhere within 6 degrees of its position,
+  which also covers the play of the cams on the shaft (about 3 degrees).
+* On the way from one set to the next, both are partly open. That is why the
+  selector may only move with every odor valve shut.
+
+### Springs set the force, and ribs limit it
+
+* Springs, not the cam, pinch the tubes, so the force does not depend on print
+  tolerances or on how far the tube has worn. It is `tube.force` times
+  `spring.margin`, and the lid's height follows from the springs in `params.toml`.
+* Ribs between the tubes stop a bar before it can squeeze them to less than 70%
+  of their two walls, which should help tubes that stay pinched for days.
+* The lid takes the force of every spring, all the time. Its screws go into
+  steel nuts in the walls, every 60 mm or so.
+
+### An encoder that knows where the shaft is at power-up
+
+* A magnet on the far end of the shaft, read by an AS5600, gives the angle
+  without homing: homing would have to turn the shaft, and open sets, to find
+  out where it is. At the far end, it also shows that the whole shaft turned.
+* Its analog output goes to the Arduino, so two selectors need no I2C addresses.
+* The zero key holds the coupler at a position, against the floor, to within
+  about a degree. Holding it at 0 and then at 1 gives the encoder's zero and
+  which way it counts.
+* The encoder shows where the cams are, not whether a bar came down again. A
+  bar that sticks up would leave a second set open. Springs that push with
+  27 N per bar make that unlikely, and a switch per bar could be added if it
+  happens.
+
+### What is estimated
+
+* The force to pinch a tube shut (3 N) is a guess, and so are the friction of
+  cam on bar (0.25 dry) and the volumes of tubing in `report.md`.
+* The motor is asked to hold twice the torque the cams need dry: 0.54 N m, which
+  is a strong NEMA 17. Greased cams, or weaker springs once the tube's force is
+  known, would do with a common 0.4 N m one.
+
+### The magazine
+
+It is a sketch (`dock/magazine.py`), to see whether ten cassettes fit near one
+carrier tube and what that does to delays:
+
+* Every cassette faces outwards, in one layer, so each vial, lever and row of
+  needles can be reached with the others in place. Two deep would fit the space
+  assumed in swapping.md better, but the back row could only be loaded first,
+  and the dock's lever needs the room in front of a cassette.
+* That gives four places on the front and four on the back in two levels, and
+  the fifth set goes on one end. The other end stays open, for the carrier tube
+  and for a hand to reach the needle clamps.
+* A level needs room above its cassettes for the connectors, which is why two
+  levels come to 595 mm rather than the 475 mm assumed.
+* Both cassettes of a set meet the carrier tube at the same place, on opposite
+  sides, as now. The sets differ in onset by their place along the tube, by up
+  to about 140 ms, which has to be measured and corrected for.
+
 ## Not settled
 
 * Whether the cheap regulator holds its pressure at 1 to 2 L/min, and how fast it
@@ -111,3 +197,8 @@ tube without making the ends harder to push onto the needle.
 * The blue half hangs from its tubing when it is off, as the current quick
   disconnect does. An orange frame screwed to the rack would give it a place to park.
 * The yellow plate is held in its grooves by friction only.
+* The selector: whether silicone tubes seal at the force assumed, and open again
+  after days of being pinched. How to hold the 24 tees of a selector, which now
+  just hang in the tubing. The firmware has only run against a simulation.
+* The magazine: how a cassette hangs on the frame, how the frame goes into the
+  rig and comes back to the same place, and whether there is room for it at all.
