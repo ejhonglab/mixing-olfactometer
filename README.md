@@ -41,10 +41,10 @@ listed.
 | Nipple, 1/8 NPT male: [McMaster 50785K151](https://www.mcmaster.com/product/50785K151) | Joins the regulator to the block | ~$1.15 [^1] | 1 per system | 1 | 1 | 2 |
 | Barb, 1/8 NPT male to 1/4 in ID tube, pack of 10: [McMaster 5116K145](https://www.mcmaster.com/product/5116K145) | Regulator outlet to the carrier line | not found | 1 pack | 1 | 1 | 1 |
 | Y, 1/8 in ID tube, pack of 10: [McMaster 5463K113](https://www.mcmaster.com/product/5463K113) | Joins the outlets of the two MFCs | not found | 1 pack | 1 | 1 | 1 |
-| Plug with O-ring, 10-32, pack of 10: [Clippard 11782-7-ENP-PKG](https://www.clippard.com/part/11782-7-ENP-PKG) | Caps the normally open valve's outlet | [$20.41](https://www.appliedautomation.com/part/clippard/11782-7-enp-pkg/2236448) | 1 pack | 1 | 1 | 1 |
+| Plug with gasket, 10-32, pack of 10: [McMaster 5483T15](https://www.mcmaster.com/product/5483T15) | Caps the normally open valve's outlet | not found | 1 pack | 1 | 1 | 1 |
 | Pressure sensor, 0 to 15 psi: [SSI P51-15-G-UB-I36-4.5V-000-000](https://www.digikey.com/en/products/detail/amphenol-ssi-technologies/P51-15-G-UB-I36-4-5V-000-000/1665766) | Shows whether the pressure holds; read by the Arduino ([wiring](https://github.com/tom-f-oconnell/olfactometer#pressure-sensor)) | $98.06 | 1 per system | 1 | 1 | 2 |
-| Tee, 1/8 NPT, two female ends and one male: [Parker VS2225P-2](https://zoro.com/parker-brass-street-tee-fnpt-x-mnpt-x-fnpt-18-pipe-size-vs2225p-2/i/G4582103) | Fits the sensor at the air inlet if there is only one valve block | $4.95 | 1 per system with one block | 1 | 0 | 1 |
-| **Total of the prices above** |  |  |  | **$160.57** | **$155.62** | **$295.78** |
+| Tee, 1/8 NPT, two female ends and one male: [Parker VS2225P-2](https://zoro.com/parker-brass-street-tee-fnpt-x-mnpt-x-fnpt-18-pipe-size-vs2225p-2/i/G4582103) | Fits the sensor at the air inlet if there is only one valve block ([McMaster 9171K31](https://www.mcmaster.com/product/9171K31) also fits, but is $41.62) | $4.95 | 1 per system with one block | 1 | 0 | 1 |
+| **Total of the prices above** |  |  |  | **$140.16** | **$135.21** | **$275.37** |
 
 [^1]: Price of a similar part, as McMaster's could not be read:
     [regulator](https://www.smcpneumatics.com/RVMW-5300-Series_c_2139.html),
@@ -55,9 +55,8 @@ For any other setup, before shipping and tax:
 ```
 total = $135.21 x systems
       + $4.95 x systems with only one valve block
-      + $20.41
       + orifice price x orifices bought
-      + one pack each of barbs and Ys
+      + one pack each of barbs, Ys and plugs
 ```
 
 **How many orifices:** one is fitted per odor valve, which is every valve except
