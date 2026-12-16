@@ -1,37 +1,65 @@
 # Design decisions
 
-## One slot per line, with the restrictor setting the flow
+## Constant pressure, with an orifice per line setting the flow
 
-The goal is any mixture of the connected odors, at a constant total flow. A
-fixed number of lines ("slots", 5 of 80 mL/min here) is always open: the odors
-in the mixture, and solvent vials for the rest. One MFC feeds them all.
+The goal is any mixture of the connected odors, at a constant total flow,
+without having to keep the number of open lines constant.
 
-With plain tubing the split is decided by the filters, whose pressure drops are
-small and differ between vials. An orifice that drops much more than any
-filter makes the filters' differences matter little, and since flow through it
-goes roughly with the square root of pressure, an error in pressure only
-becomes half as large an error in flow.
+Both MFCs feed the valve manifold together, at 2 L/min. A back-pressure
+regulator at its far end holds it at about 8 psi, and the regulator's outlet is
+the carrier line. Each open line then gets 200 mL/min through its orifice,
+whatever else is open, and the regulator passes the rest:
+
+| Odors open | Per odor | Carrier | Total |
+|---|---|---|---|
+| 0 | | 2.0 L/min | 2.0 L/min |
+| 1 | 200 mL/min | 1.8 | 2.0 |
+| 5 | 200 mL/min | 1.0 | 2.0 |
+
+So an odor is diluted 10 times, alone or in a mixture. The normally open valve
+has nothing left to do: it is unplugged, and its outlet capped.
+
+With plain tubing the flow of a line is decided by its filter, whose pressure
+drop is small and differs between vials. An orifice that drops much more than
+any filter makes those differences matter little, and since flow through it goes
+roughly with the square root of pressure, an error in pressure only becomes half
+as large an error in flow. The regulator has to hold 7.4 to 9.0 psi to keep
+the flow within 5%, or 7.8 to 8.6 psi for 2.5%.
 
 What is left is how well the orifices match. They are sold with ±0.0005 in on
-a 0.004 in hole, so they have to be measured and sorted. `report.md` estimates
+a 0.005 in hole, so they have to be measured and sorted. `report.md` estimates
 the result for the orifice in `params.toml`. The filters' pressure drops in it
 are guesses: `olf-line-pressures` (in
-[olfactometer](https://github.com/tom-f-oconnell/olfactometer)) measures them, and
-with M-4 orifices it needs `-q 80`, because its default flow would take about
-22 psi.
+[olfactometer](https://github.com/tom-f-oconnell/olfactometer)) measures them, but
+only with the regulator's outlet capped, so that all the air goes through the line.
+
+What this gives up: no MFC forces the flow through a line any more, so a partly
+blocked one quietly gets less. The carrier air also passes the regulator's rubber
+seals, which may call for a charcoal filter after it.
+
+### The fallback: always five lines open
+
+If the regulator does not hold the pressure well enough, one MFC can feed 1 L/min
+to a fixed number of open lines instead: the odors, and solvent vials for the
+rest. The orifices are the same, but the normally open valve then carries all of
+that flow between pulses. It needs a larger one, M-11 or M-12, and has to switch
+together with the odor valves. The other MFC supplies the carrier, also 1 L/min.
+
+A needle valve in the regulator's place is cheaper, but the flow per odor would
+fall from 200 mL/min with one line open to about 140 with five.
 
 ## Orifices in the valve manifold, rather than in a plate at the dock
 
 Tubing between a valve and its restrictor stays under pressure when the valve
 shuts, and empties through the restrictor. With 500 mm of tubing there, a line
-keeps flowing for about a quarter of a second; with the orifice right at the
+keeps flowing for about 0.17 s; with the orifice right at the
 valve, for a few milliseconds. It also keeps them off the part that is handled.
 
 `restrictor.at = "dock"` puts them in the dock's upper block, which makes that
 block the restrictor plate. The thread is the same, so it can be tried either
 way with the same parts.
 
-No McMaster part was found for this: nothing with a 10-32 thread and a 0.004 to
+No McMaster part was found for the orifices: nothing with a 10-32 thread and a 0.004 to
 0.006 in orifice.
 
 ## The seal
@@ -58,13 +86,20 @@ six get the same.
 ## Outlet tubing
 
 The thin PTFE tube after a vial, pushed over a 16 gauge needle, can stay. Behind
-an orifice its pressure drop hardly matters (roughly 0.1 kPa for 30 cm at
-80 mL/min, against 31 kPa). Length matters for timing, about 10 ms per cm, so
+an orifice its pressure drop hardly matters (roughly 0.3 kPa for 30 cm at
+200 mL/min, against 56 kPa). Length matters for timing, about 4 ms per cm, so
 keep the tubes short and equal. A loose sleeve over the middle protects a thin
 tube without making the ends harder to push onto the needle.
 
 ## Not settled
 
+* Whether the cheap regulator holds its pressure at 1 to 2 L/min, and how fast it
+  responds when valves switch. It can be tested with the MFCs alone, by stepping
+  their total from 2 down to 1 L/min.
+* The olfactometer software does not read the pressure sensor yet, and its config
+  generator does not allow mixtures within one manifold.
+* The regulator, sensor and tee in the pictures are only sketches. Which valve is
+  the normally open one is arbitrary there.
 * Strength, O-ring force and hand force are simple estimates. The yellow plate's
   thickness and the fits will need a test print.
 * The bought parts are simplified models, measured from the existing FreeCAD

@@ -56,7 +56,7 @@ def section(g: Geometry):
 def restrictors(g: Geometry):
     """Both places the orifices can go, each from outside and cut through."""
     views = []
-    for at, label in (("valve", 'at = "valve": in the valve manifold'), ("dock", 'at = "dock": in the dock\'s upper block')):
+    for at, label in (("valve", 'at = "valve": in the valve manifold (from below)'), ("dock", 'at = "dock": in the dock\'s upper block')):
         gg = A.Geometry(dataclasses.replace(g.p, restrictor=dataclasses.replace(g.p.restrictor, at=at)))
         items = A.valve_manifold(gg, tubes=False) if at == "valve" else A.rig_half(gg, gg.shut_deg) + A.carrier_half(gg) + A.mount(gg)
         if at == "dock":
@@ -65,6 +65,8 @@ def restrictors(g: Geometry):
         views.append((draw(items, (-0.4, 1, 0.75) if at == "valve" else (-0.4, 1, -0.9)), label))
         lim = (A.MANIFOLD_Z - 12, 1000) if at == "valve" else (-12, 60)
         side = 75 if at == "valve" else 48
+        if at == "valve":
+            items = A.valve_manifold(gg, tubes=False, ends=False)
         views.append((draw(cut_front(items, 0.0, lim, (-side, side)), (0, 1, 0), tolerance=0.02), "Cut through the ports (orifice drawn wider than it is)"))
     return contact_sheet([v for v, _ in views], [n for _, n in views], 2)
 

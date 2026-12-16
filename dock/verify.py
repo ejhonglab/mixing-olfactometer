@@ -91,7 +91,11 @@ def mechanics(g: Geometry):
 def restrictors(g: Geometry):
     r = g.p.restrictor
     psi = flow.psi_for(r.part, r.slot_flow)
-    return [(f"{r.part} orifices suit the supply", 1.0 <= psi <= 10.0, f"{psi:.1f} psi for {r.slot_flow:.0f} mL/min per line (1 to 10 wanted)")]
+    carrier = r.total_flow - r.slots * r.slot_flow
+    return [
+        (f"{r.part} orifices suit the supply", 1.0 <= psi <= 10.0, f"{psi:.1f} psi for {r.slot_flow:.0f} mL/min per line (1 to 10 wanted)"),
+        ("air is left for the regulator with every slot open", carrier >= 0.1 * r.total_flow, f"{carrier:.0f} of {r.total_flow:.0f} mL/min"),
+    ]
 
 
 def run(g: Geometry, meshes: dict):

@@ -61,14 +61,19 @@ pin = 0.2
 
 [restrictor]
 # O'Keefe Controls 10-32 x 1/16 in barb orifice: "M-4", "M-5" or "M-6".
-part = "M-4"
-# "valve": in the valve manifold's outlets, in place of the plain barbs.
+part = "M-5"
+# "valve": in the valve manifold's outlets, in place of the plain barbs (except
+# the normally open valve's, which is plugged).
 # "dock": in the rig half's block, which turns that into a restrictor plate.
 at = "valve"
-# Lines open at once, flow through each (mL/min), and how closely the orifices
-# are matched after sorting (fraction, one standard deviation).
+# Most lines open at once, flow through each (mL/min), and what both MFCs
+# supply together.  What the open lines do not take leaves through the
+# back-pressure regulator, as the carrier flow.
 slots = 5
-slot_flow = 80.0
+slot_flow = 200.0
+total_flow = 2000.0
+# How closely the orifices are matched after sorting (fraction, one standard
+# deviation).
 matched = 0.03
 # Tubing from the valve manifold to the dock.
 tube_length = 500.0

@@ -112,8 +112,9 @@ The restrictors are orifices in an ordinary 10-32 to 1/16" barb fitting
 which screw in where the plain barbs are now. They go in the valve manifold
 (upper pictures) or in the dock's upper block (lower pictures).
 
-The pictures and `params.toml` still have the first version: M-4 orifices for
-80 mL/min, and one in all 12 outlets. The normally open valve must not get one.
+The normally open valve (light gray) does not get one: it is unplugged, and its
+outlet capped. The regulator (green) and pressure sensor (purple) go on the
+manifold's ends. They are only sketched, and any valve may be the normally open one.
 
 ![Orifices in the valve manifold or in the dock](docs/restrictors.png)
 
@@ -137,9 +138,10 @@ change:
 
 | Parameter | Default | |
 |---|---|---|
-| `restrictor.part` | M-4 | Smaller holes split more evenly but need more pressure: `report.md` has both |
+| `restrictor.part` | M-5 | Smaller holes split more evenly but need more pressure: `report.md` has both |
 | `restrictor.at` | valve | `dock` moves the orifices into the dock's upper block |
-| `restrictor.slots`, `.slot_flow` | 5, 80 | Lines open at once, and mL/min through each |
+| `restrictor.slots`, `.slot_flow` | 5, 200 | Most lines open at once, and mL/min through each |
+| `restrictor.total_flow` | 2000 | mL/min from both MFCs together |
 | `seal.plate_t` | 1.4 | Thickness of the yellow plate, which sets how far the O-rings are squeezed |
 | `fit.*` | | Clearances, if parts come out too tight or too loose |
 | `lever.handle_radius` | 62 | Length of the lever |

@@ -31,7 +31,7 @@ FILTERS = ((0.3, 0.3), (1.0, 0.5), (3.0, 0.7))
 
 
 def split_table(g: Geometry) -> list[str]:
-    out = ["| Filter and vial drop at 200 mL/min | Lines within 5%, no restrictors | Within 5%, with them | 95% of lines are within |", "|---|---|---|---|"]
+    out = ["| Filter and vial drop at 200 mL/min | Lines within 5%, one MFC and no restrictors | Within 5%, with restrictors and regulator | 95% of lines are within |", "|---|---|---|---|"]
     for kpa, spread in FILTERS:
         without = np.abs(flow.split_errors(g.p, kpa, spread, restrictors=False))
         with_ = np.abs(flow.split_errors(g.p, kpa, spread))
@@ -42,14 +42,19 @@ def split_table(g: Geometry) -> list[str]:
 def write(g: Geometry, results, path: Path) -> Path:
     r = g.p.restrictor
     psi = flow.psi_for(r.part, r.slot_flow)
+    low, high = flow.psi_window(g.p, 0.05)
     lines = ["# Build report", "", "## To buy", "", "| Item | Per dock on the rig | Per vial carrier |", "|---|---|---|"]
     lines += [f"| {a} | {b} | {c} |" for a, b, c in shopping(g)]
     lines += [
         "", "## Restrictors", "",
-        f"{r.part} ({flow.HOLE_IN[r.part]} in hole), {'in the valve manifold' if r.at == 'valve' else 'in the dock'}. "
-        f"{r.slots} lines of {r.slot_flow:.0f} mL/min need {psi:.1f} psi ({psi * flow.PSI:.0f} kPa) at the valve manifold.",
+        f"{r.part} ({flow.HOLE_IN[r.part]} in hole), {'in the valve manifold' if r.at == 'valve' else 'in the dock'}, for every valve but the normally open one, whose outlet is plugged. "
+        f"Set the back-pressure regulator to about {psi:.1f} psi ({psi * flow.PSI:.0f} kPa) for {r.slot_flow:.0f} mL/min per open line. "
+        f"It has to hold {low:.1f} to {high:.1f} psi to keep that within 5%. "
+        "The README lists the parts for this.",
         "",
-        f"Estimated split between {r.slots} lines, with the orifices matched to {r.matched:.0%} (one standard deviation). "
+        f"With 0 to {r.slots} lines open, the carrier flow is {r.total_flow:.0f} to {r.total_flow - r.slots * r.slot_flow:.0f} mL/min, and the total stays {r.total_flow:.0f}.",
+        "",
+        f"Estimated flow of each line, at a steady pressure and with the orifices matched to {r.matched:.0%} (one standard deviation). "
         "The filters' real pressure drops have not been measured; the rows are guesses that span what is likely.",
         "", *split_table(g), "",
         f"After a valve shuts, its line keeps flowing for about {flow.tail_ms(g.p, 'valve'):.0f} ms with the orifices in the valve manifold, "

@@ -35,7 +35,7 @@ def test_params_file_loads():
     "overrides",
     [
         (),
-        ("restrictor.at=dock", "restrictor.part=M-5"),
+        ("restrictor.at=dock", "restrictor.part=M-4", "restrictor.slot_flow=80"),
         ("lever.handle_radius=80", "lever.handle_open_deg=160", "lever.hook_w=10"),
         ("block.ports=8", "block.length=127", "block.mount_x=57.15"),
         ("seal.oring_modulus=5.5", "lever.hook_w=14", "lever.travel_deg=110"),
@@ -108,18 +108,35 @@ def test_split():
 
     p = load()
     with_, without = flow.split_errors(p, 1.0, 0.5), flow.split_errors(p, 1.0, 0.5, restrictors=False)
-    assert np.abs(with_.mean(axis=1)).max() < 1e-9
+    assert with_.mean() == pytest.approx(0, abs=1e-6)
     assert with_.std() < 0.2 * without.std()
+
+
+def test_pressure_window():
+    low, high = flow.psi_window(load(), 0.05)
+    assert low < flow.psi_for("M-5", 200) < high
+    assert high - low == pytest.approx(1.7, abs=0.2)
+
+
+def test_normally_open_valve_has_no_orifice():
+    items = {p.name: p for p in A.valve_manifold(geometry(), tubes=False)}
+    assert sum(p.color == "orifice" for p in items.values()) == 11
+    assert sum(p.color == "unused" for p in items.values()) == 1
+    assert {"outlet_plug", "regulator", "sensor"} <= set(items)
+
+
+def test_notices_too_little_carrier():
+    assert [ok for _, ok, _ in verify.restrictors(geometry("restrictor.slots=10"))] == [True, False]
 
 
 def test_tail_is_stored_gas():
     p = load()
-    litres = (flow.PORT_VOLUME + math.pi / 4 * 1.59**2 * 0.5) * flow.psi_for("M-4", 80) * 6.895 / 101.3
-    assert flow.tail_ms(p, "dock") == pytest.approx(litres / (80 / 60) * 1000)
+    litres = (flow.PORT_VOLUME + math.pi / 4 * 1.59**2 * 0.5) * flow.psi_for("M-5", 200) * 6.895 / 101.3
+    assert flow.tail_ms(p, "dock") == pytest.approx(litres / (200 / 60) * 1000)
     assert flow.tail_ms(p, "valve") < 10 < flow.tail_ms(p, "dock")
 
 
 def test_report(tmp_path):
     g = geometry("restrictor.at=dock")
     text = report.write(g, [("a check", False, "why")], tmp_path / "r.md").read_text()
-    assert "| **FAIL** | a check | why |" in text and "M-4-BR" in text
+    assert "| **FAIL** | a check | why |" in text and "M-5-BR" in text

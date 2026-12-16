@@ -16,7 +16,7 @@ from cad_build.geom import box, cyl_x, cyl_y, cyl_z, hex_x, hex_y, hex_z, hexago
 from .params import NUT_AF, NUT_H, PIN_HEAD_H, PIN_HEAD_R, PIN_LEN, PIN_R, PIN_THREAD_LEN, THREAD_R, Geometry
 
 # 10-32 x 1/16 in barb fittings.  The plain one is McMaster 2974K123; the
-# orifice (O'Keefe M-4-BR and so on) is 0.530 in long with the same 1/4 in hex.
+# orifice (O'Keefe M-5-BR and so on) is 0.530 in long with the same 1/4 in hex.
 BARB_HEX = 6.35
 BARB_LEN = 8.4  # above the port
 TUBE_R = 1.2
@@ -186,24 +186,50 @@ def carrier_tube(g: Geometry, i: int):
 MAN_L, MAN_W, MAN_H = 141.66, 22.2, 15.88
 MAN_PORT_X = [11.27 + 23.8 * i - MAN_L / 2 for i in range(6)]
 MAN_ROW = 7.95 / 2
+MAN_AXIS = 11.1  # height of the supply bore and its 1/8 NPT end ports
 
 
 def manifold(g: Geometry, z: float, y: float):
     """Outlet ports facing down at height z, one row in front and one behind."""
     part = box(-MAN_L / 2, MAN_L / 2, y - MAN_H / 2, y + MAN_H / 2, z, z + MAN_W)
-    part -= cyl_x(4.28, -MAN_L / 2 - 1, MAN_L / 2 - 8, y=y, z=z + 11.1)
+    part -= cyl_x(4.28, -MAN_L / 2 - 1, MAN_L / 2 + 1, y=y, z=z + MAN_AXIS)
     for x in MAN_PORT_X:
         for s in (-1, 1):
             part -= cyl_z(1.9, z - 1, z + 6, x=x, y=y + s * MAN_ROW)
     return part
 
 
-def valves(z: float, y: float):
-    """The twelve valves, six on each side."""
-    part = None
-    for x in MAN_PORT_X:
-        for s in (-1, 1):
-            a, b = sorted((y + s * (MAN_H / 2), y + s * (MAN_H / 2 + 43.6)))
-            body = cyl_y(11.0, a, b, x=x, z=z + 11.1)
-            part = body if part is None else part + body
-    return part
+def valve(x: float, side: int, z: float, y: float):
+    """One valve, on the front (-1) or back (1) of the manifold."""
+    a, b = sorted((y + side * (MAN_H / 2), y + side * (MAN_H / 2 + 43.6)))
+    return cyl_y(11.0, a, b, x=x, z=z + MAN_AXIS)
+
+
+def plug():
+    """10-32 plug standing on z = 0, thread down."""
+    return cyl_z(THREAD_R - 0.5, -3.2, 0.0) + hex_z(7.94, 0.0, 4.0)
+
+
+# What screws into the manifold's ends.  Only sketches: none has been measured.
+def _barb_x(x0: float, x1: float, y: float, z: float, r: float):
+    """Barb fitting along X, its hex at x0 and its open end at x1."""
+    s = 1 if x1 > x0 else -1
+    a, b = sorted((x0, x0 + s * 6))
+    c, d = sorted((x0, x1))
+    return hex_x(12.7, a, b, y=y, z=z) + cyl_x(r, c, d, y=y, z=z)
+
+
+def supply_end(z: float, y: float) -> dict:
+    """Left end: a tee, with the air inlet in line and the pressure sensor on top."""
+    x, zc = -MAN_L / 2, z + MAN_AXIS
+    tee = cyl_x(5.0, x - 8, x, y=y, z=zc) + box(x - 24, x - 8, y - 7, y + 7, zc - 7, zc + 11)
+    sensor = cyl_z(5.0, zc + 11, zc + 15, x=x - 16, y=y) + hex_z(19.0, zc + 15, zc + 22).moved(Pos(x - 16, y, 0))
+    sensor += cyl_z(9.0, zc + 22, zc + 48, x=x - 16, y=y)
+    return {"tee": tee, "inlet_barb": _barb_x(x - 24, x - 42, y, zc, 2.2), "sensor": sensor}
+
+
+def regulator_end(z: float, y: float) -> dict:
+    """Right end: nipple, back-pressure regulator, and the barb of the carrier line."""
+    x, zc = MAN_L / 2, z + MAN_AXIS
+    body = cyl_z(13.0, zc - 9, zc + 18, x=x + 18, y=y) + cyl_z(9.0, zc + 18, zc + 36, x=x + 18, y=y)
+    return {"nipple": cyl_x(5.0, x, x + 8, y=y, z=zc), "regulator": body, "carrier_barb": _barb_x(x + 30, x + 54, y, zc, 3.6)}

@@ -26,6 +26,9 @@ PALETTE = {
     "filter": (0.95, 0.95, 0.92),
     "tube": (0.90, 0.93, 0.95),
     "valve": (0.35, 0.37, 0.42),
+    "unused": (0.80, 0.81, 0.84),
+    "regulator": (0.25, 0.65, 0.40),
+    "sensor": (0.55, 0.40, 0.75),
 }
 
 
@@ -112,17 +115,37 @@ def vials(g: Geometry) -> list[Placed]:
 
 
 MANIFOLD_Z = 135.0
+# Which valve is drawn as the normally open one: (index along X, row).  It is
+# unplugged, and its outlet is capped.
+NORMALLY_OPEN = (5, 1)
 
 
-def valve_manifold(g: Geometry, lift: float = 0.0, tubes: bool = True) -> list[Placed]:
-    """A 12-valve manifold above the dock, its front row feeding this dock."""
+def valve_manifold(g: Geometry, lift: float = 0.0, tubes: bool = True, ends: bool = True) -> list[Placed]:
+    """A 12-valve manifold above the dock, its front row feeding this dock.
+
+    Args:
+        g: dimensions
+        lift: height of the dock's upper half above shut
+        tubes: include the tubing to the dock
+        ends: include the air inlet, pressure sensor and regulator
+    """
     z, y = MANIFOLD_Z, ref.MAN_ROW
     at_valve = g.p.restrictor.at == "valve"
-    out = [Placed("manifold", ref.manifold(g, z, y), "block", "fixed"), Placed("valves", ref.valves(z, y), "valve", "fixed")]
+    out = [Placed("manifold", ref.manifold(g, z, y), "block", "fixed")]
+    if ends:
+        colors = {"regulator": "regulator", "sensor": "sensor"}
+        for name, shape in (ref.supply_end(z, y) | ref.regulator_end(z, y)).items():
+            out.append(Placed(name, shape, colors.get(name, "barb"), "fixed"))
     fit = ref.fitting(at_valve)
     for i, x in enumerate(ref.MAN_PORT_X):
         for row in (-1, 1):
-            out.append(Placed(f"valve_fitting_{i + 1}{'f' if row < 0 else 'b'}", Location((x, y + row * ref.MAN_ROW, z), (180, 0, 0)) * fit, "orifice" if at_valve else "barb", "fixed"))
+            n, at = f"{i + 1}{'f' if row < 0 else 'b'}", Location((x, y + row * ref.MAN_ROW, z), (180, 0, 0))
+            unused = (i, row) == NORMALLY_OPEN
+            out.append(Placed(f"valve_{n}", ref.valve(x, row, z, y), "unused" if unused else "valve", "fixed"))
+            if unused:
+                out.append(Placed("outlet_plug", at * ref.plug(), "steel", "fixed"))
+            else:
+                out.append(Placed(f"valve_fitting_{n}", at * fit, "orifice" if at_valve else "barb", "fixed"))
         if tubes and i < g.p.block.ports:
             x1 = g.port_x[i]
             pts = [(x, 0.0, z - 4.0), (x1, 0.0, g.rig_top + lift + 4.0)]

@@ -66,10 +66,11 @@ class Fit:
 
 @dataclass
 class Restrictor:
-    part: str = "M-4"
+    part: str = "M-5"
     at: str = "valve"
     slots: int = 5
-    slot_flow: float = 80.0
+    slot_flow: float = 200.0
+    total_flow: float = 2000.0
     matched: float = 0.03
     tube_length: float = 500.0
 
@@ -115,6 +116,7 @@ class Params(ParamSet):
         in_range("fit.pin", self.fit.pin, 0.05, 0.6)
         in_range("restrictor.slots", self.restrictor.slots, 1, 12)
         in_range("restrictor.slot_flow", self.restrictor.slot_flow, 10.0, 500.0)
+        in_range("restrictor.total_flow", self.restrictor.total_flow, 100.0, 20000.0)
         if self.restrictor.part not in ("M-4", "M-5", "M-6"):
             raise ValueError(f"restrictor.part = {self.restrictor.part!r} must be M-4, M-5 or M-6")
         if self.restrictor.at not in ("valve", "dock"):

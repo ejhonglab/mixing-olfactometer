@@ -56,6 +56,10 @@ def psi_for(part: str, sccm: float) -> float:
 def split_errors(p: Params, filter_kpa: float, filter_spread: float, restrictors: bool = True, runs: int = 400) -> np.ndarray:
     """Relative error of each line's flow, for random sets of lines.
 
+    With restrictors, the regulator holds one pressure for every set, chosen so
+    that the average line gets ``slot_flow``.  Without, an MFC's fixed flow is
+    split between the lines of a set.
+
     Args:
         p: parameters (part, number of lines, flow, matching)
         filter_kpa: typical pressure drop of a filter and vial at 200 mL/min
@@ -64,7 +68,7 @@ def split_errors(p: Params, filter_kpa: float, filter_spread: float, restrictors
         runs: number of random sets
 
     Returns:
-        runs x slots array; the flows of each run add up to the same total.
+        runs x slots array
     """
     r = p.restrictor
     rng = np.random.default_rng(0)
@@ -84,13 +88,17 @@ def split_errors(p: Params, filter_kpa: float, filter_spread: float, restrictors
             lo, hi = np.where(more, mid, lo), np.where(more, hi, mid)
         return lo / k
 
-    lo, hi = np.full((runs, 1), 0.01), np.full((runs, 1), 400.0)
-    for _ in range(40):  # the MFC raises the pressure until the total is right
+    lo, hi = 0.01, 400.0
+    for _ in range(40):  # set the regulator
         mid = (lo + hi) / 2
-        less = flows(mid).mean(axis=1, keepdims=True) < r.slot_flow
-        lo, hi = np.where(less, mid, lo), np.where(less, hi, mid)
-    q = flows(hi)
-    return q / q.mean(axis=1, keepdims=True) - 1
+        lo, hi = (mid, hi) if flows(mid).mean() < r.slot_flow else (lo, mid)
+    return flows(hi) / r.slot_flow - 1
+
+
+def psi_window(p: Params, error: float) -> tuple[float, float]:
+    """Pressures between which an orifice's flow is within ``error`` of ``slot_flow``."""
+    r = p.restrictor
+    return psi_for(r.part, r.slot_flow * (1 - error)), psi_for(r.part, r.slot_flow * (1 + error))
 
 
 def tail_ms(p: Params, at: str | None = None) -> float:
