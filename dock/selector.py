@@ -20,6 +20,8 @@ Printed parts:
 * ``coupler``: joins the shaft to the motor, and shows which set is open.
 * ``encoder_cap``: holds the encoder board in front of the magnet.
 * ``zero_key``: holds the shaft at exactly one position, to set the encoder's zero.
+* ``tee_rack``: stands in front of the tubes' inlets, with a hole for every
+  tube, in a row per line.  Each line's tees sit behind its row.
 """
 
 from __future__ import annotations
@@ -29,7 +31,7 @@ import functools
 import math
 
 from build123d import Pos, Rot
-from cad_build.geom import box, cached_part, cyl_x, cyl_z, hexagon, prism_xz, prism_yz, reframe, revolve_rz
+from cad_build.geom import box, cached_part, cyl_x, cyl_y, cyl_z, hex_z, hexagon, prism_xz, prism_yz, reframe, revolve_rz
 
 from .params import Params
 
@@ -54,6 +56,8 @@ PLATE = 6.0  # the motor's plate
 COUPLER_AF = 17.0
 FOOT = 22.0  # width of the strip that screws onto a 20 mm extrusion
 KEY_T = 5.0
+STRIP = 12.0  # in front of the inlets, which the tee rack screws to
+RACK_T, RACK_FOOT, RACK_EDGE = 3.0, 5.0, 6.0
 
 
 def stock_length(need: float) -> int:
@@ -151,6 +155,13 @@ class Geometry:
         if self.cap_screw - cap_t > c.wall - 0.6:
             raise ValueError("no stock screw fits the encoder cap: change selector.wall or the encoder's sizes")
         self.x_cap_nut = self.x_cap + self.cap_screw - 0.4 - M3_NUT_H / 2
+        # the tee rack: a row of holes per line, one above the other
+        k = p.rack
+        self.rack_y = -(self.yo + k.reach)  # face of its plate that looks at the selector
+        self.rack_z = [RACK_EDGE + i * k.level for i in range(c.lines)]
+        self.rack_h = self.rack_z[-1] + RACK_EDGE
+        self.rack_x = (self.x0 + c.wall / 2, self.x1 - c.wall / 2)  # its screws
+        self.rack_screw_y = -self.yo - STRIP / 2
         # foot
         self.foot_y = self.yo + FOOT
         self.foot_x = (self.x0 + 4.0, self.x1 + self.gap / 2)
@@ -291,6 +302,11 @@ def selector_base(g: Geometry):
     top, zs = g.z_top, g.zs
     body = box(g.x0, g.x_end, -g.yo, g.yo, -c.floor, 0)
     body += box(g.x0, g.x_end, g.yo, g.foot_y, -c.floor, 0)
+    # a strip in front of the inlets, with a nut under each end for the tee rack
+    body += box(g.x0, g.x1, -g.yo - STRIP, -g.yo, -c.floor, 0)
+    for x in g.rack_x:
+        body -= cyl_z(M3_R, -c.floor - 1, 1, x=x, y=g.rack_screw_y)
+        body -= hex_z(M3_NUT_AF + 0.3, -c.floor - 1, -c.floor + M3_NUT_H + 0.2, x=x, y=g.rack_screw_y)
     for s in (-1, 1):
         y0, y1 = sorted((s * g.yi, s * g.yo))
         body += box(g.x0, g.x1, y0, y1, 0, top)
@@ -491,6 +507,26 @@ def zero_key(g: Geometry):
     return prism_yz(outline, xa, xa + KEY_T)
 
 
+@cached
+def tee_rack(g: Geometry):
+    c, t = g.p.selector, g.p.tube
+    y = g.rack_y
+    part = box(g.x0, g.x1, y - RACK_T, y, 0, g.rack_h)
+    for a, b in ((g.x0, g.x0 + c.wall), (g.x1 - c.wall, g.x1)):  # arms that reach the strip, clear of the tubes
+        part += box(a, b, y, -g.yo - 0.3, 0, RACK_FOOT)
+        part += prism_yz([(y, RACK_FOOT), (y, min(g.rack_h, 25.0)), (y + 14.0, RACK_FOOT)], a, b)
+    for x in g.rack_x:
+        part -= cyl_z(M3_R, -1, RACK_FOOT + 1, x=x, y=g.rack_screw_y)
+    for i, z in enumerate(g.rack_z):
+        for x in g.bay_x:
+            part -= cyl_y(t.od / 2 + 0.2, y - RACK_T - 1, y + 1, x=x + g.tube_dx[i], z=z)
+        # the line's number, next to its first hole
+        xd = g.bay_x[0] + g.tube_dx[i] - 5.0
+        for u0, u1, v0, v1 in digit(i + 1, 4.5):
+            part -= box(xd + u0, xd + u1, y - RACK_T - 1, y - RACK_T + 0.4, z + v0, z + v1)
+    return part
+
+
 # Which way is up on the printer, for the pose the parts are modelled in.
 PRINT_UP = {
     "selector_base": (0, 0, 1),
@@ -501,11 +537,13 @@ PRINT_UP = {
     "coupler": (-1, 0, 0),
     "encoder_cap": (-1, 0, 0),
     "zero_key": (1, 0, 0),
+    "tee_rack": (0, 1, 0),
 }
 PART_NAMES = tuple(PRINT_UP)
 _BUILD = {
     "selector_base": selector_base, "selector_lid": selector_lid, "pinch_bar": pinch_bar, "cam": cam,
     "end_bush": end_bush, "coupler": coupler, "encoder_cap": encoder_cap, "zero_key": zero_key,
+    "tee_rack": tee_rack,
 }
 
 

@@ -110,10 +110,10 @@ class Selector:
 
 @dataclass
 class Spring:
-    rate: float = 2.5
-    free: float = 19.0
-    solid: float = 9.0
-    od: float = 6.0
+    rate: float = 2.75
+    free: float = 19.05
+    solid: float = 7.32
+    od: float = 6.1
     per_bar: int = 2
     margin: float = 1.5
 
@@ -148,6 +148,27 @@ class Magazine:
     needle_pitch: float = 5.0
     outlet_bore: float = 1.3
     slack: float = 1.15
+    gap: float = 2.0
+    elbow: float = 30.0
+    room_h: float = 1000.0
+
+
+@dataclass
+class Tops:
+    rim_h: float = 128.0
+    rim_d: float = 7.0
+    lean: float = 4.0
+    tolerance: float = 1.5
+    force: float = 1.5
+    oring_cs: float = 1.78
+    tongue: float = 28.0
+    tongue_t: float = 1.2
+
+
+@dataclass
+class Rack:
+    level: float = 7.0
+    reach: float = 27.0
 
 
 @dataclass
@@ -165,6 +186,8 @@ class Params(ParamSet):
     motor: Motor = field(default_factory=Motor)
     encoder: Encoder = field(default_factory=Encoder)
     magazine: Magazine = field(default_factory=Magazine)
+    tops: Tops = field(default_factory=Tops)
+    rack: Rack = field(default_factory=Rack)
 
     def validate(self) -> "Params":
         b, s, v, f = self.block, self.seal, self.lever, self.frame
@@ -238,6 +261,20 @@ class Params(ParamSet):
         in_range("magazine.row_pitch", z.row_pitch, 25.0, 80.0)
         in_range("magazine.outlet_bore", z.outlet_bore, 0.5, 3.0)
         in_range("magazine.slack", z.slack, 1.0, 2.0)
+        in_range("magazine.gap", z.gap, 0.5, 20.0)
+        in_range("magazine.elbow", z.elbow, 15.0, 80.0)
+        in_range("magazine.room_h", z.room_h, 300.0, 3000.0)
+        o, y = self.tops, self.rack
+        in_range("tops.rim_h", o.rim_h, 80.0, 160.0)
+        in_range("tops.rim_d", o.rim_d, 5.5, 9.0)
+        in_range("tops.lean", o.lean, 1.0, 5.0)
+        in_range("tops.tolerance", o.tolerance, 0.5, 3.0)
+        in_range("tops.force", o.force, 0.5, 5.0)
+        in_range("tops.oring_cs", o.oring_cs, 1.0, 2.7)
+        in_range("tops.tongue", o.tongue, 15.0, 40.0)
+        in_range("tops.tongue_t", o.tongue_t, 0.8, 2.4)
+        in_range("rack.level", y.level, t.od + 2.5, 12.0)
+        in_range("rack.reach", y.reach, 20.0, 50.0)
 
 
 def load(path: str | Path | None = None, overrides: list[str] | None = None) -> Params:

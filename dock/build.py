@@ -15,8 +15,11 @@ from build123d import export_step
 from cad_build import checks, threemf
 from cad_build.geom import to_print
 
+from . import frame as F
 from . import parts, report, verify
+from . import magazine as M
 from . import selector as S
+from . import tops as T
 from .params import Geometry, load
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -48,9 +51,30 @@ def plate(g: Geometry, meshes: dict) -> dict[str, tuple[float, float]]:
     return {n: at[0] for n, at in plate_copies(g, meshes).items()}
 
 
+OWN_PLATE = ("tee_rack",)  # too long to share the selector's plate
+
+
 def selector_plate(sg: S.Geometry, meshes: dict) -> dict[str, list[tuple[float, float]]]:
-    """Centre of every part of one selector on the print bed."""
-    return plate_copies(sg, meshes, {n: S.count(sg, n) for n in meshes})
+    """Centre of every part of one selector on the print bed, but for the tee rack."""
+    return plate_copies(sg, {n: m for n, m in meshes.items() if n not in OWN_PLATE}, {n: S.count(sg, n) for n in meshes})
+
+
+BAR_COPIES = 3  # filter bars on one plate
+
+
+def export(names, shape_of, up, out: Path) -> dict:
+    """Write STL and STEP of each part, in its print pose; return the meshes."""
+    meshes = {}
+    for name in names:
+        shape = to_print(shape_of(name), up[name])
+        meshes[name] = checks.print_mesh(shape)
+        checks.write_stl(out / "stl" / f"{name}.stl", *meshes[name], header="mixing-olfactometer binary STL")
+        export_step(shape, str(out / "step" / f"{name}.step"))
+    return meshes
+
+
+def write_plate(path: Path, meshes: dict, at: dict) -> None:
+    threemf.write(path, [threemf.PlateObject(n, *meshes[n], at[n], SETTINGS) for n in at])
 
 
 def main(argv=None) -> int:
@@ -68,33 +92,32 @@ def main(argv=None) -> int:
     (out / "stl").mkdir(parents=True, exist_ok=True)
     (out / "step").mkdir(exist_ok=True)
 
+    lay, tg = M.Layout(g.p), T.Geometry(g.p)
+
     print("parts ...", flush=True)
-    meshes = {}
-    for name in parts.PART_NAMES:
-        shape = to_print(parts.part(g, name), parts.PRINT_UP[name])
-        meshes[name] = checks.print_mesh(shape)
-        checks.write_stl(out / "stl" / f"{name}.stl", *meshes[name], header="mixing-olfactometer binary STL")
-        export_step(shape, str(out / "step" / f"{name}.step"))
+    meshes = export(parts.PART_NAMES, lambda n: parts.part(g, n), parts.PRINT_UP, out)
     at = plate(g, meshes)
-    threemf.write(out / "dock.3mf", [threemf.PlateObject(n, *meshes[n], [at[n]], SETTINGS) for n in meshes])
-    selector_meshes = {}
-    for name in S.PART_NAMES:
-        shape = to_print(S.part(sg, name), S.PRINT_UP[name])
-        selector_meshes[name] = checks.print_mesh(shape)
-        checks.write_stl(out / "stl" / f"{name}.stl", *selector_meshes[name], header="mixing-olfactometer binary STL")
-        export_step(shape, str(out / "step" / f"{name}.step"))
+    write_plate(out / "dock.3mf", meshes, {n: [at[n]] for n in meshes})
+    selector_meshes = export(S.PART_NAMES, lambda n: S.part(sg, n), S.PRINT_UP, out)
     selector_at = selector_plate(sg, selector_meshes)
-    threemf.write(out / "selector.3mf", [threemf.PlateObject(n, *selector_meshes[n], selector_at[n], SETTINGS) for n in selector_meshes])
+    write_plate(out / "selector.3mf", selector_meshes, selector_at)
+    write_plate(out / "tee_rack.3mf", selector_meshes, plate_copies(sg, {n: selector_meshes[n] for n in OWN_PLATE}))
+    frame_meshes = export(F.part_names(lay), lambda n: F.part(lay, n), F.PRINT_UP, out)
+    frame_at = plate_copies(g, frame_meshes, {n: F.count(lay, n) for n in frame_meshes})
+    write_plate(out / "magazine.3mf", frame_meshes, frame_at)
+    tops_meshes = export(T.PART_NAMES, lambda n: T.part(tg, n), T.PRINT_UP, out)
+    tops_at = plate_copies(g, tops_meshes, {"filter_bar": BAR_COPIES})
+    write_plate(out / "filter_bars.3mf", tops_meshes, tops_at)
 
     print("checks ...", flush=True)
-    results = verify.run(g, meshes) + verify.run_selector(sg, selector_meshes)
+    results = verify.run(g, meshes) + verify.run_selector(sg, selector_meshes) + verify.run_magazine(g, lay, frame_meshes, tg, tops_meshes)
     report.write(g, results, out / "report.md", sg)
 
     if not args.no_previews:
         from . import pictures
 
         print("pictures ...", flush=True)
-        pictures.draw_all(g, at, out, sg, selector_at)
+        pictures.draw_all(g, at, out, sg, selector_at, frame_at)
 
     for name, ok, detail in results:
         print(f"  [{'ok' if ok else 'FAIL'}] {name}: {detail}")

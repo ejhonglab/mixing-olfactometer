@@ -9,8 +9,10 @@ from cad_build.geom import box, to_print
 
 from dock import assembly as A
 from dock import build, flow, report, verify
+from dock import frame as F
 from dock import magazine as M
 from dock import selector as S
+from dock import tops as T
 from dock.params import Geometry, load
 
 
@@ -151,7 +153,7 @@ def test_unusable_parameters(override):
         load(None, [override])
 
 
-@pytest.mark.parametrize("overrides", [("spring.free=12",), ("selector.shaft_af=9",), ("tube.force=6",)])
+@pytest.mark.parametrize("overrides", [("spring.free=12",), ("selector.shaft_af=9",), ("tube.force=7",)])
 def test_unusable_geometry(overrides):
     with pytest.raises(ValueError):
         geometry(*overrides)
@@ -181,8 +183,10 @@ def test_assembly_has_what_the_report_lists():
     count = lambda prefix: sum(n.startswith(prefix) for n in names)  # noqa: E731
     assert count("pinch_bar") == count("cam_") == 5 and count("tube_") == 30 and count("spring") == 10
     assert count("lid_screw") == count("lid_nut") == 2 * len(sg.lid_x)
+    # a tee for every tube but the last of each line, which is the end of the line's own tube
+    assert count("branch_") == 30 and count("tee_") - count("tee_rack") == 24 and count("header") == 6
     listed = dict(report.selector_shopping(sg))
-    assert listed["Barbed tee for 1/16 in ID tube, to split each line"] == "24"
+    assert next(v for k, v in listed.items() if k.startswith("Barbed tee")) == "24"
     assert any(k.startswith("M3 x 25") and v == "8" for k, v in listed.items())
 
 
@@ -191,6 +195,7 @@ def test_report(tmp_path):
     text = report.write(Geometry(p), [], tmp_path / "r.md", S.Geometry(p)).read_text()
     assert "## Pinch selector" in text and "| 5 | 300 degrees | set 5 |" in text
     assert "## Magazine" in text and "Later than the set nearest the animal" in text
+    assert "5 x 600 mm" in text and "### Filter bar" in text and "`tee_rack`" in text
 
 
 def test_selector_adds_little_delay():
@@ -201,9 +206,44 @@ def test_selector_adds_little_delay():
     assert flow.fill_ms(p, 1.0, 2.0) == pytest.approx(2 * flow.fill_ms(p, 1.0, 1.0))
 
 
+def test_tee_rack_has_a_hole_for_every_tube():
+    sg = geometry()
+    rack = S.tee_rack(sg)
+    y = sg.rack_y - S.RACK_T / 2
+    for i, z in enumerate(sg.rack_z):
+        for x in sg.bay_x:
+            assert not rack.is_inside((x + sg.tube_dx[i], y, z))
+            assert rack.is_inside((x + sg.tube_dx[i], y, z + sg.p.tube.od / 2 + 1.0))
+    # its arms meet the base's strip only at the ends, clear of the tubes
+    assert sg.x0 + sg.p.selector.wall <= sg.bay_x[0] + sg.tube_dx[0] - sg.slot_w / 2
+    assert geometry("selector.lines=5").rack_h < sg.rack_h
 # ----------------------------------------------------------------------
 # The magazine
 # ----------------------------------------------------------------------
+def frame_meshes(lay):
+    return {n: checks.print_mesh(to_print(F.part(lay, n), F.PRINT_UP[n])) for n in F.part_names(lay)}
+
+
+def magazine_results(*overrides):
+    p = load(None, list(overrides))
+    lay, tg = M.Layout(p), T.Geometry(p)
+    tops = {n: checks.print_mesh(to_print(T.part(tg, n), T.PRINT_UP[n])) for n in T.PART_NAMES}
+    return verify.run_magazine(Geometry(p), lay, frame_meshes(lay), tg, tops)
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        (),
+        ("selector.lines=5",),
+        ("selector.sets=4", "magazine.levels=3", "magazine.room_h=1200"),
+        ("selector.sets=2", "magazine.levels=1", "tops.rim_h=120", "tops.lean=3", "tops.tolerance=1", "tops.tongue=24"),
+    ],
+)
+def test_all_magazine_checks_pass(overrides):
+    assert [(name, detail) for name, ok, detail in magazine_results(*overrides) if not ok] == []
+
+
 def test_magazine_places_every_cassette():
     lay = M.Layout(load())
     assert sorted((pl.set, pl.lines) for pl in lay.places) == [(s, n) for s in range(1, 6) for n in (5, 6)]
@@ -214,8 +254,10 @@ def test_magazine_places_every_cassette():
         (xa, sa), (xb, sb) = [pl.row for pl in lay.places if pl.set == s]
         assert abs(xa - xb) < lay.p.magazine.needle_pitch and sa == -sb
     assert len(set(lay.row_x.values())) == 5
-    # sets on the left are further from the animal
-    assert lay.carrier_ms(5) > lay.carrier_ms(1) > lay.carrier_ms(2)
+    # the sets on the right are nearer the animal than those on the left, and the tube starts clear of the end post
+    assert min(lay.carrier_ms(s) for s in (1, 3)) > max(lay.carrier_ms(s) for s in (2, 4))
+    assert lay.tube_x[0] == pytest.approx(-lay.col + 10.0 + lay.p.magazine.elbow)
+    assert min(lay.row_x.values()) - M.CLAMP[0] / 2 > lay.tube_x[0] + lay.bed_end
 
 
 def test_magazine_tubes_reach():
@@ -224,17 +266,67 @@ def test_magazine_tubes_reach():
     # 4 ms per cm, as design.md says
     assert lay.outlet_ms / (lay.outlet_length / 10.0) == pytest.approx(4.0, abs=0.2)
     assert lay.carrier_speed == pytest.approx(1053, abs=5)
+    # the rows are in the order that keeps the longest tube shortest
+    best = max(lay.tube_lengths().values())
+    other = M.Layout(load())
+    other.row_x = dict(zip(sorted(other.row_x), sorted(other.row_x.values())))
+    for pl in other.places:
+        pl.row = (other.row_x[pl.set] + pl.row[0] - lay.row_x[pl.set], pl.row[1])
+    assert max(other.tube_lengths().values()) >= best
+    # tubes from a selector on top are longest to the lower cassettes
+    supply = lay.supply_lengths()
+    assert supply[(1, 6)] > supply[(3, 6)] and max(supply.values()) <= lay.supply_length < 1100
 
 
 def test_magazine_sizes():
-    lay = M.Layout(load())
-    w, d, h = lay.size(levers=False)
-    assert (w, h) == pytest.approx((2 * M.WIDTH, 2 * (M.HEIGHT + 60.0)))
-    assert lay.size()[0] == pytest.approx(w + M.LEVER)  # levers only on the end that is used
-    small = M.Layout(load(None, ["selector.sets=3", "magazine.levels=1"]))
-    assert len(small.places) == 6 and small.used_faces == {"front", "back", "left", "right"} and small.overlaps() == []
+    p = load()
+    lay = M.Layout(p)
+    w, d, h = lay.size(bars=False)
+    assert d == pytest.approx(2 * (M.CORE + M.DEPTH)) and h == pytest.approx(lay.top + M.FLOOR + M.RAIL)
+    assert lay.size()[1] > d and lay.top > 2 * (M.HEIGHT + p.magazine.head)
+    assert lay.overall_height < p.magazine.room_h
+    # one level holds two sets, and needs no post on the end
+    small = M.Layout(load(None, ["selector.sets=2", "magazine.levels=1"]))
+    assert len(small.places) == 4 and small.used_faces == {"front", "back"} and small.overlaps() == []
+    assert len(small.posts()) == 4 and any(b.name == "cross_left" for b in small.bars())
     with pytest.raises(ValueError, match="do not fit"):
-        M.Layout(load(None, ["selector.sets=4", "magazine.levels=1"]))
+        M.Layout(load(None, ["selector.sets=3", "magazine.levels=1"]))
+    # three levels hold five sets on the front and back alone
+    tall = M.Layout(load(None, ["magazine.levels=3"]))
+    assert tall.used_faces == {"front", "back"} and tall.outlet_length > lay.outlet_length
+    assert result(magazine_results("magazine.room_h=700"), "magazine: fits the height of the rig") is False
+
+
+def test_frame():
+    lay = M.Layout(load())
+    bars = lay.bars()
+    assert len(bars) == 18 and lay.bar_overlaps() == [] and lay.joints() == 26
+    assert sum(k for _, k in lay.cut_list()) == len(bars) and lay.cut_list()[0] == (600, 5)
+    assert 8.0 < lay.mass() < 15.0
+    # every post stands on a base bar and carries a top bar
+    for x, y in lay.posts():
+        assert any(b.name.startswith("base") and b.box[0] < x < b.box[1] and b.box[2] < y < b.box[3] for b in bars)
+    # the bed's top is the table the needle clamps slide on, under the carrier tube's needles
+    assert lay.spine_top + M.BED_T == pytest.approx(lay.tube_z - M.CLAMP_UNDER)
+    assert len(F.fences(lay)) == 4 and len(F.part_names(lay)) == 8
+    assert F.part_names(M.Layout(load(None, ["selector.sets=3"]))) == ("hanger", "cradle_1", "cradle_2", "cradle_3", "tube_bed", "locator")
+
+
+def test_cradles_differ_only_by_their_number():
+    lay = M.Layout(load())
+    one, four = F.cradle(lay, 1), F.cradle(lay, 4)
+    assert one.volume != pytest.approx(four.volume, abs=0.5)
+    assert one.bounding_box().size.Z == pytest.approx(M.HANG_LEN + F.STOP + M.TAB)
+    # what is between a cassette's post and the frame's
+    assert F.Y_POST - F.Y0 == pytest.approx(M.STANDOFF)
+
+
+def test_frame_plate_holds_every_copy():
+    p = load()
+    lay = M.Layout(p)
+    m = frame_meshes(lay)
+    at = build.plate_copies(Geometry(p), m, {n: F.count(lay, n) for n in m})
+    assert len(at["hanger"]) == 10 and all(len(at[f"cradle_{n}"]) == 2 for n in range(1, 6)) and len(at["locator"]) == 2
 
 
 def test_selectors_sit_on_the_top_rails():
@@ -243,5 +335,41 @@ def test_selectors_sit_on_the_top_rails():
         at, sg = lay.selector_at(lines)
         assert sg.p.selector.lines == lines
         foot = at * Pos((sg.x0 + sg.x_end) / 2, (sg.yo + sg.foot_y) / 2, -sg.p.selector.floor)
-        assert abs(foot.position.X) < 1e-6 and foot.position.Z == pytest.approx(lay.height)
-        assert abs(foot.position.Y) == pytest.approx(M.CORE - M.RAIL / 2)
+        assert abs(foot.position.X) < 1e-6 and foot.position.Z == pytest.approx(lay.top)
+        assert abs(foot.position.Y) == pytest.approx(M.RAIL_Y)
+
+
+# ----------------------------------------------------------------------
+# The filter bar
+# ----------------------------------------------------------------------
+def test_filter_bar_springs():
+    tg = T.Geometry(load())
+    o = tg.p.tops
+    # a leaf spring: force = E b t^3 / (4 L^3) x deflection
+    assert T.E_PETG * tg.width * o.tongue_t**3 / (4 * o.tongue**3) * tg.bend == pytest.approx(o.force)
+    assert tg.force == pytest.approx((o.force / 2, 1.5 * o.force))
+    stiff = T.Geometry(load(None, ["tops.tongue_t=1.1"]))
+    assert stiff.width > tg.width and stiff.strain < tg.strain
+    # unloaded, a seat is below where a hub of nominal height holds it
+    seat = tg.z_top - o.tongue_t - T.CEILING
+    assert seat == pytest.approx(tg.z_rim + (1 - T.SQUEEZE) * o.oring_cs - tg.bend)
+    assert len(T.Geometry(load(None, ["selector.lines=5"])).hub_x) == 5
+
+
+def test_filter_bar_checks_notice_springs_bent_too_far():
+    results = verify.filter_bar(T.Geometry(load(None, ["tops.tolerance=2.5"])))
+    assert result(results, "filter bar: springs are not bent too far") is False
+    assert result(verify.filter_bar(T.Geometry(load())), "filter bar: springs are not bent too far") is True
+
+
+@pytest.mark.parametrize("overrides", [("tops.force=3.5",), ("tops.tongue=18", "tops.tongue_t=2.0"), ("tops.force=0.5", "tops.tongue=20")])
+def test_unusable_filter_bar(overrides):
+    with pytest.raises(ValueError):
+        T.Geometry(load(None, list(overrides)))
+
+
+def test_loaded_bar_only_moves_its_springs():
+    tg = T.Geometry(load())
+    free, loaded = T.filter_bar(tg), T.filter_bar(tg, loaded=True)
+    assert loaded.bounding_box().max.Z == pytest.approx(free.bounding_box().max.Z + tg.bend)
+    assert loaded.bounding_box().min.Z == pytest.approx(free.bounding_box().min.Z)

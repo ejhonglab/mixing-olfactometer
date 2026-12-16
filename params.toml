@@ -130,10 +130,12 @@ shaft_fit = 0.1
 [spring]
 # Compression springs that push each bar onto its tubes: rate (N/mm), free
 # length, length when fully compressed, outside diameter, and how many per bar.
-rate = 2.5
-free = 19.0
-solid = 9.0
-od = 6.0
+# These are Lee Spring LC 029C 07 M (music wire); the stainless LC 029C 07 S
+# is 2.29 N/mm.
+rate = 2.75
+free = 19.05
+solid = 7.32
+od = 6.1
 per_bar = 2
 # How much harder they push than tube.force says is needed.
 margin = 1.5
@@ -164,8 +166,9 @@ magnet_t = 2.5
 gap = 1.5
 
 [magazine]
-# The layout sketch of all cassettes around one carrier tube (swapping.md).
-# Levels of cassettes, and the room above each for its connector and tubing.
+# The frame that holds all cassettes around one carrier tube (swapping.md).
+# Levels of cassettes, and the room above each to lift a cassette off its
+# cradle and to reach in.
 levels = 2
 head = 60.0
 # Distance between the rows of outlet needles along the carrier tube, and
@@ -176,3 +179,35 @@ needle_pitch = 5.0
 # they are cut.
 outlet_bore = 1.3
 slack = 1.15
+# Gap between two cassettes side by side, and room between the post on the end
+# and the carrier tube for the elbow that brings in the carrier air.
+gap = 2.0
+elbow = 30.0
+# Height available in the rig, from the breadboard up.  A check fails if the
+# magazine is taller, docks included.
+room_h = 1000.0
+
+[tops]
+# The bar that joins the air lines to all the filters of a cassette at once.
+# MEASURE THESE on real vials: height of the rim of the hub on top of a filter
+# above the bottom of its vial, the rim's outside diameter, how far off a hub
+# can be sideways (the funnels catch it), and how much the rims' heights differ
+# (plus or minus).
+rim_h = 128.0
+rim_d = 7.0
+lean = 4.0
+tolerance = 1.5
+# Newtons that press each seal onto its rim, and the O-ring that seals
+# (-006: 2.90 mm inside, 1.78 mm thick; it is rolled onto the 1/8 in tube).
+force = 1.5
+oring_cs = 1.78
+# The printed leaf spring behind each seal: length and thickness.
+tongue = 28.0
+tongue_t = 1.2
+
+[rack]
+# The plate that holds the tees which split each line, next to the selector:
+# distance between one line's tees and the next one's above it, and from the
+# plate to the selector's wall.
+level = 7.0
+reach = 27.0

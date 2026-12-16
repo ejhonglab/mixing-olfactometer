@@ -150,10 +150,14 @@ FILTER_TOP = Z0 + 14.2 + 123.0
 IN_TOP = Z0 + 14.2 + 140.0
 
 
-def needles(x: float):
+def needles(x: float, tip: bool = True):
+    """The needle into the vial, and the hub on top of the filter (with the
+    needle that the 11-channel model has there, if ``tip``)."""
     z = Z0 + 14.2
     part = cyl_z(0.83, z + 34, z + 60, x=x + IN_X, y=VIAL_Y) + cyl_z(2.8, z + 60, z + 77, x=x + IN_X, y=VIAL_Y)
-    part += cyl_z(2.8, FILTER_TOP, IN_TOP - 12, x=x + IN_X, y=VIAL_Y) + cyl_z(0.83, IN_TOP - 12, IN_TOP, x=x + IN_X, y=VIAL_Y)
+    part += cyl_z(2.8, FILTER_TOP, IN_TOP - 12, x=x + IN_X, y=VIAL_Y)
+    if tip:
+        part += cyl_z(0.83, IN_TOP - 12, IN_TOP, x=x + IN_X, y=VIAL_Y)
     return part
 
 
@@ -252,14 +256,16 @@ def spring(sg, lift: float = 0.0):
     return cyl_z(od / 2, z0, z1) - cyl_z(od / 2 - 0.8, z0 - 1, z1 + 1)
 
 
-def pinch_tube(sg, gap: float, reach: float = 34.0):
-    """A tube along Y at x = 0, lying on z = 0, squeezed to ``gap`` under the bar."""
+def pinch_tube(sg, gap: float, reach: float = 34.0, reach_in: float | None = None):
+    """A tube along Y at x = 0, lying on z = 0, squeezed to ``gap`` under the bar.
+
+    It reaches ``reach`` from the shaft at its outlet, and ``reach_in`` at its inlet."""
     t = sg.p.tube
     r = t.od / 2
     gap = min(gap, t.od)
     # as wide as it has to be for its wall to stay as long as it is
     w = t.od + (sg.flat_w - t.od) * (t.od - gap) / (t.od - sg.wall2)
-    part = cyl_y(r, -reach, -4.0, z=r) + cyl_y(r, 4.0, reach, z=r)
+    part = cyl_y(r, -(reach if reach_in is None else reach_in), -4.0, z=r) + cyl_y(r, 4.0, reach, z=r)
     return part + box(-w / 2, w / 2, -4.0, 4.0, 0.0, gap)
 
 
@@ -307,6 +313,46 @@ def m3_nut():
     return hex_z(5.5, -1.2, 1.2) - cyl_z(1.5, -2, 2)
 
 
+# box and the cylinders are also used through this module by assembly.py
 def rail(x0: float, x1: float, y: float, z_top: float):
     """20 mm extrusion along X, drawn as a plain bar with its slot on top."""
     return box(x0, x1, y - 10, y + 10, z_top - 20, z_top) - box(x0 - 1, x1 + 1, y - 3.1, y + 3.1, z_top - 6, z_top + 1)
+
+
+def tee(sg, x: float, z: float):
+    """A barbed tee behind the tee rack, its branch in the hole at (x, z).
+    Sizes from the drawing of Value Plastics T210."""
+    y = sg.rack_y - 3.0 - 4.5
+    return cyl_x(1.4, x - 6.3, x + 6.3, y=y, z=z) + cyl_y(1.4, y, y + 4.0, x=x, z=z) + box(x - 2.0, x + 2.0, y - 2.0, y + 2.0, z - 2.0, z + 2.0)
+
+
+def header(sg, i: int):
+    """The tube of line i behind the tee rack, from its first branch to its last."""
+    x0, x1 = sg.bay_x[0] + sg.tube_dx[i], sg.bay_x[-1] + sg.tube_dx[i]
+    y, z, r = sg.rack_y - 3.0 - 4.5, sg.rack_z[i], sg.p.tube.od / 2
+    return cyl_x(r, x0 - 40.0, x1, y=y, z=z)
+
+
+def branch(sg, x: float, z: float):
+    """The tube from a hole in the tee rack down to its window in the selector."""
+    r = sg.p.tube.od / 2
+    return tube([(x, sg.rack_y - 6.0, z), (x, -sg.yo - 2.0, r)], (0, 1, 0), (0, 1, 0), r)
+
+
+def bar(b):
+    """A piece of 20 mm extrusion (a :class:`dock.magazine.Bar`), drawn with a groove along each side."""
+    x0, x1, y0, y1, z0, z1 = b.box
+    part = box(*b.box)
+    g, d = 3.1, 1.5
+    if b.axis == "x":
+        ym, zm = (y0 + y1) / 2, (z0 + z1) / 2
+        cuts = [(x0 - 1, x1 + 1, ym - g, ym + g, z1 - d, z1 + 1), (x0 - 1, x1 + 1, ym - g, ym + g, z0 - 1, z0 + d), (x0 - 1, x1 + 1, y0 - 1, y0 + d, zm - g, zm + g), (x0 - 1, x1 + 1, y1 - d, y1 + 1, zm - g, zm + g)]
+    elif b.axis == "y":
+        xm, zm = (x0 + x1) / 2, (z0 + z1) / 2
+        cuts = [(xm - g, xm + g, y0 - 1, y1 + 1, z1 - d, z1 + 1), (xm - g, xm + g, y0 - 1, y1 + 1, z0 - 1, z0 + d), (x0 - 1, x0 + d, y0 - 1, y1 + 1, zm - g, zm + g), (x1 - d, x1 + 1, y0 - 1, y1 + 1, zm - g, zm + g)]
+    else:
+        xm, ym = (x0 + x1) / 2, (y0 + y1) / 2
+        cuts = [(xm - g, xm + g, y0 - 1, y0 + d, z0 - 1, z1 + 1), (xm - g, xm + g, y1 - d, y1 + 1, z0 - 1, z1 + 1), (x0 - 1, x0 + d, ym - g, ym + g, z0 - 1, z1 + 1), (x1 - d, x1 + 1, ym - g, ym + g, z0 - 1, z1 + 1)]
+    for c in cuts:
+        part -= box(*c)
+    return part
