@@ -39,7 +39,8 @@ automatically, and how to make that. Known so far:
 * The filters are **mainly to keep odor out of the tubing and valves**. One big filter just
   after the house air handles most of the cleaning of the supply.
 * **Filters should be connected to their vials no longer than needed**, since odor diffuses
-  back into them. Tom thinks this part of the design should probably be improved too.
+  back into them. Now they are put on typically a few minutes before the experiment, and at
+  most about an hour. Tom thinks this part of the design should probably be improved too.
 * Lines are flushed at the end of the day, typically not between recordings.
 * **Odors in different sets never need to be mixed.** They will be split so that
   this is not required.
@@ -152,9 +153,10 @@ the valves one removable unit**, a "magazine", that is loaded outside the rig:
 * A second magazine could be loaded while the first is in use.
 
 Check early whether it is too big or heavy: at the space assumed below, both sides together
-are over 200 mm deep, plus the tube between them, 356 mm wide and 480 mm high. It has to
-pass through the opening of the enclosure, without bumping the animal's setup. If that does
-not work, make one magazine per side, or per level, each with its own piece of carrier tube
+are over 200 mm deep, plus the tube between them, 356 mm wide and 480 mm high. The opening of
+the box should not be a problem: Tom's box is custom, made of aluminum extrusion and
+cardboard, and **can be changed as needed**. So a door or rails for the magazine can be
+part of the design. It still must not bump the animal's setup. If one unit does not work, make one magazine per side, or per level, each with its own piece of carrier tube
 or with needle rows that go in together.
 
 ## Fewer connections by hand
@@ -191,8 +193,11 @@ costs nothing extra.
 
 A filter is open to its vial through a needle for as long as the two are joined. As a rough
 idea, a 21 gauge needle 25 mm long (a guess, check the real ones) lets through about as much
-odor per day as 5 mL of the vial's headspace holds. Wider or shorter is worse. With all 5
-sets loaded before the first recording, they also sit joined for most of a day.
+odor per day as 5 mL of the vial's headspace holds. Wider or shorter is worse.
+
+Now they are joined for an hour at most before use. **Loading all 5 sets before the first
+recording makes this worse**: the last set would sit joined until all earlier recordings
+are done.
 
 **Could check valves replace the filters?** The filters are there mostly to stop odor from
 going back up. A check valve right before each vial might do that instead, and then there
@@ -218,7 +223,8 @@ glued caps, and could make the connections above part of the same action:
 * Each odor has its own top, with its filter, a short passage into the vial, and the outlet
   tube and needle. So a filter still only ever sees one odor. Tops are made in a jig, so all
   filters are upright and equally high.
-* In storage, the vial has a plain cap, and its top is kept apart from it.
+* In storage, the vial has a plain cap, and its top is kept apart from it, as the filters
+  are now.
 * To load: uncap 6 vials, put them and their tops in the cassette, and close the lid. It
   presses all 6 tops onto the vials' rims, and the 6 air inlets onto the filters.
 * To unload: open the lid, and put the plain caps back on.
@@ -381,9 +387,8 @@ so that the motor does not set the O-ring squeeze.
 
 ## Still to find out from Tom
 
-1. Do filters stay on their vials in storage now, or are caps with filters put on for each
-   experiment?
-2. How big is the opening of the enclosure, and what is in the way when reaching in?
+1. How long is one recording, so how long would the last of 5 sets wait?
+2. Are the box's walls needed as a shield against electrical noise, or only against light?
 3. What has to be done by hand between recordings now, other than changing vials? Does
    anything else limit how short the gap can be?
 4. Could the vials be smaller, or the outlet tubes longer, if 55 do not fit? Could
