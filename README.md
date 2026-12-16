@@ -158,6 +158,8 @@ geometry helpers are in [cad-build](https://github.com/tom-f-oconnell/cad-build)
 and the pictures are drawn by
 [cad-render](https://github.com/tom-f-oconnell/cad-render).
 [design.md](design.md) explains why the dock and restrictors are the way they are.
+[swapping.md](swapping.md) has notes on exchanging vials automatically, which is not
+designed yet.
 
 ```sh
 make test
