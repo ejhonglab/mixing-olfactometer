@@ -21,6 +21,72 @@ To swap carriers, shut the valves, lift the handle, and lift the blue half off.
 Lifting the handle also pushes the halves apart. The vials, their filters and
 their outlet tubes stay with the carrier.
 
+## Parts to order
+
+This is for the restrictors only, which work with the current quick disconnects.
+The dock can come later; `out/report.md` lists its parts.
+
+Both MFCs feed the valve blocks, and a regulator at the far end holds the blocks
+at about 8 psi. Every open odor line then gets 200 mL/min, however many are
+open, and the air that leaves through the regulator is the carrier flow.
+
+A "system" is a set of valves with its own pair of MFCs. The 18-valve system is
+a 12-valve and a 6-valve block fed together. Parts the rigs already have are not
+listed.
+
+| Part | What it is for | Price | How many | 12-valve | 18-valve | Both |
+|---|---|---|---|---|---|---|
+| Orifice, 0.0051 in, 10-32 to 1/16 in barb: [O'Keefe M-5-BR](https://catalog.okeefecontrols.com/item/precision-metal-orifices-barb-connections/precision-metal-orifices-adapter-barb-x-10-32-unf/m-5-br) | Replaces the barb in every odor valve outlet | quote | see below | 30 | 50 | 50 |
+| Back-pressure regulator, **0.5 to 10 psi range**: [McMaster 99045K11](https://www.mcmaster.com/product/99045K11) | Far end of a valve block, in place of the plug | ~$36.00 [^1] | 1 per system | 1 | 1 | 2 |
+| Nipple, 1/8 NPT male: [McMaster 50785K151](https://www.mcmaster.com/product/50785K151) | Joins the regulator to the block | ~$1.15 [^1] | 1 per system | 1 | 1 | 2 |
+| Barb, 1/8 NPT male to 1/4 in ID tube, pack of 10: [McMaster 5116K145](https://www.mcmaster.com/product/5116K145) | Regulator outlet to the carrier line | not found | 1 pack | 1 | 1 | 1 |
+| Y, 1/8 in ID tube, pack of 10: [McMaster 5463K113](https://www.mcmaster.com/product/5463K113) | Joins the outlets of the two MFCs | not found | 1 pack | 1 | 1 | 1 |
+| Plug with O-ring, 10-32, pack of 10: [Clippard 11782-7-ENP-PKG](https://www.clippard.com/part/11782-7-ENP-PKG) | Caps the normally open valve's outlet | [$20.41](https://www.appliedautomation.com/part/clippard/11782-7-enp-pkg/2236448) | 1 pack | 1 | 1 | 1 |
+| Pressure sensor, 0 to 15 psi: [SSI P51-15-G-UB-I36-4.5V-000-000](https://www.digikey.com/en/products/detail/amphenol-ssi-technologies/P51-15-G-UB-I36-4-5V-000-000/1665766) | Shows whether the pressure holds; read it with a multimeter for now | $98.06 | 1 per system | 1 | 1 | 2 |
+| Tee, 1/8 NPT: [McMaster 9171K31](https://www.mcmaster.com/product/9171K31) | Fits the sensor at the air inlet if there is only one valve block | ~$4.65 [^1] | 1 per system with one block | 1 | 0 | 1 |
+| **Total of the prices above** |  |  |  | **$160.27** | **$155.62** | **$295.48** |
+
+[^1]: Price of a similar part, as McMaster's could not be read:
+    [regulator](https://www.smcpneumatics.com/RVMW-5300-Series_c_2139.html),
+    [nipple](https://www.zoro.com/parker-18-mnpt-x-34-tbe-brass-close-pipe-nipple-vs215pn-2/i/G4556666/),
+    [tee](https://zoro.com/parker-extruded-street-tee-brass-18-in-npt-2225p-2/i/G900489667).
+
+For any other setup, before shipping and tax:
+
+```
+total = $135.21 x systems
+      + $4.65 x systems with only one valve block
+      + $20.41
+      + orifice price x orifices bought
+      + one pack each of barbs and Ys
+```
+
+**How many orifices:** one is fitted per odor valve, which is every valve except
+the normally open one: 11, 17 or 28. If O'Keefe can supply matched groups, buy
+those plus about 3 spares. If not, buy the number in the table, measure them, and
+use the ones that match, which should then be within about ±3% (an estimate).
+O'Keefe takes no returns, so first check that their threads are not longer than
+the valve block's outlets are deep.
+
+**Only if the regulator's rubber seals add a smell:** a charcoal filter after it,
+1 per system ([Whatman Carbon Cap 75, 6704-7500](https://tischscientific.com/whatman/filtration-devices-capsule-filters-carbon-cap-6704-7500),
+$204.95). It has 1/2 in barbs, so it also needs reducers, and no flow rating was found.
+
+### If the regulator does not work out
+
+The fallback always opens five lines at once: the odors, and solvent vials for
+the rest. It uses the same M-5-BR orifices and sensor, but not the regulator,
+nipple, barb, Y, plug or tee. The normally open valve stays in use, and needs a
+larger orifice:
+
+| Part | Price | How many |
+|---|---|---|
+| Orifice, 0.011 in: [O'Keefe M-11-BR](https://catalog.okeefecontrols.com/item/precision-metal-orifices-barb-connections/precision-metal-orifices-adapter-barb-x-10-32-unf/m-11-br) | quote | 2 |
+| Orifice, 0.0122 in: [O'Keefe M-12-BR](https://catalog.okeefecontrols.com/item/precision-metal-orifices-barb-connections/precision-metal-orifices-adapter-barb-x-10-32-unf/m-12-br) | quote | 2 |
+
+Each system uses one of these, whichever keeps the pressure closer to the same
+with the odor lines open and shut. The odor MFC has to supply 1 L/min.
+
 ## Making one
 
 Print everything in `out/dock.3mf` in PETG, without supports, with 0.2 mm
@@ -42,14 +108,17 @@ shopping list, per dock and per carrier.
 ### Restrictors
 
 The restrictors are orifices in an ordinary 10-32 to 1/16" barb fitting
-([O'Keefe Controls type M](https://catalog.okeefecontrols.com/item/precision-metal-orifices-barb-connections/precision-metal-orifices-adapter-barb-x-10-32-unf/m-4-br)),
+([O'Keefe Controls type M](https://catalog.okeefecontrols.com/item/precision-metal-orifices-barb-connections/precision-metal-orifices-adapter-barb-x-10-32-unf/m-5-br)),
 which screw in where the plain barbs are now. They go in the valve manifold
 (upper pictures) or in the dock's upper block (lower pictures).
 
+The pictures and `params.toml` still have the first version: M-4 orifices for
+80 mL/min, and one in all 12 outlets. The normally open valve must not get one.
+
 ![Orifices in the valve manifold or in the dock](docs/restrictors.png)
 
-Buy more than you need, measure the flow through each at one pressure, and use
-the ones that match: as sold, their holes vary by more than 10% in diameter.
+As sold, their holes vary by up to 10% in diameter, so measure the flow through
+each at one pressure, and use the ones that match.
 
 ## Changing the design
 
