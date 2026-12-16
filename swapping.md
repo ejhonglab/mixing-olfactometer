@@ -1,8 +1,11 @@
 # Handoff: exchanging a few vial cassettes automatically
 
 Notes for whoever continues this. **Nothing here is designed, built or tested yet.**
-A "cassette" is the 6-vial carrier of the current design. Read [design.md](design.md)
-first.
+Read [design.md](design.md) first.
+
+* A **cassette** is the 6-vial carrier of the current design.
+* A **set** is everything connected during one recording: on the 12-valve system, two
+  cassettes with 11 vials in total (6 + 5), one for each odor valve.
 
 ## What was asked
 
@@ -13,16 +16,19 @@ automatically, and how to make that. Known so far:
 * Space inside the recording rigs is somewhat constrained.
 * Tom can upload photos of the rigs. None turned up in the repos, but that was only a
   search of `~/src` by file name, 5 folders deep.
-* Cassettes switch **between recordings, within one animal**. So the animal is in place,
+* Sets switch **between recordings, within one animal**. So the animal is in place,
   and ideally nobody has to do anything in between (now, that gap usually needs manual
   work). The gap should be as short as possible without causing other problems.
-* **5 cassettes (30 vials)** is the goal, and 3 would still be useful. All are loaded
-  before the animal's first recording.
+* **5 sets is the goal**: 5 recordings, 10 cassettes, up to 55 different odors. 3 sets
+  (6 cassettes, 33 vials) would still be useful. All are loaded before the animal's first
+  recording.
+* The two cassettes of a set are now on opposite sides of the thick PTFE carrier tube that
+  their outlet needles go into. Tom expects the layout has to change to swap both at once.
 * Lines are flushed at the end of the day, typically not between recordings.
-* **Odors in different cassettes never need to be mixed.** They will be split so that
+* **Odors in different sets never need to be mixed.** They will be split so that
   this is not required.
 * It should support both the 12 and 18-valve systems eventually. **Start with the 12-valve
-  one**, and swapping a single group of 6 odors at a time is fine to begin with.
+  one**. Swapping only one cassette at a time is fine for a first version, if that helps.
 * Earlier requirements still apply: about 5% evenness between lines, constant total
   flow, any mixture (now only within what is connected at once), consistent onsets, each
   filter staying with its vial, no new MFCs, and little added cost per odor.
@@ -36,56 +42,64 @@ automatically, and how to make that. Known so far:
   Exchanging cassettes by machine means either docking those too, with seals that touch
   odor, or leaving the outlets of all cassettes connected.
 
-If only a few cassettes are needed, leave all outlets connected and **do not move the
-cassettes at all**: only switch which one gets air. That is option A, and the
-recommendation, unless the cassettes do not fit in the rig together.
+The recommendation is option A: leave all outlets connected and **do not move the
+cassettes at all**, only switch which set gets air. The open question is whether 55 vials
+fit close enough to the animal. If they do not, see "If they do not fit".
 
-## First version: one group of 6 lines, on the 12-valve system
+## Layout, with both cassettes of a set swapped at once
 
-The 12-valve system has 11 odor valves, and a cassette has 6 vials. So one group of 6
-valves feeds whichever cassette is selected, and **5 valves are left over**. Nothing
-requires using them. They could stay closed, or keep the same 5 vials in every recording
-(e.g. solvent, or a reference odor), without a selector. Earlier versions of this note
-called these "fixed lines", which Tom found unclear, and has not said he wants.
+With option A, the two cassettes of a set need not be near each other, since only tubing
+decides what belongs to a set. So the carrier tube can stay in the middle:
 
-Design for 5 positions, even if the first one built only has 3.
+* All the 6-vial cassettes go on one side of it, and all the 5-vial ones on the other. Set
+  1 is the first on each side, and so on.
+* Each side has its own selector, of 6 and 5 lines, next to its cassettes. Either one
+  shaft turns both, or each has a motor and the software checks that they agree.
+* For a first version, build only the 6-line selector, and leave the other side as it is.
+* The 18-valve system has 17 odor valves, so it would take three such selectors.
 
-Design the selector as a module for 6 lines. The 18-valve system has 17 odor valves, so it
-could later use two modules with 5 valves left over, or a third module with one line
-unused.
+Design for 5 positions, even if the first one built has fewer.
+
+**Onset times need care.** Two things add up, and should be about equal for every vial:
+
+* Outlet tubing: about 4 ms per cm (design.md). Make all 55 the same length.
+* Where the needle enters the carrier tube: at 2 L/min in its 1/4 in bore, air moves about
+  1 m/s, so 10 cm further from the animal is about 95 ms later. Keep the rows of holes
+  close together, and measure the delay for each set.
 
 ## Options
 
 ### A. Fixed cassettes, with a motorized pinch selector (recommended first)
 
-Split each line after its orifice into one soft tube per cassette. One bar per cassette
-pinches its 6 tubes shut, held by springs. A camshaft on one stepper lifts one bar at
-a time, with another position where all are shut. For 5 cassettes that is 6 positions.
+Split each line after its orifice into one soft tube per set. One bar per set pinches its
+tubes shut, held by springs. A camshaft turned by a stepper lifts one bar at a time, with
+another position where all are shut. For 5 sets that is 6 positions, and 55 pinched tubes
+in all (30 on one side, 25 on the other).
 
-* One motor, no docking, and only clean air passes the moving part. An unselected vial
-  is in the same state as one behind a closed valve now: inlet shut, outlet open to
+* One or two motors, no docking, and only clean air passes the moving part. An unselected
+  vial is in the same state as one behind a closed valve now: inlet shut, outlet open to
   the carrier.
 * After the orifice there is only the pressure of filter and vial (guessed at 0.3 to
   3 kPa), so the pinch need not hold 8 psi in normal use. A blocked line can reach 8 psi.
 * A cam with flats or detents can stay in place unpowered, so the driver can be off
   while recording.
-* Needs, per cassette, 6 more branches and 6 more holes in the carrier tube.
-* Only odors within one cassette can be mixed, which is fine here.
+* Needs, per added set, 11 more branches and 11 more holes in the carrier tube.
+* Only odors within one set can be mixed, which is fine here.
 
 To work out: pinch force and life of the tubing (measure, do not guess), whether tubes
 left pinched for days reopen fully, the added volume and its effect on onsets, whether
-that is equal across lines, and contamination from 30 rather than 6 outlets on the
-carrier tube, which stay open to it all day. Make all 30 outlet tubes the same length:
-at about 4 ms per cm, a 20 cm difference between cassettes would shift onsets by 80 ms.
+that is equal across lines, and contamination from 55 rather than 11 outlets on the
+carrier tube, which stay open to it all day. Also how to connect 55 outlets by hand
+each day without it taking too long or mixing them up: the needle clamps in the
+`6channel_quick_disconnect` repo already insert 6 at once.
 
 ### B. No mechanism: a valve and orifice per vial
 
-The baseline to beat, even though mixing across cassettes, its main advantage, is not
-needed. It has no moving parts near the animal, and switches instantly. Each cassette
-beyond the first adds 6 valves (Clippard EV-2M-24-L), 6 orifices, 6 driver channels, and
-room on a manifold. For 5 cassettes that is 30 odor valves, or 19 more than the 12-valve
-system has; for 3 it is 18, or 7 more. So A probably wins at 5, and 3 is closer. No valve
-price is in the repos. Get one, and compare before building A.
+The baseline to beat, even though mixing across sets, its main advantage, is not
+needed. It has no moving parts near the animal, and switches instantly. Each added set
+needs 11 more valves (Clippard EV-2M-24-L), orifices and driver channels, and room on
+manifolds: 44 more of each for 5 sets, or 22 for 3. 55 valves would also take most of an
+Arduino Mega's 70 pins. So A very likely wins, but no valve price is in the repos to confirm it.
 
 ### C. A dock head that moves between fixed cassettes
 
@@ -98,7 +112,8 @@ pinching fails. Undocked inlets must be closed (see below).
 Two axes: a stage that carries the cassettes, and a lift that closes the dock. Either
 the outlet tubes flex along with the cassettes, which gives up most of the benefit over
 A and C, or a second dock is needed for the outlets. Choose this only if cassettes must
-be loaded away from the animal, or too many are needed to keep them all near it.
+be loaded away from the animal, or if they can not all be kept near it. With two cassettes
+per set, it would have to move and dock both at once.
 
 An outlet dock would need:
 
@@ -126,9 +141,24 @@ From the CAD code and `out/report.md`. All are models or estimates, not measurem
 | Force to hold the dock shut | 76 N for O-rings, + 32 N if every port is at 20 psi |
 | Lift to clear the dock | about 1.6 mm to free the seal; checked up to 22 mm |
 
-One behind the other, at 52 mm each, 3 cassettes take roughly 180 x 160 mm of floor and 5
-take 180 x 260 mm, before any mechanism. A shared frame instead of an extrusion each
-might get 5 into about 180 x 180 mm (35 mm each). Whether that fits is the first thing to find out from the photos.
+Floor space, with cassettes one behind the other **on each side** of the carrier tube, and
+before any mechanism:
+
+| | As they are (52 mm each) | On a shared frame (35 mm each, a guess) |
+|---|---|---|
+| 5 sets | 2 areas of 180 x 260 mm | 2 areas of 180 x 180 mm |
+| 3 sets | 2 areas of 180 x 160 mm | 2 areas of 180 x 110 mm |
+
+Whether that fits is the first thing to find out from the photos.
+
+### If they do not fit
+
+* Build fewer sets, or stack cassettes in two levels (each is about 240 mm tall now).
+* Put them further away, with longer outlet tubes of equal length. 50 cm delays every
+  odor by about 200 ms, which can be corrected for if it is the same for all. Longer
+  tubes also hold on to more odor, so check onset sharpness and carry-over.
+* Use smaller vials, if Tom agrees.
+* Only then option D.
 
 For C or D, do not just put a motor on the lever: its 16 N at 62 mm is about 1 N m,
 likely more than a typical NEMA 17 gives directly. A fine leadscrew is better: 108 N on a
@@ -148,18 +178,19 @@ so that the motor does not set the O-ring squeeze.
 * The animal stays in place during a move, so keep vibration and noise low: move slowly,
   with microstepping, and do not mount the mechanism on anything that holds the animal or
   the objective. Check that a move does not shift the field of view.
-* Home against a switch at power-up, and confirm each position with a sensor. If it is
-  not confirmed, refuse to start: a wrong cassette means mislabeled odors.
+* Home against a switch at power-up, and confirm each position with a sensor, on both
+  sides. If it is not confirmed, refuse to start: a wrong set means mislabeled odors.
 * In [olfactometer](https://github.com/tom-f-oconnell/olfactometer), `main` in
   `olfactometer/olf.py` already runs several configs in turn, and generators can split
-  odors over several when there are more than valves. One config per cassette fits that. It
-  needs a cassette name in each config, and a step before `run` that selects it. `run`
+  odors over several when there are more than valves. One config per set fits that. It
+  needs a set name in each config, and a step before `run` that selects it. `run`
   waits for Enter before each config, unless `olf` is passed `-y`.
-* `olf-flush`, for the end of the day, opens each valve in turn. It would need to repeat
-  that for every cassette, so will take up to 5 times as long, but could run unattended.
+* `olf-flush`, for the end of the day, opens each valve in turn, about 22 minutes for 11
+  valves by default. It would need to repeat that for every set: almost 2 hours for 5.
+  It could run unattended, or be sped up by opening several valves at once.
 * Starting each recording in the imaging software may be another manual step to automate.
 * With the regulator, the manifold pressure hardly shows a blocked or missing line, so
-  `olf`'s pressure check can not confirm that a cassette is connected.
+  `olf`'s pressure check can not confirm that a set is connected.
 * `~/src/choice/arduino/` has old stepper code by Tom: `stepper_test/`, and `loader/`,
   which drives motorized rotary selectors (200 steps/rev, 8x microstepping).
 
@@ -169,17 +200,18 @@ Tom will get back with the photos.
 
 1. What has to be done by hand between recordings now, other than changing vials? Does
    anything else limit how short the gap can be?
-2. Should the 5 leftover valves do anything? Not needed to start: assume they are unused.
+2. Could the vials be smaller, or the outlet tubes longer, if 55 do not fit?
 3. Photos: the space around the current vials from the front, side and above, with a
-   ruler in view; the carrier tube and where it ends at the animal; anything that moves
-   or must stay reachable (objective, stage, doors, light shielding).
+   ruler in view; both cassettes and the carrier tube between them, and where it ends at
+   the animal; anything that moves or must stay reachable (objective, stage, doors, light
+   shielding).
 4. A photo of the labels on the steppers and drivers, and which power supplies there are.
 
 ## Suggested next steps
 
-1. Get the answers and photos, and check whether 5 cassettes fit, or else 3, side by
-   side or one behind the other.
-2. Price B against A for that number of vials. If B is affordable and fits, stop there.
+1. Get the answers and photos, and check whether 5 sets fit, or else 3, with one
+   cassette of each on either side of the carrier tube.
+2. Get a valve price, to confirm that B costs too much.
 3. For A, test one line on the bench before any CAD: an orifice, a Y, two soft tubes, and
    a clamp. Measure the force to close at 8 psi, leakage, and flow after a few days pinched.
 4. Check onset timing with and without the extra branches, ideally with a PID
