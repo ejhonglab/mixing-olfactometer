@@ -113,3 +113,39 @@ def tail_ms(p: Params, at: str | None = None) -> float:
         volume += math.pi / 4 * TUBE_BORE**2 * r.tube_length / 1000.0
     stored = volume * psi_for(r.part, r.slot_flow) * PSI / ATM
     return stored / (r.slot_flow / 60.0) * 1000.0
+
+
+# ----------------------------------------------------------------------
+# The pinch selector
+# ----------------------------------------------------------------------
+TO_CASSETTE = 300.0  # mm of tube from the selector on to a cassette, if nothing else is known
+
+
+def branch_length(p: Params) -> float:
+    """mm of tube from a line's tee, behind the tee rack, to where it is pinched."""
+    rise = (p.selector.lines - 1) * p.rack.level / 2  # of a row in the middle of the rack
+    return 1.2 * math.hypot(p.rack.reach, rise) + p.selector.wall + 20.0
+
+
+def selector_volume(p: Params, to_cassette: float = TO_CASSETTE) -> tuple[float, float]:
+    """mL the selector adds between an orifice and its vial: (in the path, in dead ends).
+
+    A line runs past one tee per set, each ``pitch * lines + partition`` further
+    on, and the branches of the sets that are shut are dead ends.  The lengths
+    are rough.
+
+    Args:
+        p: parameters
+        to_cassette: mm of tube from the selector on to the filter
+    """
+    c = p.selector
+    per_mm = math.pi / 4 * TUBE_BORE**2 / 1000.0
+    header = (c.sets - 1) * (c.lines * c.pitch + c.partition)
+    branch = branch_length(p)
+    return (header + branch + to_cassette) * per_mm, (c.sets - 1) * branch * per_mm
+
+
+def fill_ms(p: Params, volume: float, filter_kpa: float) -> float:
+    """Roughly how much later an odor starts because ``volume`` mL more has to
+    reach the pressure in front of the filter (``filter_kpa``) first."""
+    return volume * filter_kpa / ATM / (p.restrictor.slot_flow / 60.0) * 1000.0

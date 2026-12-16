@@ -150,10 +150,14 @@ FILTER_TOP = Z0 + 14.2 + 123.0
 IN_TOP = Z0 + 14.2 + 140.0
 
 
-def needles(x: float):
+def needles(x: float, tip: bool = True):
+    """The needle into the vial, and the hub on top of the filter (with the
+    needle that the 11-channel model has there, if ``tip``)."""
     z = Z0 + 14.2
     part = cyl_z(0.83, z + 34, z + 60, x=x + IN_X, y=VIAL_Y) + cyl_z(2.8, z + 60, z + 77, x=x + IN_X, y=VIAL_Y)
-    part += cyl_z(2.8, FILTER_TOP, IN_TOP - 12, x=x + IN_X, y=VIAL_Y) + cyl_z(0.83, IN_TOP - 12, IN_TOP, x=x + IN_X, y=VIAL_Y)
+    part += cyl_z(2.8, FILTER_TOP, IN_TOP - 12, x=x + IN_X, y=VIAL_Y)
+    if tip:
+        part += cyl_z(0.83, IN_TOP - 12, IN_TOP, x=x + IN_X, y=VIAL_Y)
     return part
 
 
@@ -233,3 +237,122 @@ def regulator_end(z: float, y: float) -> dict:
     x, zc = MAN_L / 2, z + MAN_AXIS
     body = cyl_z(13.0, zc - 9, zc + 18, x=x + 18, y=y) + cyl_z(9.0, zc + 18, zc + 36, x=x + 18, y=y)
     return {"nipple": cyl_x(5.0, x, x + 8, y=y, z=zc), "regulator": body, "carrier_barb": _barb_x(x + 30, x + 54, y, zc, 3.6)}
+
+
+# ----------------------------------------------------------------------
+# The pinch selector (see :mod:`dock.selector` for its coordinates).  ``sg`` is
+# a :class:`dock.selector.Geometry`.
+# ----------------------------------------------------------------------
+def hex_shaft(sg):
+    """The steel shaft, on its own axis, from the bush to the coupler."""
+    af = sg.p.selector.shaft_af
+    return prism_yz([(v, u) for u, v in hexagon(af)], sg.x_socket + 0.3, sg.x1 + 0.7)
+
+
+def spring(sg, lift: float = 0.0):
+    """One spring at x = y = 0, with its bar lifted this far."""
+    od = sg.p.spring.od
+    z0, z1 = sg.z_bar_top + lift, sg.z_seat
+    return cyl_z(od / 2, z0, z1) - cyl_z(od / 2 - 0.8, z0 - 1, z1 + 1)
+
+
+def pinch_tube(sg, gap: float, reach: float = 34.0, reach_in: float | None = None):
+    """A tube along Y at x = 0, lying on z = 0, squeezed to ``gap`` under the bar.
+
+    It reaches ``reach`` from the shaft at its outlet, and ``reach_in`` at its inlet."""
+    t = sg.p.tube
+    r = t.od / 2
+    gap = min(gap, t.od)
+    # as wide as it has to be for its wall to stay as long as it is
+    w = t.od + (sg.flat_w - t.od) * (t.od - gap) / (t.od - sg.wall2)
+    part = cyl_y(r, -(reach if reach_in is None else reach_in), -4.0, z=r) + cyl_y(r, 4.0, reach, z=r)
+    return part + box(-w / 2, w / 2, -4.0, 4.0, 0.0, gap)
+
+
+def nema17(sg):
+    """The stepper on the selector's plate, with its shaft on the selector's axis."""
+    m, zs = sg.p.motor, sg.zs
+    h = m.face / 2
+    body = box(sg.x_end, sg.x_end + m.length, -h, h, zs - h, zs + h)
+    body += cyl_x(m.pilot_d / 2, sg.x_end - 2.0, sg.x_end, z=zs)
+    for sy in (-1, 1):
+        for sz in (-1, 1):
+            body -= cyl_x(1.5, sg.x_end - 1, sg.x_end + 4.5, y=sy * m.holes / 2, z=zs + sz * m.holes / 2)
+    shaft = cyl_x(m.shaft_d / 2, sg.x_end - m.shaft_len, sg.x_end - 2.0, z=zs)
+    if m.flat > 0:  # below, with the selector's shaft at 0 degrees
+        shaft -= box(sg.x_end - m.shaft_len - 1, sg.x_end - 5.0, -m.shaft_d, m.shaft_d, zs - m.shaft_d, zs - m.shaft_d / 2 + m.flat)
+    return body, shaft
+
+
+def encoder_board(sg):
+    """AS5600 board in the cap, its chip facing the magnet."""
+    e, zs = sg.p.encoder, sg.zs
+    b = e.board / 2
+    board = box(sg.x_cap, sg.x_board, -b, b, zs - b, zs + b)
+    return board + box(sg.x_board, sg.x_board + e.chip_h, -2.5, 2.5, zs - 2.0, zs + 2.0)
+
+
+def magnet(sg):
+    """On the shaft's axis, in the end of the bush."""
+    e = sg.p.encoder
+    return cyl_x(e.magnet_d / 2, sg.x_magnet, sg.x_magnet + e.magnet_t)
+
+
+def m3_screw(length: float):
+    """Socket head screw pointing down, the underside of its head on z = 0."""
+    return cyl_z(1.5, -length, 0.0) + cyl_z(2.75, 0.0, 3.0) - hex_z(2.5, 1.0, 4.0)
+
+
+def m3_set_screw(length: float):
+    """Headless screw pointing up, its lower end on z = 0."""
+    return cyl_z(1.5, 0.0, length) - hex_z(1.5, -1, 2.0)
+
+
+def m3_nut():
+    """Nut on a vertical screw, centred on the origin."""
+    return hex_z(5.5, -1.2, 1.2) - cyl_z(1.5, -2, 2)
+
+
+# box and the cylinders are also used through this module by assembly.py
+def rail(x0: float, x1: float, y: float, z_top: float):
+    """20 mm extrusion along X, drawn as a plain bar with its slot on top."""
+    return box(x0, x1, y - 10, y + 10, z_top - 20, z_top) - box(x0 - 1, x1 + 1, y - 3.1, y + 3.1, z_top - 6, z_top + 1)
+
+
+def tee(sg, x: float, z: float):
+    """A barbed tee behind the tee rack, its branch in the hole at (x, z).
+    Sizes from the drawing of Value Plastics T210."""
+    y = sg.rack_y - 3.0 - 4.5
+    return cyl_x(1.4, x - 6.3, x + 6.3, y=y, z=z) + cyl_y(1.4, y, y + 4.0, x=x, z=z) + box(x - 2.0, x + 2.0, y - 2.0, y + 2.0, z - 2.0, z + 2.0)
+
+
+def header(sg, i: int):
+    """The tube of line i behind the tee rack, from its first branch to its last."""
+    x0, x1 = sg.bay_x[0] + sg.tube_dx[i], sg.bay_x[-1] + sg.tube_dx[i]
+    y, z, r = sg.rack_y - 3.0 - 4.5, sg.rack_z[i], sg.p.tube.od / 2
+    return cyl_x(r, x0 - 40.0, x1, y=y, z=z)
+
+
+def branch(sg, x: float, z: float):
+    """The tube from a hole in the tee rack down to its window in the selector."""
+    r = sg.p.tube.od / 2
+    return tube([(x, sg.rack_y - 6.0, z), (x, -sg.yo - 2.0, r)], (0, 1, 0), (0, 1, 0), r)
+
+
+def bar(b):
+    """A piece of 20 mm extrusion (a :class:`dock.magazine.Bar`), drawn with a groove along each side."""
+    x0, x1, y0, y1, z0, z1 = b.box
+    part = box(*b.box)
+    g, d = 3.1, 1.5
+    if b.axis == "x":
+        ym, zm = (y0 + y1) / 2, (z0 + z1) / 2
+        cuts = [(x0 - 1, x1 + 1, ym - g, ym + g, z1 - d, z1 + 1), (x0 - 1, x1 + 1, ym - g, ym + g, z0 - 1, z0 + d), (x0 - 1, x1 + 1, y0 - 1, y0 + d, zm - g, zm + g), (x0 - 1, x1 + 1, y1 - d, y1 + 1, zm - g, zm + g)]
+    elif b.axis == "y":
+        xm, zm = (x0 + x1) / 2, (z0 + z1) / 2
+        cuts = [(xm - g, xm + g, y0 - 1, y1 + 1, z1 - d, z1 + 1), (xm - g, xm + g, y0 - 1, y1 + 1, z0 - 1, z0 + d), (x0 - 1, x0 + d, y0 - 1, y1 + 1, zm - g, zm + g), (x1 - d, x1 + 1, y0 - 1, y1 + 1, zm - g, zm + g)]
+    else:
+        xm, ym = (x0 + x1) / 2, (y0 + y1) / 2
+        cuts = [(xm - g, xm + g, y0 - 1, y0 + d, z0 - 1, z1 + 1), (xm - g, xm + g, y1 - d, y1 + 1, z0 - 1, z1 + 1), (x0 - 1, x0 + d, ym - g, ym + g, z0 - 1, z1 + 1), (x1 - d, x1 + 1, ym - g, ym + g, z0 - 1, z1 + 1)]
+    for c in cuts:
+        part -= box(*c)
+    return part

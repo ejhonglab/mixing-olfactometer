@@ -1,4 +1,4 @@
-"""Build everything into ``out/``: STL, STEP, the print plate, the report and
+"""Build everything into ``out/``: STL, STEP, the print plates, the report and
 the pictures.  Exits with an error if a check fails.
 
     python -m dock.build --set lever.handle_radius=70 --no-previews
@@ -15,7 +15,11 @@ from build123d import export_step
 from cad_build import checks, threemf
 from cad_build.geom import to_print
 
+from . import frame as F
 from . import parts, report, verify
+from . import magazine as M
+from . import selector as S
+from . import tops as T
 from .params import Geometry, load
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,20 +28,53 @@ GAP = 6.0
 SETTINGS = {"perimeters": "4", "fill_density": "40%"}
 
 
-def plate(g: Geometry, meshes: dict) -> dict[str, tuple[float, float]]:
-    """Centre of each part on the print bed, in rows, deepest first."""
+def plate_copies(g, meshes: dict, copies: dict[str, int] | None = None) -> dict[str, list[tuple[float, float]]]:
+    """Centre of every copy of each part on the print bed, in rows, deepest first."""
     bed_x, bed_y = g.p.printer.bed_x, g.p.printer.bed_y
+    copies = copies or {}
     size = {n: v.max(axis=0) - v.min(axis=0) for n, (v, _) in meshes.items()}
-    at, x, y, row = {}, GAP, GAP, 0.0
+    at, x, y, row = {n: [] for n in size}, GAP, GAP, 0.0
     for n in sorted(size, key=lambda n: -size[n][1]):
         w, d = float(size[n][0]), float(size[n][1])
-        if x + w + GAP > bed_x:
-            x, y, row = GAP, y + row + GAP, 0.0
-        at[n] = (x + w / 2, y + d / 2)
-        x, row = x + w + GAP, max(row, d)
+        for _ in range(copies.get(n, 1)):
+            if x + w + GAP > bed_x:
+                x, y, row = GAP, y + row + GAP, 0.0
+            at[n].append((x + w / 2, y + d / 2))
+            x, row = x + w + GAP, max(row, d)
     if y + row + GAP > bed_y:
         raise ValueError(f"the parts need {y + row + GAP:.0f} mm of bed depth, and there are {bed_y:.0f}")
     return at
+
+
+def plate(g: Geometry, meshes: dict) -> dict[str, tuple[float, float]]:
+    """Centre of each of the dock's parts on the print bed."""
+    return {n: at[0] for n, at in plate_copies(g, meshes).items()}
+
+
+OWN_PLATE = ("tee_rack",)  # too long to share the selector's plate
+
+
+def selector_plate(sg: S.Geometry, meshes: dict) -> dict[str, list[tuple[float, float]]]:
+    """Centre of every part of one selector on the print bed, but for the tee rack."""
+    return plate_copies(sg, {n: m for n, m in meshes.items() if n not in OWN_PLATE}, {n: S.count(sg, n) for n in meshes})
+
+
+BAR_COPIES = 3  # filter bars on one plate
+
+
+def export(names, shape_of, up, out: Path) -> dict:
+    """Write STL and STEP of each part, in its print pose; return the meshes."""
+    meshes = {}
+    for name in names:
+        shape = to_print(shape_of(name), up[name])
+        meshes[name] = checks.print_mesh(shape)
+        checks.write_stl(out / "stl" / f"{name}.stl", *meshes[name], header="mixing-olfactometer binary STL")
+        export_step(shape, str(out / "step" / f"{name}.step"))
+    return meshes
+
+
+def write_plate(path: Path, meshes: dict, at: dict) -> None:
+    threemf.write(path, [threemf.PlateObject(n, *meshes[n], at[n], SETTINGS) for n in at])
 
 
 def main(argv=None) -> int:
@@ -50,29 +87,37 @@ def main(argv=None) -> int:
 
     t0 = time.time()
     g = Geometry(load(args.params if Path(args.params).exists() else None, args.set))
+    sg = S.Geometry(g.p)
     out = Path(args.out)
     (out / "stl").mkdir(parents=True, exist_ok=True)
     (out / "step").mkdir(exist_ok=True)
 
+    lay, tg = M.Layout(g.p), T.Geometry(g.p)
+
     print("parts ...", flush=True)
-    meshes = {}
-    for name in parts.PART_NAMES:
-        shape = to_print(parts.part(g, name), parts.PRINT_UP[name])
-        meshes[name] = checks.print_mesh(shape)
-        checks.write_stl(out / "stl" / f"{name}.stl", *meshes[name], header="mixing-olfactometer binary STL")
-        export_step(shape, str(out / "step" / f"{name}.step"))
+    meshes = export(parts.PART_NAMES, lambda n: parts.part(g, n), parts.PRINT_UP, out)
     at = plate(g, meshes)
-    threemf.write(out / "dock.3mf", [threemf.PlateObject(n, *meshes[n], [at[n]], SETTINGS) for n in meshes])
+    write_plate(out / "dock.3mf", meshes, {n: [at[n]] for n in meshes})
+    selector_meshes = export(S.PART_NAMES, lambda n: S.part(sg, n), S.PRINT_UP, out)
+    selector_at = selector_plate(sg, selector_meshes)
+    write_plate(out / "selector.3mf", selector_meshes, selector_at)
+    write_plate(out / "tee_rack.3mf", selector_meshes, plate_copies(sg, {n: selector_meshes[n] for n in OWN_PLATE}))
+    frame_meshes = export(F.part_names(lay), lambda n: F.part(lay, n), F.PRINT_UP, out)
+    frame_at = plate_copies(g, frame_meshes, {n: F.count(lay, n) for n in frame_meshes})
+    write_plate(out / "magazine.3mf", frame_meshes, frame_at)
+    tops_meshes = export(T.PART_NAMES, lambda n: T.part(tg, n), T.PRINT_UP, out)
+    tops_at = plate_copies(g, tops_meshes, {"filter_bar": BAR_COPIES})
+    write_plate(out / "filter_bars.3mf", tops_meshes, tops_at)
 
     print("checks ...", flush=True)
-    results = verify.run(g, meshes)
-    report.write(g, results, out / "report.md")
+    results = verify.run(g, meshes) + verify.run_selector(sg, selector_meshes) + verify.run_magazine(g, lay, frame_meshes, tg, tops_meshes)
+    report.write(g, results, out / "report.md", sg)
 
     if not args.no_previews:
         from . import pictures
 
         print("pictures ...", flush=True)
-        pictures.draw_all(g, at, out)
+        pictures.draw_all(g, at, out, sg, selector_at, frame_at)
 
     for name, ok, detail in results:
         print(f"  [{'ok' if ok else 'FAIL'}] {name}: {detail}")

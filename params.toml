@@ -83,3 +83,131 @@ tube_length = 500.0
 bed_x = 250.0
 bed_y = 210.0
 nozzle = 0.4
+
+# ----------------------------------------------------------------------
+# The pinch selector (swapping.md): a camshaft that lets air through to the
+# vials of one set at a time.
+# ----------------------------------------------------------------------
+[tube]
+# The soft tube that is pinched: silicone, 1/8 in OD x 1/16 in ID, 50A.
+od = 3.18
+bore = 1.59
+# Newtons to pinch one tube shut against 8 psi.  A GUESS: measure it (see
+# swapping.md), since the springs and the motor are sized from it.
+force = 3.0
+# How far the tube's walls are squeezed when it is shut (fraction of both
+# walls together), and where the stop ribs take over from the tube.
+squeeze = 0.15
+max_squeeze = 0.30
+
+[selector]
+# Tubes per set, and how many sets.  One selector serves one cassette of each
+# set: 6 lines for the 6-vial cassettes, 5 for the others.  At most 5 sets:
+# the hexagonal shaft has six positions, and one of them shuts every set.
+lines = 6
+sets = 5
+# Distance between tubes, and thickness of the walls: between sets (these
+# also carry the camshaft), around the outside, and under the tubes.
+pitch = 6.0
+partition = 3.0
+wall = 7.0
+floor = 5.0
+# The cam.  dwell_deg: how far the shaft can turn, in total, with a set staying
+# fully open.  free_deg: how far from the middle of its lobe a bar is all the
+# way down again (at most 60 - dwell_deg / 2, so that neighbours stay shut).
+dwell_deg = 12.0
+free_deg = 54.0
+# Gap between a cam and its bar while the bar pinches, radius of the lobe's
+# corners, and the friction assumed between cam and bar (dry PETG; less if greased).
+clearance = 0.5
+lobe_r = 1.0
+friction = 0.25
+# Hexagonal steel shaft, across flats (1/4 in), and the gap around it in the
+# printed parts (per side).
+shaft_af = 6.35
+shaft_fit = 0.1
+
+[spring]
+# Compression springs that push each bar onto its tubes: rate (N/mm), free
+# length, length when fully compressed, outside diameter, and how many per bar.
+# These are Lee Spring LC 029C 07 M (music wire); the stainless LC 029C 07 S
+# is 2.29 N/mm.
+rate = 2.75
+free = 19.05
+solid = 7.32
+od = 6.1
+per_bar = 2
+# How much harder they push than tube.force says is needed.
+margin = 1.5
+
+[motor]
+# NEMA 17 stepper: width of its face, distance between its screws, diameter of
+# the boss around its shaft, the shaft (diameter, length, depth of its flat),
+# and its body's length (only for the pictures).
+face = 42.3
+holes = 31.0
+pilot_d = 22.0
+shaft_d = 5.0
+shaft_len = 24.0
+flat = 0.5
+length = 48.0
+# Holding torque, N m, here of a high-torque 48 mm motor.  A check fails if this
+# is less than twice what the cams need.
+torque = 0.59
+
+[encoder]
+# AS5600 breakout board (square), its thickness, how far the chip stands off
+# it, the magnet on the end of the shaft, and the gap between magnet and chip.
+board = 23.0
+board_t = 1.6
+chip_h = 1.5
+magnet_d = 6.0
+magnet_t = 2.5
+gap = 1.5
+
+[magazine]
+# The frame that holds all cassettes around one carrier tube (swapping.md).
+# Levels of cassettes, and the room above each to lift a cassette off its
+# cradle and to reach in.
+levels = 2
+head = 60.0
+# Distance between the rows of outlet needles along the carrier tube, and
+# between needles in a row (from the 6channel_quick_disconnect clamp).
+row_pitch = 36.0
+needle_pitch = 5.0
+# Bore of the thin PTFE outlet tubes, and how much longer than a straight line
+# they are cut.
+outlet_bore = 1.3
+slack = 1.15
+# Gap between two cassettes side by side, and room between the post on the end
+# and the carrier tube for the elbow that brings in the carrier air.
+gap = 2.0
+elbow = 30.0
+# Height available in the rig, from the breadboard up.  A check fails if the
+# magazine is taller, docks included.
+room_h = 1000.0
+
+[tops]
+# The bar that joins the air lines to all the filters of a cassette at once.
+# MEASURE THESE on real vials: height of the rim of the hub on top of a filter
+# above the bottom of its vial, the rim's outside diameter, how far off a hub
+# can be sideways (the funnels catch it), and how much the rims' heights differ
+# (plus or minus).
+rim_h = 128.0
+rim_d = 7.0
+lean = 4.0
+tolerance = 1.5
+# Newtons that press each seal onto its rim, and the O-ring that seals
+# (-006: 2.90 mm inside, 1.78 mm thick; it is rolled onto the 1/8 in tube).
+force = 1.5
+oring_cs = 1.78
+# The printed leaf spring behind each seal: length and thickness.
+tongue = 28.0
+tongue_t = 1.2
+
+[rack]
+# The plate that holds the tees which split each line, next to the selector:
+# distance between one line's tees and the next one's above it, and from the
+# plate to the selector's wall.
+level = 7.0
+reach = 27.0

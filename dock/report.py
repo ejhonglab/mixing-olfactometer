@@ -1,12 +1,19 @@
-"""``report.md``: what to buy, how the restrictors should behave, and the checks."""
+"""``report.md``: what to buy, how the restrictors and the selector should behave, and the checks."""
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 import numpy as np
 
+from . import assembly as A
 from . import flow
+from . import frame as F
+from . import magazine as M
+from . import selector as S
+from . import tops as T
+from . import verify
 from .params import Geometry
 
 
@@ -39,7 +46,150 @@ def split_table(g: Geometry) -> list[str]:
     return out
 
 
-def write(g: Geometry, results, path: Path) -> Path:
+def selector_shopping(sg: S.Geometry) -> list[tuple[str, str]]:
+    """(item, how many) for one selector."""
+    p = sg.p
+    c, k, e = p.selector, p.spring, p.encoder
+    shaft = sg.x1 + 0.7 - (sg.x_socket + 0.3)
+    travel = sg.lift + (k.free - sg.installed) + 1.0
+    need = verify.MOTOR_MARGIN * sg.peak_torque()
+    return [
+        ("Printed: `selector_base`, `selector_lid`, `end_bush`, `coupler`, `encoder_cap`, `zero_key`, `tee_rack`", "1 each"),
+        ("Printed: `pinch_bar`, `cam`", f"{c.sets} each"),
+        (f"Hexagonal steel rod, {c.shaft_af} mm ({c.shaft_af / 25.4:.3g} in) across flats, cut to {shaft:.0f} mm", "1"),
+        (f"Compression spring, {k.od} mm outside and {k.free} mm long, {k.rate} N/mm, with at least {travel:.0f} mm of travel (Lee Spring LC 029C 07 M is the one in `params.toml`)", f"{c.sets * k.per_bar}"),
+        (f"Soft silicone tube (50A), {p.tube.od} mm OD x {p.tube.bore} mm ID (1/8 x 1/16 in), each long enough to reach from its tee to its cassette", f"{c.lines * c.sets} pieces"),
+        ("Barbed tee for 1/16 in ID tube, to split each line (Value Plastics T210, Eldon James T0-1)", f"{c.lines * (c.sets - 1)}"),
+        (f"M3 x {A.lid_screw_length(sg)} socket head screw and nut (lid)", f"{2 * len(sg.lid_x)}"),
+        (f"M3 x {sg.cap_screw} socket head screw and nut (encoder cap; the heads also hold the board)", "2"),
+        (f"M3 x {A.rack_screw_length(sg)} socket head screw and nut (tee rack)", "2"),
+        ("M3 x 10 socket head screw (motor)", "4"),
+        (f"M3 x {sg.set_screw} set screw and nut (coupler)", "1"),
+        ("M5 x 8 screw and T-nut (foot, onto a 20 mm extrusion)", "2"),
+        (f"NEMA 17 stepper with a flat on its {p.motor.shaft_d:.0f} mm shaft, holding at least {need:.2f} N m (StepperOnline 17HS19-2004S1 holds 0.59)", "1"),
+        ("Stepper driver with step and direction inputs, such as a TMC2209", "1"),
+        (f"AS5600 magnetic encoder board, up to {e.board:.0f} mm square, and a {e.magnet_d:.0f} x {e.magnet_t} mm magnet magnetized across its diameter", "1"),
+        ("Arduino Nano or Uno, for up to two selectors", "1"),
+    ]
+
+
+def selector_lines(sg: S.Geometry) -> list[str]:
+    p = sg.p
+    c = p.selector
+    lay = M.Layout(p)
+    supply = lay.supply_lengths().values()
+    live, dead = flow.selector_volume(p, max(supply))
+    short = sum(flow.selector_volume(p, min(supply)))
+    lines = [
+        "", "## Pinch selector", "",
+        f"{c.lines} lines to {c.sets} sets: {c.lines * c.sets} tubes, pinched {c.lines} at a time by {c.sets} bars. "
+        f"The printed part is {sg.x_end - sg.x0:.0f} x {sg.foot_y + sg.yo + S.STRIP:.0f} x {sg.z_top + sg.lid_t + c.floor:.0f} mm, "
+        f"and {sg.x_end - sg.x_cap + p.motor.length:.0f} mm long with its motor and encoder. "
+        f"The tee rack stands {p.rack.reach:.0f} mm in front of it, {sg.rack_h:.0f} mm high. "
+        "`out/selector.3mf` and `out/tee_rack.3mf` hold one selector.",
+        "", "| Position | Shaft at | Open |", "|---|---|---|",
+    ]
+    for pos in range(S.POSITIONS):
+        lines.append(f"| {pos} | {pos * S.STEP_DEG:.0f} degrees | {'set ' + str(pos) if 1 <= pos <= c.sets else 'none'} |")
+    lines += ["", "| To buy, for one selector | How many |", "|---|---|"]
+    lines += [f"| {a} | {b} |" for a, b in selector_shopping(sg)]
+    lines += [
+        "",
+        f"The springs and the motor follow from `tube.force` = {p.tube.force} N to pinch one tube shut, which is a guess. "
+        f"Dry, the cams need up to {sg.peak_torque():.2f} N m, and greased about {sg.peak_torque(verify.GREASED):.2f}.",
+        "",
+        f"In the magazine, the selector adds up to {live:.1f} mL of tubing between an orifice and its vial, and {dead:.1f} mL of dead ends "
+        f"(about {flow.branch_length(p):.0f} mm from tee to bar, and {min(supply):.0f} to {max(supply):.0f} mm on to the filters of a cassette). "
+        f"All of it has to reach the pressure in front of the filter before odor moves, which delays an onset by roughly "
+        f"{flow.fill_ms(p, live + dead, FILTERS[0][0]):.0f} ms if the filter and vial drop {FILTERS[0][0]} kPa, "
+        f"and {flow.fill_ms(p, live + dead, FILTERS[-1][0]):.0f} ms at {FILTERS[-1][0]} kPa: "
+        f"{flow.fill_ms(p, live + dead - short, FILTERS[-1][0]):.0f} ms more than for the nearest cassette at that drop. "
+        "Within a cassette it is the same for every line, if its tubes are cut to one length.",
+    ]
+    return lines
+
+
+def magazine_shopping(p) -> list[tuple[str, str]]:
+    """(item, how many) for the frame and what hangs on it, without the selectors."""
+    lay = M.Layout(p)
+    n, joints = len(lay.places), lay.joints()
+    vials = sum(pl.lines for pl in lay.places)
+    supply = sum(pl.lines * v for pl, v in zip(lay.places, lay.supply_lengths().values())) / 1000.0
+    m5 = 4 * joints + 4 * n + len(F.bed_screws(lay)) + n
+    cut = ", ".join(f"{k} x {length} mm" for length, k in lay.cut_list())
+    return [
+        (f"20 mm aluminum extrusion with 6 mm slots (2020), {sum(b.length for b in lay.bars()) / 1000:.1f} m in all, cut to: {cut}", f"{len(lay.bars())} pieces"),
+        ("Corner bracket for 2020 extrusion, two at each joint", f"{2 * joints}"),
+        ("M5 x 8 button head screw and M5 T-nut: 2 per bracket, 2 per cradle and hanger, under the tube bed, and one as the stop of each filter bar", f"{m5}"),
+        ("M5 hammer-head T-bolt, 16 mm or longer, with a wing nut (holds a filter bar)", f"{n}"),
+        ("Printed: `hanger` (on each cassette's post) and `cradle_1` to `cradle_5` (on the frame)", f"{n} and {n}"),
+        ("Printed: `filter_bar`, for 6 or 5 vials (build the 5-vial one with `selector.lines=5`)", f"{n}"),
+        ("Printed: `tube_bed`", "1"),
+        ("Printed: `locator`, screwed to the breadboard with two 1/4-20 screws each", "2"),
+        (f"O-ring -006 ({p.tops.oring_cs} mm thick, 2.90 mm inside), soft silicone or EPDM, one per vial", f"{vials} + spares"),
+        ("M3 x 20 socket head screw and nut (clamp the carrier tube in the ends of the tube bed)", "2"),
+        (f"PTFE outlet tube, {p.magazine.outlet_bore} mm bore, {lay.outlet_length:.0f} mm each", f"{vials} pieces, {vials * lay.outlet_length / 1000:.1f} m"),
+        (f"Soft silicone tube from the selectors to the filters (listed with the selectors: {supply:.0f} m of it is for this)", f"{vials} pieces"),
+        (f"PTFE carrier tube, 1/4 in ID x 3/8 in OD, {lay.tube_x[1] - lay.tube_x[0]:.0f} mm or longer, with {vials} holes", "1"),
+        ("Barbed elbow for 1/4 in ID tube (carrier air into the carrier tube)", "1"),
+        ("The dock of this design, with a short piece of extrusion and the block mount of a cassette", "2"),
+    ]
+
+
+def magazine_lines(p) -> list[str]:
+    lay, tg = M.Layout(p), T.Geometry(p)
+    w, d, h = lay.size(bars=False)
+    wl, dl, _ = lay.size()
+    first = min(lay.carrier_ms(s) for s in lay.row_x)
+    sg = S.Geometry(p)
+    lo, hi = tg.force
+    lines = [
+        "", "## Magazine", "",
+        f"{len(lay.places)} cassettes in {p.magazine.levels} level(s), on the {', '.join(sorted(lay.used_faces))} of the frame: "
+        f"{w:.0f} x {d:.0f} mm (width along the carrier tube, depth), or {wl:.0f} x {dl:.0f} mm with the filter bars, and {h:.0f} mm from the floor to the rails on top. "
+        f"The selectors stand {sg.z_top + sg.lid_t + p.selector.floor:.0f} mm above those, and the docks reach {lay.overall_height:.0f} mm: "
+        f"the rig is taken to have {p.magazine.room_h:.0f} mm. Loaded, it weighs roughly {lay.mass():.0f} kg. "
+        "`out/magazine.3mf` holds the frame's printed parts, and `out/filter_bars.3mf` three filter bars.",
+        "", "| To buy or print, for the magazine without its selectors | How many |", "|---|---|",
+    ]
+    lines += [f"| {a} | {b} |" for a, b in magazine_shopping(p)]
+    lines += [
+        "",
+        f"Every outlet tube is {lay.outlet_length:.0f} mm long ({p.magazine.outlet_bore} mm bore), which odor passes in about {lay.outlet_ms:.0f} ms. "
+        f"The carrier tube is {lay.tube_z:.0f} mm above the bottom of the lowest cassettes, and air in it moves at {lay.carrier_speed / 1000:.2f} m/s. "
+        "Onsets differ between sets by how far along the carrier tube their needles are (x, towards the animal):",
+        "", "| Set | Its cassettes hang | Row of needles at | Later than the set nearest the animal | Tubes from the selectors, 6 and 5 vials |", "|---|---|---|---|---|",
+    ]
+    supply = lay.supply_lengths()
+    level = lambda n: "lower" if n == 0 else "upper" if n == p.magazine.levels - 1 else "middle"  # noqa: E731
+    for s in sorted(lay.row_x):
+        six, five = (next(pl for pl in lay.places if pl.set == s and pl.lines == n) for n in (6, 5))
+        if six.face == "left":
+            where = f"on the end: 6 vials {level(six.level)}, 5 vials {level(five.level)}"
+        else:
+            where = f"front and back, {level(six.level)} level, {'left' if six.at.position.X < 0 else 'right'} seen from the front"
+        lines.append(f"| {s} | {where} | {lay.row_x[s]:+.0f} mm | {lay.carrier_ms(s) - first:.0f} ms | {math.ceil(supply[(s, 6)] / 10) * 10} and {math.ceil(supply[(s, 5)] / 10) * 10} mm |")
+    up = M.FLOOR + M.RAIL  # from the floor to the bottom of the lowest cassettes
+    cradles = sorted({round(pl.at.position.Z + F.Z0 - F.STOP + up) for pl in lay.places})
+    rows = ", ".join(f"set {s} at {lay.row_x[s] - lay.tube_x[0]:.0f}" for s in sorted(lay.row_x, key=lay.row_x.get))
+    lines += [
+        "",
+        f"Heights above the floor: lower ends of the cradles at {' and '.join(str(v) for v in cradles)} mm, "
+        f"top of the bar under the carrier tube at {lay.spine_top + up:.0f} mm (the cross bar it lies on is {M.RAIL:.0f} mm lower), "
+        f"top of the posts at {lay.post_top + up:.0f} mm. The posts are {2 * lay.col:.0f} mm apart along the carrier tube and {2 * lay.post_y:.0f} mm across it, centre to centre. "
+        f"The carrier tube starts {p.magazine.elbow:.0f} mm from the post on the end. Along it from there, the middle of each row of holes: {rows} mm; "
+        f"the rows of the 6-vial and 5-vial cassettes are on opposite sides, {p.magazine.needle_pitch / 2} mm apart along the tube.",
+        "", "### Filter bar", "",
+        f"One per cassette. Its {tg.lines} leaf springs are {tg.width:.1f} mm wide, {p.tops.tongue:.0f} mm long and {p.tops.tongue_t} mm thick, "
+        f"and press each O-ring onto its hub with {lo:.2f} to {hi:.2f} N when the hubs' rims are within {p.tops.tolerance} mm of {p.tops.rim_h:.0f} mm above the vials' bottoms. "
+        f"Its stop screw goes on the front of the cassette's post, with the top of its head {-tg.z_stop:.1f} mm below the underside of where the block is "
+        f"({M.BELOW - 1.5 + tg.z_stop:.1f} mm above the floor of the vials' pockets). "
+        f"The rim heights, their diameter ({p.tops.rim_d} mm) and how far hubs lean ({p.tops.lean} mm) are guesses: measure them first.",
+    ]
+    return lines
+
+
+def write(g: Geometry, results, path: Path, sg: S.Geometry | None = None) -> Path:
     r = g.p.restrictor
     psi = flow.psi_for(r.part, r.slot_flow)
     low, high = flow.psi_window(g.p, 0.05)
@@ -59,8 +209,10 @@ def write(g: Geometry, results, path: Path) -> Path:
         "", *split_table(g), "",
         f"After a valve shuts, its line keeps flowing for about {flow.tail_ms(g.p, 'valve'):.0f} ms with the orifices in the valve manifold, "
         f"or {flow.tail_ms(g.p, 'dock'):.0f} ms with them in the dock ({r.tube_length:.0f} mm of tubing stays under pressure).",
-        "", "## Checks", "", "| | Check | Result |", "|---|---|---|",
     ]
+    if sg is not None:
+        lines += selector_lines(sg) + magazine_lines(sg.p)
+    lines += ["", "## Checks", "", "| | Check | Result |", "|---|---|---|"]
     lines += [f"| {'ok' if ok else '**FAIL**'} | {name} | {detail} |" for name, ok, detail in results]
     path.write_text("\n".join(lines) + "\n")
     return path
