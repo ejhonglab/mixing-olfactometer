@@ -13,8 +13,16 @@ automatically, and how to make that. Known so far:
 * Space inside the recording rigs is somewhat constrained.
 * Tom can upload photos of the rigs. None turned up in the repos, but that was only a
   search of `~/src` by file name, 5 folders deep.
+* Cassettes switch **between recordings, within one animal**. So the animal is in place,
+  and nobody should have to reach into the rig. There is likely time for a slow move and a
+  flush with clean air, but how much was not said.
+* **Odors in different cassettes never need to be mixed.** They will be split so that
+  this is not required.
+* It should support both the 12 and 18-valve systems eventually. **Start with the 12-valve
+  one**, and swapping a single group of 6 odors at a time is fine to begin with.
 * Earlier requirements still apply: about 5% evenness between lines, constant total
-  flow, any mixture, consistent onsets, each filter staying with its vial, no new MFCs,
+  flow, any mixture (now only within
+  what is connected at once), consistent onsets, each filter staying with its vial, no new MFCs,
   and little added cost per odor.
 
 ## Short answer
@@ -29,6 +37,15 @@ automatically, and how to make that. Known so far:
 If only a few cassettes are needed, leave all outlets connected and **do not move the
 cassettes at all**: only switch which one gets air. That is option A, and the
 recommendation, unless the cassettes do not fit in the rig together.
+
+## First version: one group of 6 lines, on the 12-valve system
+
+The 12-valve system has 11 odor valves. Use 6 for the group that is swapped, and leave
+the other 5 connected to fixed vials, e.g. for odors or solvent needed in every recording.
+Those can still be mixed with whichever cassette is selected.
+
+Design the selector as a module for 6 lines. The 18-valve system has 17 odor valves, so it
+could later use two modules with 5 lines left fixed, or a third module with one line unused.
 
 ## Options
 
@@ -46,7 +63,7 @@ a time, with another position where all are shut.
 * A cam with flats or detents can stay in place unpowered, so the driver can be off
   while recording.
 * Needs, per cassette, 6 more branches and 6 more holes in the carrier tube.
-* Only odors within one cassette can be mixed.
+* Only odors within one cassette (and the fixed lines) can be mixed, which is fine here.
 
 To work out: pinch force and life of the tubing (measure, do not guess), whether tubes
 left pinched for days reopen fully, the added volume and its effect on onsets, whether
@@ -55,9 +72,10 @@ carrier tube.
 
 ### B. No mechanism: a valve and orifice per vial
 
-The baseline to beat. 3 cassettes is 18 vials, about what the 18-valve rig has already
-(17 odor valves). It allows mixtures across cassettes and instant switching. It costs
-one valve (Clippard EV-2M-24-L), one orifice and one driver channel per added vial.
+The baseline to beat, even though mixing across cassettes, its main advantage, is not
+needed. It has no moving parts near the animal, and switches instantly. Each cassette
+beyond the first adds 6 valves, so the 12-valve system with one more is about the
+18-valve system. It costs one valve (Clippard EV-2M-24-L), one orifice and one driver channel per added vial.
 No valve price is in the repos. Get one, and compare before building A.
 
 ### C. A dock head that moves between fixed cassettes
@@ -112,8 +130,12 @@ so that the motor does not set the O-ring squeeze.
 
 * Use a separate microcontroller for the stepper. The olfactometer's Arduino resets at
   the end of each run, and times valves in busy-wait loops.
-* Only move between runs, with all odor valves shut. Then disable the driver: chopping
+* Only move between recordings, with all odor valves shut. Then flush with clean air
+  before the next one, for a time to be measured. Disable the driver: chopping
   noise, heat and vibration could affect recordings.
+* The animal stays in place during a move, so keep vibration and noise low: move slowly,
+  with microstepping, and do not mount the mechanism on anything that holds the animal or
+  the objective. Check that a move does not shift the field of view.
 * Home against a switch at power-up, and confirm each position with a sensor. If it is
   not confirmed, refuse to start: a wrong cassette means mislabeled odors.
 * In [olfactometer](https://github.com/tom-f-oconnell/olfactometer), `main` in
@@ -126,17 +148,18 @@ so that the motor does not set the O-ring squeeze.
 * `~/src/choice/arduino/` has old stepper code by Tom: `stepper_test/`, and `loader/`,
   which drives motorized rotary selectors (200 steps/rev, 8x microstepping).
 
-## Ask Tom first
+## Still to find out from Tom
 
-1. How many cassettes, and are they all known before an experiment starts?
-2. When would they switch: between animals, between runs, or between trials? How fast?
-3. Must odors from different cassettes be mixed? If so, only B works.
-4. Is the aim to have more odors available, or not to reach into the rig, or both?
-5. Which rig, and does it have the 12 or 18 valves?
-6. Photos: the space around the current vials from the front, side and above, with a
+Answered already: when to switch, mixing across cassettes, and which system to start
+with (all under "What was asked"). Tom will get back with the photos.
+
+1. How many cassettes per animal? Are they all known, and loaded, before it starts?
+2. How long can the gap between recordings be, including the flush?
+3. Would 5 lines that stay connected be useful, and for what?
+4. Photos: the space around the current vials from the front, side and above, with a
    ruler in view; the carrier tube and where it ends at the animal; anything that moves
    or must stay reachable (objective, stage, doors, light shielding).
-7. A photo of the labels on the steppers and drivers, and which power supplies there are.
+5. A photo of the labels on the steppers and drivers, and which power supplies there are.
 
 ## Suggested next steps
 
