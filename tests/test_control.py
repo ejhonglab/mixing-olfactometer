@@ -5,6 +5,7 @@ import importlib.util
 import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -12,9 +13,17 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 CONTROL = ROOT / "control"
 
-spec = importlib.util.spec_from_file_location("select_set", CONTROL / "select_set.py")
-select_set = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(select_set)
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(name, CONTROL / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module  # run_sets imports select_set by name
+    spec.loader.exec_module(module)
+    return module
+
+
+select_set = load("select_set")
+run_sets = load("run_sets")
 
 pytestmark = pytest.mark.skipif(shutil.which("g++") is None, reason="needs g++ to build the simulator")
 
@@ -157,4 +166,62 @@ def test_command_line_needs_a_sensible_request(capsys):
     for argv in (["port", "nonsense"], ["port", "zero"], ["port", "3", "1"]):
         with pytest.raises(SystemExit):
             select_set.main(argv)
+    capsys.readouterr()
+
+
+# ----------------------------------------------------------------------
+# One config per set
+# ----------------------------------------------------------------------
+def test_a_config_runs_on_the_set_its_name_ends_in(tmp_path):
+    for name in ("odors_3.yaml", "odors_1.yaml", "odors_10.txt", "odors_2.json"):
+        (tmp_path / name).write_text("")
+    assert [(n, f.name) for n, f in run_sets.jobs([str(tmp_path)])] == [(1, "odors_1.yaml"), (2, "odors_2.json"), (3, "odors_3.yaml")]
+    files = [str(tmp_path / "odors_3.yaml"), str(tmp_path / "odors_1.yaml")]
+    assert [n for n, _ in run_sets.jobs(files)] == [3, 1]
+    assert [n for n, _ in run_sets.jobs(files, [5, 4])] == [5, 4]
+    (tmp_path / "odors_7.yaml").write_text("")
+    for configs, sets, why in (
+        ([str(tmp_path)], None, "_1 to _5"), (files, [1], "2 configs, but 1 sets"), (files, [0, 6], "must be 1 to 5"),
+        ([str(tmp_path / "none_1.yaml")], None, "not a file"), ([], None, "no configs"),
+    ):
+        with pytest.raises(ValueError, match=why):
+            run_sets.jobs(configs, sets)
+
+
+def test_each_command_runs_with_its_set_open(connect):
+    selector, _ = connect(count=2)
+    seen = []
+    runner = lambda command: seen.append((command[-1], selector.position())) or 0  # noqa: E731
+    lines = []
+    assert run_sets.run(selector, [(2, ["olf", "a_2.yaml"]), (5, ["olf", "a_5.yaml"])], runner, say=lines.append) == 0
+    assert seen == [("a_2.yaml", 2), ("a_5.yaml", 5)]
+    assert selector.position() == 0 and lines[-1] == "every set is shut"
+    assert run_sets.run(selector, [(3, ["olf-flush"])], runner, leave_open=True, say=lines.append) == 0
+    assert selector.position() == 3
+
+
+def test_stops_at_a_command_that_fails_and_leaves_the_selector(connect):
+    selector, _ = connect()
+    seen = []
+    runner = lambda command: seen.append(command[-1]) or (3 if command[-1] == "b" else 0)  # noqa: E731
+    assert run_sets.run(selector, [(1, ["a"]), (2, ["b"]), (3, ["c"])], runner, say=lambda line: None) == 3
+    assert seen == ["a", "b"] and selector.position() == 2
+
+
+def test_runs_nothing_on_a_set_that_is_not_confirmed(connect):
+    selector, _ = connect(SIM_STALL=1)
+    seen = []
+    with pytest.raises(select_set.SelectorError):
+        run_sets.run(selector, [(2, ["a"])], lambda command: seen.append(command) or 0, say=lambda line: None)
+    assert seen == []
+
+
+def test_dry_run_lists_the_commands(tmp_path, capsys):
+    (tmp_path / "x_2.yaml").write_text("")
+    assert run_sets.main(["port", str(tmp_path), "--dry-run", "--", "-y"]) == 0
+    assert capsys.readouterr().out.strip() == f"set 2: olf -y {tmp_path / 'x_2.yaml'}"
+    assert run_sets.main(["port", "--flush", "--sets", "1,3", "--dry-run", "--", "-n", "4"]) == 0
+    assert capsys.readouterr().out.splitlines() == ["set 1: olf-flush -n 4", "set 3: olf-flush -n 4"]
+    assert run_sets.main(["port", str(tmp_path / "x_9.yaml"), "--dry-run"]) == 1
+    assert run_sets.main(["port", "--flush", "--sets", "7", "--dry-run"]) == 1
     capsys.readouterr()

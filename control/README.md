@@ -12,6 +12,7 @@ been built for a computer, with a simulated motor and encoder, by `make test`.
 |---|---|
 | `firmware/selector/selector.ino` | The Arduino sketch, for one or two selectors |
 | `select_set.py` | Asks for a set from a computer; a command and a small Python class |
+| `run_sets.py` | Runs one olfactometer config per set, or a flush of every set, selecting each set first |
 | `sim/` | Stand-ins for the Arduino's functions, to test the sketch without hardware |
 
 ## Wiring
@@ -93,19 +94,34 @@ The number on top of the coupler is the set that is open.
 ### With the olfactometer software
 
 [olfactometer](https://github.com/tom-f-oconnell/olfactometer) runs one config
-file per recording. With one config per set, select the set before each:
+file per recording. `run_sets.py` runs one config per set, and opens each set
+first:
 
 ```sh
-for n in 1 2 3 4 5; do
-    control/select_set.py /dev/ttyUSB0 $n && olf set_$n.yaml || break
-done
-control/select_set.py /dev/ttyUSB0 0
+control/run_sets.py /dev/ttyUSB0 configs/                 # every config in the folder
+control/run_sets.py /dev/ttyUSB0 odors_2.yaml odors_4.yaml
+control/run_sets.py /dev/ttyUSB0 configs/ -- -y           # what follows -- goes to olf
+control/run_sets.py /dev/ttyUSB0 configs/ --dry-run       # only print what would run
 ```
 
-`olf` waits for Enter before it starts a config, unless it is given `-y`. To do
-without the loop, `olfactometer.olf.run` could call `Selector.select` itself, with
-the set taken from a new key in each config; that is not written. `olf-flush`
-would have to be run once per set.
+* A config runs on the set its file name ends in: `odors_3.yaml` on set 3. That
+  is the number `olf` already orders the configs of a folder by. `--sets 2,4`
+  gives the sets instead, in the order of the configs.
+* A config only starts if every selector confirms its set. `olf` then waits for
+  Enter, as usual, unless it gets `-y`.
+* After the last config, every set is shut. If a config fails or is
+  interrupted, nothing more runs and the selector stays where it is, since a
+  valve may still be open: shut the valves, then select 0.
+* It needs no change to `olf`, which shuts every valve when a config ends.
+  **Check that on the rig before relying on it.**
+
+To flush at the end of the day, every set in turn (about 22 minutes each with
+`olf-flush`'s defaults):
+
+```sh
+control/run_sets.py /dev/ttyUSB0 --flush
+control/run_sets.py /dev/ttyUSB0 --flush --sets 1,2,3 -- -n 4
+```
 
 ## Serial commands
 
