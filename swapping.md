@@ -12,8 +12,12 @@ Read [design.md](design.md) first.
 Tom asked whether the current design needs much rework to exchange a few cassettes
 automatically, and how to make that. Known so far:
 
-* Tom has a bunch of stepper motors and drivers, maybe not all of the right kind.
-* Space inside the recording rigs is somewhat constrained. See "What the photos show".
+* Tom has steppers and drivers in a variety of sizes, with photos to follow. **Plan with
+  standard, suitably sized ones** for now. Tom does not expect this to be a problem.
+* Space inside the recording rigs is somewhat constrained. **Assume twice the dimensions
+  of a cassette on each side** of the carrier tube for now. See "Space to design for".
+* Start with the rig in `photos/rig.jpg`. Both of its manifolds are in use, but **it can be
+  reorganized**.
 * Sets switch **between recordings, within one animal**. So the animal is in place,
   and ideally nobody has to do anything in between (now, that gap usually needs manual
   work). The gap should be as short as possible without causing other problems.
@@ -47,17 +51,15 @@ fit close enough to the animal. If they do not, see "If they do not fit".
 ## What the photos show
 
 Tom sent photos of a rig, an empty cassette, vials, needle clamps, and the electronics of
-the 18-valve rig, which is upstairs. They are only on
-Tom's computer, in `photos/` in this repo's folder, and not in git, since the repo is
-public. All sizes here are read off the photos, so measure before relying on them.
+the 18-valve rig, which is upstairs. They are only on Tom's computer, in `photos/` in this
+repo's folder, and not in git, since the repo is public. All sizes here are read off the photos, so measure before relying on them.
 
-**A rig, probably the downstairs one** (`rig.jpg`)
+**The rig to start with** (`rig.jpg`)
 
-* It has **two 12-valve manifolds**, not the one 12-valve, or 12 + 6, described so far. Each
-  seems to have 11 normally closed valves (yellow caps) and one normally open (bare metal).
-  Ask which rig this is. Its electronics seem to have only 16 driver channels (see below),
-  so not all 24 valves can be driven now. With another driver chip and cable, all 22 odor
-  valves could work, and **two sets would need no selector at all**.
+* It has **two 12-valve manifolds**, both in use. Each seems to have 11 normally closed
+  valves (yellow caps) and one normally open (bare metal). With all 22 odor valves, **two
+  sets would need no selector at all**. But `dual_manifold2.yaml` and `single_manifold2.yaml`
+  each use only 12 valve pins, so count the driver channels first.
 * Everything stands on a black breadboard, about 12 in (305 mm) wide going by the 1 in hole
   spacing of the table. The enclosure's opening is not much wider.
 * The carrier tube is clamped to a horizontal post, parallel to the front edge, above
@@ -67,10 +69,6 @@ public. All sizes here are read off the photos, so measure before relying on the
 * There seems to be a lot of free height above.
 * The walls are metal mesh, perhaps a Faraday cage. Ask, because a stepper and its driver
   inside it could then be a source of electrical noise.
-
-So 5 sets as they are can not stand on this breadboard: the two areas of 180 x 260 mm
-below are wider together than it is. Even 3 sets probably need the rear manifold moved.
-Look at **stacking cassettes in levels** first, or putting them outside the enclosure.
 
 **The cassette and vials** (`cassette.jpg`, `vials.jpg`)
 
@@ -85,28 +83,20 @@ Look at **stacking cassettes in levels** first, or putting them outside the encl
 **The needle clamps** (`needle_clamps.jpg`, and on the tubes in `vials.jpg`) are as in the
 `6channel_quick_disconnect` repo.
 
-**Electronics with two driver chips** (`electronics_grey_cables.jpg`)
-
-* Tom sent this with the photos of the upstairs rig, but it looks like the downstairs one:
-  it has the same gray DB9 cables as `rig.jpg`, and its recording indicator is labeled 36,
-  as in `single_manifold2.yaml` and `dual_manifold2.yaml`. Ask.
-* Two MIC2981/82 chips of 8 channels each, so 16 valves at most.
-
 **Electronics of the upstairs, 18-valve rig** (`upstairs_*.jpg`)
 
-* Three of those chips and three DB9 cables, so 24 channels. Ribbons go to Arduino pins 37-44
-  and 45-52, and a third to 2-8. `single_config_yang.yaml` uses 37-53 and 2, which is 18. So
+* Three MIC2981/82 chips of 8 channels and three DB9 cables, so 24 channels. Ribbons go to
+  Arduino pins 37-44 and 45-52, and a third to 2-8. `single_config_yang.yaml` uses 37-53
+  and 2, which is 18. So
   **about 6 channels (pins 3-8) seem to be spare**. Check with a meter that they reach the
   third cable before relying on it.
 * One thin red wire from pin 53 crosses the board, and where it ends is hidden.
 * The analog pins seem free, for the pressure sensor.
 * The photos do not show how much space there is around the vials.
 
-In both, the electronics are outside the enclosure, with cables passing through its wall.
+The electronics are outside the enclosure, with cables passing through its wall.
 The stepper's driver and controller can probably go there too, which keeps most of their
 noise outside. The motor cable should then be shielded.
-
-Steppers and their drivers were not in the photos.
 
 ## Layout, with both cassettes of a set swapped at once
 
@@ -161,9 +151,8 @@ The baseline to beat, even though mixing across sets, its main advantage, is not
 needed. It has no moving parts near the animal, and switches instantly. Each added set
 needs 11 more valves (Clippard EV-2M-24-L), orifices and driver channels, and room on
 manifolds: 44 more of each for 5 sets, or 22 for 3 (fewer if a second manifold is there
-already). 55 valves would also take most of an
-Arduino Mega's 70 pins. So A very likely wins, but no valve price is in the
-repos to confirm it.
+already). 55 valves would also take most of an Arduino Mega's 70 pins. So A very likely
+wins, but no valve price is in the repos to confirm it.
 
 ### C. A dock head that moves between fixed cassettes
 
@@ -213,7 +202,20 @@ before any mechanism:
 | 5 sets | 2 areas of 180 x 260 mm | 2 areas of 180 x 180 mm |
 | 3 sets | 2 areas of 180 x 160 mm | 2 areas of 180 x 110 mm |
 
-The photographed rig has about 305 x 305 mm, partly taken by valves and posts.
+### Space to design for
+
+Tom said to assume twice the cassette's dimensions on each side of the carrier tube. Read as
+twice each dimension, with the model's sizes, that is about **356 x 104 x 480 mm** (width,
+depth, height) per side:
+
+* That is 8 places: 2 wide, 2 deep and 2 high. 5 sets need 5 per side, which leaves 3 for
+  the selector, tubing, and room to reach in.
+* It is tight. The real filters need more depth than the model's, and lower cassettes have
+  to be loaded under the upper ones. Consider having each level slide out.
+* The two sides are in front of and behind the carrier tube, so the rear manifold has to
+  move. Two cassettes side by side are also wider than the breadboard (about 305 mm).
+* If Tom meant room for only two cassettes per side, then only 2 sets fit, and the rest
+  would have to go elsewhere. Confirm this before any CAD.
 
 ### If they do not fit
 
@@ -233,6 +235,9 @@ so that the motor does not set the O-ring squeeze.
 
 ## Electronics and software
 
+* Assume a NEMA 17 stepper per selector, and a quiet microstepping driver such as a TMC2209,
+  on its own supply. Pick the motor's length, and any gearing, once the force to open one
+  bar is measured. Keep the mount standard, so one of Tom's can be used.
 * Use a separate microcontroller for the stepper. The olfactometer's Arduino resets at
   the end of each run, and times valves in busy-wait loops.
 * Only move between recordings, with all odor valves shut, then disable the driver:
@@ -261,22 +266,20 @@ so that the motor does not set the O-ring squeeze.
 
 ## Still to find out from Tom
 
-1. Is the rig in `rig.jpg` the one to start with, and is `electronics_grey_cables.jpg` from
-   it? Are both of its manifolds in use?
+1. Does "twice the cassette's dimensions" mean twice each of width, depth and height?
 2. What has to be done by hand between recordings now, other than changing vials? Does
    anything else limit how short the gap can be?
 3. Could the vials be smaller, or the outlet tubes longer, if 55 do not fit? Could
    cassettes be outside the enclosure?
-4. Measurements: free width, depth and height in the enclosure; height of the carrier tube
-   above the breadboard; width, depth and height of a cassette loaded with vials.
+4. Measurements, before building: the real free space, and a cassette loaded with vials.
 5. A photo of the rig with vials connected, as used, and where the carrier tube ends at the
    animal. What must stay reachable, or moves?
-6. A photo of the labels on the steppers and drivers, and which power supplies there are.
+6. Which steppers, drivers and power supplies there are. Not needed to start.
 
 ## Suggested next steps
 
-1. Get the answers and measurements, and sketch how 5 sets, or else 3, could fit in levels
-   on either side of the carrier tube.
+1. Sketch how 5 sets, or else 3, could fit in the assumed space, in levels on either side
+   of the carrier tube.
 2. Get a valve price, to confirm that B costs too much.
 3. For A, test one line on the bench before any CAD: an orifice, a Y, two soft tubes, and
    a clamp. Measure the force to close at 8 psi, leakage, and flow after a few days pinched.
