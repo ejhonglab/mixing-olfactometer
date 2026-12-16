@@ -1,0 +1,163 @@
+(kicad_sch
+	(version 20260306)
+	(generator "olf_driver_gen")
+	(generator_version "10.0")
+	(uuid "2d675d71-c7b9-5233-9782-e24785520ea5")
+	(paper "A4")
+	(title_block (title "Olfactometer driver board") (date "2026-12-16") (rev "A"))
+	(lib_symbols)
+	(sheet
+		(at 30 50)
+		(size 55 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.15) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "c9ed6ce1-67b7-524b-adf8-359967d1c6fc")
+		(property "Sheetname" "Power, USB and the four serial ports"
+			(at 30 49.2 0)
+			(effects
+				(font (size 1.5 1.5))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 30 75.8 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5" (page "2"))
+			)
+		)
+	)
+	(sheet
+		(at 100 50)
+		(size 55 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.15) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "8baa269f-6148-5fe1-b836-5fa8f06dea23")
+		(property "Sheetname" "Valve controller (Arduino Mega 2560 compatible)"
+			(at 100 49.2 0)
+			(effects
+				(font (size 1.5 1.5))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "valve_mcu.kicad_sch"
+			(at 100 75.8 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5" (page "3"))
+			)
+		)
+	)
+	(sheet
+		(at 170 50)
+		(size 55 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.15) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "5a2fd4df-dbe5-51d8-a91e-737636078381")
+		(property "Sheetname" "Valve outputs"
+			(at 170 49.2 0)
+			(effects
+				(font (size 1.5 1.5))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "valves.kicad_sch"
+			(at 170 75.8 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5" (page "4"))
+			)
+		)
+	)
+	(sheet
+		(at 30 95)
+		(size 55 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.15) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "fb496584-cb46-52a6-9dc6-297794828a10")
+		(property "Sheetname" "Selector controller (Arduino Nano compatible) and steppers"
+			(at 30 94.2 0)
+			(effects
+				(font (size 1.5 1.5))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "selector.kicad_sch"
+			(at 30 120.8 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5" (page "5"))
+			)
+		)
+	)
+	(sheet
+		(at 100 95)
+		(size 55 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.15) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "7bf0614e-1d81-59a0-8d63-b1090a7b6abc")
+		(property "Sheetname" "Serial ports for flow controllers"
+			(at 100 94.2 0)
+			(effects
+				(font (size 1.5 1.5))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mfc.kicad_sch"
+			(at 100 120.8 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5" (page "6"))
+			)
+		)
+	)
+	(sheet_instances
+		(path "/" (page "1"))
+	)
+	(embedded_fonts no)
+)

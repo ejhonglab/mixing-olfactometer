@@ -63,6 +63,10 @@ set, each on its own set:
 control/run_sets.py /dev/ttyUSB0 configs/
 ```
 
+A [driver board](electronics/README.md) for the valves, the selectors'
+steppers and the pressure sensors, on one USB cable, is drawn in
+`electronics/`. It is not made or tested yet.
+
 [control/README.md](control/README.md) has the wiring, the firmware, the
 calibration and both commands.
 

@@ -1,0 +1,26 @@
+What,Part,JLCPCB / LCSC number,Footprint,References,How many,Fitted
+DRIVER 1 socket,2 x PM2.54-1X8PM-H85 socket strip,C42431840,Pololu_Breakout-16_15.2x20.3mm,A1,1,yes
+DRIVER 2 socket,2 x PM2.54-1X8PM-H85 socket strip,C42431840,Pololu_Breakout-16_15.2x20.3mm,A2,1,yes
+DRIVER 3 socket,2 x PM2.54-1X8PM-H85 socket strip,C42431840,Pololu_Breakout-16_15.2x20.3mm,A3,1,yes
+"5 A slow, 5x20 mm",5x20 mm fuse clip (two),C3130,Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal,F1,1,yes
+12-24 V IN,WJ2EDGRC-5.08-02P,C3697,"PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",J1,1,yes
+VALVES 13-18,DS1037-09FNAKT74-0CC,C75749,DSUB-9_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm,J10,1,yes
+VALVES 19-24,DS1037-09FNAKT74-0CC,C75749,DSUB-9_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm,J11,1,yes
+ISP S,B-2100S06P-B110,C124384,PinHeader_2x03_P2.54mm_Vertical,J12,1,yes
+SPARE,,,PinHeader_1x07_P2.54mm_Vertical,J13,1,no: only if wanted
+SELECTOR 1,WJ15EDGRC-3.81-8P,C14235,"PhoenixContact_MC_1,5_8-G-3.81_1x08_P3.81mm_Horizontal",J14,1,yes
+SELECTOR 2,WJ15EDGRC-3.81-8P,C14235,"PhoenixContact_MC_1,5_8-G-3.81_1x08_P3.81mm_Horizontal",J15,1,yes
+SELECTOR 3,WJ15EDGRC-3.81-8P,C14235,"PhoenixContact_MC_1,5_8-G-3.81_1x08_P3.81mm_Horizontal",J16,1,yes
+MFC 1,WJ15EDGRC-3.81-04P,C7245,"PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",J17,1,yes
+MFC 2,WJ15EDGRC-3.81-04P,C7245,"PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",J18,1,yes
+MFC 3,WJ15EDGRC-3.81-04P,C7245,"PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",J19,1,yes
+VALVE SUPPLY,WJ2EDGRC-5.08-02P,C3697,"PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",J2,1,no: only if wanted
+MFC 4,WJ15EDGRC-3.81-04P,C7245,"PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",J20,1,yes
+RS-485,WJ15EDGRC-3.81-03P,C8406,"PhoenixContact_MC_1,5_3-G-3.81_1x03_P3.81mm_Horizontal",J21,1,yes
+USB B,USB-B10-BRW,C720549,USB_B_OST_USB-B1HSxx_Horizontal,J3,1,yes
+ISP V,B-2100S06P-B110,C124384,PinHeader_2x03_P2.54mm_Vertical,J4,1,yes
+PRESSURE 1,WJ15EDGRC-3.81-03P,C8406,"PhoenixContact_MC_1,5_3-G-3.81_1x03_P3.81mm_Horizontal",J5,1,yes
+PRESSURE 2,WJ15EDGRC-3.81-03P,C8406,"PhoenixContact_MC_1,5_3-G-3.81_1x03_P3.81mm_Horizontal",J6,1,yes
+TRIGGER,WJ15EDGRC-3.81-06P,C7246,"PhoenixContact_MC_1,5_6-G-3.81_1x06_P3.81mm_Horizontal",J7,1,no: only if wanted
+VALVES 1-6,DS1037-09FNAKT74-0CC,C75749,DSUB-9_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm,J8,1,yes
+VALVES 7-12,DS1037-09FNAKT74-0CC,C75749,DSUB-9_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm,J9,1,yes
