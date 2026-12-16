@@ -34,7 +34,9 @@ are guesses: `olf-line-pressures` (in
 only with the regulator's outlet capped, so that all the air goes through the line.
 
 What this gives up: no MFC forces the flow through a line any more, so a partly
-blocked one quietly gets less. The carrier air also passes the regulator's rubber
+blocked one quietly gets less. `olf-line-pressures --regulator` finds blocked lines
+before an experiment, with nothing to change on the rig: it uses a flow low enough
+that the regulator stays shut. The carrier air also passes the regulator's rubber
 seals, which may call for a charcoal filter after it.
 
 ### The fallback: always five lines open
