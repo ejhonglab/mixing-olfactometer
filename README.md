@@ -82,10 +82,12 @@ and weighs roughly 11 kg loaded.
   back, and the last set on one end. The other end is open, for the carrier tube.
 * A cassette hangs by a dovetail on the back of its post, which drops into a
   cradle with its set's number. Lift it 40 mm to take it off.
-* The carrier tube lies on a bed between the two levels. The bed is also the
-  table that each row of outlet needles slides on, with a fence between rows.
-* Two locators on the rig's breadboard take the ends of the frame's base, so
-  that the carrier tube's end comes back to the same place.
+* The carrier tube (white) lies on a printed bed (green) between the two levels.
+  The bed is also the table that each row of outlet needles slides on, with a
+  fence between rows. The black blocks on it are the needle clamps the lab uses
+  now, one per cassette, drawn as plain boxes. No tubing is drawn.
+* Two locators (also green) on the rig's breadboard take the ends of the
+  frame's base, so that the carrier tube's end comes back to the same place.
 
 ![A cassette on its cradle, and its filter bar](docs/cassette.png)
 
@@ -108,8 +110,9 @@ delays that follow from them. [swapping.md](swapping.md) says what is still open
 ## Parts to order
 
 The first table is for the restrictors only, which work with the current quick
-disconnects. The dock, the selectors and the magazine can come later:
-[their parts](#for-the-selectors-and-the-magazine) are below.
+disconnects. The dock, the selectors and the magazine can come later: the parts
+[for the docks](#for-the-docks) and
+[for the selectors and the magazine](#for-the-selectors-and-the-magazine) are below.
 
 Both MFCs feed the valve blocks, and a regulator at the far end holds the blocks
 at about 8 psi. Every open odor line then gets 200 mL/min, however many are
@@ -193,13 +196,35 @@ larger orifice:
 Each system uses one of these, whichever keeps the pressure closer to the same
 with the odor lines open and shut. The odor MFC has to supply 1 L/min.
 
+### For the docks
+
+Nothing else here needs a dock. The restrictors and a selector work with the
+quick disconnects the rigs have now. The magazine is drawn with two docks, so
+that it comes off the valves with two levers. Without them, its 11 lines are
+joined by hand each time it is carried in.
+
+A dock joins two of the junction blocks the rigs already use, so little is new.
+None of this was priced. `out/report.md` has the same list.
+
+| Part | What it is for | Half on the rig (blue) | Half that comes off (orange) | Two docks, for a magazine |
+|---|---|---|---|---|
+| Junction block, 6 ports, 10-32: [McMaster 5091K61](https://www.mcmaster.com/product/5091K61) | One in each half. The cassettes have them, and a magazine frees ten, as its cassettes do not use theirs | 1 | 1 | 4 |
+| Barb, 10-32 to 1/16 in ID tube: [McMaster 2974K123](https://www.mcmaster.com/product/2974K123) | In those blocks already. The half on the rig takes orifices instead, if they go in the dock and not in the valve manifold | 6 | 6 | 24 |
+| O-ring -009 (5.28 x 1.78 mm), 50A silicone | The seals. **The only part that is new to the rigs, other than screws** | 6 + spares | 0 | 12 + spares |
+| Shoulder screw, 1/4 in shoulder, 3/8 in long, 10-24 thread | The lever's pivots, and the pins it pulls on | 2 | 2 | 8 |
+| Nut, 10-24 | For those, and the handle | 4 | 2 | 12 |
+| Cap screw, 10-24 x 1 in | The handle | 2 | 0 | 4 |
+| Cap screw and nut, 10-32 x 1 in | Through the block | 2 | 0 | 4 |
+| Cap screw and nut, 10-32 x 1-1/4 in | Through the block and its mount | 0 | 2 | 4 |
+| Printed parts, in `out/dock.3mf` | Both halves, the lever and the seal plate | | | print it twice |
+
 ### For the selectors and the magazine
 
 For two selectors (6 and 5 lines) and a magazine of five sets. `out/report.md`
 has every count, also for other sizes. Prices were read on 2026-12-16, without
 shipping; "about" marks one that was only seen in search results. Screws,
-nuts, the PTFE tubes and the docks' parts are not listed: the rigs use them
-already, or any hardware supplier has them.
+nuts and the PTFE tubes are not listed: the rigs use them already, or any
+hardware supplier has them. The two docks' parts are [above](#for-the-docks).
 
 | Part | What it is for | Price | How many | Total |
 |---|---|---|---|---|

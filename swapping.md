@@ -154,6 +154,11 @@ photos, so measure before relying on them.
   the 35 mm spacing guessed below is probably too tight. Measure a loaded one.
 * The block's tubes end in luer locks, which go on the needle at the top of each filter.
   They have to be connected by hand for each vial, as well as the outlets.
+* Later: the vials are scintillation vials, and air goes in and out of each filter through
+  a 16 gauge needle. The bottom of the upper needle's plastic hub is flush with the top of
+  the syringe. The lower one's is about flush with the top of the vial's cap, or a couple
+  of mm above it, because of the adhesive. So what a filter bar seals on is the hub of a
+  needle, a female luer, which stands a hub's length above the syringe.
 * The cassette is labeled with a number, and its places with valve pins.
 
 **The needle clamps** (`needle_clamps.jpg`, and on the tubes in `vials.jpg`) are as in the

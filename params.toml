@@ -189,6 +189,7 @@ room_h = 1000.0
 
 [tops]
 # The bar that joins the air lines to all the filters of a cassette at once.
+# The hub on top of a filter is that of a 16 gauge needle (a female luer).
 # MEASURE THESE on real vials: height of the rim of the hub on top of a filter
 # above the bottom of its vial, the rim's outside diameter, how far off a hub
 # can be sideways (the funnels catch it), and how much the rims' heights differ
