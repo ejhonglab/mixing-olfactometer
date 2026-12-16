@@ -96,8 +96,12 @@ tube without making the ends harder to push onto the needle.
 * Whether the cheap regulator holds its pressure at 1 to 2 L/min, and how fast it
   responds when valves switch. It can be tested with the MFCs alone, by stepping
   their total from 2 down to 1 L/min.
-* The olfactometer software does not read the pressure sensor yet, and its config
-  generator does not allow mixtures within one manifold.
+* The olfactometer software's config generator does not allow mixtures within one
+  manifold.
+* The software can read the pressure sensor, and warns about odor lines that need
+  unusual pressure. But the regulator hides most of that: with the pressure held,
+  a missing vial or blocked line hardly changes it. Detecting those would need a
+  flow measurement.
 * The regulator, sensor and tee in the pictures are only sketches. Which valve is
   the normally open one is arbitrary there.
 * Strength, O-ring force and hand force are simple estimates. The yellow plate's
