@@ -270,7 +270,8 @@ deep, which would help most with the space.
 * It touches odor, so its material matters, and it should stay with its odor or be cleaned.
 * It has to seal well against diffusion with hardly any pressure to hold it shut, which many
   do not. **Test it**: leave one on a strong odor for a day, then check the air side with a
-  PID, against a filter and against nothing.
+  PID, against a filter and against nothing. [check_valve_test.md](check_valve_test.md)
+  says how.
 * The selector already helps. Tubes of unselected sets are pinched shut, so odor from them
   can only reach as far as the selector, not the valves. The tubing after the selector
   would still see different odors from day to day. One small filter per line just before the
@@ -495,9 +496,9 @@ so that the motor does not set the O-ring squeeze.
    it, as these notes suggest: on the 6-vial side only, with the cassettes
    where there is room.
 7. Test whether a check valve can replace the filter, with the two in the
-   README. The shape of the vials' tops, and so of the cassettes, depends on it.
-   If one works, the filter bar's job becomes easier too: valves can be made
-   equally high.
+   README, as [check_valve_test.md](check_valve_test.md) describes. The shape
+   of the vials' tops, and so of the cassettes, depends on it. If one works,
+   the filter bar's job becomes easier too: valves can be made equally high.
 8. With the olfactometer software: `control/run_sets.py` runs a config per set
    and flushes every set, without changes to `olf`. Check on a rig that `olf`
    leaves every valve shut between configs, and when it is interrupted.

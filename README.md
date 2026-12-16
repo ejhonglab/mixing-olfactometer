@@ -198,12 +198,12 @@ already, or any hardware supplier has them.
 Not found with a readable price: -006 O-rings (55, soft silicone or EPDM), M5
 T-bolts with wing nuts (10), and the smaller screws.
 
-**To test whether a check valve can replace a filter** ([swapping.md](swapping.md)):
+**To test whether a check valve can replace a filter**: [check_valve_test.md](check_valve_test.md) says how, and what else it takes. Six of each:
 
 | Part | Notes | Price |
 |---|---|---|
 | [Air Logic F2804401B80](https://www.industrialspec.com/shop/brands/f2804401b80.html), 1/16 in barbs | Opens below 0.03 psi. Polysulfone with an acetal disk and no rubber, but it may leak backwards (up to about 49 mL/min at 1 psi), so it may not stop diffusion | $6.63 |
-| [Smart Products series 500](https://smartproducts.com/check_valves_series_500_miniature.php), #500 with 1/16 in barbs | Ask for a PVDF body, a Viton or fluorosilicone O-ring, and the 0.09 psi spring | quote |
+| [Smart Products series 500](https://smartproducts.com/check_valves_series_500_miniature.php), #500 with 1/16 in barbs | Ask for a PVDF body, the 0.09 psi spring, and which seals they offer for the lab's odors (Viton swells in ketones and esters) | quote |
 
 ## Making one
 
