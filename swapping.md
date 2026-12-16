@@ -46,16 +46,18 @@ fit close enough to the animal. If they do not, see "If they do not fit".
 
 ## What the photos show
 
-Tom sent photos of a rig, an empty cassette, vials and needle clamps. They are only on
+Tom sent photos of a rig, an empty cassette, vials, needle clamps, and the electronics of
+the 18-valve rig, which is upstairs. They are only on
 Tom's computer, in `photos/` in this repo's folder, and not in git, since the repo is
 public. All sizes here are read off the photos, so measure before relying on them.
 
-**The rig** (`rig.jpg`)
+**A rig, probably the downstairs one** (`rig.jpg`)
 
 * It has **two 12-valve manifolds**, not the one 12-valve, or 12 + 6, described so far. Each
   seems to have 11 normally closed valves (yellow caps) and one normally open (bare metal).
-  Ask which rig this is. If all 22 odor valves are wired and free to use, **two sets would
-  need no selector at all**.
+  Ask which rig this is. Its electronics seem to have only 16 driver channels (see below),
+  so not all 24 valves can be driven now. With another driver chip and cable, all 22 odor
+  valves could work, and **two sets would need no selector at all**.
 * Everything stands on a black breadboard, about 12 in (305 mm) wide going by the 1 in hole
   spacing of the table. The enclosure's opening is not much wider.
 * The carrier tube is clamped to a horizontal post, parallel to the front edge, above
@@ -83,7 +85,28 @@ Look at **stacking cassettes in levels** first, or putting them outside the encl
 **The needle clamps** (`needle_clamps.jpg`, and on the tubes in `vials.jpg`) are as in the
 `6channel_quick_disconnect` repo.
 
-Steppers and drivers were not in the photos.
+**Electronics with two driver chips** (`electronics_grey_cables.jpg`)
+
+* Tom sent this with the photos of the upstairs rig, but it looks like the downstairs one:
+  it has the same gray DB9 cables as `rig.jpg`, and its recording indicator is labeled 36,
+  as in `single_manifold2.yaml` and `dual_manifold2.yaml`. Ask.
+* Two MIC2981/82 chips of 8 channels each, so 16 valves at most.
+
+**Electronics of the upstairs, 18-valve rig** (`upstairs_*.jpg`)
+
+* Three of those chips and three DB9 cables, so 24 channels. Ribbons go to Arduino pins 37-44
+  and 45-52, and a third to 2-8. `single_config_yang.yaml` uses 37-53 and 2, which is 18. So
+  **about 6 channels (pins 3-8) seem to be spare**. Check with a meter that they reach the
+  third cable before relying on it.
+* One thin red wire from pin 53 crosses the board, and where it ends is hidden.
+* The analog pins seem free, for the pressure sensor.
+* The photos do not show how much space there is around the vials.
+
+In both, the electronics are outside the enclosure, with cables passing through its wall.
+The stepper's driver and controller can probably go there too, which keeps most of their
+noise outside. The motor cable should then be shielded.
+
+Steppers and their drivers were not in the photos.
 
 ## Layout, with both cassettes of a set swapped at once
 
@@ -137,8 +160,10 @@ each day without it taking too long or mixing them up: the needle clamps in the
 The baseline to beat, even though mixing across sets, its main advantage, is not
 needed. It has no moving parts near the animal, and switches instantly. Each added set
 needs 11 more valves (Clippard EV-2M-24-L), orifices and driver channels, and room on
-manifolds: 44 more of each for 5 sets, or 22 for 3. 55 valves would also take most of an
-Arduino Mega's 70 pins. So A very likely wins, but no valve price is in the repos to confirm it.
+manifolds: 44 more of each for 5 sets, or 22 for 3 (fewer if a second manifold is there
+already). 55 valves would also take most of an
+Arduino Mega's 70 pins. So A very likely wins, but no valve price is in the
+repos to confirm it.
 
 ### C. A dock head that moves between fixed cassettes
 
@@ -236,8 +261,8 @@ so that the motor does not set the O-ring squeeze.
 
 ## Still to find out from Tom
 
-1. Is the rig in the photo the one to start with? Are both of its manifolds in use, and all
-   24 valves wired?
+1. Is the rig in `rig.jpg` the one to start with, and is `electronics_grey_cables.jpg` from
+   it? Are both of its manifolds in use?
 2. What has to be done by hand between recordings now, other than changing vials? Does
    anything else limit how short the gap can be?
 3. Could the vials be smaller, or the outlet tubes longer, if 55 do not fit? Could
