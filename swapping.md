@@ -26,7 +26,7 @@ automatically, and how to make that. Known so far:
   recording.
 * The two cassettes of a set are now on opposite sides of the thick PTFE carrier tube that
   their outlet needles go into. Tom expects the layout has to change to swap both at once.
-* **As few connections by hand as possible.** See "Fewer connections by hand".
+* **As few connections by hand as possible**, and not two per vial as now. See "Fewer connections by hand".
 * Lines are flushed at the end of the day, typically not between recordings.
 * **Odors in different sets never need to be mixed.** They will be split so that
   this is not required.
@@ -39,8 +39,9 @@ automatically, and how to make that. Known so far:
 ## Short answer
 
 * Valves, orifices, regulator, MFCs and cassettes: no rework.
-* The dock: can stay as it is for loading cassettes by hand, one per place. Only if a
-  machine has to close it (options C and D) would the lever be replaced.
+* The dock: can stay as it is for loading cassettes by hand, one per place, or be left out
+  if a bar joins the filters directly (see "Fewer connections by hand"). Only if a machine
+  has to close it (options C and D) would the lever be replaced.
 * **The vial outlets are the real problem.** The dock only connects the clean air going
   in. Each vial's outlet is a needle and PTFE tube pushed into the carrier tube by hand.
   Exchanging cassettes by machine means either docking those too, with seals that touch
@@ -54,7 +55,8 @@ fit close enough to the animal. If they do not, see "If they do not fit".
 
 Tom sent photos of a rig, an empty cassette, vials, needle clamps, and the electronics of
 the 18-valve rig, which is upstairs. They are only on Tom's computer, in `photos/` in this
-repo's folder, and not in git, since the repo is public. All sizes here are read off the photos, so measure before relying on them.
+repo's folder, and not in git, since the repo is public. All sizes here are read off the
+photos, so measure before relying on them.
 
 **The rig to start with** (`rig.jpg`)
 
@@ -123,34 +125,38 @@ Design for 5 positions, even if the first one built has fewer.
 
 ## Fewer connections by hand
 
-Now each vial has two: a luer lock to its filter, and its outlet needle into the carrier
-tube. That would be 110 for 55 vials. The aim is to connect **whole cassettes, not vials**:
-load them at the bench, then make 2 connections per cassette in the rig, so 20 for 5 sets.
+Tom sees it as a flaw that each vial needs two connections. Now they are:
 
-1. **Air in, 6 at once:** the lever dock of the current design does this already. With option
-   A, each place for a cassette needs its own rig half, after the selector. 10 docks take
-   space and parts, so look for a smaller or shared latch.
-2. **Outlets, 6 at once:** hold the 6 outlet needles in one bar that pushes into a row of
-   holes in the carrier tube, with a guide so they go in straight. The needle clamps in the
-   `6channel_quick_disconnect` repo are a start, though there each needle still has to be
-   placed in the clamp. This adds no new seal that touches odor.
-3. **Combine both, if possible:** one lever that closes the dock and pushes in the needles,
-   for 10 actions in all. Harder, as the outlet tubes have to be short and of equal length.
+* **Outlets:** already pushed into the carrier tube 6 at once, by the clamp in the
+  `6channel_quick_disconnect` repo. Each needle still has to be snapped into the clamp first,
+  but its clamp top can stay on it for good. Keep this, and build on it.
+* **Air in:** one luer lock per vial, between the cassette's block and the filter. **This is
+  the one to get rid of**: 55 of them for 5 sets.
 
-That still leaves the two connections per vial at the bench, whenever a vial changes place:
+The aim is two actions per cassette and none per vial, so 20 for 5 sets:
 
-* Best is to leave vials in their cassettes, with everything connected, for as long as the
-  same odors are used. Then they cost nothing from day to day.
-* **But the `basic` generator in olfactometer assigns odors to pins at random**, so vials
-  would have to move for every new config. It would need a way to keep each odor in its
-  place. Randomizing the order of sets and trials could stay. Tom has to decide if that is
-  acceptable, since it no longer averages out differences between lines. Matched orifices
-  should make those smaller.
-* If vials do have to move often, a lid per cassette could seal onto all 6 filters at once,
-  instead of the luer locks. The filters lean and are glued in by hand, so this would need
-  vials made to a fixed geometry.
+1. **Join all 6 filters at once.** Each filter has a luer hub on top. Try a bar with 6 plain
+   luer slip tips, that pushes into all 6 hubs together, in place of the luer locks:
+   * The filters lean, so a comb on the cassette has to hold the hubs upright and in line.
+   * Let each tip move a little, and give it a funnel, to allow for hubs at different heights.
+   * Only clean air passes here, so O-rings or soft seals are fine too, if slip tips leak or
+     need too much force. Test on one cassette of existing vials before any other rework.
+   * If the bar's 6 tubes go straight to the selector, the bar is the only inlet connection,
+     and the cassette needs neither its block nor a dock. Otherwise, the dock is a third
+     action per cassette, unless vials stay in their cassettes from day to day.
+2. **Outlets with the clamp, as now.** A guide on the carrier tube could help it go in
+   straight, next to 9 others.
+3. **Later, perhaps both with one lever.** Harder, as the outlet tubes have to be short and
+   of equal length.
 
-Fewer connections also means fewer chances to swap two vials, which nothing would detect.
+If existing filters vary too much for a bar, the other way is to make new vials to a fixed
+geometry, with a jig for gluing them.
+
+Leaving vials in their cassettes between days would save work too. But the `basic` generator
+in olfactometer assigns odors to pins at random, so vials move for every new config. With
+the bar and clamp that matters less, as vials would only have to be put in their places.
+
+## Options
 
 ## Options
 
@@ -298,8 +304,8 @@ so that the motor does not set the O-ring squeeze.
 ## Still to find out from Tom
 
 1. Does "twice the cassette's dimensions" mean twice each of width, depth and height?
-2. Can odors keep the same place in a cassette from day to day, or must they be assigned
-   at random? How often do the odors used change?
+2. How much do the filters on existing vials vary in height and lean? Could new vials be
+   made to a fixed geometry?
 3. What has to be done by hand between recordings now, other than changing vials? Does
    anything else limit how short the gap can be?
 4. Could the vials be smaller, or the outlet tubes longer, if 55 do not fit? Could
