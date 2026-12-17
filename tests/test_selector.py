@@ -332,6 +332,8 @@ def test_outlet_points_at_the_fly():
     # both rigs measured have about 11 in under the objective: the fly as drawn is below that, and within reach
     lo, hi = lay.outlet_range()
     assert lo < u.fly_h < 279 < hi
+    # the fly is a working distance under the objective, which can still be lifted 5 to 10 mm off it or more
+    assert u.objective_h == 279 and u.objective_h - u.working_distance - u.fly_h >= 10
 
 
 def test_outlet_guide():
@@ -361,6 +363,9 @@ def test_outlet_guide():
         (("outlet.fly_h=200",), "outlet: the tube reaches the fly's height"),
         (("outlet.angle=30", "outlet.gap=8"), "outlet: the tube's end stays under the fly's foil"),
         (("outlet.angle=20", "outlet.nose=5", "outlet.gap=14"), "outlet: the guide stays under the fly's holder"),
+        (("outlet.holder_below=8",), "outlet: the guide stays under the fly's holder"),
+        (("outlet.fly_h=275",), "outlet: the objective can be lifted off the fly"),
+        (("outlet.working_distance=10",), "outlet: the objective can be lifted off the fly"),
     ],
 )
 def test_outlet_checks_notice(overrides, check):
@@ -368,7 +373,7 @@ def test_outlet_checks_notice(overrides, check):
     assert result(verify.outlet(lay), check) is False
 
 
-@pytest.mark.parametrize("overrides", [("outlet.fly_h=275",), ("outlet.angle=45",), ("outlet.angle=30", "outlet.gap=12"), ("outlet.bend_r=80", "outlet.reach=260")])
+@pytest.mark.parametrize("overrides", [("outlet.fly_h=270",), ("outlet.fly_h=240", "outlet.holder_below=0"), ("outlet.angle=45",), ("outlet.angle=30", "outlet.gap=12", "outlet.nose=25"), ("outlet.bend_r=80", "outlet.reach=260")])
 def test_outlet_as_the_rig_asks(overrides):
     lay = M.Layout(load(None, list(overrides)))
     assert [(n, d) for n, ok, d in verify.outlet(lay) if not ok] == []

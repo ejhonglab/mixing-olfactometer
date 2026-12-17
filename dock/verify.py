@@ -290,19 +290,23 @@ def magazine(g: Geometry, lay: Layout):
 
 
 def outlet(lay: Layout):
-    """The carrier tube's end at the fly, as drawn.  On the rig the guide is moved until it points at the fly."""
+    """The fly under the objective, and the carrier tube's end at it, as drawn.  On the rig the guide is moved until it points at the fly."""
     o, u = lay.outlet, lay.p.outlet
     lo, hi = lay.outlet_range()
     under = o.fly[1] - F.guide_top(lay)
+    focused = u.fly_h + u.working_distance  # the objective's bottom, focused on the fly
+    lift = u.objective_h - focused
     way = "down" if o.drop > 0 else "up"
     return [
+        ("outlet: the objective can be lifted off the fly", lift >= 5.0,
+         f"focused on a fly {u.fly_h:.0f} mm above the table, the objective's bottom is at {focused:.0f} mm and goes {lift:.0f} mm higher, to {u.objective_h:.0f} (5 to 10 mm are wanted)"),
         ("outlet: the tube reaches the fly's height", o.span >= 40.0 and o.span_r >= u.bend_r,
          f"its free stretch is {o.span:.0f} mm long and goes {abs(o.drop):.0f} mm {way}, bent no tighter than {min(o.span_r, 9999):.0f} mm (the tube takes {u.bend_r:.0f}); "
          f"so placed, it reaches a fly {lo:.0f} to {hi:.0f} mm above the table, and this one is at {u.fly_h:.0f}"),
         ("outlet: the tube's end stays under the fly's foil", o.lip >= 1.0,
          f"{u.gap:.0f} mm from the fly at {u.angle:.0f} degrees, the top of its rim is {o.lip:.1f} mm below the fly"),
-        ("outlet: the guide stays under the fly's holder", under >= 5.0,
-         f"its highest point is {under:.0f} mm below the fly, and it ends {math.dist(o.mouth, o.fly):.0f} mm from the fly"),
+        ("outlet: the guide stays under the fly's holder", under - u.holder_below >= 5.0,
+         f"its highest point is {under:.0f} mm below the fly and the holder reaches {u.holder_below:.1f} mm below it, which leaves {under - u.holder_below:.0f} mm; the guide ends {math.dist(o.mouth, o.fly):.0f} mm from the fly"),
     ]
 
 

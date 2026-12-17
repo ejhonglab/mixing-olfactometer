@@ -191,11 +191,23 @@ room_h = 1000.0
 # Where the carrier tube ends: under the fly, pointing up at it (README, "The
 # outlet").  The fly is mounted in a foil with only its antennae below it, so
 # the tube comes from below the foil.
-# Height of the fly above the table.  MEASURE IT.  On the downstairs two-photon
-# rig and the upstairs left one, the bottom of the objective is about 11 in
-# (279 mm) above the table at its highest, and the fly is one working distance
-# below that.  265 leaves about a centimetre to lift the objective off the fly.
+# Height of the fly above the table.  It follows from the objective: on the
+# downstairs two-photon rig and the upstairs left one, the bottom of the
+# objective is about 11 in (279 mm) above the table at its highest.  The fly is
+# one working distance below the objective, and the objective needs another
+# 5 to 10 mm to be lifted off it.  So the fly is at 267 to 272 mm at most, and
+# a build fails if fly_h leaves less than 5 mm to lift.  Lower is fine: the
+# guide is on a post of the rig and follows the fly (README, "The outlet").
 fly_h = 265.0
+objective_h = 279.0
+# Of the objective, from its front to what it is focused on (2 mm for an
+# Olympus XLUMPLFLN 20x, 3 mm for a Nikon 16x).
+working_distance = 2.0
+# How far the fly's holder reaches below the fly where the guide is, about
+# 25 mm from it.  The holders are 1/8 in acrylic with magnets about 1/8 in
+# thick glued on.  3.2 takes the magnets to be on the underside: A GUESS.  Put
+# 0 if nothing is below the acrylic there, or more if the steel stage is.
+holder_below = 3.2
 # Distance from the magazine (the outer edge of its cassettes) to the fly,
 # along the carrier tube.  A GUESS: the magazine is taller than the underside
 # of the microscope's head, so it cannot stand close.  The guide at the fly is
@@ -210,7 +222,9 @@ gap = 10.0
 # of 1/4 in ID x 3/8 in OD PTFE tube give anything from 19 to 110 mm as the
 # tightest bend.  A tube that kinks at this radius can be bent after warming it.
 bend_r = 50.0
-# Tube that sticks out of the printed guide, towards the fly.
+# Tube that sticks out of the printed guide, towards the fly.  More of it keeps
+# the guide lower and further from the fly's holder: at 30 degrees it takes
+# about 25 to stay 5 mm under magnets on the holder's underside.
 nose = 15.0
 
 [tops]

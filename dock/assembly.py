@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from build123d import Location, Pos, Rot, Sphere, Torus
+from build123d import Align, Cone, Location, Pos, Rot, Sphere, Torus
 
 from . import frame as F
 from . import magazine as M
@@ -322,8 +322,8 @@ def frame(lay: M.Layout) -> list[Placed]:
     return out
 
 
-OBJECTIVE = (17.0, 2.0, 75.0)  # radius, working distance and length of the one drawn (Olympus XLUMPLFLN 20x)
-HOLDER = (75.0, 12.0, 4.0)  # radius of the plate the fly's foil is in, radius of its hole, and its thickness
+OBJECTIVE = (17.0, 3.5, 14.0, 75.0)  # radius of the one drawn, radius of its front, length of its taper, and its whole length
+HOLDER = (75.0, 12.0, F.INCH / 8)  # radius of the fly's holder as drawn, radius of its hole, and its thickness (1/8 in acrylic)
 
 
 def rig(lay: M.Layout) -> list[Placed]:
@@ -334,10 +334,13 @@ def rig(lay: M.Layout) -> list[Placed]:
     table = -M.UP
     yv, xv = y1 + 45.0, xp - 2 * r - 3.0  # the upright post stands beside the tube, behind the one on the guide
     plate = ref.cyl_z(HOLDER[0], zf, zf + HOLDER[2], x=xf) - ref.cyl_z(HOLDER[1], zf - 1, zf + HOLDER[2] + 1, x=xf)
+    ro, rt, taper, long = OBJECTIVE
+    zo = zf + lay.p.outlet.working_distance
+    objective = Pos(xf, 0, zo) * Cone(rt, ro, taper, align=(Align.CENTER, Align.CENTER, Align.MIN)) + ref.cyl_z(ro, zo + taper, zo + long, x=xf)
     return [
         Placed("fly", Pos(xf, 0, zf - 1.5) * Sphere(2.0), "oring", ""),
         Placed("fly_holder", plate, "lever", ""),
-        Placed("objective", ref.cyl_z(OBJECTIVE[0], zf + OBJECTIVE[1], zf + OBJECTIVE[1] + OBJECTIVE[2], x=xf), "steel", ""),
+        Placed("objective", objective, "steel", ""),
         Placed("guide_post", ref.cyl_y(r, y1, y1 + 75.0, x=xp, z=zp), "steel", ""),
         Placed("guide_clamp", ref.box(xv - r - 6.0, xp + r + 6.0, yv - 12.7, yv + 12.7, zp - 12.7, zp + 12.7), "lever", ""),
         Placed("upright_post", ref.cyl_z(r, table + 40.0, zp + 30.0, x=xv, y=yv), "steel", ""),

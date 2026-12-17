@@ -156,6 +156,9 @@ class Magazine:
 @dataclass
 class Outlet:
     fly_h: float = 265.0
+    objective_h: float = 279.0
+    working_distance: float = 2.0
+    holder_below: float = 3.2
     reach: float = 200.0
     angle: float = 40.0
     gap: float = 10.0
@@ -277,6 +280,9 @@ class Params(ParamSet):
         in_range("magazine.room_h", z.room_h, 300.0, 3000.0)
         u = self.outlet
         in_range("outlet.fly_h", u.fly_h, 100.0, 600.0)
+        in_range("outlet.objective_h", u.objective_h, 100.0, 700.0)
+        in_range("outlet.working_distance", u.working_distance, 0.3, 15.0)
+        in_range("outlet.holder_below", u.holder_below, 0.0, 20.0)
         in_range("outlet.reach", u.reach, 60.0, 600.0)
         in_range("outlet.angle", u.angle, 15.0, 60.0)
         in_range("outlet.gap", u.gap, 2.0, 40.0)

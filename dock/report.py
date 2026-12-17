@@ -153,7 +153,10 @@ def outlet_lines(lay: M.Layout) -> list[str]:
         f"As drawn, the fly is {u.fly_h:.0f} mm above the table and {u.reach:.0f} mm from the outer edge of the cassettes, and the tube's end points up at it at {u.angle:.0f} degrees from {u.gap:.0f} mm away. "
         f"The carrier tube is {lay.tube_z + up:.0f} mm above the table in its bed. From the bed's end it is free for {o.span:.0f} mm, to the guide, where it is {abs(o.drop):.0f} mm {way} ({o.entry[1] + up:.0f} mm above the table). "
         f"The guide holds it level for {M.GUIDE_IN:.0f} mm, bends it at a radius of {u.bend_r:.0f} mm, and lets it go {u.nose:.0f} mm before its end, which is {o.tip[1] + up:.0f} mm above the table; "
-        f"the top of its rim is {o.lip:.1f} mm below the fly. The guide's highest point is {o.fly[1] - F.guide_top(lay):.0f} mm below the fly.",
+        f"the top of its rim is {o.lip:.1f} mm below the fly. The guide's highest point is {o.fly[1] - F.guide_top(lay):.0f} mm below the fly, where the fly's holder is taken to reach {u.holder_below:.1f} mm below it.",
+        "",
+        f"The objective's bottom is {u.objective_h:.0f} mm above the table at its highest. Focused on this fly it is {u.working_distance:.0f} mm above the fly, at {u.fly_h + u.working_distance:.0f} mm, "
+        f"which leaves {u.objective_h - u.fly_h - u.working_distance:.0f} mm to lift it off the fly.",
         "",
         f"The guide is not on the frame. A 1/2 in post is screwed to its side, {zp + up:.0f} mm above the table and {edge + u.reach - xp:.0f} mm short of the fly, and a clamp on an upright post of the rig holds that post: "
         "its two thumbscrews let the guide go up and down, turn about the upright, slide sideways and tilt. The free stretch of the tube gives way. "

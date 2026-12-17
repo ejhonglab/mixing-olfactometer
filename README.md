@@ -121,9 +121,12 @@ delays that follow from them. [swapping.md](swapping.md) says what is still open
 
 The fly's antennae are below the foil it is mounted in, so the odor has to come
 from below, pointing up at 30 to 45 degrees. The carrier tube lies level in the
-magazine, 244 mm above the table, and the fly is only a little higher: the
-objective's bottom is about 11 in (279 mm) above the table at its highest, on
-the downstairs rig and on the upstairs left one. So the tube stays level
+magazine, 244 mm above the table, and the fly is only a little higher. Its
+height follows from the objective, whose bottom is about 11 in (279 mm) above
+the table at its highest, on the downstairs rig and on the upstairs left one.
+The fly is one working distance (2 to 3 mm) below the objective, and the
+objective needs another 5 to 10 mm to be lifted off it: so the fly is 267 to
+272 mm above the table at most, and 265 mm as drawn. So the tube stays level
 almost to the fly, and is bent up over its last 60 mm.
 
 * **The guide** (orange) is one printed part. The tube is pushed through it,
@@ -141,22 +144,40 @@ almost to the fly, and is bent up over its last 60 mm.
   sideways too, if the magazine cannot stand in line with the fly.
 * **Everything is below the fly**: the top of the tube's rim by 2.8 mm, the
   guide by 10 mm. The post and clamp are lower still, 79 mm short of the fly.
+  The fly's holder is 1/8 in acrylic with magnets about 1/8 in thick glued on,
+  which hold it to the steel stage. The guide is taken to have those magnets
+  above it (`outlet.holder_below`), which leaves 7 mm.
 
-`[outlet]` in `params.toml` has the fly's height, the distance from the
-magazine, the angle, the gap between the tube's end and the fly, and the radius
-of the bend. A build fails if the tube cannot get there. As drawn (fly at
+`[outlet]` in `params.toml` has the fly's height, the objective's, the distance
+from the magazine, the angle, the gap between the tube's end and the fly, and
+the radius of the bend. A build fails if the tube cannot get there, or if the
+objective could not be lifted 5 mm off the fly. As drawn (fly at
 265 mm, 200 mm from the cassettes, 40 degrees, 10 mm away, bent at 50 mm) the
 tube is 227 mm long past its bed, which adds 216 ms to every odor's delay
 alike: about 10 ms for every 10 mm.
 
-Not known yet, so try before relying on it:
+Not known yet. None of it needs more than a ruler and a piece of the tube:
 
 * **How tightly the tube bends.** Sellers of this size of PTFE tube give
-  19 to 110 mm as the tightest radius. The guide assumes 50 mm (`outlet.bend_r`).
-  A tube that kinks can be warmed and bent first, or the radius made larger:
-  at 80 mm the tube enters the guide 7 mm lower, which the free stretch allows.
+  19 to 110 mm as the tightest radius, and the guide assumes 50 mm
+  (`outlet.bend_r`). To try it, bend a piece of the tube an eighth of a turn
+  around a drinks can (66 mm across, which is a tighter bend than the guide's)
+  and look at it. If it stays round, or only a little oval, 50 mm is safe. If
+  a crease or a flat spot jumps in, it has kinked: try a wider thing (a 4 in
+  pipe or a roll of tape) and put the radius that works in `outlet.bend_r`,
+  or warm the tube with a heat gun and bend it first. At 80 mm the tube enters
+  the guide 7 mm lower, which the free stretch allows.
 * **Whether the tube pushes through the bend by hand.** The hole is 0.25 mm
-  wider than the tube all round.
+  wider than the tube all round. Printing the guide (85 x 57 x 17 mm) and pushing
+  the tube through answers this and the last point at once.
+* **What is below the fly's holder.** With a holder on the stage, look from
+  the side the tube comes from: how far below the acrylic's underside is the
+  lowest thing (a magnet, the steel stage) within about 4 in of the fly? That
+  is `outlet.holder_below`. 3.2 mm is a guess that the magnets are underneath.
+  A longer `outlet.nose` keeps the guide lower and further away if needed.
+* **The fly's height**, only if the stage holds the fly more than 4 cm below
+  where the objective tops out: the tube reaches a fly 225 to 332 mm above
+  the table. It is the acrylic's underside above the table.
 * **Where the magazine can stand.** From the photos of the three rigs (table
   holes are 1 in apart, the small breadboards about 12 in square), the fly is
   2 to 3 in beyond a corner of the breadboard that holds the valves now, and
@@ -165,9 +186,13 @@ Not known yet, so try before relying on it:
   does not fit between that side and the fly in line with its carrier tube,
   and probably has to stand where it clears the head, with a longer tube that
   curves. These are estimates from photos taken at an angle, good to a few
-  inches at best: measure the free floor and the height under the head before
-  cutting extrusion. The fly's holder also looks about 150 mm across, so the
-  tube's last stretch runs under it.
+  inches at best. To settle it, on each rig: count the table holes from the
+  point under the fly to the nearest thing that cannot be moved, in each of
+  the four directions, and measure from the table up to the lowest thing
+  overhead (the microscope's head, the enclosure's top) on the side the
+  magazine would stand. A photo from straight above does as well. The fly's
+  holder also looks about 150 mm across, so the tube's last stretch runs under
+  it.
 
 ## Parts to order
 
