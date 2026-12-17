@@ -154,6 +154,16 @@ class Magazine:
 
 
 @dataclass
+class Outlet:
+    fly_h: float = 265.0
+    reach: float = 200.0
+    angle: float = 40.0
+    gap: float = 10.0
+    bend_r: float = 50.0
+    nose: float = 15.0
+
+
+@dataclass
 class Tops:
     rim_h: float = 128.0
     rim_d: float = 7.0
@@ -186,6 +196,7 @@ class Params(ParamSet):
     motor: Motor = field(default_factory=Motor)
     encoder: Encoder = field(default_factory=Encoder)
     magazine: Magazine = field(default_factory=Magazine)
+    outlet: Outlet = field(default_factory=Outlet)
     tops: Tops = field(default_factory=Tops)
     rack: Rack = field(default_factory=Rack)
 
@@ -264,6 +275,13 @@ class Params(ParamSet):
         in_range("magazine.gap", z.gap, 0.5, 20.0)
         in_range("magazine.elbow", z.elbow, 15.0, 80.0)
         in_range("magazine.room_h", z.room_h, 300.0, 3000.0)
+        u = self.outlet
+        in_range("outlet.fly_h", u.fly_h, 100.0, 600.0)
+        in_range("outlet.reach", u.reach, 60.0, 600.0)
+        in_range("outlet.angle", u.angle, 15.0, 60.0)
+        in_range("outlet.gap", u.gap, 2.0, 40.0)
+        in_range("outlet.bend_r", u.bend_r, 20.0, 150.0)
+        in_range("outlet.nose", u.nose, 5.0, 40.0)
         o, y = self.tops, self.rack
         in_range("tops.rim_h", o.rim_h, 80.0, 160.0)
         in_range("tops.rim_d", o.rim_d, 5.5, 9.0)

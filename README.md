@@ -93,7 +93,9 @@ and weighs roughly 11 kg loaded.
   fence between rows. The black blocks on it are the needle clamps the lab uses
   now, one per cassette, drawn as plain boxes. No tubing is drawn.
 * Two locators (also green) on the rig's breadboard take the ends of the
-  frame's base, so that the carrier tube's end comes back to the same place.
+  frame's base, so that the magazine comes back to the same place.
+* Past the open end the carrier tube goes on to the fly, through the guide
+  (orange) that bends its end up: see [the outlet](#the-outlet).
 
 ![A cassette on its cradle, and its filter bar](docs/cassette.png)
 
@@ -107,11 +109,65 @@ post and is held down by one wing nut. Its sizes are guesses about the filters
 To load a cassette: put in the vials, hang it on its cradle, push the bar down
 onto the filters and tighten its wing nut, and push the row of outlet needles
 into the carrier tube. In the rig: slide the frame into its locators, shut the
-two docks, and connect the carrier air, the carrier tube's end and the
-selectors' cable.
+two docks, and connect the carrier air and the selectors' cable. The carrier
+tube's end stays in its guide at the fly.
 
 `out/report.md` has the frame's cut list, every count, the tube lengths and the
 delays that follow from them. [swapping.md](swapping.md) says what is still open.
+
+### The outlet
+
+![The carrier tube's end at the fly, and its guide](docs/outlet.png)
+
+The fly's antennae are below the foil it is mounted in, so the odor has to come
+from below, pointing up at 30 to 45 degrees. The carrier tube lies level in the
+magazine, 244 mm above the table, and the fly is only a little higher: the
+objective's bottom is about 11 in (279 mm) above the table at its highest, on
+the downstairs rig and on the upstairs left one. So the tube stays level
+almost to the fly, and is bent up over its last 60 mm.
+
+* **The guide** (orange) is one printed part. The tube is pushed through it,
+  which bends it at a set radius, and a screw on top holds it. Nothing is
+  added to the air's way: it is the same PTFE tube from the first vial to its
+  end.
+* **It is held as the outlet is held now**: by a 1/2 in post in a right-angle
+  clamp on an upright post, all from the rig. The post is screwed to the
+  guide's side. The clamp's two thumbscrews let the guide go up and down, turn
+  about the upright, slide sideways and tilt; moving the upright's base does
+  the rest. So it is lined up with the fly, not the magazine. The post goes
+  on the guide's flat side; for the other side, mirror the part in the slicer.
+* **Between the magazine and the guide the tube is free**, and gives way. As
+  drawn that is 127 mm, and the tube goes down 13 mm on the way. It may curve
+  sideways too, if the magazine cannot stand in line with the fly.
+* **Everything is below the fly**: the top of the tube's rim by 2.8 mm, the
+  guide by 10 mm. The post and clamp are lower still, 79 mm short of the fly.
+
+`[outlet]` in `params.toml` has the fly's height, the distance from the
+magazine, the angle, the gap between the tube's end and the fly, and the radius
+of the bend. A build fails if the tube cannot get there. As drawn (fly at
+265 mm, 200 mm from the cassettes, 40 degrees, 10 mm away, bent at 50 mm) the
+tube is 227 mm long past its bed, which adds 216 ms to every odor's delay
+alike: about 10 ms for every 10 mm.
+
+Not known yet, so try before relying on it:
+
+* **How tightly the tube bends.** Sellers of this size of PTFE tube give
+  19 to 110 mm as the tightest radius. The guide assumes 50 mm (`outlet.bend_r`).
+  A tube that kinks can be warmed and bent first, or the radius made larger:
+  at 80 mm the tube enters the guide 7 mm lower, which the free stretch allows.
+* **Whether the tube pushes through the bend by hand.** The hole is 0.25 mm
+  wider than the tube all round.
+* **Where the magazine can stand.** From the photos of the three rigs (table
+  holes are 1 in apart, the small breadboards about 12 in square), the fly is
+  2 to 3 in beyond a corner of the breadboard that holds the valves now, and
+  roughly 14 in from the enclosure's side. The magazine is 14.5 in long and
+  12.7 in deep, and taller than the underside of the microscope's head. So it
+  does not fit between that side and the fly in line with its carrier tube,
+  and probably has to stand where it clears the head, with a longer tube that
+  curves. These are estimates from photos taken at an angle, good to a few
+  inches at best: measure the free floor and the height under the head before
+  cutting extrusion. The fly's holder also looks about 150 mm across, so the
+  tube's last stretch runs under it.
 
 ## Parts to order
 
@@ -342,7 +398,8 @@ stepper and an encoder.
 
 ### Magazine
 
-Print `out/magazine.3mf` (hangers, cradles, the tube bed and two locators), and
+Print `out/magazine.3mf` (hangers, cradles, the tube bed and two locators),
+`out/outlet_guide.3mf`, and
 `out/filter_bars.3mf` as often as needed: it holds three bars, and each
 cassette needs one. Build with `selector.lines=5` for the bars and the selector
 of the 5-vial cassettes. `out/report.md` has the cut list, the heights and the
@@ -372,6 +429,14 @@ positions of the holes in the carrier tube.
    in the front of the cassette's post at the height the report gives. The bar
    goes on with a T-bolt and wing nut, and rests on that screw.
 8. Screw the locators to the breadboard, around the back ends of the base bars.
+9. For the outlet: slide an M3 nut into the slot in the guide's flat side, and
+   put an M3 x 10 screw in from the top, without tightening it. Screw the end
+   of a 1/2 in post onto that side with a 1/4-20 x 3/4 in screw (M6 x 20 for a
+   metric post) through the hole under the tube. Push the carrier tube's end
+   through the guide until 15 mm show, and tighten the M3 screw until the tube
+   no longer slides. Hold the post in a right-angle clamp on an upright post
+   next to the fly's holder, and move it until the tube points at the fly from
+   about 10 mm away, with its rim below the foil.
 
 ## Changing the design
 

@@ -275,7 +275,7 @@ def magazine(g: Geometry, lay: Layout):
     high = lay.overall_height
     w, d, _ = lay.size()
     bars = lay.bar_overlaps()
-    return [
+    return outlet(lay) + [
         ("magazine: cassettes clear each other and the frame", not hit, ", ".join(f"{a} / {b}" for a, b in hit) or f"{len(lay.places)} cassettes on the {', '.join(sorted(lay.used_faces))}"),
         ("magazine: the frame's bars clear each other", not bars, ", ".join(f"{a} / {b}" for a, b in bars) or f"{len(lay.bars())} pieces, {lay.joints()} joints"),
         ("magazine: every cassette has a post to hang on", not loose, ", ".join(loose) or f"{len(posts)} posts, each cradle {M.STANDOFF:.1f} mm thick with its hanger"),
@@ -286,6 +286,23 @@ def magazine(g: Geometry, lay: Layout):
         ("magazine: outlet tubes are not too long", lay.outlet_length <= 500.0, f"{lay.outlet_length:.0f} mm reaches every vial ({min(lengths.values()):.0f} to {max(lengths.values()):.0f} mm needed), {lay.outlet_ms:.0f} ms"),
         ("magazine: fits the height of the rig", high <= z.room_h, f"{high:.0f} mm to the top of the docks, of {z.room_h:.0f} mm; {w:.0f} mm wide and {d:.0f} mm deep"),
         ("magazine: can be carried", lay.mass() <= 15.0, f"roughly {lay.mass():.0f} kg loaded; tubes from the selectors are {min(supply.values()):.0f} to {max(supply.values()):.0f} mm long"),
+    ]
+
+
+def outlet(lay: Layout):
+    """The carrier tube's end at the fly, as drawn.  On the rig the guide is moved until it points at the fly."""
+    o, u = lay.outlet, lay.p.outlet
+    lo, hi = lay.outlet_range()
+    under = o.fly[1] - F.guide_top(lay)
+    way = "down" if o.drop > 0 else "up"
+    return [
+        ("outlet: the tube reaches the fly's height", o.span >= 40.0 and o.span_r >= u.bend_r,
+         f"its free stretch is {o.span:.0f} mm long and goes {abs(o.drop):.0f} mm {way}, bent no tighter than {min(o.span_r, 9999):.0f} mm (the tube takes {u.bend_r:.0f}); "
+         f"so placed, it reaches a fly {lo:.0f} to {hi:.0f} mm above the table, and this one is at {u.fly_h:.0f}"),
+        ("outlet: the tube's end stays under the fly's foil", o.lip >= 1.0,
+         f"{u.gap:.0f} mm from the fly at {u.angle:.0f} degrees, the top of its rim is {o.lip:.1f} mm below the fly"),
+        ("outlet: the guide stays under the fly's holder", under >= 5.0,
+         f"its highest point is {under:.0f} mm below the fly, and it ends {math.dist(o.mouth, o.fly):.0f} mm from the fly"),
     ]
 
 

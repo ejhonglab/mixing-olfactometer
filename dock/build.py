@@ -60,6 +60,12 @@ def selector_plate(sg: S.Geometry, meshes: dict) -> dict[str, list[tuple[float, 
 
 
 BAR_COPIES = 3  # filter bars on one plate
+GUIDE = "outlet_guide"  # printed by itself: one per rig, and it changes with the rig
+
+
+def frame_plate(g, lay: M.Layout, meshes: dict) -> dict[str, list[tuple[float, float]]]:
+    """Centre of every printed part of the magazine's frame on the print bed, but for the outlet guide."""
+    return plate_copies(g, {n: m for n, m in meshes.items() if n != GUIDE}, {n: F.count(lay, n) for n in meshes})
 
 
 def export(names, shape_of, up, out: Path) -> dict:
@@ -103,8 +109,9 @@ def main(argv=None) -> int:
     write_plate(out / "selector.3mf", selector_meshes, selector_at)
     write_plate(out / "tee_rack.3mf", selector_meshes, plate_copies(sg, {n: selector_meshes[n] for n in OWN_PLATE}))
     frame_meshes = export(F.part_names(lay), lambda n: F.part(lay, n), F.PRINT_UP, out)
-    frame_at = plate_copies(g, frame_meshes, {n: F.count(lay, n) for n in frame_meshes})
+    frame_at = frame_plate(g, lay, frame_meshes)
     write_plate(out / "magazine.3mf", frame_meshes, frame_at)
+    write_plate(out / "outlet_guide.3mf", frame_meshes, plate_copies(g, {GUIDE: frame_meshes[GUIDE]}))
     tops_meshes = export(T.PART_NAMES, lambda n: T.part(tg, n), T.PRINT_UP, out)
     tops_at = plate_copies(g, tops_meshes, {"filter_bar": BAR_COPIES})
     write_plate(out / "filter_bars.3mf", tops_meshes, tops_at)

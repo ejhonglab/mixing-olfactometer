@@ -7,6 +7,10 @@ back, and what does not fit there goes on the left end.  The right end stays
 open: the carrier tube leaves there.  Both selectors sit on top, with the two
 docks that join the magazine to the valves.
 
+Past the open end the carrier tube goes on to the fly, and ends in a printed
+guide that bends it upwards (:class:`Outlet`).  That guide is not on the frame:
+a post of the rig holds it, so that it can be lined up with the fly.
+
 The frame is 20 mm aluminum extrusion.  :mod:`dock.frame` has the printed
 parts that go on it, and :func:`Layout.bars` the pieces to cut.
 
@@ -50,6 +54,7 @@ HANG_LEN = 40.0  # a cassette is lifted this far to take it off
 TAB = 22.0  # of a cradle, above the cassette's post: its screw and the set's number
 
 FLOOR = 2.0  # between the lowest cassettes and the base
+UP = FLOOR + RAIL  # from the table to the bottom of the lowest cassettes, where z is 0
 BED_T = 6.0  # the plate under the carrier tube
 RAIL_Y = 90.0  # of the selectors' rails, from the middle
 RAIL_LEN = 300.0
@@ -58,6 +63,8 @@ KG_PER_M = 0.5  # of 20 mm extrusion
 KG_CASSETTE = 0.55  # a loaded cassette (a guess)
 KG_SELECTOR = 0.7  # with its motor
 BAR_ROOT = 6.0  # of a filter bar, in front of its springs (tops.py)
+GUIDE_IN, GUIDE_OUT = 40.0, 10.0  # of the outlet guide: straight before the bend, and straight again after it
+GUIDE_WALL = 3.5  # its plastic around the tube
 
 
 def _moved(at: Location, point) -> tuple[float, float, float]:
@@ -85,6 +92,54 @@ class Place:
         """The top of each vial's filter, where its air comes in."""
         z = ref.Z0 + 14.2 + rim_h
         return [_moved(self.at, (x + ref.IN_X, ref.VIAL_Y, z)) for x in ref.vial_x()[: self.lines]]
+
+
+@dataclass
+class Outlet:
+    """The carrier tube's way from the bed to the fly: (x, z) in the plane y = 0.
+
+    It leaves the bed level, is free up to the guide, where it is level again
+    (higher or lower than in the bed, as the fly's height asks), and the guide
+    bends it up by ``angle``.  The last ``nose`` of it sticks out of the guide.
+    This is the guide as drawn; on the rig it is moved and tilted until the
+    tube points at the fly, and the free stretch gives way.
+    """
+
+    leave: tuple[float, float]  # the end of the bed
+    entry: tuple[float, float]  # into the guide
+    bend: tuple[float, float]  # where the bend starts
+    straight: tuple[float, float]  # where it ends
+    mouth: tuple[float, float]  # out of the guide
+    tip: tuple[float, float]  # the tube's end
+    fly: tuple[float, float]
+    angle: float  # radians
+    bend_r: float
+
+    @property
+    def span(self) -> float:
+        """Of the free stretch, along the carrier tube."""
+        return self.entry[0] - self.leave[0]
+
+    @property
+    def drop(self) -> float:
+        """How much lower the tube is in the guide than in the bed (negative: higher)."""
+        return self.leave[1] - self.entry[1]
+
+    @property
+    def span_r(self) -> float:
+        """Tightest radius of the free stretch, held level at both ends (a beam's S)."""
+        return math.inf if abs(self.drop) < 1e-9 else self.span**2 / (6 * abs(self.drop))
+
+    @property
+    def length(self) -> float:
+        """Tube from the end of the bed to its own end."""
+        free = self.span * (1 + 0.6 * (self.drop / self.span) ** 2) if self.span > 0 else 0.0
+        return free + (self.bend[0] - self.entry[0]) + self.bend_r * self.angle + math.dist(self.straight, self.tip)
+
+    @property
+    def lip(self) -> float:
+        """How far the highest point of the tube's end is below the fly."""
+        return self.fly[1] - self.tip[1] - TUBE_OD / 2 * math.cos(self.angle)
 
 
 @dataclass
@@ -151,12 +206,34 @@ class Layout:
 
         rows(min(itertools.permutations(range(1, sets + 1)), key=rows))
         self.bed_x = (self.tube_start, first + (sets - 1) * z.row_pitch + z.row_pitch / 2 + self.bed_end)
-        self.tube_x = (self.tube_start, max(WIDTH + 30.0, self.bed_x[1] + 30.0))  # where carrier air enters, and where the tube leaves
+        self.tube_x = self.tube_start, self.bed_x[1]  # where carrier air enters, and where the tube leaves the bed
+        self.outlet = self._outlet()
 
     bed_end = 12.0  # the blocks at both ends of the bed, which clamp the tube
 
     def _z(self, level: int) -> float:
         return level * self.pitch + BELOW
+
+    def _outlet(self) -> Outlet:
+        """Worked back from the fly: the tube's end, the bend, and the level stretch before it."""
+        u = self.p.outlet
+        a, r = math.radians(u.angle), u.bend_r
+        c, s = math.cos(a), math.sin(a)
+        back = lambda p, d: (p[0] - d * c, p[1] - d * s)  # noqa: E731
+        fly = (self.col + WIDTH / 2 + u.reach, u.fly_h - UP)
+        tip = back(fly, u.gap)
+        mouth = back(tip, u.nose)
+        straight = back(mouth, GUIDE_OUT)
+        bend = (straight[0] - r * s, straight[1] - r * (1 - c))
+        return Outlet((self.bed_x[1], self.tube_z), (bend[0] - GUIDE_IN, bend[1]), bend, straight, mouth, tip, fly, a, r)
+
+    def outlet_range(self) -> tuple[float, float]:
+        """Lowest and highest fly, above the table, that the tube reaches with this angle,
+        gap and distance: beyond them its free stretch would bend more tightly than ``bend_r``."""
+        o = self.outlet
+        give = o.span**2 / (6 * o.bend_r) if o.span > 0 else 0.0
+        mid = o.fly[1] + o.drop + UP  # the fly's height with the tube as high in the guide as in the bed
+        return mid - give, mid + give
 
     # ------------------------------------------------------------------
     # The frame
@@ -278,9 +355,14 @@ class Layout:
         """mm/s in the carrier tube, downstream of an open vial."""
         return self.p.restrictor.total_flow / 60.0 * 1000.0 / (math.pi / 4 * TUBE_BORE**2)
 
+    @property
+    def tube_length(self) -> float:
+        """The carrier tube, from where its air comes in to its end at the fly."""
+        return self.tube_x[1] - self.tube_x[0] + self.outlet.length
+
     def carrier_ms(self, s: int) -> float:
-        """Time from a set's row of needles to where the tube leaves the magazine."""
-        return (self.tube_x[1] - self.row_x[s]) / self.carrier_speed * 1000.0
+        """Time from a set's row of needles to the end of the tube, at the fly."""
+        return (self.tube_x[1] - self.row_x[s] + self.outlet.length) / self.carrier_speed * 1000.0
 
     # ------------------------------------------------------------------
     # Sizes

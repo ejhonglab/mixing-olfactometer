@@ -126,13 +126,41 @@ def magazine_shopping(p) -> list[tuple[str, str]]:
         ("Printed: `filter_bar`, for 6 or 5 vials (build the 5-vial one with `selector.lines=5`)", f"{n}"),
         ("Printed: `tube_bed`", "1"),
         ("Printed: `locator`, screwed to the breadboard with two 1/4-20 screws each", "2"),
+        ("Printed: `outlet_guide` (bends the carrier tube's end up at the fly)", "1"),
+        ("M3 x 10 socket head screw and nut (holds the carrier tube in the outlet guide)", "1"),
+        ("1/4-20 x 3/4 in socket head screw (M6 x 20 for a metric post): the outlet guide onto the end of a 1/2 in post", "1"),
+        ("From the rig, as the outlet is held now: a 1/2 in post 2 to 3 in long, a right-angle clamp with thumbscrews for 1/2 in posts, and an upright post in its holder", "1 of each"),
         (f"O-ring -006 ({p.tops.oring_cs} mm thick, 2.90 mm inside), soft silicone or EPDM, one per vial", f"{vials} + spares"),
         ("M3 x 20 socket head screw and nut (clamp the carrier tube in the ends of the tube bed)", "2"),
         (f"PTFE outlet tube, {p.magazine.outlet_bore} mm bore, {lay.outlet_length:.0f} mm each", f"{vials} pieces, {vials * lay.outlet_length / 1000:.1f} m"),
         (f"Soft silicone tube from the selectors to the filters (listed with the selectors: {supply:.0f} m of it is for this)", f"{vials} pieces"),
-        (f"PTFE carrier tube, 1/4 in ID x 3/8 in OD, {lay.tube_x[1] - lay.tube_x[0]:.0f} mm or longer, with {vials} holes", "1"),
+        (f"PTFE carrier tube, 1/4 in ID x 3/8 in OD, {math.ceil(lay.tube_length / 10) * 10} mm ({lay.tube_x[1] - lay.tube_x[0]:.0f} in the bed, with {vials} holes, and the rest on to the fly)", "1"),
         ("Barbed elbow for 1/4 in ID tube (carrier air into the carrier tube)", "1"),
         ("The dock of this design, with a short piece of extrusion and the block mount of a cassette", "2"),
+    ]
+
+
+def outlet_lines(lay: M.Layout) -> list[str]:
+    o, u = lay.outlet, lay.p.outlet
+    up = M.UP
+    lo, hi = lay.outlet_range()
+    xp, zp = F.guide_post(lay)
+    edge = lay.col + M.WIDTH / 2
+    way = "lower" if o.drop > 0 else "higher"
+    ms = lambda mm: mm / lay.carrier_speed * 1000.0  # noqa: E731
+    return [
+        "", "### Outlet", "",
+        f"As drawn, the fly is {u.fly_h:.0f} mm above the table and {u.reach:.0f} mm from the outer edge of the cassettes, and the tube's end points up at it at {u.angle:.0f} degrees from {u.gap:.0f} mm away. "
+        f"The carrier tube is {lay.tube_z + up:.0f} mm above the table in its bed. From the bed's end it is free for {o.span:.0f} mm, to the guide, where it is {abs(o.drop):.0f} mm {way} ({o.entry[1] + up:.0f} mm above the table). "
+        f"The guide holds it level for {M.GUIDE_IN:.0f} mm, bends it at a radius of {u.bend_r:.0f} mm, and lets it go {u.nose:.0f} mm before its end, which is {o.tip[1] + up:.0f} mm above the table; "
+        f"the top of its rim is {o.lip:.1f} mm below the fly. The guide's highest point is {o.fly[1] - F.guide_top(lay):.0f} mm below the fly.",
+        "",
+        f"The guide is not on the frame. A 1/2 in post is screwed to its side, {zp + up:.0f} mm above the table and {edge + u.reach - xp:.0f} mm short of the fly, and a clamp on an upright post of the rig holds that post: "
+        "its two thumbscrews let the guide go up and down, turn about the upright, slide sideways and tilt. The free stretch of the tube gives way. "
+        f"With the magazine where it is drawn, the tube reaches a fly {lo:.0f} to {hi:.0f} mm above the table before that stretch bends more tightly than {u.bend_r:.0f} mm.",
+        "",
+        f"From the end of the bed to its own end the tube is {o.length:.0f} mm long, which the air passes in {ms(o.length):.0f} ms: "
+        f"odor from the set nearest the animal arrives {min(lay.carrier_ms(s) for s in lay.row_x):.0f} ms after it enters the carrier tube. Every {10} mm more adds {ms(10.0):.0f} ms, the same for every odor.",
     ]
 
 
@@ -179,6 +207,7 @@ def magazine_lines(p) -> list[str]:
         f"top of the posts at {lay.post_top + up:.0f} mm. The posts are {2 * lay.col:.0f} mm apart along the carrier tube and {2 * lay.post_y:.0f} mm across it, centre to centre. "
         f"The carrier tube starts {p.magazine.elbow:.0f} mm from the post on the end. Along it from there, the middle of each row of holes: {rows} mm; "
         f"the rows of the 6-vial and 5-vial cassettes are on opposite sides, {p.magazine.needle_pitch / 2} mm apart along the tube.",
+        *outlet_lines(lay),
         "", "### Filter bar", "",
         f"One per cassette. Its {tg.lines} leaf springs are {tg.width:.1f} mm wide, {p.tops.tongue:.0f} mm long and {p.tops.tongue_t} mm thick, "
         f"and press each O-ring onto its hub with {lo:.2f} to {hi:.2f} N when the hubs' rims are within {p.tops.tolerance} mm of {p.tops.rim_h:.0f} mm above the vials' bottoms. "

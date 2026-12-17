@@ -308,8 +308,72 @@ def test_frame():
         assert any(b.name.startswith("base") and b.box[0] < x < b.box[1] and b.box[2] < y < b.box[3] for b in bars)
     # the bed's top is the table the needle clamps slide on, under the carrier tube's needles
     assert lay.spine_top + M.BED_T == pytest.approx(lay.tube_z - M.CLAMP_UNDER)
-    assert len(F.fences(lay)) == 4 and len(F.part_names(lay)) == 8
-    assert F.part_names(M.Layout(load(None, ["selector.sets=3"]))) == ("hanger", "cradle_1", "cradle_2", "cradle_3", "tube_bed", "locator")
+    assert len(F.fences(lay)) == 4 and len(F.part_names(lay)) == 9
+    assert F.part_names(M.Layout(load(None, ["selector.sets=3"]))) == ("hanger", "cradle_1", "cradle_2", "cradle_3", "tube_bed", "locator", "outlet_guide")
+
+
+def test_outlet_points_at_the_fly():
+    p = load()
+    lay = M.Layout(p)
+    o, u = lay.outlet, p.outlet
+    # the tube's end is the gap away from the fly, below it, and its last stretch points at it
+    assert math.dist(o.tip, o.fly) == pytest.approx(u.gap)
+    assert o.fly[1] + M.UP == pytest.approx(u.fly_h) and o.fly[0] == pytest.approx(lay.col + M.WIDTH / 2 + u.reach)
+    for a, b in ((o.straight, o.mouth), (o.mouth, o.tip), (o.tip, o.fly)):
+        assert math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) == pytest.approx(u.angle)
+    assert math.dist(o.mouth, o.tip) == pytest.approx(u.nose)
+    # the bend is an arc of the radius asked for, level where it starts
+    centre = (o.bend[0], o.bend[1] + u.bend_r)
+    assert math.dist(centre, o.straight) == pytest.approx(u.bend_r) and o.entry[1] == pytest.approx(o.bend[1])
+    # it starts where the bed ends, and the delays count the whole tube
+    assert o.leave == pytest.approx((lay.bed_x[1], lay.tube_z)) and o.span > 100
+    assert lay.tube_length == pytest.approx(lay.tube_x[1] - lay.tube_x[0] + o.length)
+    assert 200 < o.length < 260 and min(lay.carrier_ms(s) for s in lay.row_x) == pytest.approx((lay.bed_x[1] - max(lay.row_x.values()) + o.length) / lay.carrier_speed * 1000)
+    # both rigs measured have about 11 in under the objective: the fly as drawn is below that, and within reach
+    lo, hi = lay.outlet_range()
+    assert lo < u.fly_h < 279 < hi
+
+
+def test_outlet_guide():
+    lay = M.Layout(load())
+    o = lay.outlet
+    guide = F.outlet_guide(lay)
+    box_ = guide.bounding_box()
+    # it holds the tube from where it is level to a nose short of its end, and stays under the fly
+    assert box_.min.X == pytest.approx(o.entry[0]) and o.mouth[0] < box_.max.X < o.tip[0]
+    assert box_.max.Z == pytest.approx(F.guide_top(lay)) and box_.max.Z < o.fly[1] - 5.0
+    # the tube goes through, with a little room
+    tube = F.outlet_tube(lay)
+    assert (guide & tube) is None or (guide & tube).volume < 1.0
+    assert tube.volume == pytest.approx(math.pi / 4 * M.TUBE_OD**2 * o.length, rel=0.02)
+    # the post's screw is under the tube, clear of it
+    xp, zp = F.guide_post(lay)
+    assert o.entry[0] < xp < o.bend[0] and zp + F.POST_HEAD_R < o.entry[1] - M.TUBE_OD / 2 - 2.0
+    # printed on its side: about as tall as the tube is thick, with walls
+    printed = to_print(guide, F.PRINT_UP["outlet_guide"])
+    assert printed.bounding_box().size.Z == pytest.approx(F.GUIDE_Y[1] - F.GUIDE_Y[0]) and max(verify.roof_spans(printed)) < 8.0
+
+
+@pytest.mark.parametrize(
+    "overrides, check",
+    [
+        (("outlet.reach=80",), "outlet: the tube reaches the fly's height"),
+        (("outlet.fly_h=200",), "outlet: the tube reaches the fly's height"),
+        (("outlet.angle=30", "outlet.gap=8"), "outlet: the tube's end stays under the fly's foil"),
+        (("outlet.angle=20", "outlet.nose=5", "outlet.gap=14"), "outlet: the guide stays under the fly's holder"),
+    ],
+)
+def test_outlet_checks_notice(overrides, check):
+    lay = M.Layout(load(None, list(overrides)))
+    assert result(verify.outlet(lay), check) is False
+
+
+@pytest.mark.parametrize("overrides", [("outlet.fly_h=275",), ("outlet.angle=45",), ("outlet.angle=30", "outlet.gap=12"), ("outlet.bend_r=80", "outlet.reach=260")])
+def test_outlet_as_the_rig_asks(overrides):
+    lay = M.Layout(load(None, list(overrides)))
+    assert [(n, d) for n, ok, d in verify.outlet(lay) if not ok] == []
+    guide = F.outlet_guide(lay)
+    assert len(guide.solids()) == 1 and checks.solid_problems(guide) == []
 
 
 def test_cradles_differ_only_by_their_number():
@@ -325,8 +389,9 @@ def test_frame_plate_holds_every_copy():
     p = load()
     lay = M.Layout(p)
     m = frame_meshes(lay)
-    at = build.plate_copies(Geometry(p), m, {n: F.count(lay, n) for n in m})
+    at = build.frame_plate(Geometry(p), lay, m)
     assert len(at["hanger"]) == 10 and all(len(at[f"cradle_{n}"]) == 2 for n in range(1, 6)) and len(at["locator"]) == 2
+    assert build.GUIDE not in at and F.count(lay, build.GUIDE) == 1
 
 
 def test_selectors_sit_on_the_top_rails():

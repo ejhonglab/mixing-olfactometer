@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from build123d import Location, Pos, Rot, Torus
+from build123d import Location, Pos, Rot, Sphere, Torus
 
 from . import frame as F
 from . import magazine as M
@@ -177,6 +177,7 @@ PALETTE.update({
     "cradle": (0.20, 0.55, 0.80),
     "filter_bar": (0.95, 0.80, 0.25),
     "bed": (0.30, 0.70, 0.45),
+    "guide": (0.93, 0.55, 0.20),
 })
 
 
@@ -308,15 +309,40 @@ def hang(lay: M.Layout, pl: M.Place) -> list[Placed]:
 
 
 def frame(lay: M.Layout) -> list[Placed]:
-    """The frame's extrusion, the bed under the carrier tube, that tube and the locators."""
+    """The frame's extrusion, the bed under the carrier tube, that tube with its guide at the fly, and the locators."""
     out = [Placed(b.name, ref.bar(b), "extrusion", "") for b in lay.bars()]
     out.append(Placed("tube_bed", F.tube_bed(lay), "bed", ""))
     x0, x1 = lay.tube_x
     out.append(Placed("carrier_tube", ref.cyl_x(M.TUBE_OD / 2, x0, x1, z=lay.tube_z) - ref.cyl_x(M.TUBE_BORE / 2, x0 - 1, x1 + 1, z=lay.tube_z), "tube", ""))
+    out.append(Placed("outlet_tube", F.outlet_tube(lay), "tube", ""))
+    out.append(Placed("outlet_guide", F.outlet_guide(lay), "guide", ""))
     y = M.CORE + M.DEPTH
     for name, s in (("left", -1), ("right", 1)):
         out.append(Placed(f"locator_{name}", Pos(s * lay.col, y, -M.FLOOR - M.RAIL) * F.locator(lay), "bed", ""))
     return out
+
+
+OBJECTIVE = (17.0, 2.0, 75.0)  # radius, working distance and length of the one drawn (Olympus XLUMPLFLN 20x)
+HOLDER = (75.0, 12.0, 4.0)  # radius of the plate the fly's foil is in, radius of its hole, and its thickness
+
+
+def rig(lay: M.Layout) -> list[Placed]:
+    """What is around the outlet on the rig, for the pictures: the fly in its holder under the
+    objective, and the posts and clamp that carry the guide (1/2 in posts, as the rigs have)."""
+    o = lay.outlet
+    (xf, zf), (xp, zp), y1, r = o.fly, F.guide_post(lay), F.GUIDE_Y[1], F.POST_R
+    table = -M.UP
+    yv, xv = y1 + 45.0, xp - 2 * r - 3.0  # the upright post stands beside the tube, behind the one on the guide
+    plate = ref.cyl_z(HOLDER[0], zf, zf + HOLDER[2], x=xf) - ref.cyl_z(HOLDER[1], zf - 1, zf + HOLDER[2] + 1, x=xf)
+    return [
+        Placed("fly", Pos(xf, 0, zf - 1.5) * Sphere(2.0), "oring", ""),
+        Placed("fly_holder", plate, "lever", ""),
+        Placed("objective", ref.cyl_z(OBJECTIVE[0], zf + OBJECTIVE[1], zf + OBJECTIVE[1] + OBJECTIVE[2], x=xf), "steel", ""),
+        Placed("guide_post", ref.cyl_y(r, y1, y1 + 75.0, x=xp, z=zp), "steel", ""),
+        Placed("guide_clamp", ref.box(xv - r - 6.0, xp + r + 6.0, yv - 12.7, yv + 12.7, zp - 12.7, zp + 12.7), "lever", ""),
+        Placed("upright_post", ref.cyl_z(r, table + 40.0, zp + 30.0, x=xv, y=yv), "steel", ""),
+        Placed("post_holder", ref.cyl_z(12.7, table, table + 76.0, x=xv, y=yv), "lever", ""),
+    ]
 
 
 def clamps(lay: M.Layout) -> list[Placed]:

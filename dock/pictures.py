@@ -228,6 +228,26 @@ def frame(g: Geometry):
     return draw(items, (-0.75, 1, -0.5), (1100, 1300), 0.12)
 
 
+def outlet(g: Geometry):
+    """The carrier tube's end at the fly: from the side, and the guide by itself."""
+    lay = M.Layout(g.p)
+    o = lay.outlet
+    x0 = lay.col - M.RAIL
+    low = box(x0, 1000, -1000, 1000, -1000, o.fly[1] + 90.0)  # the end of the frame, up to a little over the fly
+    near = [dataclasses.replace(p, shape=p.shape & low) for p in A.frame(lay) + A.clamps(lay) if not p.name.startswith("locator")]
+    near = [p for p in near if p.shape is not None and p.shape.solids()]
+    table = A.Placed("table", box(x0, o.fly[0] + 110.0, -150, 150, -M.UP - 6.0, -M.UP), "extrusion", "")
+    scene = near + A.rig(lay) + [table]
+    guide = [A.Placed("outlet_guide", F.outlet_guide(lay), "guide", ""), A.Placed("outlet_tube", F.outlet_tube(lay) & box(o.entry[0] - 25.0, 1000, -50, 50, -1000, 1000), "tube", "")]
+    views = [
+        (draw(scene, (0, 1, 0), (1500, 1000), 0.05), "From the front: the tube leaves its bed (left), and the guide (orange), on a post of the rig, bends it up at the fly (red, under the objective)"),
+        (draw(scene, (-0.6, 1, -0.5), (1500, 1000), 0.05), "The post on the guide is held by a clamp on an upright post: turning it tilts the tube, sliding it moves the tube sideways"),
+        (draw(guide, (0.3, 1, -0.35), (1500, 1000), 0.03), "The guide: the tube is pushed through, and the screw on top holds it; the hole below is for the screw into the post"),
+        (draw(guide, (-0.3, -1, -0.35), (1500, 1000), 0.03), "From the other side: this face lies on the printer's bed, the post goes against it, and the nut of the screw on top slides in here"),
+    ]
+    return contact_sheet([v for v, _ in views], [n for _, n in views], 2)
+
+
 def cassette(g: Geometry):
     """How a cassette hangs, and how its filter bar meets the filters."""
     lay = M.Layout(g.p)
@@ -253,7 +273,7 @@ def frame_plate(g: Geometry, positions: dict):
     items = []
     for n, places in positions.items():
         shape = to_print(F.part(lay, n), F.PRINT_UP[n])
-        color = "hanger" if n == "hanger" else "cradle" if n.startswith("cradle") else "bed"
+        color = "hanger" if n == "hanger" else "cradle" if n.startswith("cradle") else "guide" if n == "outlet_guide" else "bed"
         items += [A.Placed(n, Pos(x, y, 0) * shape, color, "") for x, y in places]
     bed = A.Placed("bed", box(0, g.p.printer.bed_x, 0, g.p.printer.bed_y, -2, 0), "extrusion", "")
     return draw([bed] + items, (-0.4, 1, -1.3), (1000, 750))
@@ -268,7 +288,7 @@ def draw_all(g: Geometry, positions: dict, out: Path, sg: S.Geometry | None = No
         pictures += [
             ("selector", lambda g: selector_whole(sg)), ("selector_inside", lambda g: selector_inside(sg)),
             ("selector_exploded", lambda g: selector_exploded(sg)), ("selector_plate", lambda g: selector_plate(sg, selector_positions)),
-            ("magazine", magazine), ("frame", frame), ("cassette", cassette), ("magazine_plate", lambda g: frame_plate(g, frame_positions)),
+            ("magazine", magazine), ("frame", frame), ("outlet", outlet), ("cassette", cassette), ("magazine_plate", lambda g: frame_plate(g, frame_positions)),
         ]
     files = []
     for name, make in pictures:

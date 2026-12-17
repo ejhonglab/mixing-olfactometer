@@ -187,6 +187,32 @@ elbow = 30.0
 # magazine is taller, docks included.
 room_h = 1000.0
 
+[outlet]
+# Where the carrier tube ends: under the fly, pointing up at it (README, "The
+# outlet").  The fly is mounted in a foil with only its antennae below it, so
+# the tube comes from below the foil.
+# Height of the fly above the table.  MEASURE IT.  On the downstairs two-photon
+# rig and the upstairs left one, the bottom of the objective is about 11 in
+# (279 mm) above the table at its highest, and the fly is one working distance
+# below that.  265 leaves about a centimetre to lift the objective off the fly.
+fly_h = 265.0
+# Distance from the magazine (the outer edge of its cassettes) to the fly,
+# along the carrier tube.  A GUESS: the magazine is taller than the underside
+# of the microscope's head, so it cannot stand close.  The guide at the fly is
+# held by a post of the rig, not by the magazine, so this only sets how long
+# the tube is drawn and how much delay it adds.
+reach = 200.0
+# Angle of the tube's last stretch above the horizontal, and how far its end
+# stays from the fly.
+angle = 40.0
+gap = 10.0
+# Radius of the bend, to the middle of the tube.  TRY IT on your tube: sellers
+# of 1/4 in ID x 3/8 in OD PTFE tube give anything from 19 to 110 mm as the
+# tightest bend.  A tube that kinks at this radius can be bent after warming it.
+bend_r = 50.0
+# Tube that sticks out of the printed guide, towards the fly.
+nose = 15.0
+
 [tops]
 # The bar that joins the air lines to all the filters of a cassette at once.
 # The hub on top of a filter is that of a 16 gauge needle (a female luer).

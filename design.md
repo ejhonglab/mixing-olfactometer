@@ -93,6 +93,27 @@ an orifice its pressure drop hardly matters (roughly 0.3 kPa for 30 cm at
 keep the tubes short and equal. A loose sleeve over the middle protects a thin
 tube without making the ends harder to push onto the needle.
 
+## The outlet at the fly
+
+The carrier tube has to end under the fly, pointing up at 30 to 45 degrees,
+and the fly is only 20 to 30 mm higher than the tube is in the magazine. The
+ways to get there:
+
+* **Bend the end of the tube up, in a printed guide.** Chosen. The air only
+  touches PTFE, the angle and the radius are set by the print, and the rest of
+  the tube stays level.
+* An elbow fitting. It adds a second material and edges where odor can stay.
+* Tilting the whole tube, as on the rigs now. Over the length of the bed, 30
+  degrees is about 100 mm of height, which the cassettes around it do not leave.
+* Standing the magazine lower. It already stands on the table.
+
+The guide is carried by a post of the rig and not by the magazine. The rigs
+line the outlet up with the fly by moving a breadboard and two thumbscrews,
+and a 10 kg magazine on locators cannot be nudged like that. The free stretch
+of tube between the two takes up the difference. Held level at both ends and
+offset by d over a length L, it bends no tighter than L squared over 6 d: a
+13 mm drop over 127 mm is a 200 mm radius.
+
 ## Swapping sets: pinched tubes, rather than cassettes that move
 
 [swapping.md](swapping.md) compares the ways to exchange cassettes by machine.

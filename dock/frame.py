@@ -7,17 +7,22 @@
   that the needle clamps slide on, with a fence between each two.
 * ``locator``: two of them, screwed to the rig's breadboard, take the ends of
   the frame's base, so that it comes back to the same place.
+* ``outlet_guide``: the carrier tube is pushed through it, which bends the
+  tube's end upwards.  It is screwed to the end of a 1/2 in post, which a
+  clamp on one of the rig's posts holds.
 
 The hanger and cradles are modelled in the coordinates of the cassette that
-hangs there (reference.py), the tube bed where it sits in the magazine, and the
-locator with the end of its bar at the origin.
+hangs there (reference.py), the tube bed and the outlet guide where they sit
+in the magazine, and the locator with the end of its bar at the origin.
 """
 
 from __future__ import annotations
 
 import dataclasses
+import math
 
-from cad_build.geom import box, cached_part, cyl_x, cyl_y, cyl_z, hex_y, prism_xy
+from build123d import Circle, Line, Plane, Polygon, Spline, ThreePointArc, sweep
+from cad_build.geom import box, cached_part, cyl_x, cyl_y, cyl_z, hex_y, prism_xy, prism_xz
 
 from . import magazine as M
 from . import selector as S
@@ -32,6 +37,14 @@ STOP = 10.0  # the block that closes the cradle below
 SCREW_IN = 9.0  # hanger's screws, from its ends
 LOCATOR_WALL = 6.0
 INCH = 25.4
+GUIDE_FIT = 0.25  # around the tube in the outlet guide, which it is pushed through
+GUIDE_Y = (-(M.TUBE_OD / 2 + GUIDE_FIT) * math.sqrt(2) - 2.0, M.TUBE_OD / 2 + M.GUIDE_WALL)  # the hole has a ridge on one side
+GUIDE_SCREW = 10.0  # the screw that holds the tube, from where the tube enters the guide
+GUIDE_BOSS = 8.0  # plastic over the tube there, for that screw and its nut
+POST_R = INCH / 4  # the post that carries the guide
+POST_TAB = 24.0  # of the guide, under the tube: where the post is screwed on
+POST_SCREW_R, POST_HEAD_R = 3.4, 5.3  # 1/4-20 (or M6) socket head screw into the end of the post
+POST_UNDER = 8.0  # plastic under its head: a 3/4 in (or 20 mm) screw then goes 11 mm into the post
 
 cached = cached_part(key=lambda lay: dataclasses.astuple(lay.p))
 
@@ -128,8 +141,78 @@ def locator(lay: M.Layout):
     return part
 
 
+def _xz(p) -> tuple[float, float, float]:
+    return (p[0], 0.0, p[1])
+
+
+def _bend(o: M.Outlet, start, end, r: float, teardrop: bool = False):
+    """A round bar of radius ``r`` along the outlet's way through its guide, from ``start`` to ``end``.
+
+    ``teardrop`` adds a ridge along the side that is up when the guide is
+    printed, so that the hole it leaves has no flat roof.
+    """
+    half = o.angle / 2
+    mid = (o.bend[0] + o.bend_r * math.sin(half), o.bend[1] + o.bend_r * (1 - math.cos(half)))
+    path = Line(_xz(start), _xz(o.bend)) + ThreePointArc(_xz(o.bend), _xz(mid), _xz(o.straight)) + Line(_xz(o.straight), _xz(end))
+    shape = Circle(r)
+    if teardrop:
+        d = r / math.sqrt(2)
+        shape += Polygon((-2 * d, 0), (-d, d), (-d, -d), align=None)
+    return sweep(Plane(origin=_xz(start), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * shape, path=path)
+
+
+def outlet_tube(lay: M.Layout, r: float = M.TUBE_OD / 2):
+    """The carrier tube from the end of the bed to its end at the fly, as a solid bar (for the pictures)."""
+    o = lay.outlet
+    free = sweep(Plane(origin=_xz(o.leave), z_dir=(1, 0, 0)) * Circle(r), path=Spline(_xz(o.leave), _xz(o.entry), tangents=((1, 0, 0), (1, 0, 0))))
+    return free + _bend(o, o.entry, o.tip, r)
+
+
+def guide_post(lay: M.Layout) -> tuple[float, float]:
+    """(x, z) of the post that carries the outlet guide.  The guide turns about it."""
+    o = lay.outlet
+    return o.entry[0] + M.GUIDE_IN / 2, o.entry[1] - M.TUBE_OD / 2 - M.GUIDE_WALL - POST_TAB / 2
+
+
+def guide_top(lay: M.Layout) -> float:
+    """z of the highest point of the outlet guide: over the screw that holds the tube, or at the tube's way out."""
+    o, hb = lay.outlet, M.TUBE_OD / 2 + M.GUIDE_WALL
+    return max(o.entry[1] + M.TUBE_OD / 2 + GUIDE_BOSS, o.mouth[1] + hb * math.cos(o.angle))
+
+
+@cached
+def outlet_guide(lay: M.Layout):
+    """Printed lying on the side the post goes on, so the tube's way is a level hole."""
+    o = lay.outlet
+    r, hb = M.TUBE_OD / 2, M.TUBE_OD / 2 + M.GUIDE_WALL
+    y0, y1 = GUIDE_Y
+    (xe, zl), xa = o.entry, o.bend[0]
+    # around the level stretch, with room above for the screw that holds the tube, and a tab below for the post
+    z1 = zl + r + GUIDE_BOSS
+    part = box(xe, xa, y0, y1, zl - hb - POST_TAB, z1)
+    # around the bend and the straight stretch after it
+    cx, cz = xa, zl + o.bend_r
+    n = max(2, int(math.degrees(o.angle) / 2) + 1)
+    turn = [o.angle * i / (n - 1) for i in range(n)]
+    side = lambda rr: [(cx + rr * math.sin(a), cz - rr * math.cos(a)) for a in turn]  # noqa: E731
+    nx, nz = math.sin(o.angle), -math.cos(o.angle)
+    mouth = [(o.mouth[0] + hb * nx, o.mouth[1] + hb * nz), (o.mouth[0] - hb * nx, o.mouth[1] - hb * nz)]
+    part += prism_xz([(xa - 1.0, zl - hb), *side(o.bend_r + hb), *mouth, *reversed(side(o.bend_r - hb)), (xa - 1.0, zl + hb)], y0, y1)
+    # the tube, and the screw that holds it: its nut slides in from the side the part is printed on
+    back = (xe - 1.0, zl)
+    ahead = (o.mouth[0] + math.cos(o.angle), o.mouth[1] + math.sin(o.angle))
+    part -= _bend(o, back, ahead, r + GUIDE_FIT, teardrop=True)
+    xs, zn = xe + GUIDE_SCREW, zl + r + 1.6
+    w = (S.M3_NUT_AF + 0.3) / 2
+    part -= cyl_z(S.M3_R, zl, z1 + 1, x=xs) + box(xs - w, xs + w, -S.M3_NUT_CORNER, y1 + 1, zn, zn + S.M3_NUT_H + 0.4)
+    # the post: its end lies against the side the part is printed on, and a screw through the tab goes into it
+    xp, zp = guide_post(lay)
+    part -= cyl_y(POST_SCREW_R, y0 - 1, y1 + 1, x=xp, z=zp) + cyl_y(POST_HEAD_R, y0 - 1, y1 - POST_UNDER, x=xp, z=zp)
+    return part
+
+
 CRADLES = tuple(f"cradle_{n}" for n in range(1, 6))
-PRINT_UP = {"hanger": (0, 0, 1), **{n: (0, 0, 1) for n in CRADLES}, "tube_bed": (0, 0, 1), "locator": (0, 0, 1)}
+PRINT_UP = {"hanger": (0, 0, 1), **{n: (0, 0, 1) for n in CRADLES}, "tube_bed": (0, 0, 1), "locator": (0, 0, 1), "outlet_guide": (0, -1, 0)}
 
 
 def part_names(lay: M.Layout) -> tuple[str, ...]:
@@ -147,4 +230,4 @@ def count(lay: M.Layout, name: str) -> int:
 def part(lay: M.Layout, name: str):
     if name.startswith("cradle"):
         return cradle(lay, int(name[-1]))
-    return {"hanger": hanger, "tube_bed": tube_bed, "locator": locator}[name](lay)
+    return {"hanger": hanger, "tube_bed": tube_bed, "locator": locator, "outlet_guide": outlet_guide}[name](lay)
