@@ -393,6 +393,10 @@ hardware supplier has them. The two docks' parts are [above](#for-the-docks).
 Not found with a readable price: -006 O-rings (55, soft silicone or EPDM), M5
 T-bolts with wing nuts (10), and the smaller screws.
 
+**To do without a top made per odor**: [septum_vials.md](septum_vials.md)
+discusses stock vials with a septum, pierced by needles on the rig, and the
+tests that would decide it. No parts are chosen yet.
+
 **To test whether a check valve can replace a filter**: [check_valve_test.md](check_valve_test.md) says how, and what else it takes. Six of each:
 
 | Part | Notes | Price |

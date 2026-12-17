@@ -122,6 +122,8 @@ Where it differs from the notes below:
 
 Not designed: a top that replaces the glued filter (lid, check valve), which
 waits for the check valve test, and where the selectors' electronics go.
+[septum_vials.md](septum_vials.md) discusses stock vials with a septum,
+pierced by needles on the rig, as a way to make no tops at all.
 
 ## What the photos show
 
