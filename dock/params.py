@@ -160,7 +160,8 @@ class Outlet:
     working_distance: float = 2.0
     ring_below: float = 14.0
     ring_edge: float = 30.0
-    reach: float = 200.0
+    reach: float = 165.0
+    turn_r: float = 75.0
     angle: float = 40.0
     gap: float = 10.0
     bend_r: float = 50.0
@@ -315,6 +316,7 @@ class Params(ParamSet):
         in_range("rig.ring_hole", r.ring_hole, 20.0, r.ring_d - 20.0)
         in_range("rig.margin", r.margin, 0.0, 50.0)
         in_range("outlet.reach", u.reach, 60.0, 600.0)
+        in_range("outlet.turn_r", u.turn_r, 20.0, 300.0)
         in_range("outlet.angle", u.angle, 15.0, 60.0)
         in_range("outlet.gap", u.gap, 2.0, 40.0)
         in_range("outlet.bend_r", u.bend_r, 20.0, 150.0)

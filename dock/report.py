@@ -146,13 +146,15 @@ def outlet_lines(lay: M.Layout) -> list[str]:
     up = M.UP
     lo, hi = lay.outlet_range()
     xp, zp = F.guide_post(lay)
-    edge = lay.col + M.WIDTH / 2
+    ahead = lay.turn_x + o.turn_r - (lay.col + M.WIDTH / 2)
     way = "lower" if o.drop > 0 else "higher"
     ms = lambda mm: mm / lay.carrier_speed * 1000.0  # noqa: E731
     return [
         "", "### Outlet", "",
-        f"As drawn, the fly is {u.fly_h:.0f} mm above the table and {u.reach:.0f} mm from the outer edge of the cassettes, and the tube's end points up at it at {u.angle:.0f} degrees from {u.gap:.0f} mm away. "
-        f"The carrier tube is {lay.tube_z + up:.0f} mm above the table in its bed. From the bed's end it is free for {o.span:.0f} mm, to the guide, where it is {abs(o.drop):.0f} mm {way} ({o.entry[1] + up:.0f} mm above the table). "
+        f"As drawn, the fly is {u.fly_h:.0f} mm above the table, {u.reach:.0f} mm from the magazine's back side (that of the 5-vial cassettes, with their filter bars) "
+        f"and {ahead:.0f} mm ahead of the cassettes on its open end, and the tube's end points up at it at {u.angle:.0f} degrees from {u.gap:.0f} mm away. "
+        f"The carrier tube is {lay.tube_z + up:.0f} mm above the table in its bed. From the bed's end it is free for {o.span:.0f} mm: {o.lead:.0f} mm on past the cassettes, "
+        f"a quarter turn towards the back at a radius of {o.turn_r:.0f} mm, and {o.run:.0f} mm to the guide, where it is {abs(o.drop):.0f} mm {way} ({o.entry[1] + up:.0f} mm above the table). "
         f"The guide holds it level for {M.GUIDE_IN:.0f} mm, bends it at a radius of {u.bend_r:.0f} mm, and lets it go {u.nose:.0f} mm before its end, which is {o.tip[1] + up:.0f} mm above the table; "
         f"the top of its rim is {o.lip:.1f} mm below the fly. The guide's highest point is {o.fly[1] - F.guide_top(lay):.0f} mm below the fly. "
         f"The fly hangs over a hole in the stage's ring, {u.ring_edge:.0f} mm from its edge: the tube's top passes {lay.under_ring()[0]:.1f} mm under that edge, and the guide {lay.under_ring()[1]:.1f} mm under the ring.",
@@ -160,7 +162,7 @@ def outlet_lines(lay: M.Layout) -> list[str]:
         f"The objective's bottom is {u.objective_h:.0f} mm above the table at its highest. Focused on this fly it is {u.working_distance:.0f} mm above the fly, at {u.fly_h + u.working_distance:.0f} mm, "
         f"which leaves {u.objective_h - u.fly_h - u.working_distance:.0f} mm to lift it off the fly.",
         "",
-        f"The guide is not on the frame. A 1/2 in post is screwed to its side, {zp + up:.0f} mm above the table and {edge + u.reach - xp:.0f} mm short of the fly, and a clamp on an upright post of the rig holds that post: "
+        f"The guide is not on the frame. A 1/2 in post is screwed to its side, {zp + up:.0f} mm above the table and {o.fly[0] - xp:.0f} mm short of the fly, and a clamp on an upright post of the rig holds that post: "
         "its two thumbscrews let the guide go up and down, turn about the upright, slide sideways and tilt. The free stretch of the tube gives way. "
         f"With the magazine where it is drawn, the tube reaches a fly {lo:.0f} to {hi:.0f} mm above the table before that stretch bends more tightly than {u.bend_r:.0f} mm.",
         "",
@@ -286,7 +288,7 @@ def magazine_lines(p) -> list[str]:
     lines += [
         "",
         f"Heights above the floor: lower ends of the cradles at {' and '.join(str(v) for v in cradles)} mm, "
-        f"top of the bar under the carrier tube at {lay.spine_top + up:.0f} mm (the cross bar it lies on is {M.RAIL:.0f} mm lower), "
+        f"top of the bar under the carrier tube at {lay.spine_top + up:.0f} mm (it is screwed to the posts on both sides of it), "
         f"top of the posts at {lay.post_top + up:.0f} mm. The posts are {2 * lay.col:.0f} mm apart along the carrier tube and {2 * lay.post_y:.0f} mm across it, centre to centre. "
         f"The carrier tube starts {p.magazine.elbow:.0f} mm from the post on the end. Along it from there, the middle of each row of holes: {rows} mm; "
         f"the rows of the 6-vial and 5-vial cassettes are on opposite sides, {p.magazine.needle_pitch / 2} mm apart along the tube.",

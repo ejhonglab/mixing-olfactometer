@@ -7,10 +7,9 @@ from pathlib import Path
 
 from build123d import Pos
 from cad_build.geom import box, to_print
-from cad_render import contact_sheet, mesh_of, save
+from cad_render import contact_sheet, extent_of, mesh_of, render, save
 
 from . import assembly as A
-from . import dims as D
 from . import frame as F
 from . import magazine as M
 from . import parts
@@ -38,16 +37,16 @@ def draw(items, view=FRONT, size=(1000, 800), tolerance=0.08, dims=True, rest: s
     meshes = [mesh_of(p.shape, A.PALETTE[p.color], tolerance) for p in items]
     extents = []
     if dims is True:
-        extents = [D.extent_of(meshes)]
+        extents = [extent_of(meshes)]
     elif dims:
         kept = [m for m, p in zip(meshes, items) if dims(p.name)]
-        extents = [D.extent_of(kept)]
+        extents = [extent_of(kept)]
         if rest is not None:
-            every = D.extent_of(meshes, label=rest)
+            every = extent_of(meshes, label=rest)
             every.axes = "".join(a for i, a in enumerate("xyz") if (every.hi[i] - every.lo[i]) - (extents[0].hi[i] - extents[0].lo[i]) > 1.0)
             if every.axes:
                 extents.append(every)
-    return D.render(meshes, extents, view, size)
+    return render(meshes, view_dir=view, size=size, dimensions=extents or None)
 
 
 def not_named(*names: str):
@@ -260,21 +259,25 @@ def frame(g: Geometry):
 
 
 def outlet(g: Geometry):
-    """The carrier tube's end at the fly: from the side, and the guide by itself."""
+    """The carrier tube's end at the fly: from the side and from above, and the guide by itself."""
     lay = M.Layout(g.p)
     o = lay.outlet
-    x0 = lay.col - M.RAIL
-    low = box(x0, 1000, -1000, 1000, -1000, o.fly[1] + 90.0)  # the end of the frame, up to a little over the fly
+    # in the guide's own plane: the tube after its turn, the guide, and what the rig has there
+    run = A.Placed("outlet_tube", F.outlet_run(lay), "tube", "")
+    guide = A.Placed("outlet_guide", F.outlet_guide(lay), "guide", "")
+    table = A.Placed("table", box(o.turn_r - 20.0, o.fly[0] + 110.0, -150, 150, -M.UP - 6.0, -M.UP), "extrusion", "")
+    scene = [run, guide] + A.rig(lay) + [table]
+    # from above, in the magazine: the open end of the frame, the turn, and the fly
+    low = box(-M.RAIL, 1000, -1000, 1000, -1000, o.fly[1] + 20.0)
     near = [dataclasses.replace(p, shape=p.shape & low) for p in A.frame(lay) + A.clamps(lay) if not p.name.startswith("locator")]
     near = [p for p in near if p.shape is not None and p.shape.solids()]
-    table = A.Placed("table", box(x0, o.fly[0] + 110.0, -150, 150, -M.UP - 6.0, -M.UP), "extrusion", "")
-    scene = near + A.rig(lay) + [table]
-    guide = [A.Placed("outlet_guide", F.outlet_guide(lay), "guide", ""), A.Placed("outlet_tube", F.outlet_tube(lay) & box(o.entry[0] - 25.0, 1000, -50, 50, -1000, 1000), "tube", "")]
+    above = near + [dataclasses.replace(p, shape=lay.outlet_at * p.shape) for p in A.rig(lay) if p.name in ("fly", "stage_ring", "fly_holder")]
+    alone = [guide, A.Placed("outlet_tube", run.shape & box(o.entry[0] - 25.0, 1000, -50, 50, -1000, 1000), "tube", "")]
     views = [
-        (draw(scene, (0, 1, 0), (1500, 1000), 0.05), "From the front: the tube leaves its bed (left), and the guide (orange), on a post of the rig, bends it up at the fly (red, under the objective)"),
-        (draw(scene, (-0.6, 1, -0.5), (1500, 1000), 0.05), "The post on the guide is held by a clamp on an upright post: turning it tilts the tube, sliding it moves the tube sideways"),
-        (draw(guide, (0.3, 1, -0.35), (1500, 1000), 0.03, not_named("outlet_tube"), None), "The guide: the tube is pushed through, and the screw on top holds it; the hole below is for the screw into the post"),
-        (draw(guide, (-0.3, -1, -0.35), (1500, 1000), 0.03, not_named("outlet_tube"), None), "From the other side: this face lies on the printer's bed, the post goes against it, and the nut of the screw on top slides in here"),
+        (draw(scene, (0, 1, 0), (1500, 1000), 0.05), "From the side: after its turn the tube runs to the guide (orange), on a post of the rig, which bends it up at the fly (red, under the objective)"),
+        (draw(above, (0, 0, -1), (1500, 1000), 0.08, dims=False), "From above: past the cassettes on the open end, the tube turns a quarter circle towards the fly, which hangs over the hole in the stage's ring"),
+        (draw(alone, (0.3, 1, -0.35), (1500, 1000), 0.03, not_named("outlet_tube"), None), "The guide: the tube is pushed through, and the screw on top holds it; the hole below is for the screw into the post"),
+        (draw(alone, (-0.3, -1, -0.35), (1500, 1000), 0.03, not_named("outlet_tube"), None), "From the other side: this face lies on the printer's bed, the post goes against it, and the nut of the screw on top slides in here"),
     ]
     return contact_sheet([v for v, _ in views], [n for _, n in views], 2)
 

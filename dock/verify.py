@@ -11,6 +11,7 @@ from . import assembly as A
 from . import flow, parts
 from . import frame as F
 from . import magazine as M
+from . import rig as R
 from . import selector as S
 from . import tops as T
 from .magazine import Layout
@@ -275,6 +276,7 @@ def magazine(g: Geometry, lay: Layout):
     high = lay.overall_height
     w, d, _ = lay.size()
     bars = lay.bar_overlaps()
+    stands = R.standing(lay)
     return outlet(lay) + [
         ("magazine: cassettes clear each other and the frame", not hit, ", ".join(f"{a} / {b}" for a, b in hit) or f"{len(lay.places)} cassettes on the {', '.join(sorted(lay.used_faces))}"),
         ("magazine: the frame's bars clear each other", not bars, ", ".join(f"{a} / {b}" for a, b in bars) or f"{len(lay.bars())} pieces, {lay.joints()} joints"),
@@ -284,6 +286,7 @@ def magazine(g: Geometry, lay: Layout):
         ("magazine: needle clamps have room side by side", z.row_pitch >= M.CLAMP[0] + 2.0, f"{M.CLAMP[0]:.0f} mm clamps every {z.row_pitch:.0f} mm, with a fence between"),
         ("magazine: selectors and docks clear each other", not clash, ", ".join(clash) or "two selectors with their tee racks, and two docks on their posts"),
         ("magazine: outlet tubes are not too long", lay.outlet_length <= 500.0, f"{lay.outlet_length:.0f} mm reaches every vial ({min(lengths.values()):.0f} to {max(lengths.values()):.0f} mm needed), {lay.outlet_ms:.0f} ms"),
+        ("magazine: stands beside the microscope's head", stands.fits, "; ".join(stands.problems) or R.where(lay)),
         ("magazine: fits the height of the rig", high <= z.room_h, f"{high:.0f} mm to the top of the docks, of {z.room_h:.0f} mm; {w:.0f} mm wide and {d:.0f} mm deep"),
         ("magazine: can be carried", lay.mass() <= 15.0, f"roughly {lay.mass():.0f} kg loaded; tubes from the selectors are {min(supply.values()):.0f} to {max(supply.values()):.0f} mm long"),
     ]
@@ -301,8 +304,9 @@ def outlet(lay: Layout):
     return [
         ("outlet: the objective can be lifted off the fly", lift >= 5.0,
          f"focused on a fly {u.fly_h:.0f} mm above the table, the objective's bottom is at {focused:.0f} mm and goes {lift:.0f} mm higher, to {u.objective_h:.0f} (5 to 10 mm are wanted)"),
-        ("outlet: the tube reaches the fly's height", o.span >= 40.0 and o.span_r >= u.bend_r,
-         f"its free stretch is {o.span:.0f} mm long and goes {abs(o.drop):.0f} mm {way}, bent no tighter than {min(o.span_r, 9999):.0f} mm (the tube takes {u.bend_r:.0f}); "
+        ("outlet: the tube reaches the fly's height", o.lead >= 0.0 and o.run >= 40.0 and o.turn_r >= u.bend_r and o.span_r >= u.bend_r,
+         f"past the cassettes it turns towards the fly at a radius of {o.turn_r:.0f} mm, and has {o.run:.0f} mm more to the guide (40 are needed); "
+         f"over those {o.span:.0f} mm it goes {abs(o.drop):.0f} mm {way}, which alone would bend it no tighter than {min(o.span_r, 9999):.0f} mm (the tube takes {u.bend_r:.0f}); "
          f"so placed, it reaches a fly {lo:.0f} to {hi:.0f} mm above the table, and this one is at {u.fly_h:.0f}"),
         ("outlet: the tube's end stays under the fly's foil", o.lip >= 1.0,
          f"{u.gap:.0f} mm from the fly at {u.angle:.0f} degrees, the top of its rim is {o.lip:.1f} mm below the fly"),

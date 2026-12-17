@@ -3,13 +3,18 @@ a frame that is loaded on the bench and carried to the rig.
 
 Each cassette faces outwards, so that every vial and label can be reached with
 the others in place.  The 6-vial cassettes fill the front, the 5-vial ones the
-back, and what does not fit there goes on the left end.  The right end stays
-open: the carrier tube leaves there.  Both selectors sit on top, with the two
-docks that join the magazine to the valves.
+back, and what does not fit there goes on the left end, out past the others.
+The right end stays open: the carrier tube leaves there.  Both selectors sit
+on top, with the two docks that join the magazine to the valves.
 
-Past the open end the carrier tube goes on to the fly, and ends in a printed
-guide that bends it upwards (:class:`Outlet`).  That guide is not on the frame:
-a post of the rig holds it, so that it can be lined up with the fly.
+The frame is narrow: its front and back posts stand against the bar under the
+carrier tube, so the magazine is only as wide as two cassettes back to back,
+and fits beside the microscope's head (:mod:`dock.rig`).
+
+Past the open end the carrier tube turns towards the back, to the fly, and
+ends in a printed guide that bends it upwards (:class:`Outlet`).  That guide is
+not on the frame: a post of the rig holds it, so that it can be lined up with
+the fly.
 
 The frame is 20 mm aluminum extrusion.  :mod:`dock.frame` has the printed
 parts that go on it, and :func:`Layout.bars` the pieces to cut.
@@ -40,7 +45,6 @@ BELOW = -(ref.Z0 + 12.7)
 ABOVE = 25.87
 HEIGHT = BELOW + ABOVE
 DEPTH = FRONT + BACK
-CORE = WIDTH / 2 + 2.0  # from the carrier tube to the backs of the front and back cassettes
 RAIL = 20.0  # the extrusion
 TUBE_BORE, TUBE_OD = 6.35, 9.525  # the PTFE carrier tube
 CLAMP = (32.0, 21.0, 8.6)  # the needle clamp: along the tube, along the needles, thick
@@ -50,6 +54,10 @@ ENDS = 20.0  # of an outlet tube, pushed onto its needles
 # How a cassette hangs (frame.py): from the back of its post to the frame's post.
 HANG_PLATE, DOVETAIL, CRADLE_FLOOR, HANG_FIT = 5.0, 7.0, 6.0, 0.3
 STANDOFF = HANG_PLATE + DOVETAIL + HANG_FIT + CRADLE_FLOOR
+POST_Y = RAIL  # of the front and back posts, from the carrier tube: against the bar under it
+CORE = POST_Y + RAIL / 2 + STANDOFF  # from the carrier tube to the backs of the front and back cassettes
+BED_W = TUBE_OD / 2 + CLAMP[1] + 2.0  # half the width of the bed, where needle clamps lie on it
+TURN_CLEAR = 10.0  # past the cassettes on the open end, before the carrier tube turns
 HANG_LEN = 40.0  # a cassette is lifted this far to take it off
 TAB = 22.0  # of a cradle, above the cassette's post: its screw and the set's number
 
@@ -96,16 +104,23 @@ class Place:
 
 @dataclass
 class Outlet:
-    """The carrier tube's way from the bed to the fly: (x, z) in the plane y = 0.
+    """The carrier tube's way from the bed to the fly.
 
-    It leaves the bed level, is free up to the guide, where it is level again
-    (higher or lower than in the bed, as the fly's height asks), and the guide
-    bends it up by ``angle``.  The last ``nose`` of it sticks out of the guide.
+    It leaves the bed level and heads on past the cassettes (``lead``), turns
+    a quarter of a circle of radius ``turn_r`` towards the back, and runs on
+    (``run``) to the guide.  All of that is free, and takes up the difference
+    in height.  The guide holds it level again and bends it up by ``angle``;
+    the last ``nose`` of it sticks out of the guide.
+
+    Everything from the guide on is (s, z) in the upright plane through the
+    fly, s being the distance from the magazine's middle towards the fly
+    (:attr:`Layout.outlet_at` places that plane).  ``leave`` is the end of the
+    bed as if the free stretch were laid out straight in that plane.
     This is the guide as drawn; on the rig it is moved and tilted until the
     tube points at the fly, and the free stretch gives way.
     """
 
-    leave: tuple[float, float]  # the end of the bed
+    leave: tuple[float, float]  # the end of the bed, with the free stretch laid out straight
     entry: tuple[float, float]  # into the guide
     bend: tuple[float, float]  # where the bend starts
     straight: tuple[float, float]  # where it ends
@@ -114,10 +129,13 @@ class Outlet:
     fly: tuple[float, float]
     angle: float  # radians
     bend_r: float
+    turn_r: float = 0.0
+    lead: float = 0.0
+    run: float = 0.0
 
     @property
     def span(self) -> float:
-        """Of the free stretch, along the carrier tube."""
+        """Of the free stretch, along the carrier tube: before, around and after the turn."""
         return self.entry[0] - self.leave[0]
 
     @property
@@ -169,7 +187,9 @@ class Layout:
         ends = z.levels // 2  # both cassettes of a set, one above the other, on the left end
         if sets > len(walls) + ends:
             raise ValueError(f"{sets} sets do not fit on {z.levels} level(s): there is room for {len(walls) + ends}")
-        self.x_end = -(self.col + RAIL / 2 + STANDOFF + BACK)  # of the cassettes on the end
+        # the cassettes on the end hang out past the others, on a post of their own in the middle
+        self.x_end = -(self.col + WIDTH / 2 + z.gap + BACK)
+        self.x_post = self.x_end + BACK + STANDOFF + RAIL / 2
         self.places: list[Place] = []
         for s in range(1, sets + 1):
             if s <= len(walls):
@@ -183,7 +203,7 @@ class Layout:
                     self.places.append(Place(s, lines, "left", level, Location((self.x_end, 0, self._z(level)), (0, 0, -90))))
         self.used_faces = {pl.face for pl in self.places}
         # the frame's posts: one behind each column of cassettes, and one behind those on the end
-        self.post_y = CORE - STANDOFF - RAIL / 2
+        self.post_y = POST_Y
         self.post_top = math.ceil((self.height + FLOOR) / 10.0) * 10.0 - FLOOR
         self.top = self.post_top + 2 * RAIL  # of the rails the selectors stand on
         # level with the middle of all the vials' outlets, which keeps the longest tube short
@@ -192,12 +212,12 @@ class Layout:
         self.spine_top = self.tube_z - CLAMP_UNDER - BED_T
         # rows of needles: both cassettes of a set at one place along the tube,
         # in the order that keeps the longest outlet tube shortest.  The tube
-        # starts next to the post on the end, after an elbow.
-        self.tube_start = -self.col + RAIL / 2 + z.elbow
-        first = self.tube_start + self.bed_end + z.row_pitch / 2
+        # starts next to the post on the end (or the left posts), after an elbow.
+        self.tube_start = (self.x_post if "left" in self.used_faces else -self.col) + RAIL / 2 + z.elbow
+        slots = self._rows(sets)
 
         def rows(order):
-            self.row_x = {s: first + i * z.row_pitch for i, s in enumerate(order)}
+            self.row_x = {s: slots[i] for i, s in enumerate(order)}
             for pl in self.places:
                 side = {"front": -1, "back": 1}.get(pl.face, -1 if pl.lines == 6 else 1)
                 pl.row = (self.row_x[pl.set] + (z.needle_pitch / 4) * side, side)
@@ -205,27 +225,78 @@ class Layout:
             return max(lengths), sum(lengths)
 
         rows(min(itertools.permutations(range(1, sets + 1)), key=rows))
-        self.bed_x = (self.tube_start, first + (sets - 1) * z.row_pitch + z.row_pitch / 2 + self.bed_end)
+        self.bed_x = (self.bed_start, slots[-1] + z.row_pitch / 2 + self.bed_end)
         self.tube_x = self.tube_start, self.bed_x[1]  # where carrier air enters, and where the tube leaves the bed
         self.outlet = self._outlet()
+        # the upright plane through the fly that the guide lies in: its s runs to the back, from the tube's turn
+        self.outlet_at = Location((self.turn_x + self.outlet.turn_r, 0, 0), (0, 0, 90))
 
     bed_end = 12.0  # the blocks at both ends of the bed, which clamp the tube
+
+    def post_zones(self) -> list[tuple[float, float]]:
+        """Stretches of the carrier tube (x0, x1) where a front or back post
+        stands beside it, so that no needle clamp fits there."""
+        half = RAIL / 2 + 1.0
+        return [(x - half, x + half) for x in (-self.col, self.col)] if self.post_y - RAIL / 2 < BED_W + 1.0 else []
+
+    @property
+    def bed_start(self) -> float:
+        """Where the bed under the carrier tube starts: where the tube does,
+        or past a post, if a row of needles would not fit before it."""
+        need = self.bed_end + self.p.magazine.row_pitch / 2 + CLAMP[0] / 2 + 1.0
+        x = self.tube_start
+        for a, b in sorted(self.post_zones()):
+            if x < b and x + need > a:
+                x = b
+        return x
+
+    def _rows(self, n: int) -> list[float]:
+        """x of ``n`` rows of needles: one every ``row_pitch`` from the start of the bed, skipping the posts."""
+        z = self.p.magazine
+        half = CLAMP[0] / 2 + 1.0
+        xs, x = [], self.bed_start + self.bed_end + z.row_pitch / 2
+        while len(xs) < n:
+            hit = [b for a, b in self.post_zones() if a - half < x < b + half]
+            if hit:
+                x = max(hit) + half  # the first place past the post
+            else:
+                xs.append(x)
+                x += z.row_pitch
+        return xs
+
+    @property
+    def turn_x(self) -> float:
+        """Where the carrier tube starts to turn: past the cassettes on the open end."""
+        return self.col + WIDTH / 2 + TURN_CLEAR
 
     def _z(self, level: int) -> float:
         return level * self.pitch + BELOW
 
     def _outlet(self) -> Outlet:
-        """Worked back from the fly: the tube's end, the bend, and the level stretch before it."""
+        """Worked back from the fly: the tube's end, the bend, the level stretch before it, and the turn."""
         u = self.p.outlet
         a, r = math.radians(u.angle), u.bend_r
         c, s = math.cos(a), math.sin(a)
         back = lambda p, d: (p[0] - d * c, p[1] - d * s)  # noqa: E731
-        fly = (self.col + WIDTH / 2 + u.reach, u.fly_h - UP)
+        fly = (self.size()[1] / 2 + u.reach, u.fly_h - UP)  # ``reach`` is from the magazine's side
         tip = back(fly, u.gap)
         mouth = back(tip, u.nose)
         straight = back(mouth, GUIDE_OUT)
         bend = (straight[0] - r * s, straight[1] - r * (1 - c))
-        return Outlet((self.bed_x[1], self.tube_z), (bend[0] - GUIDE_IN, bend[1]), bend, straight, mouth, tip, fly, a, r)
+        entry = (bend[0] - GUIDE_IN, bend[1])
+        lead, run = self.turn_x - self.bed_x[1], entry[0] - u.turn_r
+        free = lead + u.turn_r * math.pi / 2 + run
+        return Outlet((entry[0] - free, self.tube_z), entry, bend, straight, mouth, tip, fly, a, r, u.turn_r, lead, run)
+
+    def free_z(self, gone: float) -> float:
+        """Height of the carrier tube this far along its free stretch, which comes down (or up) evenly."""
+        return self.tube_z - self.outlet.drop * gone / self.outlet.span
+
+    def on_rig(self, x: float, y: float) -> tuple[float, float]:
+        """A place in the magazine, seen from above, as the rig has it
+        (:mod:`dock.rig`): in mm from the fly, to the right and to the back.
+        The magazine's open end faces the door, and its back the microscope."""
+        return y - self.outlet.fly[0], self.turn_x + self.outlet.turn_r - x
 
     def under_ring(self) -> tuple[float, float]:
         """Room under the stage's ring for the tube and for its guide, in mm.
@@ -263,31 +334,32 @@ class Layout:
     def posts(self) -> list[tuple[float, float]]:
         """(x, y) of each post."""
         out = [(sx * self.col, sy * self.post_y) for sx in (-1, 1) for sy in (-1, 1)]
-        return out + ([(-self.col, 0.0)] if "left" in self.used_faces else [])
+        return out + ([(self.x_post, 0.0)] if "left" in self.used_faces else [])
 
     def bars(self) -> list[Bar]:
         """Every piece of extrusion in the frame."""
-        h, c, py = RAIL / 2, self.col, self.post_y
+        h, c = RAIL / 2, self.col
         base_y = CORE + DEPTH
+        end = "left" in self.used_faces
         out = []
         for name, x in (("left", -c), ("right", c)):
             out.append(Bar(f"base_{name}", "y", (x - h, x + h, -base_y, base_y, -FLOOR - RAIL, -FLOOR)))
             out.append(Bar(f"top_{name}", "y", (x - h, x + h, -RAIL_Y - h, RAIL_Y + h, self.post_top, self.post_top + RAIL)))
-        for name, y in (("front", -py + RAIL), ("back", py - RAIL)):
-            out.append(Bar(f"base_tie_{name}", "x", (-c + h, c - h, y - h, y + h, -FLOOR - RAIL, -FLOOR)))
-        for i, (x, y) in enumerate(self.posts()):
-            name = "end" if y == 0 else f"{'left' if x < 0 else 'right'}_{'front' if y < 0 else 'back'}"
-            out.append(Bar(f"post_{name}", "z", (x - h, x + h, y - h, y + h, -FLOOR, self.post_top)))
+        out.append(Bar("base_tie", "x", (-c + h, c - h, -h, h, -FLOOR - RAIL, -FLOOR)))
+        for x, y in self.posts():
+            if y == 0:  # the post on the end: between two short bars that tie it to the base and to the top
+                out.append(Bar("base_end", "x", (x - h, -c - h, -h, h, -FLOOR - RAIL, -FLOOR)))
+                out.append(Bar("post_end", "z", (x - h, x + h, -h, h, -FLOOR, self.post_top)))
+                out.append(Bar("top_end", "x", (x - h, -c - h, -h, h, self.post_top, self.post_top + RAIL)))
+            else:
+                name = f"{'left' if x < 0 else 'right'}_{'front' if y < 0 else 'back'}"
+                out.append(Bar(f"post_{name}", "z", (x - h, x + h, y - h, y + h, -FLOOR, self.post_top)))
         for name, y in (("front", -RAIL_Y), ("middle", 0.0), ("back", RAIL_Y)):
             out.append(Bar(f"rail_{name}", "x", (-RAIL_LEN / 2, RAIL_LEN / 2, y - h, y + h, self.top - RAIL, self.top)))
-        # under the carrier tube: a bar from the post on the end (or a second
-        # cross bar), lying on a cross bar between the right posts
+        # under the carrier tube: a bar between the front and back posts, which
+        # stand against it, from the post on the end (or past the left posts)
         zs = self.spine_top
-        x0 = -c + h if "left" in self.used_faces else -c - h
-        out.append(Bar("spine", "x", (x0, max(self.bed_x[1], c + h), -h, h, zs - RAIL, zs)))
-        out.append(Bar("cross_right", "y", (c - h, c + h, -py + h, py - h, zs - 2 * RAIL, zs - RAIL)))
-        if "left" not in self.used_faces:
-            out.append(Bar("cross_left", "y", (-c - h, -c + h, -py + h, py - h, zs - 2 * RAIL, zs - RAIL)))
+        out.append(Bar("spine", "x", (self.x_post + h if end else -c - h, max(self.bed_x[1], c + h), -h, h, zs - RAIL, zs)))
         for name, s in (("left", -1), ("right", 1)):
             x = s * (RAIL_LEN / 2 - h)
             out.append(Bar(f"dock_stub_{name}", "z", (x - h, x + h, -h, h, self.top, self.top + STUB)))

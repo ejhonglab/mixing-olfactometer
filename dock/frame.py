@@ -4,7 +4,8 @@
 * ``cradle_1`` to ``cradle_5``: screw to the frame's posts; a hanger drops into
   one from above.  The number is the set whose cassette goes there.
 * ``tube_bed``: carries the carrier tube on the bar under it, and is the table
-  that the needle clamps slide on, with a fence between each two.
+  that the needle clamps slide on, with a fence between each two.  It is
+  notched where the frame's posts stand against that bar.
 * ``locator``: two of them, screwed to the rig's breadboard, take the ends of
   the frame's base, so that it comes back to the same place.
 * ``outlet_guide``: the carrier tube is pushed through it, which bends the
@@ -12,8 +13,9 @@
   clamp on one of the rig's posts holds.
 
 The hanger and cradles are modelled in the coordinates of the cassette that
-hangs there (reference.py), the tube bed and the outlet guide where they sit
-in the magazine, and the locator with the end of its bar at the origin.
+hangs there (reference.py), the tube bed where it sits in the magazine, the
+outlet guide in the upright plane through the fly (``Layout.outlet_at`` puts
+it in the magazine), and the locator with the end of its bar at the origin.
 """
 
 from __future__ import annotations
@@ -97,9 +99,9 @@ def bed_screws(lay: M.Layout) -> list[float]:
 
 
 def fences(lay: M.Layout) -> list[float]:
-    """x of the fences between the rows of needles."""
+    """x of the fences between the rows of needles (two rows with a post between them need none)."""
     xs = sorted(lay.row_x.values())
-    return [(a + b) / 2 for a, b in zip(xs, xs[1:])]
+    return [(a + b) / 2 for a, b in zip(xs, xs[1:]) if b - a < lay.p.magazine.row_pitch + 1.0]
 
 
 @cached
@@ -121,6 +123,10 @@ def tube_bed(lay: M.Layout):
             a, b = sorted((s * (r + 1.5), s * w))
             part += box(x - 1.0, x + 1.0, a, b, top, top + 5.0)
     part -= cyl_x(r + 0.1, x0 - 1, x1 + 1, z=zt)
+    for a, b in lay.post_zones():  # the posts stand against the bar that the bed lies on
+        for s in (-1, 1):
+            c, d = sorted((s * (M.RAIL / 2 - 0.5), s * (w + 1)))
+            part -= box(a, b, c, d, z0 - 1, top + 6.0)
     for x in bed_screws(lay):
         part -= cyl_z(M5_R, z0 - 1, top + 1, x=x) + cyl_z(M5_HEAD_R, z0 + M5_UNDER, top + 1, x=x)
     return part
@@ -161,15 +167,41 @@ def _bend(o: M.Outlet, start, end, r: float, teardrop: bool = False):
     return sweep(Plane(origin=_xz(start), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * shape, path=path)
 
 
-def outlet_tube(lay: M.Layout, r: float = M.TUBE_OD / 2):
-    """The carrier tube from the end of the bed to its end at the fly, as a solid bar (for the pictures)."""
+def free_path(lay: M.Layout, n: int = 6) -> list[tuple[float, float, float]]:
+    """Points along the middle of the carrier tube's free stretch, in the
+    magazine: from the end of the bed on past the cassettes, around the turn,
+    and to the guide, coming down (or up) evenly on the way."""
     o = lay.outlet
-    free = sweep(Plane(origin=_xz(o.leave), z_dir=(1, 0, 0)) * Circle(r), path=Spline(_xz(o.leave), _xz(o.entry), tangents=((1, 0, 0), (1, 0, 0))))
+    x0, xt, r = lay.bed_x[1], lay.turn_x, o.turn_r
+    flat = [(x0, 0.0), (xt, 0.0)] if o.lead > 1.0 else [(x0, 0.0)]
+    flat += [(xt + r * math.sin(a), r * (1 - math.cos(a))) for a in (math.pi / 2 * i / n for i in range(1, n + 1))]
+    flat.append((xt + r, o.entry[0]))
+    gone, out = 0.0, []
+    for i, (x, y) in enumerate(flat):
+        gone += math.dist(flat[i - 1], (x, y)) if i else 0.0
+        out.append((x, y, gone))
+    return [(x, y, lay.tube_z - o.drop * d / gone) for x, y, d in out]
+
+
+def outlet_run(lay: M.Layout, r: float = M.TUBE_OD / 2):
+    """The last free stretch of the carrier tube, from its turn to the guide,
+    and on through the guide to its end: in the guide's plane, as a solid bar."""
+    o = lay.outlet
+    start = (o.turn_r, lay.free_z(o.lead + o.turn_r * math.pi / 2))
+    free = sweep(Plane(origin=_xz(start), z_dir=(1, 0, 0)) * Circle(r), path=Spline(_xz(start), _xz(o.entry), tangents=((1, 0, 0), (1, 0, 0))))
     return free + _bend(o, o.entry, o.tip, r)
 
 
+def outlet_tube(lay: M.Layout, r: float = M.TUBE_OD / 2):
+    """The carrier tube from the end of the bed to its end at the fly, in the magazine, as a solid bar (for the pictures)."""
+    o = lay.outlet
+    pts = free_path(lay)
+    free = sweep(Plane(origin=pts[0], z_dir=(1, 0, 0)) * Circle(r), path=Spline(*pts, tangents=((1, 0, 0), (0, 1, 0))))
+    return free + lay.outlet_at * _bend(o, o.entry, o.tip, r)
+
+
 def guide_post(lay: M.Layout) -> tuple[float, float]:
-    """(x, z) of the post that carries the outlet guide.  The guide turns about it."""
+    """(s, z) of the post that carries the outlet guide, in the guide's plane.  The guide turns about it."""
     o = lay.outlet
     return o.entry[0] + M.GUIDE_IN / 2, o.entry[1] - M.TUBE_OD / 2 - M.GUIDE_WALL - POST_TAB / 2
 
@@ -182,7 +214,7 @@ def guide_top(lay: M.Layout) -> float:
 
 @cached
 def outlet_guide(lay: M.Layout):
-    """Printed lying on the side the post goes on, so the tube's way is a level hole."""
+    """In its own plane (x is s).  Printed lying on the side the post goes on, so the tube's way is a level hole."""
     o = lay.outlet
     r, hb = M.TUBE_OD / 2, M.TUBE_OD / 2 + M.GUIDE_WALL
     y0, y1 = GUIDE_Y

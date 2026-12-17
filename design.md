@@ -204,13 +204,25 @@ the rig (`dock/magazine.py`, `dock/frame.py`):
   can be reached with the others in place. Two deep, the back row could only be
   loaded first.
 * Two levels give four places on the front and four on the back, and the fifth
-  set goes on one end. The other end stays open for the carrier tube. Three
+  set goes on one end, out past the others. The other end stays open for the
+  carrier tube. Three
   levels would hold five sets on the front and back alone, and fit a rig with a
   meter of height (`magazine.levels=3`), but the outlet tubes get longer, and
   those carry odor. So the height is used for the selectors and docks instead.
 * The frame is 20 mm extrusion with bought corner brackets: a post behind each
   column of cassettes, and one behind those on the end. Only the parts that
   touch a cassette or a tube are printed.
+* The frame is as narrow as it can be: 237 mm with the filter bars. The
+  downstairs rig has a strip about 290 mm wide between its left wall and the
+  microscope's head, and nowhere else for something 810 mm tall. So the front
+  and back posts stand 20 mm apart, against the bar under the carrier tube. A
+  first version had them 126 mm apart, with the end cassettes between the
+  rows, and was 323 mm wide.
+* Posts that close to the tube leave no room for a needle clamp beside them.
+  The rows of needles skip the posts, and the bed is notched around them.
+* On that rig the fly is not in line with the magazine, so the carrier tube
+  turns a quarter circle past the open end. That is 140 mm more tube, and
+  about 0.13 s more delay.
 * A cassette hangs by a dovetail on the back of its own post, in a cradle on
   the frame's post. Both are plain extrusions of one section, printed standing
   up, so the dovetail's faces are smooth and the load is across the layers
@@ -220,12 +232,11 @@ the rig (`dock/magazine.py`, `dock/frame.py`):
   sides, as now. The tube lies on a bed whose top is the table the needle
   clamps slide on, with a fence between rows, so a row goes in straight next to
   nine others.
-* The post behind the end cassettes stands where the carrier tube would
-  otherwise start, so the rows of needles are not in the middle of the frame.
-  That costs about 40 mm of outlet tube (340 mm rather than 300). The rows are
-  ordered to keep the longest tube as short as it can be.
+* The post behind the end cassettes stands in the middle, where the carrier
+  tube would otherwise start. The rows are ordered to keep the longest outlet
+  tube as short as it can be: 300 mm.
 * The sets differ in onset by their place along the tube, by up to about
-  140 ms, which has to be measured and corrected for.
+  160 ms, which has to be measured and corrected for.
 * The selectors are on top, so tubes to the lower cassettes are almost a meter
   long. That is clean air before the filters, and adds up to about 25 ms before
   an odor starts to move (`report.md`), which differs between cassettes by up

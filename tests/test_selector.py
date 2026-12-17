@@ -9,10 +9,10 @@ from cad_build.geom import box, to_print
 
 from dock import assembly as A
 from dock import build, flow, pictures, report, verify
-from dock import dims as D
 from dock import rig as R
 from dock import frame as F
 from dock import magazine as M
+from dock import reference as ref
 from dock import selector as S
 from dock import tops as T
 from dock.params import Geometry, load
@@ -219,10 +219,10 @@ def test_odor_delay_for_the_olfactometer_software():
     assert d["odor_line_flow_ml_per_min"] == p.restrictor.slot_flow and d["total_flow_ml_per_min"] == p.restrictor.total_flow
     assert 0 < d["fixed_s"] < 0.05
     # a longer tube to the fly adds the same to every set
-    far = load(None, ["outlet.reach=300"])
+    far = load(None, [f"outlet.reach={p.outlet.reach + 100}", "rig.left_wall=-600"])
     longer = report.odor_delay_s(report.odor_delay(far))
     more = M.Layout(far).outlet.length - lay.outlet.length  # a little under 100 mm, as the free stretch gets straighter
-    assert 90 < more < 100 and {round(longer[s] - total[s], 3) for s in total} == {round(more / lay.carrier_speed, 3)}
+    assert 98 < more < 100 and all(abs(longer[s] - total[s] - more / lay.carrier_speed) < 0.002 for s in total)
 
 
 def test_selector_adds_little_delay():
@@ -283,8 +283,21 @@ def test_magazine_places_every_cassette():
     assert len(set(lay.row_x.values())) == 5
     # the sets on the right are nearer the animal than those on the left, and the tube starts clear of the end post
     assert min(lay.carrier_ms(s) for s in (1, 3)) > max(lay.carrier_ms(s) for s in (2, 4))
-    assert lay.tube_x[0] == pytest.approx(-lay.col + 10.0 + lay.p.magazine.elbow)
-    assert min(lay.row_x.values()) - M.CLAMP[0] / 2 > lay.tube_x[0] + lay.bed_end
+    assert lay.tube_x[0] == pytest.approx(lay.x_post + 10.0 + lay.p.magazine.elbow)
+    assert min(lay.row_x.values()) - M.CLAMP[0] / 2 > lay.bed_x[0] + lay.bed_end
+    # the bed starts past the left posts, as no row fits before them, and is short enough to print
+    assert lay.bed_x[0] == pytest.approx(-lay.col + M.RAIL / 2 + 1.0) and lay.bed_x[1] - lay.bed_x[0] + 12 < lay.p.printer.bed_x
+    # the cassettes on the end hang out past the others, and their post stands in the middle, between the rows
+    end = [b for n, b in lay.boxes() if n.startswith("set 5")]
+    others = [b for n, b in lay.boxes() if not n.startswith("set 5")]
+    assert max(b[1] for b in end) < min(b[0] for b in others) and -lay.col - M.WIDTH / 2 < lay.x_post < -lay.col
+    # the front and back posts stand against the bar under the tube, so no row of needles is beside one
+    assert lay.post_y == M.RAIL and len(lay.post_zones()) == 2
+    for x in lay.row_x.values():
+        assert all(not a - 1.0 < x + s * M.CLAMP[0] / 2 < b + 1.0 for a, b in lay.post_zones() for s in (-1, 0, 1))
+    xs = sorted(lay.row_x.values())
+    gaps = [round(b - a) for a, b in zip(xs, xs[1:])]
+    assert gaps[:3] == [36, 36, 36] and gaps[3] > 36 and xs[3] < lay.col < xs[4]  # the last row is past the right posts
 
 
 def test_magazine_tubes_reach():
@@ -315,7 +328,8 @@ def test_magazine_sizes():
     # one level holds two sets, and needs no post on the end
     small = M.Layout(load(None, ["selector.sets=2", "magazine.levels=1"]))
     assert len(small.places) == 4 and small.used_faces == {"front", "back"} and small.overlaps() == []
-    assert len(small.posts()) == 4 and any(b.name == "cross_left" for b in small.bars())
+    assert len(small.posts()) == 4 and not any(b.name.endswith("_end") for b in small.bars())
+    assert small.bars()[-3].name == "spine" and small.bars()[-3].box[0] < -small.col  # the bar under the tube passes between the left posts
     with pytest.raises(ValueError, match="do not fit"):
         M.Layout(load(None, ["selector.sets=3", "magazine.levels=1"]))
     # three levels hold five sets on the front and back alone
@@ -327,15 +341,27 @@ def test_magazine_sizes():
 def test_frame():
     lay = M.Layout(load())
     bars = lay.bars()
-    assert len(bars) == 18 and lay.bar_overlaps() == [] and lay.joints() == 26
-    assert sum(k for _, k in lay.cut_list()) == len(bars) and lay.cut_list()[0] == (600, 5)
+    assert len(bars) == 18 and lay.bar_overlaps() == [] and lay.joints() == 28
+    assert sum(k for _, k in lay.cut_list()) == len(bars) and lay.cut_list()[0] == (600, 5)  # nothing longer than a post
+    # the post on the end is tied to the rest at the base, at the top and by the bar under the tube
+    end = next(b for b in bars if b.name == "post_end")
+    assert sum(b.name in ("base_end", "top_end", "spine") and min(abs(b.box[0] - end.box[1]), abs(b.box[4] - end.box[5]), abs(b.box[5] - end.box[4])) < 0.01 for b in bars) == 3
+    # the frame is narrow: the front and back posts are one bar apart, with the bar under the tube between them
+    spine = next(b for b in bars if b.name == "spine")
+    for b in bars:
+        if b.name.startswith("post") and b.name != "post_end":
+            assert min(abs(b.box[2] - spine.box[3]), abs(b.box[3] - spine.box[2])) < 0.01
+    assert lay.size(bars=False)[1] == pytest.approx(2 * (M.RAIL * 1.5 + M.STANDOFF + M.DEPTH)) and lay.size()[1] < 240
     assert 8.0 < lay.mass() < 15.0
     # every post stands on a base bar and carries a top bar
     for x, y in lay.posts():
         assert any(b.name.startswith("base") and b.box[0] < x < b.box[1] and b.box[2] < y < b.box[3] for b in bars)
     # the bed's top is the table the needle clamps slide on, under the carrier tube's needles
     assert lay.spine_top + M.BED_T == pytest.approx(lay.tube_z - M.CLAMP_UNDER)
-    assert len(F.fences(lay)) == 4 and len(F.part_names(lay)) == 9
+    assert len(F.fences(lay)) == 3 and len(F.part_names(lay)) == 9  # no fence where a post stands between two rows
+    bed = F.tube_bed(lay)
+    for b in bars:
+        assert checks.overlap_volume(bed, ref.bar(b)) < 1.0, b.name
     assert F.part_names(M.Layout(load(None, ["selector.sets=3"]))) == ("hanger", "cradle_1", "cradle_2", "cradle_3", "tube_bed", "locator", "outlet_guide")
 
 
@@ -345,17 +371,26 @@ def test_outlet_points_at_the_fly():
     o, u = lay.outlet, p.outlet
     # the tube's end is the gap away from the fly, below it, and its last stretch points at it
     assert math.dist(o.tip, o.fly) == pytest.approx(u.gap)
-    assert o.fly[1] + M.UP == pytest.approx(u.fly_h) and o.fly[0] == pytest.approx(lay.col + M.WIDTH / 2 + u.reach)
+    assert o.fly[1] + M.UP == pytest.approx(u.fly_h) and o.fly[0] == pytest.approx(lay.size()[1] / 2 + u.reach)  # from the magazine's side
     for a, b in ((o.straight, o.mouth), (o.mouth, o.tip), (o.tip, o.fly)):
         assert math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) == pytest.approx(u.angle)
     assert math.dist(o.mouth, o.tip) == pytest.approx(u.nose)
     # the bend is an arc of the radius asked for, level where it starts
     centre = (o.bend[0], o.bend[1] + u.bend_r)
     assert math.dist(centre, o.straight) == pytest.approx(u.bend_r) and o.entry[1] == pytest.approx(o.bend[1])
-    # it starts where the bed ends, and the delays count the whole tube
-    assert o.leave == pytest.approx((lay.bed_x[1], lay.tube_z)) and o.span > 100
+    # from the end of the bed it goes on past the cassettes, turns a quarter circle towards the fly, and runs to the guide
+    assert o.lead == pytest.approx(lay.turn_x - lay.bed_x[1]) and lay.turn_x > lay.col + M.WIDTH / 2 and o.turn_r == u.turn_r
+    assert o.run == pytest.approx(o.entry[0] - o.turn_r) and o.span == pytest.approx(o.lead + o.turn_r * math.pi / 2 + o.run) and o.leave[1] == lay.tube_z
+    path = F.free_path(lay)
+    assert path[0] == pytest.approx((lay.bed_x[1], 0.0, lay.tube_z)) and path[-1] == pytest.approx((lay.turn_x + o.turn_r, o.entry[0], o.entry[1]))
+    assert sum(math.dist(a[:2], b[:2]) for a, b in zip(path, path[1:])) == pytest.approx(o.span, rel=0.01)
+    assert all(a[2] >= b[2] for a, b in zip(path, path[1:]))  # coming down evenly, to a fly that is lower than the bed's tube... or level
+    # the guide's plane goes through the fly, which is beside the magazine and ahead of its open end
+    at = lay.outlet_at * Pos(o.fly[0], 0, o.fly[1])
+    assert tuple(at.position) == pytest.approx((lay.turn_x + o.turn_r, o.fly[0], o.fly[1])) and lay.on_rig(at.position.X, at.position.Y) == pytest.approx((0, 0))
+    # the delays count the whole tube
     assert lay.tube_length == pytest.approx(lay.tube_x[1] - lay.tube_x[0] + o.length)
-    assert 200 < o.length < 260 and min(lay.carrier_ms(s) for s in lay.row_x) == pytest.approx((lay.bed_x[1] - max(lay.row_x.values()) + o.length) / lay.carrier_speed * 1000)
+    assert 340 < o.length < 400 and min(lay.carrier_ms(s) for s in lay.row_x) == pytest.approx((lay.bed_x[1] - max(lay.row_x.values()) + o.length) / lay.carrier_speed * 1000)
     # both rigs measured have about 11 in under the objective: the fly as drawn is below that, and within reach
     lo, hi = lay.outlet_range()
     assert lo < u.fly_h < 279 < hi
@@ -372,9 +407,15 @@ def test_outlet_guide():
     assert box_.min.X == pytest.approx(o.entry[0]) and o.mouth[0] < box_.max.X < o.tip[0]
     assert box_.max.Z == pytest.approx(F.guide_top(lay)) and box_.max.Z < o.fly[1] - 5.0
     # the tube goes through, with a little room
-    tube = F.outlet_tube(lay)
+    tube = F.outlet_run(lay)
     assert (guide & tube) is None or (guide & tube).volume < 1.0
-    assert tube.volume == pytest.approx(math.pi / 4 * M.TUBE_OD**2 * o.length, rel=0.02)
+    whole = F.outlet_tube(lay)  # in the magazine, with its turn
+    assert whole.volume == pytest.approx(math.pi / 4 * M.TUBE_OD**2 * o.length, rel=0.03) and len(whole.solids()) == 1
+    placed = lay.outlet_at * guide
+    assert checks.overlap_volume(placed, whole) < 1.0 and placed.bounding_box().min.Y == pytest.approx(o.entry[0])
+    # the turn stays clear of the cassettes on the open end
+    for name, b in lay.boxes():
+        assert whole.bounding_box().min.X > lay.bed_x[1] - 1 and not (b[1] > lay.turn_x - 1 and b[2] < 0 < b[3]), name
     # the post's screw is under the tube, clear of it
     xp, zp = F.guide_post(lay)
     assert o.entry[0] < xp < o.bend[0] and zp + F.POST_HEAD_R < o.entry[1] - M.TUBE_OD / 2 - 2.0
@@ -387,7 +428,8 @@ def test_outlet_guide():
     "overrides, check",
     [
         (("outlet.reach=80",), "outlet: the tube reaches the fly's height"),
-        (("outlet.fly_h=200",), "outlet: the tube reaches the fly's height"),
+        (("outlet.turn_r=40",), "outlet: the tube reaches the fly's height"),
+        (("outlet.fly_h=100", "outlet.objective_h=120", "outlet.turn_r=50", "outlet.reach=150"), "outlet: the tube reaches the fly's height"),
         (("outlet.angle=30", "outlet.gap=8"), "outlet: the tube's end stays under the fly's foil"),
         (("outlet.angle=20", "outlet.nose=5", "outlet.gap=14"), "outlet: the guide stays under the fly's stage"),
         (("outlet.nose=15",), "outlet: the guide stays under the fly's stage"),
@@ -403,7 +445,7 @@ def test_outlet_checks_notice(overrides, check):
     assert result(verify.outlet(lay), check) is False
 
 
-@pytest.mark.parametrize("overrides", [("outlet.fly_h=270",), ("outlet.fly_h=245",), ("outlet.angle=45",), ("outlet.angle=30", "outlet.gap=12", "outlet.nose=38", "outlet.ring_edge=45"), ("outlet.bend_r=80", "outlet.reach=260")])
+@pytest.mark.parametrize("overrides", [("outlet.fly_h=270",), ("outlet.fly_h=245",), ("outlet.angle=45",), ("outlet.angle=30", "outlet.gap=12", "outlet.nose=38", "outlet.ring_edge=45"), ("outlet.bend_r=80", "outlet.turn_r=90")])
 def test_outlet_as_the_rig_asks(overrides):
     lay = M.Layout(load(None, list(overrides)))
     assert [(n, d) for n, ok, d in verify.outlet(lay) if not ok] == []
@@ -493,66 +535,60 @@ def test_stage_ring_sets_how_the_tube_gets_to_the_fly():
     assert ring.max.Z == pytest.approx(zf - p.outlet.ring_below + p.rig.ring_t) and foil.min.Z == pytest.approx(zf)
     assert ring.size.X == pytest.approx(p.rig.ring_d, abs=0.1) and ring.min.X < xf - p.outlet.ring_edge < xf < ring.max.X
     for part in ("outlet_guide", "outlet_tube"):
-        shape = F.outlet_guide(lay) if part == "outlet_guide" else F.outlet_tube(lay)
+        shape = F.outlet_guide(lay) if part == "outlet_guide" else F.outlet_run(lay)
         assert checks.overlap_volume(shape, scene["stage_ring"]) < 1.0 and checks.overlap_volume(shape, scene["fly_holder"]) < 1.0, part
 
 
-def test_rig_says_where_the_magazine_can_stand():
+def test_magazine_stands_beside_the_microscope_head():
     p = load()
     lay = M.Layout(p)
+    r = p.rig
     beside, before = R.free(lay)
-    assert beside == pytest.approx(p.rig.head_x - p.rig.left_wall - 2 * p.rig.margin) and 150 < before < beside < 300
+    assert beside == pytest.approx(r.head_x - r.left_wall - 2 * r.margin) and 150 < before < beside < 300
     long, wide = R.size(lay)
     x0, x1, y0, y1 = lay.footprint()
-    # the docks' levers on top reach past the cassettes at both ends
-    assert long == pytest.approx(x1 - x0) and long > lay.size()[0] + 50 and wide == pytest.approx(lay.size()[1]) and x0 == pytest.approx(-x1)
-    found = {pl.name.split(",")[0]: pl for pl in R.placements(lay)}
-    assert len(found) == 4 and not any(pl.fits for pl in found.values())  # as drawn, it fits nowhere beside the fly
-    as_drawn = found["in line with the fly from the left"]
-    assert as_drawn.box[1] == pytest.approx(-p.outlet.reach + x1 - (lay.col + M.WIDTH / 2)) and as_drawn.box[1] - as_drawn.box[0] == pytest.approx(long)
-    assert as_drawn.problems == [f"{p.rig.left_wall + p.rig.margin - as_drawn.box[0]:.0f} mm past the left wall"]
-    turned = found["turned"]
-    assert turned.box[1] - turned.box[0] == pytest.approx(wide) and "under the microscope's head" in turned.problems[0]
-    # a rig with the room for it takes it, and a head that is high enough is in nobody's way
-    wider = M.Layout(load(None, ["rig.left_wall=-800"]))
-    assert [pl.fits for pl in R.placements(wider)][:3] == [True, False, True]
-    assert all("head" not in " ".join(pl.problems) for pl in R.placements(M.Layout(load(None, ["rig.head_z=900"]))))
+    # narrower than the strip beside the head; the docks' levers on top reach past the cassettes on the open end
+    assert wide == pytest.approx(lay.size()[1]) and wide < beside and long == pytest.approx(x1 - x0) and x1 > lay.col + M.WIDTH / 2 + 30
+    pl = R.standing(lay)
+    assert pl.fits and pl.problems == []
+    # along the left wall: its back side is ``reach`` from the fly, and the fly is ahead of its open end
+    assert pl.box[1] == pytest.approx(-p.outlet.reach) and pl.box[1] - pl.box[0] == pytest.approx(wide) and pl.box[3] - pl.box[2] == pytest.approx(long)
+    assert pl.box[0] - r.left_wall >= r.margin and r.head_x - pl.box[1] >= r.margin and 0 < pl.box[2] and pl.box[3] < r.back_wall - r.margin
+    # the tube leaves towards the door, turns right and ends at the fly, coming from the left
+    assert pl.tube[0][1] > pl.tube[3][1] > 0 and pl.tube[-1] == (0.0, 0.0) and pl.tube[-2][0] < 0 and pl.tube[-2][1] == pytest.approx(0)
+    assert lay.on_rig(lay.turn_x + lay.outlet.turn_r, lay.outlet.fly[0]) == pytest.approx((0, 0))
+    # too far from the fly, too near it, or with too wide a turn, it is in the way of something
+    for override, what in (("outlet.reach=190", "the left wall"), ("outlet.reach=140", "the microscope's head"), ("outlet.turn_r=250", "the back wall")):
+        other = M.Layout(load(None, [override]))
+        assert what in " ".join(R.standing(other).problems), override
+        assert result(verify.magazine(Geometry(other.p), other), "magazine: stands beside the microscope's head") is False
+    assert result(verify.magazine(Geometry(p), lay), "magazine: stands beside the microscope's head") is True
     text = "\n".join(R.lines(lay))
-    assert "### On the downstairs rig" in text and "| Turned, along the left wall | no: " in text and f"no wider than {beside:.0f} mm" in text
+    assert "### On the downstairs rig" in text and "It fits." in text and f"{wide:.0f} mm" in text
+    assert "does not fit" in "\n".join(R.lines(M.Layout(load(None, ["outlet.reach=140"]))))
     img = R.plan(lay)
     assert img.size[0] > 1200 and img.size[1] > 900
     with pytest.raises(ValueError, match="measured from the fly"):
         load(None, ["rig.head_x=50"])
 
 
-def test_dimension_lines():
-    import cad_render as cr
-    from build123d import Box, Pos
+def test_pictures_have_dimension_lines():
+    """cad-render draws them; a picture says what to dimension: everything, only what stays put (and the rest named), or nothing."""
+    from build123d import Box
 
-    body, arm = cr.mesh_of(Box(120, 60, 200), (0.9, 0.5, 0.2)), cr.mesh_of(Pos(110, 0, 20) * Box(100, 12, 12), (0.9, 0.5, 0.2))
-    right, up, _ = D.basis((0, 1, 0))
-    points = np.vstack([body.vertices, arm.vertices])
-    lines, notes = D.dimension_lines([D.extent_of([body]), D.extent_of([arm], "x", "arm")], points, right, up)
-    assert [ln["text"] for ln in lines] == ["x 120", "z 200", "arm x 100"] and notes == [("y 60", "(along the view)")]
-    x, z, arm_x = lines
-    assert x["normal"] == pytest.approx([0, -1]) and abs(z["normal"][0]) == pytest.approx(1)  # below, and beside
-    assert x["out"] == pytest.approx(0) and z["out"] == pytest.approx(100) and (x["level"], arm_x["level"]) == (0, 1)
-    plain = D.render([body, arm], [], (0, 1, 0), (400, 300))
-    with_lines = D.render([body, arm], [D.extent_of([body, arm])], (0, 1, 0), (400, 300))
-    orange = lambda img: (np.asarray(img).astype(int).max(axis=2) - np.asarray(img).astype(int).min(axis=2) > 60).sum()  # noqa: E731
-    assert with_lines.size == (400, 300) and 0 < orange(with_lines) < orange(plain)  # drawn smaller, to make room
-    # the pictures: everything, only what stays put (and the rest named), or nothing
     items = [A.Placed("bed", Box(100, 100, 2), "extrusion", ""), A.Placed("part", Pos(0, 0, 11) * Box(20, 30, 20), "lever", "")]
     seen = []
-    real = D.render
+    real = pictures.render
     try:
-        D.render = lambda meshes, extents, view, size: seen.append(extents) or real(meshes, extents, view, size)
-        pictures.draw(items, size=(300, 240))
+        pictures.render = lambda meshes, **kw: seen.append(kw["dimensions"]) or real(meshes, **kw)
+        plain = pictures.draw(items, size=(300, 240), dims=False)
+        with_lines = pictures.draw(items, size=(300, 240))
         pictures.draw(items, size=(300, 240), dims=pictures.not_named("bed"), rest=None)
         pictures.draw(items, size=(300, 240), dims=pictures.not_named("bed"), rest="with bed")
-        pictures.draw(items, size=(300, 240), dims=False)
     finally:
-        D.render = real
-    assert [len(e) for e in seen] == [1, 1, 2, 0]
-    assert seen[0][0].hi[0] - seen[0][0].lo[0] == pytest.approx(100) and seen[1][0].hi[0] - seen[1][0].lo[0] == pytest.approx(20)
-    assert (seen[2][1].label, seen[2][1].axes) == ("with bed", "xyz")
+        pictures.render = real
+    assert seen[0] is None and [len(e) for e in seen[1:]] == [1, 1, 2]
+    assert seen[1][0].hi[0] - seen[1][0].lo[0] == pytest.approx(100) and seen[2][0].hi[0] - seen[2][0].lo[0] == pytest.approx(20)
+    assert (seen[3][1].label, seen[3][1].axes) == ("with bed", "xyz")
+    drawn = lambda img: (np.asarray(img).astype(int).sum(axis=2) < 740).sum()  # noqa: E731
+    assert plain.size == with_lines.size == (300, 240) and 0 < drawn(with_lines) < drawn(plain)  # drawn smaller, to make room

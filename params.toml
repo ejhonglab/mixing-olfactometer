@@ -214,12 +214,15 @@ working_distance = 2.0
 # objective was 23 mm from the middle, so 30 is the cautious figure.
 ring_below = 14.0
 ring_edge = 30.0
-# Distance from the magazine (the outer edge of its cassettes) to the fly,
-# along the carrier tube.  A GUESS: the magazine is taller than the underside
-# of the microscope's head, so it cannot stand close.  The guide at the fly is
-# held by a post of the rig, not by the magazine, so this only sets how long
-# the tube is drawn and how much delay it adds.
-reach = 200.0
+# The magazine stands along the left wall, its open end towards the door, and
+# the carrier tube turns to the fly (README, "On the downstairs rig").
+# reach: from the magazine's side (the filter bars of its 5-vial cassettes) to
+# the fly.  It sets where the magazine stands between the left wall and the
+# microscope's head: a build fails if it is too near either ([rig]).
+# turn_r: radius of the tube's quarter turn, past the cassettes on the open
+# end.  It sets how far the magazine stands back from the fly.
+reach = 165.0
+turn_r = 75.0
 # Angle of the tube's last stretch above the horizontal, and how far its end
 # stays from the fly.
 angle = 40.0

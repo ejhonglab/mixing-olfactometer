@@ -78,16 +78,21 @@ calibration and both commands.
 
 All ten cassettes of five sets hang on one frame of 20 mm extrusion, around the
 carrier tube, with both selectors on top. It is loaded on the bench and carried
-to the rig, where two docks join it to the valves. Its cassettes take up
-368 x 323 mm, and the levers of the docks on top reach past both ends, which
-makes it 449 mm long. It is 810 mm high with its docks, for a rig with about a
-meter of height, and weighs roughly 11 kg loaded. **It is too big for the
-downstairs rig as drawn**: see [below](#on-the-downstairs-rig).
+to the rig, where two docks join it to the valves. It is narrow and long, to
+stand beside the microscope's head on the [downstairs rig](#on-the-downstairs-rig):
+its cassettes take up 431 x 237 mm, and the levers of the docks on top make it
+476 mm long. It is 810 mm high with its docks, for a rig with about a meter of
+height, and weighs roughly 11 kg loaded.
 
 ![The frame without cassettes](docs/frame.png)
 
 * Every cassette faces outwards: 6-vial ones on the front, 5-vial ones on the
-  back, and the last set on one end. The other end is open, for the carrier tube.
+  back, and the last set on one end, out past the others. The other end is
+  open, for the carrier tube.
+* The frame is only as wide as two cassettes back to back. Its front and back
+  posts stand 20 mm apart, with the bar under the carrier tube between them,
+  so the rows of needles are next to the posts and not beside them, and the
+  bed is notched around the posts.
 * A cassette hangs by a dovetail on the back of its post, which drops into a
   cradle with its set's number. Lift it 40 mm to take it off.
 * The carrier tube (white) lies on a printed bed (green) between the two levels.
@@ -96,8 +101,9 @@ downstairs rig as drawn**: see [below](#on-the-downstairs-rig).
   now, one per cassette, drawn as plain boxes. No tubing is drawn.
 * Two locators (also green) on the rig's breadboard take the ends of the
   frame's base, so that the magazine comes back to the same place.
-* Past the open end the carrier tube goes on to the fly, through the guide
-  (orange) that bends its end up: see [the outlet](#the-outlet).
+* Past the open end the carrier tube turns a quarter circle towards the back,
+  to the fly, and ends in the guide (orange) that bends it up: see
+  [the outlet](#the-outlet).
 
 ![A cassette on its cradle, and its filter bar](docs/cassette.png)
 
@@ -128,8 +134,8 @@ tube's end stays in its guide at the fly.
 `out/report.md` has the frame's cut list, every count, the tube lengths and the
 delays that follow from them. [swapping.md](swapping.md) says what is still open.
 
-**The delays are saved with each recording.** Odor reaches the fly about 0.4 to
-0.55 s after its valve opens, and up to 137 ms later from one set than from
+**The delays are saved with each recording.** Odor reaches the fly about 0.5 to
+0.7 s after its valve opens, and up to 159 ms later from one set than from
 another, as their needles are at different places along the carrier tube. The
 olfactometer software estimates this and writes it into the YAML of each
 recording (`odor_delay`), for the analysis to shift onsets by. It needs a
@@ -152,7 +158,10 @@ anywhere, as the objective's bottom is about 11 in (279 mm) above the table at
 its highest, on the downstairs rig and on the upstairs left one. The fly is
 one working distance (2 to 3 mm) below the objective, and the objective needs
 another 5 to 10 mm to be lifted off it. So the tube stays level almost to the
-fly, and is bent up over its last 80 mm.
+fly, and is bent up over its last 80 mm. The fly is not in line with the
+magazine, which stands beside the microscope's head: past the magazine's open
+end the tube turns a quarter circle, at a radius of 75 mm, and comes to the
+fly from the left, as the tube on the rig does now.
 
 * **The guide** (orange) is one printed part. The tube is pushed through it,
   which bends it at a set radius, and a screw on top holds it. Nothing is
@@ -165,9 +174,8 @@ fly, and is bent up over its last 80 mm.
   the rest. So it is lined up with the fly, not the magazine. The post goes
   on the guide's flat side; for the other side, mirror the part in the slicer.
 * **Between the magazine and the guide the tube is free**, and gives way. As
-  drawn that is 117 mm, and the tube goes down 30 mm on the way. It may curve
-  sideways too, as the magazine cannot stand in line with the fly
-  ([below](#on-the-downstairs-rig)).
+  drawn that is 259 mm: 41 mm on past the cassettes, the turn, and 100 mm to
+  the guide. The tube goes down 30 mm on the way.
 * **The tube comes up through the stage.** The fly's holder is a strip of
   1/8 in acrylic on magnets 1/8 in thick, which stand on the stage: a black
   ring about 130 mm across and 3/8 in thick, with a hole of about 70 mm. The
@@ -180,12 +188,14 @@ fly, and is bent up over its last 80 mm.
   the fly over the middle of the hole (35 mm), 35 degrees clears.
 
 `[outlet]` in `params.toml` has the fly's height, the objective's, the stage's
-ring, the distance from the magazine, the angle, the gap between the tube's end
-and the fly, and the radius of the bend. A build fails if the tube cannot get
-there, if it or the guide would meet the ring, or if the objective could not
-be lifted 5 mm off the fly. As drawn (fly at 257 mm, 200 mm from the cassettes,
-40 degrees, 10 mm away, bent at 50 mm) the tube is 234 mm long past its bed,
-which adds 222 ms to every odor's delay alike: about 10 ms for every 10 mm.
+ring, the distance from the magazine's side, the radius of the turn, the angle,
+the gap between the tube's end and the fly, and the radius of the bend. A build
+fails if the tube cannot get there, if it or the guide would meet the ring, or
+if the objective could not be lifted 5 mm off the fly. As drawn (fly at 257 mm,
+165 mm from the magazine's side, 40 degrees, 10 mm away, bent at 50 mm) the
+tube is 374 mm long past its bed, which adds 355 ms to every odor's delay
+alike: about 10 ms for every 10 mm. That is 140 mm and 133 ms more than a
+magazine in line with the fly would need, which this rig has no room for.
 
 Not known yet. Neither needs more than a piece of the tube:
 
@@ -204,11 +214,11 @@ Not known yet. Neither needs more than a piece of the tube:
 
 ### On the downstairs rig
 
-![The downstairs rig from above, and where the magazine would stand](docs/rig.png)
+![The downstairs rig from above, and where the magazine stands](docs/rig.png)
 
-**The magazine as drawn does not fit beside the fly on the downstairs rig.**
-The picture is to scale, from above, with the objective as far back and to the
-right as it goes.
+The magazine stands along the left wall, beside the microscope's head, with
+its open end towards the door. The picture is to scale, from above, with the
+objective as far back and to the right as it goes.
 
 The numbers are worked out from photos of December 2026: the table's holes,
 1 in apart, give the camera's place in two photos from above, and things seen
@@ -223,36 +233,37 @@ in both are then found in three dimensions. Each should be good to about
 | Fly above the table | 257 mm |
 | Stage | A ring 130 mm across with a 70 mm hole, on a post 150 to 215 mm to the fly's right |
 
-The magazine is 810 mm tall with its docks, so it cannot stand under the head.
-That leaves a strip beside the head, 261 mm wide once 15 mm are kept free on
-each side, and a strip in front of it, 166 mm deep. Seen from above, the
-magazine is 449 x 323 mm: 368 mm of cassettes with their filter bars, and the
-levers of the two docks on top, which reach past both ends. That is too wide
-for the first strip whichever way it is turned, and too deep for the second.
-In line with the fly, as drawn, it would reach 192 mm past the left wall.
-`out/report.md` lists each way of standing it and what is in its way, and a
-build redraws the picture.
+The magazine is 810 mm tall, so it cannot stand under the head. That leaves a
+strip beside the head, 261 mm wide once 15 mm are kept free on each side. The
+magazine is 237 mm wide, and stands in it:
 
-What would fit is a magazine no wider than about 260 mm, standing along the
-left wall, however long: the table is 850 mm deep there. Its carrier tube
-would leave the end that faces the door, turn to the right, and reach the fly
-from the left, as the tube does now. Three ways to get there, none of them
-drawn yet:
+| | |
+|---|---|
+| To the left wall | 25 mm |
+| To the microscope's head | 29 mm |
+| Its open end | 40 mm behind the fly (with the lever of the dock on top; its cassettes end 85 mm behind) |
+| Its far end | 516 mm behind the fly, which leaves 106 mm to the back wall |
 
-* **Narrower and longer, with all five sets.** The frame is as wide as it is
-  because the fifth set hangs on its end, between the front and back rows.
-  With that set moved out past the rows, the frame could be roughly 280 mm
-  wide with its filter bars (240 without) and 460 mm long, with the docks
-  turned so that their levers stay within it. That is still
-  20 mm wider than the strip with its 15 mm margins, so the margins, the
-  filter bars or the cassettes' standoffs would have to give a little.
-* **Four sets.** The same narrower frame without the fifth set: roughly
-  280 mm wide and 350 mm long.
-* **Outside the enclosure**, with only the carrier tube coming in. Every
-  100 mm of tube is 95 ms more delay and more PTFE for odor to stick to.
+A build fails if it comes nearer than 15 mm to a wall or to the head. With
+`outlet.reach` (165 mm, from the magazine's side to the fly) it can be moved
+10 mm to the left or 14 mm to the right. `out/report.md` has the same numbers,
+and a build redraws the picture.
 
-The breadboard that holds the valves now would have to go, and so would
-whatever stands in the left back corner, where the cables come in.
+What this takes on the rig:
+
+* **The breadboard that holds the valves now has to go**, and so does whatever
+  stands along the left wall behind it, up to 106 mm from the back wall. In
+  the photos that is where the cables come in.
+* **The 6-vial cassettes face the wall**, 25 mm from it, so the magazine is
+  loaded on the bench, as planned. It goes in from the door, along the wall.
+* **The margins are small** against numbers that are good to 15 mm. Measure
+  from the left wall to the microscope's head before cutting extrusion: the
+  magazine needs 237 mm, and there should be about 290.
+* **The carrier tube is 140 mm longer** than in line, for the turn. Odor
+  reaches the fly 0.52 to 0.68 s after its valve opens, about 0.13 s later
+  than before.
+* The upright post that carries the guide stands under the microscope's head,
+  left of the stage, where the head is 370 mm above the table.
 
 ## Parts to order
 
@@ -383,10 +394,10 @@ hardware supplier has them. The two docks' parts are [above](#for-the-docks).
 | Magnet, 6 x 2.5 mm, magnetized across: [Radial Magnets 8995](https://www.digikey.com/en/products/detail/radial-magnets-inc/8995/5126077) | Only if the board comes without one | $0.40 | 2 | $0.80 |
 | [Arduino Nano](https://www.digikey.com/en/products/detail/arduino/A000005/2638989) | Runs both selectors | $25.70 | 1 | $25.70 |
 | Power supply, 12 V 3 A: [Pololu 1774](https://www.pololu.com/product/1774) | Motors | $21.95 | 1 | $21.95 |
-| Silicone tube, 1/16 in ID x 1/8 in OD, 50A: [US Plastic 56948](https://www.usplastic.com/catalog/item.aspx?itemid=23884) | Everything after the tees: about 47 m | $0.64 per ft, less 10% | 160 ft | $92.16 |
+| Silicone tube, 1/16 in ID x 1/8 in OD, 50A: [US Plastic 56948](https://www.usplastic.com/catalog/item.aspx?itemid=23884) | Everything after the tees: about 43 m | $0.64 per ft, less 10% | 160 ft | $92.16 |
 | Barbed tee, 1/16 in: [US Plastic 65629](https://www.usplastic.com/catalog/item.aspx?itemid=114560) (Eldon James T0-1-200PP) | Four per line | $0.79 | 44 | $34.76 |
-| 20 x 20 mm extrusion, 610 mm: [Adafruit 1221](https://www.adafruit.com/products/1221) | The frame: 5.8 m, cut from ten pieces | $7.50 | 10 | $75.00 |
-| 20 corner brackets, 40 M5 x 8 screws and 40 T-nuts: [VXB](https://vxb.com/products/pack-of-20-aluminum-profile-2020-series-corner-bra) | 52 brackets and 161 screws with nuts are needed: one screw and nut more than four packs hold | $18.94 | 4 | $75.76 |
+| 20 x 20 mm extrusion, 610 mm: [Adafruit 1221](https://www.adafruit.com/products/1221) | The frame: 5.5 m, cut from ten pieces | $7.50 | 10 | $75.00 |
+| 20 corner brackets, 40 M5 x 8 screws and 40 T-nuts: [VXB](https://vxb.com/products/pack-of-20-aluminum-profile-2020-series-corner-bra) | 56 brackets and 165 screws with nuts are needed: five screws and nuts more than four packs hold | $18.94 | 4 | $75.76 |
 | Barbed elbow, 1/4 in: [US Plastic 64406](https://www.usplastic.com/catalog/item.aspx?itemid=35010) | Carrier air into the carrier tube | $1.06 | 1 | $1.06 |
 | **Total** | | | | **about $491** |
 
@@ -497,10 +508,12 @@ positions of the holes in the carrier tube.
 ![The frame's printed parts on the print bed](docs/magazine_plate.png)
 
 1. Cut the extrusion. Join it with two corner brackets at each joint: the two
-   long base bars with the two ties between them, the posts on the base bars,
-   the two bars across the tops of the posts, and the three rails on those.
-2. Fit the cross bar between the two posts at the open end, and the bar under
-   the carrier tube on top of it, from the post on the other end.
+   base bars with the tie between them, and a short bar out to the end; the
+   four posts on the base bars, 20 mm apart front to back, and the post on the
+   end; the two bars across the tops of the four posts, a short bar from there
+   to the top of the post on the end, and the three rails.
+2. Fit the bar under the carrier tube between the front and back posts, from
+   the post on the end to past the posts at the open end.
 3. Screw a cradle onto each post for each level, set numbers as in the
    picture, and a hanger onto the back of each cassette's post, level with
    its top. All take M5 x 8 screws into T-nuts.
@@ -559,6 +572,7 @@ change:
 | `magazine.room_h` | 1000 | Height available in the rig; a check fails if the magazine is taller |
 | `tops.rim_h`, `.rim_d`, `.lean`, `.tolerance` | 168, 7, 4, 1.5 | The filters' hubs, for the filter bar: the first two from photos, the others guesses |
 | `outlet.fly_h`, `.ring_below`, `.ring_edge` | 257, 14, 30 | The fly's height, and the stage's ring it hangs over, from photos |
+| `outlet.reach`, `.turn_r` | 165, 75 | From the magazine's side to the fly, and the radius of the carrier tube's turn: they set where the magazine stands |
 | `[rig]` | | The room around the fly on the downstairs rig, from photos |
 | `rack.level`, `.reach` | 7, 27 | Tee rack: distance between rows, and from the selector |
 
@@ -577,7 +591,7 @@ and the pictures are drawn by
 [cad-render](https://github.com/tom-f-oconnell/cad-render). Each picture has
 dimension lines for the size of what it shows along x, y and z (in the
 magazine's pictures: without the tube to the fly, and with it). Views with
-parts pulled apart have none. `dock/dims.py` draws them, until cad-render does.
+parts pulled apart have none.
 [design.md](design.md) explains why the dock, the restrictors and the selector are
 the way they are. [swapping.md](swapping.md) has the notes that led to the
 selector, and what is still to find out. `control/` holds the selector's firmware

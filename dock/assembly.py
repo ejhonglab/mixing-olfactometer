@@ -315,7 +315,7 @@ def frame(lay: M.Layout) -> list[Placed]:
     x0, x1 = lay.tube_x
     out.append(Placed("carrier_tube", ref.cyl_x(M.TUBE_OD / 2, x0, x1, z=lay.tube_z) - ref.cyl_x(M.TUBE_BORE / 2, x0 - 1, x1 + 1, z=lay.tube_z), "tube", ""))
     out.append(Placed("outlet_tube", F.outlet_tube(lay), "tube", ""))
-    out.append(Placed("outlet_guide", F.outlet_guide(lay), "guide", ""))
+    out.append(Placed("outlet_guide", lay.outlet_at * F.outlet_guide(lay), "guide", ""))
     y = M.CORE + M.DEPTH
     for name, s in (("left", -1), ("right", 1)):
         out.append(Placed(f"locator_{name}", Pos(s * lay.col, y, -M.FLOOR - M.RAIL) * F.locator(lay), "bed", ""))
@@ -328,7 +328,8 @@ FOIL = (97.0, 30.0, F.INCH / 8)  # the fly's holder: an acrylic strip (its width
 
 def rig(lay: M.Layout) -> list[Placed]:
     """What is around the outlet on the rig, for the pictures: the fly in its holder under the
-    objective, and the posts and clamp that carry the guide (1/2 in posts, as the rigs have)."""
+    objective, and the posts and clamp that carry the guide (1/2 in posts, as the rigs have).
+    In the guide's plane (x is s): ``lay.outlet_at`` puts it in the magazine."""
     o = lay.outlet
     (xf, zf), (xp, zp), y1, r = o.fly, F.guide_post(lay), F.GUIDE_Y[1], F.POST_R
     table = -M.UP

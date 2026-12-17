@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 
 from PIL import Image, ImageDraw, ImageFont
 
+from . import frame as F
 from . import magazine as M
 
 # The 12 x 12 in breadboard that holds the valves now (x0, x1, y0, y1), from the same photos.
@@ -23,9 +24,8 @@ BREADBOARD = (-366.0, -56.0, -183.0, 122.0)
 
 @dataclass
 class Placement:
-    """One way to stand the magazine: its footprint, and what is in its way."""
+    """Where the magazine stands: its footprint on the rig, and what is in its way."""
 
-    name: str
     box: tuple[float, float, float, float]  # x0, x1, y0, y1
     tube: list[tuple[float, float]]  # the carrier tube's way from the magazine to the fly
     problems: list[str] = field(default_factory=list)
@@ -43,81 +43,64 @@ def free(lay: M.Layout) -> tuple[float, float]:
     return r.head_x - r.left_wall - 2 * r.margin, r.head_y - r.front_edge - 2 * r.margin
 
 
-def _check(lay: M.Layout, pl: Placement) -> Placement:
-    r = lay.p.rig
-    x0, x1, y0, y1 = pl.box
-    m = r.margin
-    for limit, value, what in (
-        (r.left_wall + m, x0, "past the left wall"),
-        (-(r.right_wall - m), -x1, "past the right wall"),
-        (r.front_edge + m, y0, "over the table's front edge"),
-        (-(r.back_wall - m), -y1, "past the back wall"),
-    ):
-        if value < limit - 0.5:
-            pl.problems.append(f"{limit - value:.0f} mm {what}")
-    if lay.overall_height > r.head_z:
-        w, d = x1 - (r.head_x - m), y1 - (r.head_y - m)
-        if w > 0.5 and d > 0.5:
-            pl.problems.append(f"{w:.0f} x {d:.0f} mm of it under the microscope's head")
-    return pl
-
-
 def size(lay: M.Layout) -> tuple[float, float]:
     """The magazine's length (along its carrier tube) and width, seen from above."""
     x0, x1, y0, y1 = lay.footprint()
     return x1 - x0, y1 - y0
 
 
-def reach_least(lay: M.Layout) -> float:
-    """The shortest ``outlet.reach`` the guide allows: its free stretch of tube needs 40 mm."""
-    return lay.p.outlet.reach - (lay.outlet.span - 40.0)
-
-
-def placements(lay: M.Layout) -> list[Placement]:
-    """The ways to stand the magazine as it is drawn, each with what is in its way."""
-    r, u = lay.p.rig, lay.p.outlet
-    long, wide = size(lay)
+def standing(lay: M.Layout) -> Placement:
+    """The magazine as drawn, on the rig: along the left wall, its open end
+    towards the door, with the carrier tube turning to the fly."""
+    r = lay.p.rig
+    x0, x1, y0, y1 = lay.footprint()
+    corners = [lay.on_rig(x, y) for x in (x0, x1) for y in (y0, y1)]
+    box = (min(c[0] for c in corners), max(c[0] for c in corners), min(c[1] for c in corners), max(c[1] for c in corners))
+    pl = Placement(box, [lay.on_rig(x, y) for x, y, _ in F.free_path(lay)] + [(0.0, 0.0)])
     m = r.margin
-    past = lay.footprint()[1] - (lay.col + M.WIDTH / 2)  # the footprint's end, past the cassettes that ``reach`` is from
-    out = []
-    for name, reach in ((f"in line with the fly from the left, as drawn ({u.reach:.0f} mm away)", u.reach), ("the same, as near as the guide allows", reach_least(lay))):
-        x1 = -reach + past
-        out.append(Placement(name, (x1 - long, x1, -wide / 2, wide / 2), [(-reach, 0.0), (0.0, 0.0)]))
-    # along the left wall, its open end to the front: the tube leaves it and turns to the fly
-    x0 = r.left_wall + m
-    y0 = max(r.front_edge + m, min(75.0, r.back_wall - m - long))
-    out.append(Placement("turned, along the left wall", (x0, x0 + wide, y0, y0 + long), [(x0 + wide / 2, y0), (x0 + wide / 2, 0.0), (0.0, 0.0)]))
-    y0 = r.front_edge + m
-    out.append(Placement("in front of the fly, across the table", (-long - 60.0, -60.0, y0, y0 + wide), [(-60.0, y0 + wide / 2), (0.0, 0.0)]))
-    return [_check(lay, pl) for pl in out]
+    for limit, value, what in (
+        (r.left_wall + m, box[0], "the left wall"),
+        (-(r.right_wall - m), -box[1], "the right wall"),
+        (r.front_edge + m, box[2], "the table's front edge"),
+        (-(r.back_wall - m), -box[3], "the back wall"),
+    ):
+        if value < limit - 0.5:
+            pl.problems.append(f"{limit - value:.0f} mm too near {what}" if value >= limit - m else f"{limit - m - value:.0f} mm past {what}")
+    if lay.overall_height > r.head_z:
+        w, d = box[1] - (r.head_x - m), box[3] - (r.head_y - m)
+        if w > 0.5 and d > 0.5:
+            pl.problems.append(f"{w:.0f} mm too near the microscope's head" if w <= m else f"{w - m:.0f} x {d - m:.0f} mm of it under the microscope's head")
+    return pl
 
 
-def widest(lay: M.Layout) -> float:
-    """How wide a magazine may be to stand along the left wall, beside the head."""
-    return free(lay)[0]
+def where(lay: M.Layout) -> str:
+    """Where the magazine stands, in words."""
+    r = lay.p.rig
+    x0, x1, y0, y1 = standing(lay).box
+    return (
+        f"{x0 - r.left_wall:.0f} mm from the left wall and {r.head_x - x1:.0f} mm clear of the microscope's head, "
+        f"from {y0:.0f} to {y1:.0f} mm behind the fly, which leaves {r.back_wall - y1:.0f} mm to the back wall"
+    )
 
 
 def lines(lay: M.Layout) -> list[str]:
     """The report's section."""
     r = lay.p.rig
     long, wide = size(lay)
-    beside, before = free(lay)
-    out = [
+    beside, _ = free(lay)
+    pl = standing(lay)
+    return [
         "", "### On the downstairs rig", "",
         f"From the photos (`[rig]` in `params.toml`, each number good to about 15 mm): the fly is {-r.left_wall:.0f} mm from the left wall, {r.right_wall:.0f} from the right one, "
         f"{-r.front_edge:.0f} behind the table's front edge and {r.back_wall:.0f} in front of the back wall. The microscope's head hangs over everything from {-r.head_x:.0f} mm left of the fly "
         f"and {-r.head_y:.0f} mm in front of it, {r.head_z:.0f} mm above the table. The magazine is {lay.overall_height:.0f} mm tall, so it cannot stand under the head: "
-        f"it has the strip beside the head ({beside:.0f} mm wide, with {r.margin:.0f} mm kept free on each side) or the strip in front of it ({before:.0f} mm deep). "
-        f"Seen from above it is {long:.0f} x {wide:.0f} mm: {lay.size()[0]:.0f} mm of cassettes, and the levers of the two docks on top, which reach past both ends.",
-        "", "| How it stands | Fits? |", "|---|---|",
-    ]
-    for pl in placements(lay):
-        out.append(f"| {pl.name[0].upper() + pl.name[1:]} | {'yes' if pl.fits else 'no: ' + '; '.join(pl.problems)} |")
-    out += [
+        f"it stands in the strip beside the head, which is {beside:.0f} mm wide with {r.margin:.0f} mm kept free on each side.",
         "",
-        f"`docs/rig.png` shows this from above. A magazine no wider than {beside:.0f} mm would fit along the left wall, however long.",
+        f"Seen from above the magazine is {long:.0f} x {wide:.0f} mm: {lay.size()[0]:.0f} mm of cassettes, and the levers of the two docks on top, which reach past them. "
+        f"It stands along the left wall, its open end towards the door and its 5-vial cassettes towards the microscope: {where(lay)}. "
+        + ("It fits." if pl.fits else "**It does not fit: " + "; ".join(pl.problems) + ".**")
+        + " `docs/rig.png` shows this from above.",
     ]
-    return out
 
 
 # ----------------------------------------------------------------------
@@ -128,11 +111,11 @@ BAD, GOOD = (200, 50, 40), (30, 110, 60)
 
 
 def plan(lay: M.Layout, scale: float = 1.25) -> Image.Image:
-    """The rig from above, with the magazine's footprint where it could stand."""
+    """The rig from above, with the magazine where it stands."""
     r = lay.p.rig
-    shown = [pl for pl in placements(lay) if pl.name.startswith(("in line with", "turned"))]
-    left = min([r.left_wall] + [pl.box[0] for pl in shown])  # a footprint may reach past the wall
-    pad, side = 70, 560
+    pl = standing(lay)
+    left = min(r.left_wall, pl.box[0])  # a footprint may reach past the wall
+    pad, side = 70, 520
     w = int((r.right_wall - left) * scale) + 2 * pad + side
     h = int((r.back_wall - r.front_edge) * scale) + 2 * pad + 40
     img = Image.new("RGB", (w, h), "white")
@@ -194,34 +177,46 @@ def plan(lay: M.Layout, scale: float = 1.25) -> Image.Image:
     fx, fy = at(0, 0)
     d.ellipse([fx - 6, fy - 6, fx + 6, fy + 6], fill=(220, 30, 30))
     d.text((fx + 10, fy - 26), "fly", fill=(180, 20, 20), font=font)
-    # the magazine, each way
-    key_y = pad + 60
-    kx = w - side + 10
-    d.text((kx, key_y - 30), f"The magazine as drawn: {size(lay)[0]:.0f} x {size(lay)[1]:.0f} mm, {lay.overall_height:.0f} mm tall", fill=INK, font=font)
-    beside, before = free(lay)
-    # what would fit: the strip beside the head, as wide as it is free
+    # the magazine, where it stands
+    beside, _ = free(lay)
     strip = (r.left_wall + r.margin, r.head_x - r.margin, r.front_edge + r.margin, r.back_wall - r.margin)
-    outline(strip, GOOD, 2, dash=7)
+    outline(strip, (120, 150, 130), 2, dash=7)
     sx, sy = at(strip[0], strip[3])
-    d.text((sx + 8, sy + 8), f"free beside the head: {beside:.0f} mm wide", fill=GOOD, font=small)
-    for i, pl in enumerate(placements(lay)):
-        color = GOOD if pl.fits else BAD
-        if pl in shown:
-            outline(pl.box, color, 3)
-            pts = [at(*p) for p in pl.tube]
-            for p, q in zip(pts, pts[1:]):
-                dashed(p, q, color, 2, 6)
-            lx, ly = at(pl.box[0], pl.box[3])
-            d.text((lx + 8, ly + 6), f"{i + 1}", fill=color, font=bold)
-        d.text((kx, key_y), f"{i + 1}  {pl.name[0].upper() + pl.name[1:]}" + ("" if pl in shown else " (not drawn)"), fill=color, font=font)
-        for k, text in enumerate(pl.problems or ["fits"]):
-            d.text((kx + 22, key_y + 22 + 18 * k), ("fits" if pl.fits else "no: ") * (k == 0) + (text if not pl.fits else ""), fill=INK, font=small)
-        key_y += 34 + 18 * max(len(pl.problems), 1) + 8
-    for k, text in enumerate((
-        "Free for something that tall:",
-        f"  beside the head, a strip {beside:.0f} mm wide",
-        f"  in front of it, a strip {before:.0f} mm deep",
-        f"  (with {r.margin:.0f} mm kept free on each side)",
-    )):
-        d.text((kx, key_y + 14 + 20 * k), text, fill=INK, font=font if k == 0 else small)
+    d.text((sx + 8, sy + 8), f"free beside the head: {beside:.0f} mm wide", fill=(90, 120, 100), font=small)
+    color = GOOD if pl.fits else BAD
+    rect(pl.box, fill=(222, 238, 226) if pl.fits else (246, 222, 218))
+    # the cassettes' part of the footprint, and the frame's posts, to tell its ends apart
+    x0, x1, _, _ = lay.footprint()
+    cx0, cx1 = x1 - lay.size()[0] - (x1 - max(lay.col + M.WIDTH / 2, M.RAIL_LEN / 2)), max(lay.col + M.WIDTH / 2, M.RAIL_LEN / 2)
+    a, b = lay.on_rig(cx0, lay.footprint()[2]), lay.on_rig(cx1, lay.footprint()[3])
+    outline((min(a[0], b[0]), max(a[0], b[0]), min(a[1], b[1]), max(a[1], b[1])), color, 1, dash=5)
+    for px, py in lay.posts():
+        qx, qy = lay.on_rig(px, py)
+        rect((qx - 10, qx + 10, qy - 10, qy + 10), fill=(150, 152, 160))
+    outline(pl.box, color, 3)
+    pts = [at(*p) for p in pl.tube]
+    d.line(pts, fill=(60, 110, 190), width=max(2, int(M.TUBE_OD * scale)))
+    lx, ly = at(pl.box[0], pl.box[3])
+    d.text((lx + 8, ly + 8), "magazine", fill=color, font=bold)
+    d.text((lx + 8, ly + 34), f"{size(lay)[0]:.0f} x {size(lay)[1]:.0f} mm, {lay.overall_height:.0f} mm tall", fill=INK, font=small)
+    ox, oy = at(pl.box[0], pl.box[2])
+    d.text((ox + 8, oy - 24), "open end", fill=INK, font=small)
+    tx, ty = pts[len(pts) // 2]
+    d.text((tx + 14, ty + 16), "carrier tube", fill=(60, 110, 190), font=small)
+    kx, key_y = w - side + 10, pad + 60
+    notes = [
+        ("The magazine, as drawn", font),
+        (f"  {pl.box[0] - r.left_wall:.0f} mm from the left wall", small),
+        (f"  {r.head_x - pl.box[1]:.0f} mm clear of the microscope's head", small),
+        (f"  from {pl.box[2]:.0f} to {pl.box[3]:.0f} mm behind the fly", small),
+        (f"  {r.back_wall - pl.box[3]:.0f} mm to the back wall", small),
+        ("", small),
+        ("fits" if pl.fits else "DOES NOT FIT:", font),
+        *[(f"  {t}", small) for t in pl.problems],
+        ("", small),
+        (f"The carrier tube: {lay.outlet.length:.0f} mm from the", small),
+        ("magazine's bed to its end at the fly", small),
+    ]
+    for k, (text, f) in enumerate(notes):
+        d.text((kx, key_y + 22 * k), text, fill=(GOOD if text == "fits" else BAD if text.startswith("DOES") else INK), font=f)
     return img
