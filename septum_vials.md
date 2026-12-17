@@ -56,8 +56,14 @@ What could take its place:
 
 * **Keep the 20 mL vials, and change only the cap**: an open-top screw cap
   with a PTFE-faced silicone septum. The headspace then behaves as it does
-  now. 20 mL scintillation vials are sold with 24-400 and with 22-400
-  threads, so measure the lab's. No part number was found yet.
+  now. Wheaton W240844 is such a cap, with a septum of 1.5 mm ("Tests", 1).
+* **The vials are taken to be 20 mL ones with a 22-400 thread.** No part
+  number is known yet. An older order of the lab's was 22-400, and current
+  vials seem to measure the same across their threads. Their size is from
+  the CAD model (27.4 mm across, 58.9 mm with cap) and the photos of December
+  2026 (about 28 and 62 mm), which is that of a standard 20 mL scintillation
+  vial. Those are also sold with a 24-400 thread, so measure a few more: the
+  glass is about 22 or about 24 mm across its thread.
 * **20 mL headspace vials** (18 mm screw cap) are made to be pierced by a
   machine, and their heights differ less. The opening over the septum is
   small, so two needles have to be close together, or one inside the other.
@@ -75,8 +81,9 @@ What could take its place:
   needle can be thinner.
 * **Keep the depths the tops have now**: the inlet needle ends low in the
   headspace, well above the liquid, and the outlet one just under the cap.
-* **Force.** A few N per needle (guessed at 3 to 10), so 36 to 120 N for the
-  12 needles of a 6-vial cassette. The dock's lever is drawn for 76 to 108 N. A
+* **Force.** A few N per needle (guessed at 3 to 10, for a septum of about
+  3 mm; the W240844's is half that), so 36 to 120 N for the 12 needles of a
+  6-vial cassette. The dock's lever is drawn for 76 to 108 N. A
   septum grips its needles, so a plate has to hold the vials down when the
   needles are pulled out.
 
@@ -97,8 +104,8 @@ What could take its place:
   through the needle, against about 120 ms through 300 mm of tube. But the
   vials then stand along the carrier tube, where air moves at about 1 m/s. A
   row of six is 147 mm long, so its last odor arrives 140 ms after its first,
-  against about 25 ms now. For mixtures, the firmware would have to open each valve
-  early by its place's delay.
+  against about 25 ms now. For mixtures, the firmware would have to open each
+  valve early by its place's delay.
 * **The leak while a valve is shut** goes with the outlet's bore over its
   length. An 18 gauge needle of 60 mm leaks about twice what the outlet tube
   does now, and a 16 gauge one of 40 mm about 7 times. A 20 gauge needle of
@@ -169,13 +176,33 @@ In this order. The first needs an afternoon and no PID.
 
 ### 1. The septum and the needles
 
-| What | Notes |
-|---|---|
-| Open-top caps and PTFE-faced silicone septa that fit the vials | Ten, to see how much they differ |
-| Needles, 18 gauge for the outlet, 20 and 22 gauge for the inlet | Each with a bevel and with a side hole or a non-coring point |
-| A kitchen scale | For the force |
-| One odor line of a rig, with its orifice | For 200 mL/min and 8 psi |
-| A flow meter, and soapy water | For leaks |
+| Part | What for | Price |
+|---|---|---|
+| Open-top cap with a bonded PTFE-faced silicone septum, 22-400, case of 100: [Wheaton W240844 at Thomas Scientific](https://www.thomassci.com/Laboratory-Supplies/Caps/_/Polypropylene-Open-Top-Screw-Caps) | Ten for this test, to see how much they differ. The septum is 1.5 mm thick | $192.80, or $1.93 each |
+| Needle with a curved, non-coring bevel, 18 gauge, 2 in, pack of 6: [Hamilton 90018](https://www.hamiltoncompany.com/laboratory-products/needles/90018) | Outlet | $71.00 |
+| The same, 20 or 22 gauge: Hamilton [90020](https://www.hamiltoncompany.com/needles/90020), [90022](https://www.hamiltoncompany.com/needles/90022) | Inlet | not found |
+| Needle with a side hole, 20 gauge, 2 in, pack of 6: [Hamilton 7729-09](https://www.hamiltoncompany.com/needles/7729-09) | Inlet | $134.00 |
+| The same, 18 gauge: [Hamilton 7729-10](https://www.govsci.com/searching/supplier/Hamilton/keyword/Hamilton/category/5/) | Outlet, if the curved bevel cuts cores | $100.16 |
+| The same, 22 gauge: [Hamilton 7729-07](https://hamiltoncompany.com/laboratory-products/needles/7729-07) | Inlet | not found |
+| Plain bevel needles, 18, 20 and 22 gauge, 1.5 in, boxes of 100: BD [305196](https://www.bd.com/en-us/products-and-solutions/products/product-page.305196), 305176, [305156](https://www.bd.com/en-us/products-and-solutions/products/product-page.305156) | To compare with. The lab may have them | about $15 to $20 a box |
+| A kitchen scale | The force | |
+| One odor line of a rig, with its orifice | 200 mL/min and 8 psi | |
+| A flow meter, and soapy water | Leaks | |
+
+* **Prices are from search results of December 2026**, and were not checked
+  on the sellers' pages. The cap's is well below DWK's own $319.83, so it may
+  be an account price. If the vials turn out to be 24-400, the same cap is
+  Wheaton W240846, about $2.26 to $3.30 each.
+* **The least to order** is the caps, 90018, and one inlet needle of each
+  kind of point: about $400 and the price of a pack of 90020 or 90022.
+* **The Hamilton needles are all metal**, so the same ones can be baked in
+  test 2.
+* **Straight Huber needles** are a cheaper non-coring point: 20 gauge, 1.5 in,
+  12 for $37.05
+  ([All-Med 55-2045](https://www.ciamedical.com/huber-needles)). They are
+  medical, and some sellers ask for a license.
+* **Without a flow meter**, time an upturned measuring cylinder under water:
+  200 mL/min fills 100 mL in 30 s.
 
 1. **Force.** Stand a capped vial on the scale, push a needle through the
    septum, and read the highest weight. Then pull it out, with the vial held
