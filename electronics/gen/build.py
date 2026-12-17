@@ -9,10 +9,12 @@ import circuit
 import schematic
 
 # Track widths and gaps, in mm.  JLCPCB makes 0.09 mm on four layers; these
-# are well inside that.
+# are well inside that.  Where a track of its class's width does not fit, the
+# router may lay it at the board's minimum width, 0.2 mm (see route.py).
 CLASSES = {
     "Default": {"track_width": 0.2, "clearance": 0.2, "via_diameter": 0.6, "via_drill": 0.3},
-    "Supply": {"track_width": 0.2, "clearance": 0.2, "via_diameter": 0.6, "via_drill": 0.3},  # 5 V and 3.3 V: under 0.2 A, into 0.3 mm pads
+    "Short": {"track_width": 0.2, "clearance": 0.2, "via_diameter": 0.6, "via_drill": 0.3},  # crystals and USB: the router lays these first
+    "Supply": {"track_width": 0.4, "clearance": 0.2, "via_diameter": 0.6, "via_drill": 0.3},  # 5 V and 3.3 V: under 0.5 A; narrower into 0.3 mm pads
     "Feed": {"track_width": 0.4, "clearance": 0.2, "via_diameter": 0.8, "via_drill": 0.4},  # to one valve driver: under 0.5 A
     "Power": {"track_width": 0.8, "clearance": 0.2, "via_diameter": 0.8, "via_drill": 0.4},  # motors, flow controllers, all valves: under 1.5 A
     "Input": {"track_width": 2.0, "clearance": 0.2, "via_diameter": 0.8, "via_drill": 0.4},  # from the supply terminal to the fuse
@@ -33,7 +35,7 @@ def project(d, out: Path) -> None:
         "netclass_patterns": [{"netclass": cls, "pattern": d.kicad_name(net)} for net, cls in sorted(d.classes.items())],
     }
     rules = pro["board"]["design_settings"].setdefault("rules", {})
-    rules.update({"min_clearance": 0.15, "min_track_width": 0.15, "min_via_diameter": 0.5, "min_through_hole_diameter": 0.3, "min_via_annular_width": 0.1,
+    rules.update({"min_clearance": 0.15, "min_track_width": 0.2, "min_via_diameter": 0.5, "min_through_hole_diameter": 0.3, "min_via_annular_width": 0.1,
                   "min_copper_edge_clearance": 0.3, "min_hole_clearance": 0.25, "min_hole_to_hole": 0.25, "min_silk_clearance": 0.0,
                   "min_text_height": 0.6, "min_text_thickness": 0.08, "solder_mask_to_copper_clearance": 0.0, "use_height_for_length_calcs": True})
     # Connectors on the edges have their outlines drawn past it, and references sit close to pads: not faults.

@@ -68,6 +68,10 @@ def g(n: float) -> float:
     return round(n * 2.54, 4)
 
 
+# Nets that should be short and direct: the crystals, USB, and the settings memory in its tight corner.
+SHORT = ("XTAL", "OSC", "USB_D", "EE_")
+
+
 class Board(Design):
     """The design, with short ways to add the common parts."""
 
@@ -119,6 +123,7 @@ def build() -> Board:
     d.classes.update({n: "Feed" for n in d.nets() if n.startswith("VVALVE") and n != "VVALVE"})
     d.classes.update({n: "Supply" for n in ("+5V", "+3V3", "VBUS", "+1V8", "+3V3_PHY", "+3V3_PLL", "AVCC_V", "AVCC_S")})
     d.classes.update({"VIN_RAW": "Input", "VIN": "Plane", "GND": "Plane"})
+    d.classes.update({n: "Short" for n in d.nets() if any(k in n for k in SHORT)})
     return d
 
 

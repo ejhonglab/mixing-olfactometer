@@ -153,7 +153,7 @@
         "min_text_height": 0.6,
         "min_text_thickness": 0.08,
         "min_through_hole_diameter": 0.3,
-        "min_track_width": 0.15,
+        "min_track_width": 0.2,
         "min_via_annular_width": 0.1,
         "min_via_diameter": 0.5,
         "solder_mask_to_copper_clearance": 0.0,
@@ -302,7 +302,7 @@
         "microvia_drill": 0.1,
         "name": "Feed",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2,
+        "priority": 3,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.4,
         "tuning_profile": "",
@@ -321,7 +321,7 @@
         "microvia_drill": 0.1,
         "name": "Input",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 4,
+        "priority": 5,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 2.0,
         "tuning_profile": "",
@@ -340,7 +340,7 @@
         "microvia_drill": 0.1,
         "name": "Plane",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 5,
+        "priority": 6,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.4,
         "tuning_profile": "",
@@ -359,7 +359,7 @@
         "microvia_drill": 0.1,
         "name": "Power",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 3,
+        "priority": 4,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.8,
         "tuning_profile": "",
@@ -376,11 +376,30 @@
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "Supply",
+        "name": "Short",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Supply",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.4,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -420,6 +439,30 @@
       {
         "netclass": "Supply",
         "pattern": "/Valve controller (Arduino Mega 2560 compatible)/AVCC_V"
+      },
+      {
+        "netclass": "Short",
+        "pattern": "/Power, USB and the four serial ports/EE_CLK"
+      },
+      {
+        "netclass": "Short",
+        "pattern": "/Power, USB and the four serial ports/EE_CS"
+      },
+      {
+        "netclass": "Short",
+        "pattern": "/Power, USB and the four serial ports/EE_DATA"
+      },
+      {
+        "netclass": "Short",
+        "pattern": "/Power, USB and the four serial ports/EE_DO"
+      },
+      {
+        "netclass": "Short",
+        "pattern": "/Power, USB and the four serial ports/FT_OSCI"
+      },
+      {
+        "netclass": "Short",
+        "pattern": "/Power, USB and the four serial ports/FT_OSCO"
       },
       {
         "netclass": "Plane",
@@ -474,6 +517,22 @@
         "pattern": "/Selector controller (Arduino Nano compatible) and steppers/M3_2B"
       },
       {
+        "netclass": "Short",
+        "pattern": "/Selector controller (Arduino Nano compatible) and steppers/S_XTAL1"
+      },
+      {
+        "netclass": "Short",
+        "pattern": "/Selector controller (Arduino Nano compatible) and steppers/S_XTAL2"
+      },
+      {
+        "netclass": "Short",
+        "pattern": "/Power, USB and the four serial ports/USB_DM"
+      },
+      {
+        "netclass": "Short",
+        "pattern": "/Power, USB and the four serial ports/USB_DP"
+      },
+      {
         "netclass": "Supply",
         "pattern": "/Power, USB and the four serial ports/VBUS"
       },
@@ -516,6 +575,14 @@
       {
         "netclass": "Feed",
         "pattern": "/Valve outputs/VVALVE3"
+      },
+      {
+        "netclass": "Short",
+        "pattern": "/Valve controller (Arduino Mega 2560 compatible)/V_XTAL1"
+      },
+      {
+        "netclass": "Short",
+        "pattern": "/Valve controller (Arduino Mega 2560 compatible)/V_XTAL2"
       }
     ]
   },

@@ -67,6 +67,8 @@ A [driver board](electronics/README.md) for the valves, the selectors'
 steppers and the pressure sensors, on one USB cable, is drawn in
 `electronics/`. It is not made or tested yet.
 
+![The driver board, as KiCad draws it](docs/driver_board_3d.png)
+
 [control/README.md](control/README.md) has the wiring, the firmware, the
 calibration and both commands.
 

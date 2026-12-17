@@ -11,7 +11,13 @@ schematics, the placement and the tracks are written by the scripts in
 rule violations, nothing unconnected, and the board matches the schematics. That
 shows it is consistent, not that it is right. Read "Before ordering" first.
 
-![The board: top copper in red, bottom in blue](../docs/driver_board.png)
+![The board as KiCad draws it with its parts](../docs/driver_board_3d.png)
+
+KiCad's library has no 3D model for the USB socket, the fuse clips, the
+self-resetting fuses and the two buttons, so those are missing from the picture
+above, and the stepper modules are not plugged in.
+
+![The copper: top in red, bottom in blue](../docs/driver_board.png)
 
 ## What is on it
 
@@ -124,11 +130,14 @@ Arduino Mega 2560 and the Arduino Nano (new bootloader).
 Things the checks cannot show, most important first:
 
 1. **Have someone who lays out boards look at it in KiCad**, the tracks most
-   of all. They come from a simple router (`gen/route.py`), which only knows
-   widths and gaps. The tracks I would lay again by hand are the short ones
-   that matter: the three crystals' (7 to 16 mm, some with two or three vias)
-   and USB's two (20 mm, one of them with two vias, not laid as a pair).
-   They will probably work as they are; they are not good practice.
+   of all. They are laid by an autorouter,
+   [Freerouting](https://github.com/freerouting/freerouting), which keeps
+   widths and gaps and knows nothing else about the circuit. The tracks I
+   would lay again by hand are the short ones that matter: the three crystals'
+   (8 to 18 mm, two of the six with two vias) and USB's two (22 and 25 mm,
+   with one and two vias, not laid as a pair). They will probably work as they
+   are; they are not good practice. The 5 V and 3.3 V tracks are 0.4 mm wide
+   where that fits and 0.2 mm elsewhere, which is most of their length.
 2. **Through-hole parts against their data sheets.** The footprints are
    KiCad's standard ones; I did not compare them with the parts in
    `fab/by_hand.csv`. Check the fuse clips (two pins 5 mm apart, 20 mm between
@@ -185,10 +194,13 @@ one way or the other.
 |---|---|
 | `gen/circuit.py` | The circuit, and where the main parts go on the board |
 | `gen/parts.py` | Symbols, footprints and JLCPCB numbers |
-| `gen/schematic.py`, `gen/layout.py`, `gen/route.py` | Write the schematics, place the parts, add the tracks |
+| `gen/schematic.py`, `gen/layout.py` | Write the schematics, place the parts |
+| `gen/route.py` | Adds the tracks, with Freerouting. Each build gives slightly different tracks |
+| `get_freerouting.sh` | Downloads Freerouting 2.6.0 (64-bit Linux, 94 MB) into `tools/`, once |
 | `gen/legend.py` | What is printed on the board |
 | `gen/fab.py` | The parts lists for JLCPCB |
-| `build.sh` | All of it, with KiCad's checks. About six minutes |
+| `build.sh` | All of it, with KiCad's checks. About two minutes |
+| `render.sh` | The two pictures above, from the built board |
 
 `fab/schematic.pdf` has the schematics for reading without KiCad. Every pin
 ends in a named label there, rather than in drawn wires.

@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 photos/
 electronics/olf_driver/fab/gerber/
+electronics/tools/
 electronics/olf_driver/*.kicad_prl
 electronics/olf_driver/*-backups/
 electronics/olf_driver/fp-info-cache
