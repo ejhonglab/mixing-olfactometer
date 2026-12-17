@@ -29,7 +29,7 @@ above, and the stepper modules are not plugged in.
 | 3 stepper sockets | For TMC2209 "StepStick" modules, each with an encoder input. The firmware handles two selectors so far |
 | 2 pressure inputs | For the 0.5 to 4.5 V sensor (SSI P51), on Arduino pins A0 and A1 |
 | USB | One cable, four serial ports (FT4232H): valve controller, selector controller, RS-232, RS-485 |
-| Flow controllers | Four terminals that share the RS-232 port and carry the supply, like a multi-drop box. Checked against the Alicat manual, not tried; the software needs a change first ([below](#flow-controllers)) |
+| Flow controllers | Four terminals that share the RS-232 port and carry the supply, like a multi-drop box. Checked against the Alicat manual, not tried. Name the port in the hardware config ([below](#setting-the-port)) |
 | Trigger signals | Arduino pins 20 (the firmware's timing input), 21, 18 and 19, on a connector that is not fitted |
 
 It is 160 x 120 mm with four M3 holes, 151 x 111 mm apart. A DIN-rail clip for
@@ -149,8 +149,10 @@ Things the checks cannot show, most important first:
    from KiCad's; turn those parts in the preview until pin 1 is right.
 4. **The 74AHCT125** (U4, C36365): I could not read whether JLCPCB stocks it.
    Every other number in the parts list was read from jlcpcb.com on 2026-12-16.
-5. **The flow controllers**: the software must change before they can share
-   the board's port. See [below](#flow-controllers).
+5. **The flow controllers** sharing one port has not been tried. It can be
+   tried before ordering: two controllers on one RS-232 adapter, wired as in
+   the manual's multiple device drawing, with `flow_controllers_port` set to
+   that adapter's port. See [Setting the port](#setting-the-port).
 
 ## Ordering
 
@@ -286,25 +288,24 @@ and they match the wires soldered to your DB9 plugs.
   its own supply voltage. So 12 V valves and large-valve controllers do not go
   together. I did not find which valve the MC-500SCCM or your larger ones have.
 
-### What has to change first
+### Setting the port
 
-**The software handles one controller per serial port, and the board puts all
-four on one port.** This is the same wiring as the manual's "Typical Multiple
-Device (Addressable) Wiring Configuration", and it needs a different letter
-set in each controller. The software's tests use H, I and J, so yours may be
-set already. But in the olfactometer software (`olfactometer/flow.py`), as far
-as I read it:
+All four controllers share the board's RS-232 port, port C. This is the
+manual's "Typical Multiple Device (Addressable) Wiring Configuration": each
+controller needs its own letter, set on its front panel, and none may be set
+to "@". The software's tests use H, I and J, so yours may be set already.
 
-* Looking for a controller's letter, it skips any port on which it has already
-  found another controller.
-* It looks on every port of the USB adapters it is allowed to try, by USB
-  identifier. The board's four ports share one identifier, so it would also
-  open the ports of the valve and selector controllers, which resets them.
+Name port C in the olfactometer's hardware config, so that the software opens
+the controllers there and touches no other port (opening the valve or
+selector controller's port resets it):
 
-[flow_port_change.md](../flow_port_change.md) describes the change, for
-whoever makes it. Until then, the controllers can stay on the StarTech adapter,
-and take only their power from the board (G and V+), or keep their wall
-adapters. Nothing of this has been tried on hardware.
+```yaml
+flow_controllers_port: /dev/serial/by-id/usb-FTDI_Quad_RS232-HS-if02-port0
+```
+
+On Windows, use the third of the board's four COM ports (e.g. `COM7`).
+`safe_usb_ids_to_check_for_mfcs` is not needed with it. Nothing of this has
+been tried on hardware.
 
 ## Limits
 
