@@ -99,21 +99,38 @@ the bridge from the sixth pin to GND and close the one next to it.
 | C | `-if02-port0` | RS-232, to the MFC terminals |
 | D | `-if03-port0` | RS-485. It only transmits after TXDEN is turned on in the settings memory |
 
-On Linux they are under `/dev/serial/by-id/`. On Windows they are four COM
-ports in this order.
+On Linux they are under `/dev/serial/by-id/`, as
+`usb-FTDI_Quad_RS232-HS_OLF0001-if00-port0` and so on for board 1 ([USB
+settings](#usb-settings-once-per-board)). On Windows they are four COM ports in
+this order.
 
 ```sh
 olf -u config.yaml
-arduino-cli compile --upload --fqbn arduino:avr:nano -p /dev/serial/by-id/usb-FTDI_Quad_RS232-HS-if01-port0 control/firmware/selector
+arduino-cli compile --upload --fqbn arduino:avr:nano -p /dev/serial/by-id/usb-FTDI_Quad_RS232-HS_OLF0001-if01-port0 control/firmware/selector
 ```
 
-`olf` finds port A of this board by itself (by its USB IDs, without opening
-any port), as long as no real Arduino is connected, and no other FT4232H (some
-4-port RS-232 adapters use it). Otherwise, pass `-p` with port A.
+`olf` finds port A of this board by itself, by its serial number (starting
+with OLF), without opening any port. If an Arduino is also connected, pass `-p`
+with port A. Before its USB settings are written, the board is only used with
+`-p`.
 
-With two boards on one computer, give each a serial number with FTDI's FT_PROG
-(or `ftdi_eeprom`), which writes the settings memory on the board. Until then
-both have the same names.
+## USB settings, once per board
+
+The USB chip's settings memory holds the board's serial number, `OLF` and 4
+digits, which tells `olf` it is a driver board, and turns on TXDEN for the
+RS-485 port. Give each board its own number. On Linux,
+[write_usb_settings.sh](write_usb_settings.sh) writes them, with `ftdi_eeprom`:
+
+```sh
+electronics/write_usb_settings.sh 1      # board 1: serial number OLF0001
+```
+
+On Windows, with FTDI's FT_PROG: scan for devices, and on the FT4232H set the
+serial number (e.g. `OLF0001`, with automatic serial numbers off), the driver of
+all four ports to Virtual COM Port, and port D's hardware to RS485. Then
+program it. Windows gives the board new COM port numbers afterwards.
+
+Neither has been run on hardware.
 
 ## Bootloaders, once per board
 
@@ -301,7 +318,7 @@ the controllers there and touches no other port (opening the valve or
 selector controller's port resets it):
 
 ```yaml
-flow_controllers_port: /dev/serial/by-id/usb-FTDI_Quad_RS232-HS-if02-port0
+flow_controllers_port: /dev/serial/by-id/usb-FTDI_Quad_RS232-HS_OLF0001-if02-port0
 ```
 
 On Windows, use the third of the board's four COM ports (e.g. `COM7`).

@@ -84,5 +84,7 @@ selector controller (an Arduino Nano). On Linux:
 
     ls /dev/serial/by-id/ | grep FTDI      # ...-if00-port0 and ...-if01-port0
 
+If not done yet, write its USB settings (electronics/write_usb_settings.sh).
+
 See electronics/README.md for uploading the firmware.
 EOF
