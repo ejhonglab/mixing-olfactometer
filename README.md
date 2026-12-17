@@ -120,7 +120,8 @@ delays that follow from them. [swapping.md](swapping.md) says what is still open
 another, as their needles are at different places along the carrier tube. The
 olfactometer software estimates this and writes it into the YAML of each
 recording (`odor_delay`), for the analysis to shift onsets by. It needs a
-version of that software with the `--cassette-set` option. For that, copy
+version of that software from 17 December 2026 or later, which has the
+`--cassette-set` option. For that, copy
 the `odor_delay` section that the report prints ("Odor delay") into the
 software's hardware config, and run recordings with `control/run_sets.py`,
 which tells `olf` the set that is open. It is an estimate from tube volumes and
