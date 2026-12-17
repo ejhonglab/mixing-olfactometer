@@ -105,7 +105,7 @@ settings](#usb-settings-once-per-board)). On Windows they are four COM ports in
 this order.
 
 ```sh
-olf -u config.yaml
+olf config.yaml      # uploads the firmware first, if not current
 arduino-cli compile --upload --fqbn arduino:avr:nano -p /dev/serial/by-id/usb-FTDI_Quad_RS232-HS_OLF0001-if01-port0 control/firmware/selector
 ```
 
