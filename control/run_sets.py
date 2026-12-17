@@ -22,6 +22,10 @@ the valves, then run ``select_set.py PORT 0``.
 ``olf`` shuts every odor valve when a config ends, which is what the selector
 needs to move.  Do not move it by other means while a config runs.
 
+``olf`` is told the set with ``--cassette-set``, so that the odor delay it
+saves with the recording is that of this set's place on the carrier tube.
+``--no-cassette-set`` leaves that out, for an ``olf`` that does not know it.
+
 Needs pyserial, and the olfactometer software on the PATH.
 """
 
@@ -112,6 +116,11 @@ def run(selector: Selector, todo: list[tuple[int, list[str]]], runner=call, leav
     return 0
 
 
+def told(n: int, leave_out: bool = False) -> list[str]:
+    """What tells ``olf`` which set is open, for the odor delay it saves."""
+    return [] if leave_out else ["--cassette-set", str(n)]
+
+
 def parse_sets(text: str) -> list[int]:
     try:
         return [int(v) for v in text.split(",")]
@@ -133,6 +142,7 @@ def main(argv=None) -> int:
     ap.add_argument("--olf", default="olf", help="the command that runs a config (default: olf)")
     ap.add_argument("--olf-flush", default="olf-flush", help="the command that flushes (default: olf-flush)")
     ap.add_argument("--leave-open", action="store_true", help="do not shut every set at the end")
+    ap.add_argument("--no-cassette-set", action="store_true", help="do not pass --cassette-set to olf (for an olf that does not take it)")
     ap.add_argument("--dry-run", action="store_true", help="only print what would be run")
     args = ap.parse_args(argv)
     try:
@@ -144,7 +154,7 @@ def main(argv=None) -> int:
                 raise ValueError(f"--sets: each must be 1 to {POSITIONS - 1}")
             todo = [(n, shlex.split(args.olf_flush) + extra) for n in sets]
         else:
-            todo = [(n, shlex.split(args.olf) + extra + [str(f)]) for n, f in jobs(args.configs, args.sets)]
+            todo = [(n, shlex.split(args.olf) + told(n, args.no_cassette_set) + extra + [str(f)]) for n, f in jobs(args.configs, args.sets)]
         if args.dry_run:
             for n, command in todo:
                 print(f"set {n}: {shlex.join(command)}")

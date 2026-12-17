@@ -219,7 +219,12 @@ def test_runs_nothing_on_a_set_that_is_not_confirmed(connect):
 def test_dry_run_lists_the_commands(tmp_path, capsys):
     (tmp_path / "x_2.yaml").write_text("")
     assert run_sets.main(["port", str(tmp_path), "--dry-run", "--", "-y"]) == 0
-    assert capsys.readouterr().out.strip() == f"set 2: olf -y {tmp_path / 'x_2.yaml'}"
+    assert capsys.readouterr().out.strip() == f"set 2: olf --cassette-set 2 -y {tmp_path / 'x_2.yaml'}"
+    # the set told to olf is the one that is opened, also when --sets gives it
+    assert run_sets.main(["port", str(tmp_path / "x_2.yaml"), "--sets", "5", "--dry-run"]) == 0
+    assert capsys.readouterr().out.strip() == f"set 5: olf --cassette-set 5 {tmp_path / 'x_2.yaml'}"
+    assert run_sets.main(["port", str(tmp_path), "--dry-run", "--no-cassette-set"]) == 0
+    assert capsys.readouterr().out.strip() == f"set 2: olf {tmp_path / 'x_2.yaml'}"
     assert run_sets.main(["port", "--flush", "--sets", "1,3", "--dry-run", "--", "-n", "4"]) == 0
     assert capsys.readouterr().out.splitlines() == ["set 1: olf-flush -n 4", "set 3: olf-flush -n 4"]
     assert run_sets.main(["port", str(tmp_path / "x_9.yaml"), "--dry-run"]) == 1

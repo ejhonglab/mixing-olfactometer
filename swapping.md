@@ -111,7 +111,8 @@ Where it differs from the notes below:
   sets need two levels, and then leave the end free.
 * **Sets differ in onset** by where their needles are along the carrier tube: up
   to 137 ms between the first and last of five rows, 36 mm apart. Outlet tubes
-  are 340 mm, about 135 ms, for every vial.
+  are 340 mm, about 135 ms, for every vial. The olfactometer software saves its
+  estimate of the whole delay with each recording (README, "The magazine").
 * **The cassettes' blocks and a dock per cassette are not used.** A cassette's
   tubes come straight from the selector to its filter bar. Two docks join the
   whole magazine to the valves.

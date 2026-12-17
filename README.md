@@ -115,6 +115,17 @@ tube's end stays in its guide at the fly.
 `out/report.md` has the frame's cut list, every count, the tube lengths and the
 delays that follow from them. [swapping.md](swapping.md) says what is still open.
 
+**The delays are saved with each recording.** Odor reaches the fly about 0.4 to
+0.55 s after its valve opens, and up to 137 ms later from one set than from
+another, as their needles are at different places along the carrier tube. The
+olfactometer software estimates this and writes it into the YAML of each
+recording (`odor_delay`), for the analysis to shift onsets by. It needs a
+version of that software with the `--cassette-set` option. For that, copy
+the `odor_delay` section that the report prints ("Odor delay") into the
+software's hardware config, and run recordings with `control/run_sets.py`,
+which tells `olf` the set that is open. It is an estimate from tube volumes and
+flows, not a measurement.
+
 ### The outlet
 
 ![The carrier tube's end at the fly, and its guide](docs/outlet.png)

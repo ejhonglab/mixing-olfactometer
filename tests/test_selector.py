@@ -196,6 +196,28 @@ def test_report(tmp_path):
     assert "## Pinch selector" in text and "| 5 | 300 degrees | set 5 |" in text
     assert "## Magazine" in text and "Later than the set nearest the animal" in text
     assert "5 x 600 mm" in text and "### Filter bar" in text and "`tee_rack`" in text
+    assert "### Odor delay" in text and "  carrier_volume_ml_by_cassette_set: {1: " in text and "--cassette-set" in text
+
+
+def test_odor_delay_for_the_olfactometer_software():
+    p = load()
+    lay = M.Layout(p)
+    d = report.odor_delay(p)
+    total = report.odor_delay_s(d)
+    # one carrier volume per set, least for the set nearest the fly, and each set's place shows
+    volumes = d["carrier_volume_ml_by_cassette_set"]
+    nearest = max(lay.row_x, key=lay.row_x.get)
+    assert sorted(volumes) == sorted(lay.row_x) and min(volumes, key=volumes.get) == nearest
+    for s in lay.row_x:
+        assert (total[s] - total[nearest]) * 1000 == pytest.approx(lay.carrier_ms(s) - lay.carrier_ms(nearest), abs=0.5)
+    # the sum is the time in an outlet tube, in the carrier tube and across the gap to the fly, and what comes before
+    gap_ms = p.outlet.gap / lay.carrier_speed * 1000
+    assert total[nearest] * 1000 == pytest.approx(d["fixed_s"] * 1000 + lay.outlet_ms + lay.carrier_ms(nearest) + gap_ms, abs=1.0)
+    assert d["odor_line_flow_ml_per_min"] == p.restrictor.slot_flow and d["total_flow_ml_per_min"] == p.restrictor.total_flow
+    assert 0 < d["fixed_s"] < 0.05
+    # a longer tube to the fly adds the same to every set
+    longer = report.odor_delay_s(report.odor_delay(load(None, ["outlet.reach=300"])))
+    assert {round(longer[s] - total[s], 3) for s in total} == {round(100 / lay.carrier_speed, 3)}
 
 
 def test_selector_adds_little_delay():

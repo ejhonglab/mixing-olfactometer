@@ -117,8 +117,15 @@ control/run_sets.py /dev/ttyUSB0 configs/ --dry-run       # only print what woul
 * After the last config, every set is shut. If a config fails or is
   interrupted, nothing more runs and the selector stays where it is, since a
   valve may still be open: shut the valves, then select 0.
-* It needs no change to `olf`, which shuts every valve when a config ends.
-  **Check that on the rig before relying on it.**
+* It relies on `olf` shutting every valve when a config ends. **Check that on
+  the rig before relying on it.**
+* Each `olf` is told its set with `--cassette-set`. The sets' needles are at
+  different places along the carrier tube, so odor from each arrives at a
+  different time, and `olf` saves its estimate of that delay in the YAML of
+  the recording (`odor_delay`, from the section of the hardware config that
+  [the report](../README.md#the-magazine) prints). An `olf` without that
+  option stops at once with "unrecognized arguments": update it, or pass
+  `--no-cassette-set`.
 
 To flush at the end of the day, every set in turn (about 22 minutes each with
 `olf-flush`'s defaults):

@@ -167,6 +167,84 @@ def outlet_lines(lay: M.Layout) -> list[str]:
     ]
 
 
+AIR_NU = 15.1  # mm2/s, the kinematic viscosity of air at about 20 C
+
+
+def odor_delay(p) -> dict:
+    """The ``odor_delay`` section of the olfactometer software's hardware config, for this magazine.
+
+    ``olf`` adds up ``fixed_s``, the odor line's volume over the flow through an
+    open line, and the carrier's volume from a set's needles to the fly over the
+    total flow, and saves the sum with each recording.
+    """
+    lay, r = M.Layout(p), p.restrictor
+    area = math.pi / 4 * M.TUBE_BORE**2
+    before = sum(flow.selector_volume(p, max(lay.supply_lengths().values())))
+    return {
+        "fixed_s": round(flow.fill_ms(p, before, FILTERS[1][0]) / 1000.0, 3),
+        "odor_line_volume_ml": round(math.pi / 4 * p.magazine.outlet_bore**2 * lay.outlet_length / 1000.0, 3),
+        "carrier_volume_ml_by_cassette_set": {
+            s: round((lay.tube_x[1] - lay.row_x[s] + lay.outlet.length + p.outlet.gap) * area / 1000.0, 2) for s in sorted(lay.row_x)
+        },
+        "odor_line_flow_ml_per_min": r.slot_flow,
+        "total_flow_ml_per_min": r.total_flow,
+    }
+
+
+def odor_delay_s(section: dict) -> dict[int, float]:
+    """Seconds from a valve's command to odor at the fly, for each set, as ``olf`` estimates it."""
+    line = section["odor_line_volume_ml"] / section["odor_line_flow_ml_per_min"] * 60.0
+    return {s: section["fixed_s"] + line + v / section["total_flow_ml_per_min"] * 60.0 for s, v in section["carrier_volume_ml_by_cassette_set"].items()}
+
+
+def odor_delay_lines(p) -> list[str]:
+    d = odor_delay(p)
+    total = odor_delay_s(d)
+    first, last = min(total, key=total.get), max(total, key=total.get)
+    by_set = ", ".join(f"{s}: {v:.2f}" for s, v in d["carrier_volume_ml_by_cassette_set"].items())
+    lay = M.Layout(p)
+    bore = p.magazine.outlet_bore
+    re_carrier = lay.carrier_speed * M.TUBE_BORE / AIR_NU
+    re_line = p.restrictor.slot_flow / 60.0 * 1000.0 / (math.pi / 4 * bore**2) * bore / AIR_NU
+    return [
+        "", "### Odor delay", "",
+        "`olf` saves an estimate of the time from a valve's command to odor at the fly in the YAML of each recording (`odor_delay`), "
+        "if its hardware config has the section below and it is told the set that is open (`--cassette-set`, which `control/run_sets.py` passes). "
+        "This is the section for the magazine as drawn. Copy it again when `[outlet]`, a tube or a flow changes.",
+        "",
+        "```yaml",
+        "odor_delay:",
+        "  # s for the tubing before a vial to reach its pressure, if filter and vial",
+        f"  # drop {FILTERS[1][0]} kPa. The valve's own opening time is not in it: add it",
+        f"  fixed_s: {d['fixed_s']}",
+        f"  # mL in an outlet tube ({lay_text(p)})",
+        f"  odor_line_volume_ml: {d['odor_line_volume_ml']}",
+        "  # mL in the carrier tube from each set's needles to the fly, with the",
+        f"  # {p.outlet.gap:.0f} mm of open air at its end counted as tube",
+        f"  carrier_volume_ml_by_cassette_set: {{{by_set}}}",
+        "  # mL/min through an open odor line, which its orifice sets",
+        f"  odor_line_flow_ml_per_min: {d['odor_line_flow_ml_per_min']:.0f}",
+        "  # mL/min at the fly, used if a config gives no total flow",
+        f"  total_flow_ml_per_min: {d['total_flow_ml_per_min']:.0f}",
+        "```",
+        "",
+        f"With these, the estimate is {total[first]:.2f} s for set {first} and {total[last]:.2f} s for set {last}. "
+        "It is the mean time the air takes. "
+        + (
+            f"The flow in both tubes is laminar (Reynolds numbers of about {re_carrier:.0f} and {re_line:.0f}), so the air in the middle of a tube moves at up to twice that speed: "
+            "the first odor can arrive after as little as half the time in the carrier tube, and the rise is spread over a similar time. "
+            if max(re_carrier, re_line) < 2000
+            else ""
+        )
+        + "Measure it with a PID before relying on it.",
+    ]
+
+
+def lay_text(p) -> str:
+    lay = M.Layout(p)
+    return f"{lay.outlet_length:.0f} mm of {p.magazine.outlet_bore} mm bore"
+
+
 def magazine_lines(p) -> list[str]:
     lay, tg = M.Layout(p), T.Geometry(p)
     w, d, h = lay.size(bars=False)
@@ -211,6 +289,7 @@ def magazine_lines(p) -> list[str]:
         f"The carrier tube starts {p.magazine.elbow:.0f} mm from the post on the end. Along it from there, the middle of each row of holes: {rows} mm; "
         f"the rows of the 6-vial and 5-vial cassettes are on opposite sides, {p.magazine.needle_pitch / 2} mm apart along the tube.",
         *outlet_lines(lay),
+        *odor_delay_lines(p),
         "", "### Filter bar", "",
         f"One per cassette. Its {tg.lines} leaf springs are {tg.width:.1f} mm wide, {p.tops.tongue:.0f} mm long and {p.tops.tongue_t} mm thick, "
         f"and press each O-ring onto its hub with {lo:.2f} to {hi:.2f} N when the hubs' rims are within {p.tops.tolerance} mm of {p.tops.rim_h:.0f} mm above the vials' bottoms. "

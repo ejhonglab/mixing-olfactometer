@@ -271,14 +271,19 @@ In the style of `tests/test_flow.py`: plain functions and dicts, no hardware.
    `config_io.load` unchanged, and `run(..., try_parse=True)` accepts it.
 9. A generated YAML made for set 3 is refused with `--cassette-set 4`.
 
-## Then, in this repo
+## In this repo
 
-* `control/run_sets.py` adds `--cassette-set N` to each `olf` command it
-  builds (not to `olf-flush`), with a test, and `control/README.md` says so.
-* The report (`dock/report.py`) prints the `odor_delay` section for the
-  hardware config, from `Layout.outlet_length`, `Layout.carrier_ms` and
-  `[outlet]`, so it follows the drawing. The numbers in this note were
-  worked out by hand from those.
-* `README.md` says that the delay is saved with each recording, in place of
-  leaving the table of delays by set to the analysis.
-* This note is deleted.
+Done already, so the names above are relied on here. If one has to change,
+change it here too:
+
+* `control/run_sets.py` puts `--cassette-set N` in each `olf` command it
+  builds (not in `olf-flush`). `--no-cassette-set` leaves it out, for an
+  `olf` that does not take it yet.
+* The report (`out/report.md`, "Odor delay") prints the `odor_delay` section
+  for the hardware config, worked out from the drawing by
+  `dock.report.odor_delay`. Its `fixed_s` is only the time for the pressure to
+  build, 0.008 s, not the 0.02 of the examples above.
+* `README.md` and `control/README.md` say that the delay is saved with each
+  recording.
+
+Left to do: delete this note once the change is in.
