@@ -227,6 +227,28 @@ class Layout:
         bend = (straight[0] - r * s, straight[1] - r * (1 - c))
         return Outlet((self.bed_x[1], self.tube_z), (bend[0] - GUIDE_IN, bend[1]), bend, straight, mouth, tip, fly, a, r)
 
+    def under_ring(self) -> tuple[float, float]:
+        """Room under the stage's ring for the tube and for its guide, in mm.
+
+        The fly hangs over a hole in the ring, and the tube comes up through
+        the hole.  The first number is from the ring's underside down to the
+        tube's top, at the edge of the hole.  The second is the same for the
+        guide, wherever it is under the ring (negative: they collide).
+        """
+        o, u = self.outlet, self.p.outlet
+        c, s = math.cos(o.angle), math.sin(o.angle)
+
+        def depth(radius: float, half: float) -> float:
+            # of the top of a bar ``half`` thick around the tube's last stretch, below the fly, this far from it
+            along = (radius - half * s) / c
+            return along * s - half * c
+
+        half = TUBE_OD / 2 + GUIDE_WALL
+        mouth = (u.gap + u.nose) * c + half * s  # where the guide's top starts, from the fly
+        boss = o.fly[1] - (o.entry[1] + TUBE_OD / 2 + 8.0)  # the block the tube enters by (frame.GUIDE_BOSS)
+        guide = min(depth(max(u.ring_edge, mouth), half), boss)
+        return depth(u.ring_edge, TUBE_OD / 2) - u.ring_below, guide - u.ring_below
+
     def outlet_range(self) -> tuple[float, float]:
         """Lowest and highest fly, above the table, that the tube reaches with this angle,
         gap and distance: beyond them its free stretch would bend more tightly than ``bend_r``."""
@@ -375,6 +397,15 @@ class Layout:
         x0 = self.x_end - FRONT - extra if "left" in self.used_faces else -self.col - WIDTH / 2
         x1 = max(self.col + WIDTH / 2, RAIL_LEN / 2)
         return x1 - x0, 2 * (CORE + DEPTH + extra), self.top + FLOOR + RAIL
+
+    def footprint(self) -> tuple[float, float, float, float]:
+        """x0, x1, y0, y1 of everything on the frame, seen from above: the
+        cassettes with their filter bars, and on top the two docks, whose
+        levers reach past both ends when shut."""
+        long, wide, _ = self.size()
+        x1 = max(self.col + WIDTH / 2, RAIL_LEN / 2)
+        lever = RAIL_LEN / 2 - RAIL / 2 + ref.EXTRUSION_Y + 0.825 * self.p.lever.handle_radius + 11.0  # a dock's place, and its lever
+        return min(x1 - long, -lever), max(x1, lever), -wide / 2, wide / 2
 
     @property
     def overall_height(self) -> float:

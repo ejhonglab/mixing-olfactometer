@@ -104,7 +104,8 @@ Where it differs from the notes below:
   not be reached.
 * **It uses the height.** Two levels of cassettes, the selectors and the docks
   come to 810 mm, of the meter there is. It is 368 mm wide and 323 mm deep with
-  the filter bars, so the two sides are 182 mm apart, and weighs roughly 11 kg.
+  the filter bars (449 mm with the docks' levers on top), so the two sides are
+  182 mm apart, and weighs roughly 11 kg.
   Three levels (`magazine.levels=3`) would free the end, but make the outlet
   tubes longer.
 * **Fewer sets do not save a level.** One level holds two sets. Three or four

@@ -155,20 +155,42 @@ class Magazine:
 
 @dataclass
 class Outlet:
-    fly_h: float = 265.0
+    fly_h: float = 257.0
     objective_h: float = 279.0
     working_distance: float = 2.0
-    holder_below: float = 3.2
+    ring_below: float = 14.0
+    ring_edge: float = 30.0
     reach: float = 200.0
     angle: float = 40.0
     gap: float = 10.0
     bend_r: float = 50.0
-    nose: float = 15.0
+    nose: float = 28.0
+
+
+@dataclass
+class Rig:
+    left_wall: float = -427.0
+    right_wall: float = 325.0
+    front_edge: float = -228.0
+    back_wall: float = 622.0
+    head_x: float = -136.0
+    head_y: float = -32.0
+    head_z: float = 370.0
+    ring_d: float = 130.0
+    ring_hole: float = 70.0
+    ring_t: float = 9.5
+    ring_x: float = 6.0
+    ring_y: float = -23.0
+    post_x0: float = 148.0
+    post_x1: float = 216.0
+    post_y0: float = -18.0
+    post_y1: float = 52.0
+    margin: float = 15.0
 
 
 @dataclass
 class Tops:
-    rim_h: float = 128.0
+    rim_h: float = 168.0
     rim_d: float = 7.0
     lean: float = 4.0
     tolerance: float = 1.5
@@ -200,6 +222,7 @@ class Params(ParamSet):
     encoder: Encoder = field(default_factory=Encoder)
     magazine: Magazine = field(default_factory=Magazine)
     outlet: Outlet = field(default_factory=Outlet)
+    rig: Rig = field(default_factory=Rig)
     tops: Tops = field(default_factory=Tops)
     rack: Rack = field(default_factory=Rack)
 
@@ -282,14 +305,22 @@ class Params(ParamSet):
         in_range("outlet.fly_h", u.fly_h, 100.0, 600.0)
         in_range("outlet.objective_h", u.objective_h, 100.0, 700.0)
         in_range("outlet.working_distance", u.working_distance, 0.3, 15.0)
-        in_range("outlet.holder_below", u.holder_below, 0.0, 20.0)
+        in_range("outlet.ring_below", u.ring_below, 0.0, 40.0)
+        in_range("outlet.ring_edge", u.ring_edge, 10.0, 100.0)
+        r = self.rig
+        if not r.left_wall < r.head_x < 0 < r.right_wall or not r.front_edge < r.head_y <= 0 < r.back_wall:
+            raise ValueError("[rig] is measured from the fly: the walls are around it, and the microscope's head reaches over it from the back")
+        in_range("rig.head_z", r.head_z, 200.0, 1000.0)
+        in_range("rig.ring_d", r.ring_d, 60.0, 300.0)
+        in_range("rig.ring_hole", r.ring_hole, 20.0, r.ring_d - 20.0)
+        in_range("rig.margin", r.margin, 0.0, 50.0)
         in_range("outlet.reach", u.reach, 60.0, 600.0)
         in_range("outlet.angle", u.angle, 15.0, 60.0)
         in_range("outlet.gap", u.gap, 2.0, 40.0)
         in_range("outlet.bend_r", u.bend_r, 20.0, 150.0)
         in_range("outlet.nose", u.nose, 5.0, 40.0)
         o, y = self.tops, self.rack
-        in_range("tops.rim_h", o.rim_h, 80.0, 160.0)
+        in_range("tops.rim_h", o.rim_h, 80.0, 200.0)
         in_range("tops.rim_d", o.rim_d, 5.5, 9.0)
         in_range("tops.lean", o.lean, 1.0, 5.0)
         in_range("tops.tolerance", o.tolerance, 0.5, 3.0)

@@ -95,8 +95,8 @@ tube without making the ends harder to push onto the needle.
 
 ## The outlet at the fly
 
-The carrier tube has to end under the fly, pointing up at 30 to 45 degrees,
-and the fly is only 20 to 30 mm higher than the tube is in the magazine. The
+The carrier tube has to end under the fly, pointing up at about 40 degrees,
+and the fly is only 10 to 30 mm higher than the tube is in the magazine. The
 ways to get there:
 
 * **Bend the end of the tube up, in a printed guide.** Chosen. The air only
@@ -112,7 +112,7 @@ line the outlet up with the fly by moving a breadboard and two thumbscrews,
 and a 10 kg magazine on locators cannot be nudged like that. The free stretch
 of tube between the two takes up the difference. Held level at both ends and
 offset by d over a length L, it bends no tighter than L squared over 6 d: a
-13 mm drop over 127 mm is a 200 mm radius.
+30 mm drop over 117 mm is a 76 mm radius.
 
 ## Swapping sets: pinched tubes, rather than cassettes that move
 

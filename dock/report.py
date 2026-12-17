@@ -11,6 +11,7 @@ from . import assembly as A
 from . import flow
 from . import frame as F
 from . import magazine as M
+from . import rig as R
 from . import selector as S
 from . import tops as T
 from . import verify
@@ -153,7 +154,8 @@ def outlet_lines(lay: M.Layout) -> list[str]:
         f"As drawn, the fly is {u.fly_h:.0f} mm above the table and {u.reach:.0f} mm from the outer edge of the cassettes, and the tube's end points up at it at {u.angle:.0f} degrees from {u.gap:.0f} mm away. "
         f"The carrier tube is {lay.tube_z + up:.0f} mm above the table in its bed. From the bed's end it is free for {o.span:.0f} mm, to the guide, where it is {abs(o.drop):.0f} mm {way} ({o.entry[1] + up:.0f} mm above the table). "
         f"The guide holds it level for {M.GUIDE_IN:.0f} mm, bends it at a radius of {u.bend_r:.0f} mm, and lets it go {u.nose:.0f} mm before its end, which is {o.tip[1] + up:.0f} mm above the table; "
-        f"the top of its rim is {o.lip:.1f} mm below the fly. The guide's highest point is {o.fly[1] - F.guide_top(lay):.0f} mm below the fly, where the fly's holder is taken to reach {u.holder_below:.1f} mm below it.",
+        f"the top of its rim is {o.lip:.1f} mm below the fly. The guide's highest point is {o.fly[1] - F.guide_top(lay):.0f} mm below the fly. "
+        f"The fly hangs over a hole in the stage's ring, {u.ring_edge:.0f} mm from its edge: the tube's top passes {lay.under_ring()[0]:.1f} mm under that edge, and the guide {lay.under_ring()[1]:.1f} mm under the ring.",
         "",
         f"The objective's bottom is {u.objective_h:.0f} mm above the table at its highest. Focused on this fly it is {u.working_distance:.0f} mm above the fly, at {u.fly_h + u.working_distance:.0f} mm, "
         f"which leaves {u.objective_h - u.fly_h - u.working_distance:.0f} mm to lift it off the fly.",
@@ -290,6 +292,7 @@ def magazine_lines(p) -> list[str]:
         f"the rows of the 6-vial and 5-vial cassettes are on opposite sides, {p.magazine.needle_pitch / 2} mm apart along the tube.",
         *outlet_lines(lay),
         *odor_delay_lines(p),
+        *R.lines(lay),
         "", "### Filter bar", "",
         f"One per cassette. Its {tg.lines} leaf springs are {tg.width:.1f} mm wide, {p.tops.tongue:.0f} mm long and {p.tops.tongue_t} mm thick, "
         f"and press each O-ring onto its hub with {lo:.2f} to {hi:.2f} N when the hubs' rims are within {p.tops.tolerance} mm of {p.tops.rim_h:.0f} mm above the vials' bottoms. "

@@ -191,23 +191,29 @@ room_h = 1000.0
 # Where the carrier tube ends: under the fly, pointing up at it (README, "The
 # outlet").  The fly is mounted in a foil with only its antennae below it, so
 # the tube comes from below the foil.
-# Height of the fly above the table.  It follows from the objective: on the
-# downstairs two-photon rig and the upstairs left one, the bottom of the
-# objective is about 11 in (279 mm) above the table at its highest.  The fly is
-# one working distance below the objective, and the objective needs another
-# 5 to 10 mm to be lifted off it.  So the fly is at 267 to 272 mm at most, and
-# a build fails if fly_h leaves less than 5 mm to lift.  Lower is fine: the
-# guide is on a post of the rig and follows the fly (README, "The outlet").
-fly_h = 265.0
+# Height of the fly above the table: 257 mm on the downstairs two-photon rig,
+# worked out from the photos of December 2026 (README, "On the downstairs
+# rig"), good to about 8 mm.  It cannot be much higher: the bottom of the
+# objective is about 11 in (279 mm) above the table at its highest, there and
+# on the upstairs left rig, the fly is one working distance below the
+# objective, and the objective needs another 5 to 10 mm to be lifted off it.
+# A build fails if fly_h leaves less than 5 mm to lift.  The guide is on a
+# post of the rig and follows the fly (README, "The outlet").
+fly_h = 257.0
 objective_h = 279.0
 # Of the objective, from its front to what it is focused on (2 mm for an
-# Olympus XLUMPLFLN 20x, 3 mm for a Nikon 16x).
+# Olympus XLUMPLFLN 20x, which is on the downstairs rig).
 working_distance = 2.0
-# How far the fly's holder reaches below the fly where the guide is, about
-# 25 mm from it.  The holders are 1/8 in acrylic with magnets about 1/8 in
-# thick glued on.  3.2 takes the magnets to be on the underside: A GUESS.  Put
-# 0 if nothing is below the acrylic there, or more if the steel stage is.
-holder_below = 3.2
+# The stage under the fly, from the same photos.  The fly's holder is 1/8 in
+# acrylic on 1/8 in magnets, which stand on a black ring about 130 mm across
+# and 3/8 in thick with a 70 mm hole.  The fly hangs over the hole, and the
+# tube comes up through it.
+# ring_below: from the fly down to the ring's underside.
+# ring_edge: from the fly sideways to the edge of the hole, on the side the
+# tube comes from.  35 if the fly is over the middle; in the photos the
+# objective was 23 mm from the middle, so 30 is the cautious figure.
+ring_below = 14.0
+ring_edge = 30.0
 # Distance from the magazine (the outer edge of its cassettes) to the fly,
 # along the carrier tube.  A GUESS: the magazine is taller than the underside
 # of the microscope's head, so it cannot stand close.  The guide at the fly is
@@ -222,19 +228,53 @@ gap = 10.0
 # of 1/4 in ID x 3/8 in OD PTFE tube give anything from 19 to 110 mm as the
 # tightest bend.  A tube that kinks at this radius can be bent after warming it.
 bend_r = 50.0
-# Tube that sticks out of the printed guide, towards the fly.  More of it keeps
-# the guide lower and further from the fly's holder: at 30 degrees it takes
-# about 25 to stay 5 mm under magnets on the holder's underside.
-nose = 15.0
+# Tube that sticks out of the printed guide, towards the fly.  28 puts the
+# whole guide outside the hole in the stage's ring, 4 mm under the ring.
+nose = 28.0
+
+[rig]
+# The downstairs two-photon rig, from the photos of December 2026 (README, "On
+# the downstairs rig").  Each is good to about 15 mm.  Everything is in mm
+# from the fly, with the objective as far back and to the right as it goes:
+# x to the right seen from the front (the door), y to the back.
+# The inside of the enclosure: its walls, and the table's front edge.
+left_wall = -427.0
+right_wall = 325.0
+front_edge = -228.0
+back_wall = 622.0
+# The microscope's head: it hangs over everything right of head_x and behind
+# head_y, with its underside head_z above the table.  Nothing taller fits there.
+head_x = -136.0
+head_y = -32.0
+head_z = 370.0
+# The stage's ring: its diameter, the diameter of its hole, its thickness, and
+# where its middle was.
+ring_d = 130.0
+ring_hole = 70.0
+ring_t = 9.5
+ring_x = 6.0
+ring_y = -23.0
+# The block the stage's post stands on.
+post_x0 = 148.0
+post_x1 = 216.0
+post_y0 = -18.0
+post_y1 = 52.0
+# Room to leave between the magazine and a wall or the head.
+margin = 15.0
 
 [tops]
 # The bar that joins the air lines to all the filters of a cassette at once.
-# The hub on top of a filter is that of a 16 gauge needle (a female luer).
-# MEASURE THESE on real vials: height of the rim of the hub on top of a filter
-# above the bottom of its vial, the rim's outside diameter, how far off a hub
-# can be sideways (the funnels catch it), and how much the rims' heights differ
-# (plus or minus).
-rim_h = 128.0
+# A filter is a 3 mL syringe of charcoal on a needle through the vial's cap,
+# and the hub on top of it is that of a needle through the syringe's stopper
+# (a female luer).
+# rim_h: height of that hub's rim above the bottom of its vial.  168 is read
+# off the calipers in the photos of December 2026, good to about 3 mm.
+# rim_d: the rim's outside diameter.  7 to 8 in the same photos.
+# lean: how far off a hub can be sideways and still be caught by its funnel.
+# THE FILTER IN THE PHOTOS LEANS ABOUT 14 mm, which no funnel can catch: 6 is
+# the most that fits between two vials.  See README, "The filter bar".
+# tolerance: how much the rims' heights differ, plus or minus.  MEASURE IT.
+rim_h = 168.0
 rim_d = 7.0
 lean = 4.0
 tolerance = 1.5

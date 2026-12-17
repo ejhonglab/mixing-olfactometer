@@ -7,13 +7,15 @@ from pathlib import Path
 
 from build123d import Pos
 from cad_build.geom import box, to_print
-from cad_render import contact_sheet, mesh_of, render, save
+from cad_render import contact_sheet, mesh_of, save
 
 from . import assembly as A
+from . import dims as D
 from . import frame as F
 from . import magazine as M
 from . import parts
 from . import reference as ref
+from . import rig as R
 from . import selector as S
 from . import tops as T
 from .params import Geometry
@@ -21,8 +23,36 @@ from .params import Geometry
 FRONT = (-0.55, 1.0, -0.45)
 
 
-def draw(items, view=FRONT, size=(1000, 800), tolerance=0.08):
-    return render([mesh_of(p.shape, A.PALETTE[p.color], tolerance) for p in items], view_dir=view, size=size)
+def draw(items, view=FRONT, size=(1000, 800), tolerance=0.08, dims=True, rest: str | None = "all"):
+    """A picture of ``items``, with dimension lines for their size along x, y and z.
+
+    Args:
+        dims: True to dimension everything drawn, False for no lines (a view
+            whose parts are pulled apart has no size worth giving), or a
+            function of an item's name that says whether it belongs to what is
+            dimensioned (the part that stays put).
+        rest: with a function for ``dims``, the name under which everything
+            drawn is dimensioned too, along the axes where that is larger; or
+            None to leave it out.
+    """
+    meshes = [mesh_of(p.shape, A.PALETTE[p.color], tolerance) for p in items]
+    extents = []
+    if dims is True:
+        extents = [D.extent_of(meshes)]
+    elif dims:
+        kept = [m for m, p in zip(meshes, items) if dims(p.name)]
+        extents = [D.extent_of(kept)]
+        if rest is not None:
+            every = D.extent_of(meshes, label=rest)
+            every.axes = "".join(a for i, a in enumerate("xyz") if (every.hi[i] - every.lo[i]) - (extents[0].hi[i] - extents[0].lo[i]) > 1.0)
+            if every.axes:
+                extents.append(every)
+    return D.render(meshes, extents, view, size)
+
+
+def not_named(*names: str):
+    """For ``draw(dims=...)``: everything but the items whose names start with one of these."""
+    return lambda name: not name.startswith(names)
 
 
 def cut_front(items, y: float, zlim=None, xlim=None):
@@ -110,7 +140,7 @@ def exploded(g: Geometry):
         else:  # carrier screws
             d = (0, -75, 0)
         out.append(p.moved(*d))
-    return draw(out, FRONT, (1300, 1100))
+    return draw(out, FRONT, (1300, 1100), dims=False)
 
 
 def print_plate(g: Geometry, positions: dict):
@@ -119,7 +149,7 @@ def print_plate(g: Geometry, positions: dict):
         A.Placed(n, Pos(x, y, 0) * to_print(parts.part(g, n), parts.PRINT_UP[n]), colors.get(n, "lever"), "") for n, (x, y) in positions.items()
     ]
     bed = A.Placed("bed", box(0, g.p.printer.bed_x, 0, g.p.printer.bed_y, -2, 0), "extrusion", "")
-    return draw([bed] + items, (-0.4, 1, -1.3), (1000, 750))
+    return draw([bed] + items, (-0.4, 1, -1.3), (1000, 750), dims=not_named("bed"), rest=None)
 
 
 # ----------------------------------------------------------------------
@@ -143,7 +173,7 @@ def _on_rail(sg: S.Geometry) -> list[A.Placed]:
 
 def selector_whole(sg: S.Geometry):
     """One selector on its rail, with set 1 open."""
-    return draw(A.selector(sg, S.STEP_DEG) + _on_rail(sg), (-0.5, 1, -0.5), (1500, 800))
+    return draw(A.selector(sg, S.STEP_DEG) + _on_rail(sg), (-0.5, 1, -0.5), (1500, 800), dims=not_named("rail"), rest=None)
 
 
 def selector_inside(sg: S.Geometry):
@@ -198,7 +228,7 @@ def selector_exploded(sg: S.Geometry):
         else:
             d = (0, 0, 0)
         out.append(p.moved(*d))
-    return draw(out, (-0.5, 1, -0.75), (1600, 1100))
+    return draw(out, (-0.5, 1, -0.75), (1600, 1100), dims=False)
 
 
 def selector_plate(sg: S.Geometry, positions: dict):
@@ -208,13 +238,14 @@ def selector_plate(sg: S.Geometry, positions: dict):
         shape = to_print(S.part(sg, n), S.PRINT_UP[n])
         items += [A.Placed(n, Pos(x, y, 0) * shape, colors.get(n, "coupler"), "") for x, y in places]
     bed = A.Placed("bed", box(0, sg.p.printer.bed_x, 0, sg.p.printer.bed_y, -2, 0), "extrusion", "")
-    return draw([bed] + items, (-0.4, 1, -1.3), (1000, 750))
+    return draw([bed] + items, (-0.4, 1, -1.3), (1000, 750), dims=not_named("bed"), rest=None)
 
 
 def magazine(g: Geometry):
     """The whole magazine, from the open end and from the end that holds the last set."""
     items = A.magazine(g, M.Layout(g.p))
-    views = [draw(items, (-0.75, 1, -0.5), (1100, 1400), 0.15), draw(items, (1, 0.35, -0.4), (1100, 1400), 0.15)]
+    fixed = not_named("outlet_tube", "outlet_guide")  # the tube to the fly and its guide stick out, and are held by the rig
+    views = [draw(items, (-0.75, 1, -0.5), (1100, 1400), 0.15, fixed, "with outlet"), draw(items, (1, 0.35, -0.4), (1100, 1400), 0.15, fixed, "with outlet")]
     labels = ["The 6-vial cassettes are on the front; the carrier tube leaves by the open end", "The other end holds both cassettes of the last set; selectors and docks are on top"]
     return contact_sheet(views, labels, 2)
 
@@ -225,7 +256,7 @@ def frame(g: Geometry):
     items = A.frame(lay) + A.clamps(lay)
     for pl in lay.places:
         items.append(A.hang(lay, pl)[1])
-    return draw(items, (-0.75, 1, -0.5), (1100, 1300), 0.12)
+    return draw(items, (-0.75, 1, -0.5), (1100, 1300), 0.12, not_named("outlet_tube", "outlet_guide"), "with outlet")
 
 
 def outlet(g: Geometry):
@@ -242,8 +273,8 @@ def outlet(g: Geometry):
     views = [
         (draw(scene, (0, 1, 0), (1500, 1000), 0.05), "From the front: the tube leaves its bed (left), and the guide (orange), on a post of the rig, bends it up at the fly (red, under the objective)"),
         (draw(scene, (-0.6, 1, -0.5), (1500, 1000), 0.05), "The post on the guide is held by a clamp on an upright post: turning it tilts the tube, sliding it moves the tube sideways"),
-        (draw(guide, (0.3, 1, -0.35), (1500, 1000), 0.03), "The guide: the tube is pushed through, and the screw on top holds it; the hole below is for the screw into the post"),
-        (draw(guide, (-0.3, -1, -0.35), (1500, 1000), 0.03), "From the other side: this face lies on the printer's bed, the post goes against it, and the nut of the screw on top slides in here"),
+        (draw(guide, (0.3, 1, -0.35), (1500, 1000), 0.03, not_named("outlet_tube"), None), "The guide: the tube is pushed through, and the screw on top holds it; the hole below is for the screw into the post"),
+        (draw(guide, (-0.3, -1, -0.35), (1500, 1000), 0.03, not_named("outlet_tube"), None), "From the other side: this face lies on the printer's bed, the post goes against it, and the nut of the screw on top slides in here"),
     ]
     return contact_sheet([v for v, _ in views], [n for _, n in views], 2)
 
@@ -261,7 +292,7 @@ def cassette(g: Geometry):
     cut = [dataclasses.replace(p, shape=p.shape & near) for p in cut if (p.shape & near) is not None and (p.shape & near).solids()]
     views = [
         (draw(hung + fixed, (-0.5, 1, -0.45), (1000, 1100)), "A cassette on its cradle, with the filter bar down"),
-        (draw([p.moved(z=M.HANG_LEN + 8.0) for p in hung] + fixed, (0.75, -1, -0.5), (1000, 1100)), "From behind, lifted off: the hanger (orange) drops into the cradle (blue)"),
+        (draw([p.moved(z=M.HANG_LEN + 8.0) for p in hung] + fixed, (0.75, -1, -0.5), (1000, 1100), dims=False), "From behind, lifted off: the hanger (orange) drops into the cradle (blue)"),
         (draw(cut, (1, 0, 0), (1000, 1100), 0.03), "Cut through one spring of the bar: the tube's O-ring (red) on the rim of a filter's hub"),
         (draw([A.Placed("filter_bar", T.filter_bar(tg), "filter_bar", "")], (-0.4, 0.8, 1.0), (1000, 1100), 0.04), "The filter bar from below: a leaf spring and a funnel for each vial"),
     ]
@@ -276,7 +307,7 @@ def frame_plate(g: Geometry, positions: dict):
         color = "hanger" if n == "hanger" else "cradle" if n.startswith("cradle") else "guide" if n == "outlet_guide" else "bed"
         items += [A.Placed(n, Pos(x, y, 0) * shape, color, "") for x, y in places]
     bed = A.Placed("bed", box(0, g.p.printer.bed_x, 0, g.p.printer.bed_y, -2, 0), "extrusion", "")
-    return draw([bed] + items, (-0.4, 1, -1.3), (1000, 750))
+    return draw([bed] + items, (-0.4, 1, -1.3), (1000, 750), dims=not_named("bed"), rest=None)
 
 
 def draw_all(g: Geometry, positions: dict, out: Path, sg: S.Geometry | None = None, selector_positions: dict | None = None, frame_positions: dict | None = None) -> list[Path]:
@@ -288,7 +319,7 @@ def draw_all(g: Geometry, positions: dict, out: Path, sg: S.Geometry | None = No
         pictures += [
             ("selector", lambda g: selector_whole(sg)), ("selector_inside", lambda g: selector_inside(sg)),
             ("selector_exploded", lambda g: selector_exploded(sg)), ("selector_plate", lambda g: selector_plate(sg, selector_positions)),
-            ("magazine", magazine), ("frame", frame), ("outlet", outlet), ("cassette", cassette), ("magazine_plate", lambda g: frame_plate(g, frame_positions)),
+            ("magazine", magazine), ("frame", frame), ("outlet", outlet), ("rig", lambda g: R.plan(M.Layout(g.p))), ("cassette", cassette), ("magazine_plate", lambda g: frame_plate(g, frame_positions)),
         ]
     files = []
     for name, make in pictures:

@@ -294,6 +294,7 @@ def outlet(lay: Layout):
     o, u = lay.outlet, lay.p.outlet
     lo, hi = lay.outlet_range()
     under = o.fly[1] - F.guide_top(lay)
+    tube, guide = lay.under_ring()
     focused = u.fly_h + u.working_distance  # the objective's bottom, focused on the fly
     lift = u.objective_h - focused
     way = "down" if o.drop > 0 else "up"
@@ -305,8 +306,10 @@ def outlet(lay: Layout):
          f"so placed, it reaches a fly {lo:.0f} to {hi:.0f} mm above the table, and this one is at {u.fly_h:.0f}"),
         ("outlet: the tube's end stays under the fly's foil", o.lip >= 1.0,
          f"{u.gap:.0f} mm from the fly at {u.angle:.0f} degrees, the top of its rim is {o.lip:.1f} mm below the fly"),
-        ("outlet: the guide stays under the fly's holder", under - u.holder_below >= 5.0,
-         f"its highest point is {under:.0f} mm below the fly and the holder reaches {u.holder_below:.1f} mm below it, which leaves {under - u.holder_below:.0f} mm; the guide ends {math.dist(o.mouth, o.fly):.0f} mm from the fly"),
+        ("outlet: the tube passes under the stage's ring", tube >= 2.0,
+         f"the fly is over a hole in the ring, {u.ring_edge:.0f} mm from its edge, and the ring's underside is {u.ring_below:.0f} mm below the fly: the tube's top passes {tube:.1f} mm under that edge"),
+        ("outlet: the guide stays under the fly's stage", under >= 5.0 and guide >= 3.0,
+         f"its highest point is {under:.0f} mm below the fly, and under the ring it is {guide:.1f} mm below the ring's underside; it ends {math.dist(o.mouth, o.fly):.0f} mm from the fly"),
     ]
 
 

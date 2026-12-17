@@ -323,7 +323,7 @@ def frame(lay: M.Layout) -> list[Placed]:
 
 
 OBJECTIVE = (17.0, 3.5, 14.0, 75.0)  # radius of the one drawn, radius of its front, length of its taper, and its whole length
-HOLDER = (75.0, 12.0, F.INCH / 8)  # radius of the fly's holder as drawn, radius of its hole, and its thickness (1/8 in acrylic)
+FOIL = (97.0, 30.0, F.INCH / 8)  # the fly's holder: an acrylic strip (its width is a guess), on magnets as thick as it is
 
 
 def rig(lay: M.Layout) -> list[Placed]:
@@ -333,13 +333,22 @@ def rig(lay: M.Layout) -> list[Placed]:
     (xf, zf), (xp, zp), y1, r = o.fly, F.guide_post(lay), F.GUIDE_Y[1], F.POST_R
     table = -M.UP
     yv, xv = y1 + 45.0, xp - 2 * r - 3.0  # the upright post stands beside the tube, behind the one on the guide
-    plate = ref.cyl_z(HOLDER[0], zf, zf + HOLDER[2], x=xf) - ref.cyl_z(HOLDER[1], zf - 1, zf + HOLDER[2] + 1, x=xf)
+    u, g = lay.p.outlet, lay.p.rig
+    # the fly hangs under the foil, over the hole in the stage's ring; the hole's edge nearest the tube is ring_edge away
+    xr = xf - u.ring_edge + g.ring_hole / 2
+    z_ring = zf - u.ring_below
+    ring = ref.cyl_z(g.ring_d / 2, z_ring, z_ring + g.ring_t, x=xr) - ref.cyl_z(g.ring_hole / 2, z_ring - 1, z_ring + g.ring_t + 1, x=xr)
+    long, wide, thick = FOIL
+    plate = ref.box(xf - long / 2, xf + long / 2, -wide / 2, wide / 2, zf, zf + thick) - ref.cyl_z(1.5, zf - 1, zf + thick + 1, x=xf)
+    magnets = [ref.cyl_z(F.INCH / 8, z_ring + g.ring_t, zf, x=xf + sx * (long / 2 - 8.0)) for sx in (-1, 1) if abs(xf + sx * (long / 2 - 8.0) - xr) > g.ring_hole / 2 + 4.0]
     ro, rt, taper, long = OBJECTIVE
     zo = zf + lay.p.outlet.working_distance
     objective = Pos(xf, 0, zo) * Cone(rt, ro, taper, align=(Align.CENTER, Align.CENTER, Align.MIN)) + ref.cyl_z(ro, zo + taper, zo + long, x=xf)
     return [
         Placed("fly", Pos(xf, 0, zf - 1.5) * Sphere(2.0), "oring", ""),
-        Placed("fly_holder", plate, "lever", ""),
+        Placed("fly_holder", plate, "tube", ""),
+        Placed("stage_ring", ring, "lever", ""),
+        *[Placed(f"holder_magnet_{i}", m, "lever", "") for i, m in enumerate(magnets)],
         Placed("objective", objective, "steel", ""),
         Placed("guide_post", ref.cyl_y(r, y1, y1 + 75.0, x=xp, z=zp), "steel", ""),
         Placed("guide_clamp", ref.box(xv - r - 6.0, xp + r + 6.0, yv - 12.7, yv + 12.7, zp - 12.7, zp + 12.7), "lever", ""),

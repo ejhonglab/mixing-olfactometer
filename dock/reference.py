@@ -146,8 +146,11 @@ def cap(x: float):
 # The input needle goes into the cap 6 mm off centre, and the outlet needle on
 # the other side.
 IN_X, OUT_X = 6.0, -6.0
-FILTER_TOP = Z0 + 14.2 + 123.0
-IN_TOP = Z0 + 14.2 + 140.0
+# The filter is a 3 mL syringe of charcoal, its tip on the hub of that needle;
+# a second needle through the syringe's stopper has its hub on top, 168 mm
+# above the vial's bottom (read off the calipers in the photos of December 2026).
+FILTER_TOP = Z0 + 14.2 + 145.0  # the top of the syringe
+IN_TOP = Z0 + 14.2 + 180.0  # the hub's rim is 12 below this
 
 
 def needles(x: float, tip: bool = True):
@@ -169,7 +172,8 @@ def outlet_needle(x: float):
 def air_filter(x: float):
     z = Z0 + 14.2
     c = x + IN_X
-    return cyl_z(3.5, z + 77, FILTER_TOP, x=c, y=VIAL_Y) + cyl_z(8.0, z + 94, z + 106, x=c, y=VIAL_Y)
+    barrel = cyl_z(2.2, z + 77, z + 82, x=c, y=VIAL_Y) + cyl_z(5.5, z + 82, FILTER_TOP - 2.0, x=c, y=VIAL_Y)
+    return barrel + box(c - 12.0, c + 12.0, VIAL_Y - 6.5, VIAL_Y + 6.5, FILTER_TOP - 2.0, FILTER_TOP)  # with its flange
 
 
 def tube(points, start, end, r: float = TUBE_R):
