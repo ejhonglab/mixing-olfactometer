@@ -29,7 +29,7 @@ above, and the stepper modules are not plugged in.
 | 3 stepper sockets | For TMC2209 "StepStick" modules, each with an encoder input. The firmware handles two selectors so far |
 | 2 pressure inputs | For the 0.5 to 4.5 V sensor (SSI P51), on Arduino pins A0 and A1 |
 | USB | One cable, four serial ports (FT4232H): valve controller, selector controller, RS-232, RS-485 |
-| Flow controllers | Four terminals that share the RS-232 port and carry the supply, like a multi-drop box. **Not checked against your flow controllers yet** |
+| Flow controllers | Four terminals that share the RS-232 port and carry the supply, like a multi-drop box. Checked against the Alicat manual, not tried; the software needs a change first ([below](#flow-controllers)) |
 | Trigger signals | Arduino pins 20 (the firmware's timing input), 21, 18 and 19, on a connector that is not fitted |
 
 It is 160 x 120 mm with four M3 holes, 151 x 111 mm apart. A DIN-rail clip for
@@ -50,8 +50,11 @@ those holes is not designed yet.
 
 ## Connectors
 
-All but USB and the valves are pluggable screw terminals (3.81 mm; the supply
-5.08 mm). The pins are printed on the board.
+All but USB and the valves are sockets for plug-in terminal blocks (3.81 mm
+pitch; the supply 5.08 mm). The wires go into the plug, so the plug decides
+whether they are held by a screw or by a spring:
+[which plugs to buy](#parts-to-buy-apart-from-the-board). The pins are printed
+on the board.
 
 | Connector | Pins |
 |---|---|
@@ -59,7 +62,7 @@ All but USB and the valves are pluggable screw terminals (3.81 mm; the supply
 | VALVES 1-6, 7-12, 13-18, 19-24 (DB9 sockets) | pins 1 to 6: the six valves, in order. Pins 7 to 9 and the shell: GND, for the valves' other wires |
 | SELECTOR 1 to 3 | 1A, 1B (one motor coil), 2A, 2B (the other), GND (shield), 5V, ENC, GND (the encoder) |
 | PRESSURE 1, 2 | 5V, IN, GND |
-| MFC 1 to 4 | V+ (the supply, each through its own 1.1 A self-resetting fuse), GND, TX (to the controller's RX), RX (from its TX) |
+| MFC 1 to 4 | RX (from the controller's TX), TX (to its RX), G, V+ (the supply, each through its own 1.1 A self-resetting fuse). [Wire colours](#flow-controllers) |
 | RS-485 | A, B, GND |
 | TRIGGER | GND, D20, D21, D18, D19, 5V |
 
@@ -146,7 +149,8 @@ Things the checks cannot show, most important first:
    from KiCad's; turn those parts in the preview until pin 1 is right.
 4. **The 74AHCT125** (U4, C36365): I could not read whether JLCPCB stocks it.
    Every other number in the parts list was read from jlcpcb.com on 2026-12-16.
-5. **Your flow controllers**: see below.
+5. **The flow controllers**: the software must change before they can share
+   the board's port. See [below](#flow-controllers).
 
 ## Ordering
 
@@ -157,20 +161,150 @@ Things the checks cannot show, most important first:
   I did not get a quote for the boards or the assembly.
 * By hand, or by JLCPCB as through-hole work: the connectors, the fuse clips,
   the socket strips for the stepper modules and the two programming headers,
-  in `fab/by_hand.csv`. Also buy the plugs for the terminals (Kangnex
-  15EDGK-3.81 in 3, 4 and 8 pins, 2EDGK-5.08 in 2 pins), DB9 cables, a 5 A slow
-  5 x 20 mm fuse and the stepper modules.
+  in `fab/by_hand.csv`.
+* Everything else, which no file in `fab/` lists, is in the next section.
 
-## Flow controllers: still open
+## Parts to buy apart from the board
 
-The MFC terminals are generic: supply, GND, and one RS-232 line shared by all
-four. Before using them:
+Prices were read on 2026-12-16, for one piece. LCSC is the shop JLCPCB's
+parts come from, and it sells them loose; its prices here are those in
+JLCPCB's parts list, and LCSC's own may differ a little. Shipping is not
+counted.
 
-* **Tell me the controllers' model, connector and whether they speak RS-232 or
-  RS-485**, so that I can check the pins and say which cable to use.
-* The olfactometer software looks for flow controllers on every serial port of
-  a known USB adapter. On this board two of the four ports are the
-  controllers, so it has to be told the port, or changed to pick port C.
+### Plugs for the terminals
+
+The board needs three 8-pin plugs (selectors), four 4-pin (flow controllers),
+three 3-pin (two pressure sensors, RS-485) and one 2-pin at 5.08 mm (supply).
+Buy one of these sets:
+
+| Plug | 8-pin | 4-pin | 3-pin | 2-pin, 5.08 mm | The set |
+|---|---|---|---|---|---|
+| **Spring, from LCSC** (recommended): DORABO DB2EKD | [C2924448](https://www.lcsc.com/product-detail/C2924448.html) $1.30 | [C2924444](https://www.lcsc.com/product-detail/C2924444.html) $0.66 | [C2924443](https://www.lcsc.com/product-detail/C2924443.html) $0.55 | [C2926798](https://www.lcsc.com/product-detail/C2926798.html) $0.50 | $8.69 |
+| **Spring, from Digi-Key**: Phoenix Contact FK-MCP 1,5/..-ST-3,81 and FKC 2,5/2-ST-5,08 | [1851106](https://www.digikey.com/en/products/detail/phoenix-contact/1851106/267517) $14.77 | [1851067](https://www.digikey.com/en/products/detail/phoenix-contact/1851067/267513) $7.40 | [1851054](https://www.digikey.com/en/products/detail/phoenix-contact/1851054/267512) $5.51 | [1873058](https://www.digikey.com/en/products/detail/phoenix-contact/1873058/267530) $2.34 | $92.78 |
+| **Screw, from LCSC**: Kangnex WJ15EDGK and WJ2EDGK | [C14234](https://www.lcsc.com/product-detail/C14234.html) $0.57 | [C7244](https://www.lcsc.com/product-detail/C7244.html) $0.31 | [C8413](https://www.lcsc.com/product-detail/C8413.html) $0.26 | [C71370](https://www.lcsc.com/product-detail/C71370.html) $0.19 | $3.94 |
+
+* The spring plugs are the kind where a wire with a ferrule, or a solid one, is
+  pushed in, and a button per wire lets it out again. LCSC's listing of the
+  DORABO plug only says "spring connection"; that it has the buttons is how
+  this type (15EDGKD) is made, not something I read there.
+* **Fit is not proven across makers.** All of these follow the same Phoenix
+  Contact pattern, and such clones are routinely mixed, but the sockets on the
+  board are Kangnex. To be sure, try one plug first, or take the sockets from
+  the plug's maker as well: DORABO DB2ERC-3.81 (8-pin
+  [C395716](https://www.lcsc.com/product-detail/C395716.html), $0.33) or
+  Phoenix Contact MC 1,5/..-G-3,81.
+* Other spring plugs on LCSC: JILN JL15EDGKD (3-pin C415464, 4-pin C415465; no
+  8-pin without screw flanges) and Kefa KF2EDGKD (3-pin C441083, 4-pin C441084;
+  the 8-pin C441088 was out of stock).
+* For the two connectors that are not fitted: the trigger takes a 6-pin plug
+  (DORABO [C2924446](https://www.lcsc.com/product-detail/C2924446.html), $1.00,
+  or Phoenix Contact
+  [1851083](https://www.digikey.com/en/products/result?keywords=1851083),
+  $11.05), the separate valve supply a second 2-pin one.
+
+### Spring plugs, or spring terminals soldered to the board?
+
+The other way to get spring terminals is to replace the sockets by terminal
+blocks that are soldered in, which JLCPCB lists as "extended" parts. Per board:
+
+| | Sockets | Plugs or blocks | Together |
+|---|---|---|---|
+| As drawn, with screw plugs | $0.95 | $3.94 | $4.89 |
+| As drawn, with spring plugs from LCSC | $0.95 | $8.69 | $9.64 |
+| As drawn, with spring plugs from Digi-Key | $0.95 | $92.78 | $93.73 |
+| Spring blocks soldered in: Kangnex WJ250B, 3.5 mm (C80057, C8455, C8420), and WJ142R for the supply (C35616) | none | $3.16 | $3.16 |
+| The same with JILN JL212V, 3.5 mm (C2962967, C2962963, C2962962) | none | $7.86 | $7.86 |
+
+* So soldered-in blocks save $2 to $6 a board against spring plugs from LCSC.
+  Price does not decide this.
+* JLCPCB's fees are the same either way: the sockets are extended through-hole
+  parts too, four kinds in both cases. Soldered by hand, neither costs a fee.
+* With blocks, a cable can no longer be unplugged as a whole, and the board
+  has to be laid out again: the blocks are 3.5 mm pitch, because three 8-pin
+  blocks at 5.08 mm are longer than the board's edge. Kangnex has no 8-pin
+  WJ250B in stock; the price above takes the 10-pin one.
+* I did not read from a data sheet how the wire is released on these blocks.
+
+### The rest
+
+| Part | What it is for | Price | How many | Total |
+|---|---|---|---|---|
+| Stepper module: [TMC2209 SilentStepStick](https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/TMC2209SILENTSTEPSTICK/10232488) | One per selector, in the sockets DRIVER 1 to 3 | $15.44 | 2 | $30.88 |
+| Power supply, 24 V 5 A, on a DIN rail: [Mean Well NDR-120-24](https://www.digikey.com/en/products/detail/mean-well-usa-inc/NDR-120-24/7705220) | The board's one supply. 5 A is what the fuse allows | $30.00 | 1 | $30.00 |
+| Fuse, 5 A slow, 5 x 20 mm: [Littelfuse 0218005.MXP](https://www.digikey.com/en/products/detail/littelfuse-inc/0218005-MXP/777604) | F1, and a spare | $1.56 | 2 | $3.12 |
+| USB cable, A to B, 2 m: [StarTech USB2HAB2M](https://www.digikey.com/en/products/detail/startech-com/USB2HAB2M/21399112) | To the computer | $6.03 | 1 | $6.03 |
+| DB9 cable, plug to socket, 6 ft, shielded: [Cinch 30-9506-99](https://www.digikey.com/en/products/detail/cinch-connectivity-solutions/30-9506-99/3830292) | One per six valves, if the cables you have do not fit. Listed as a serial extension, so it should join pin 1 to pin 1; check with a meter | $5.79 | 3 | $17.37 |
+| **Total, with the spring plugs from LCSC** ($8.69) | | | | **$96.09** |
+
+Only if needed:
+
+| Part | What it is for | Price |
+|---|---|---|
+| DB9 plug to screw terminals: [Adafruit 3123](https://www.digikey.com/en/products/detail/adafruit-industries-llc/3123/7241513) | Joins loose valve wires to a DB9 cable's socket, or straight to the board | $2.95 |
+| Power supply for 12 V valves, on a DIN rail: [Mean Well HDR-100-12](https://www.digikey.com/en/products/detail/mean-well-usa-inc/HDR-100-12/7703784) | In place of the 24 V one. 7.1 A; the fuse still limits the board to 5 A | $29.80 |
+| Desktop supply, 24 V 5 A: [Mean Well GST120A24-P1M](https://www.digikey.com/en/products/result?keywords=GST120A24-P1M) | In place of the DIN-rail one, which has open mains terminals. Its plug is a 5.5 x 2.5 mm barrel: cut it off, or add a jack with terminals | $44.70 |
+| Shielded cable, 4 wires of 22 AWG, 100 ft: [Alpha Wire 1294C SL005](https://www.digikey.com/en/products/detail/alpha-wire/1294C-SL005/A1294C-100-ND/3702143) | From the board to each motor, and to each encoder | not read |
+| Ferrules for 22 AWG wire, and their crimper | So that stranded wire pushes into a spring plug | not looked up |
+
+* The motors, the encoders and the pressure sensor are in the
+  [main README's parts list](../README.md#parts-to-order).
+* The flow controllers keep the cables they have now.
+* For the bootloaders: an Arduino you have, six jumper wires and a 10 µF
+  capacitor.
+* A DIN-rail clip for the board is still to be designed.
+
+## Flow controllers
+
+From your photos: the controller is an **Alicat MC-500SCCM-D/5M, 5IN**, and
+the serial link is **RS-232**, as you thought.
+
+* Alicat's part number decoder gives RS-232 on the 8-pin mini-DIN socket for a
+  part number that names no protocol; RS-485 would show as "485" in it.
+* The adapter in use, a StarTech ICUSB2324X, is an RS-232 adapter.
+* Each controller has a cable of its own to a port of its own, which RS-485
+  would not need.
+
+### Wiring one to an MFC terminal
+
+The wire colours are those of Alicat's mini-DIN cable, from the manual's table,
+and they match the wires soldered to your DB9 plugs.
+
+| Terminal | Wire | Mini-DIN pin | The controller's |
+|---|---|---|---|
+| RX | yellow | 5 | RS-232 output |
+| TX | red | 3 | RS-232 input |
+| G | purple | 8 | ground |
+| V+ | blue | 7 | power in |
+
+* Insulate the other four wires (black, brown, orange, green) from each other
+  and from everything else. The manual warns that power on pins 1 to 6 can
+  destroy the controller.
+* Powered through pin 7, a controller no longer needs its wall adapter. Do not
+  connect both.
+* The manual asks for 12 to 30 V at 250 mA for a controller with a small valve,
+  and 24 to 30 V at 750 mA for one with a large valve. The board gives them
+  its own supply voltage. So 12 V valves and large-valve controllers do not go
+  together. I did not find which valve the MC-500SCCM or your larger ones have.
+
+### What has to change first
+
+**The software handles one controller per serial port, and the board puts all
+four on one port.** This is the same wiring as the manual's "Typical Multiple
+Device (Addressable) Wiring Configuration", and it needs a different letter
+set in each controller. The software's tests use H, I and J, so yours may be
+set already. But in the olfactometer software (`olfactometer/flow.py`), as far
+as I read it:
+
+* Looking for a controller's letter, it skips any port on which it has already
+  found another controller.
+* It looks on every port of the USB adapters it is allowed to try, by USB
+  identifier. The board's four ports share one identifier, so it would also
+  open the ports of the valve and selector controllers, which resets them.
+
+[flow_port_change.md](../flow_port_change.md) describes the change, for
+whoever makes it. Until then, the controllers can stay on the StarTech adapter,
+and take only their power from the board (G and V+), or keep their wall
+adapters. Nothing of this has been tried on hardware.
 
 ## Limits
 
