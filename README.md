@@ -405,8 +405,9 @@ Not found with a readable price: -006 O-rings (55, soft silicone or EPDM), M5
 T-bolts with wing nuts (10), and the smaller screws.
 
 **To do without a top made per odor**: [septum_vials.md](septum_vials.md)
-discusses stock vials with a septum, pierced by needles on the rig, and the
-tests that would decide it. No parts are chosen yet.
+discusses stock vials with a septum, pierced by needles on the rig, with a
+sketch of three ways to do it (`dock/septum.py`), the tests that would decide
+between them, and the parts for the first test.
 
 **To test whether a check valve can replace a filter**: [check_valve_test.md](check_valve_test.md) says how, and what else it takes. Six of each:
 

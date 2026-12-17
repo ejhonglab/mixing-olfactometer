@@ -94,7 +94,7 @@ What could take its place:
 | Now | Glue a cap, pack a syringe with charcoal | Two connections per vial | The carrier tube | |
 | 1. Shared inlet needles, and an outlet needle and tube per odor | A cap with a septum, and a tube with a stock needle on each end | One outlet needle per vial, and one lever per cassette | Inlet needles, which odor only reaches by diffusion | Low |
 | 2. A head with both needles, and outlet tubes of equal length | A cap with a septum | One lever per cassette | Outlet needles and 300 mm of tube each | Carry-over from the tubes |
-| 3. A head with both needles, whose outlet needles end in the carrier tube | A cap with a septum | One lever per cassette | About 60 mm of needle each | Onsets differ by place |
+| 3. A head with both needles, whose outlet needles end in the carrier tube | A cap with a septum | One lever per cassette | 60 to 70 mm of needle each | Onsets differ by place |
 | 4. Open vials pressed onto a lid faced with PTFE | Nothing | Uncap every vial, and one lever | The lid's face and ports | Open vials, spills |
 
 * **Design 1 fits the magazine and the selector as drawn.** Only the tops
@@ -124,6 +124,43 @@ Burton et al. 2019, found through PubMed, describe an olfactometer with no
 detectable contamination between channels
 ([doi:10.1093/chemse/bjz005](https://doi.org/10.1093/chemse/bjz005)). How
 they get there was not read for this note.
+
+## A sketch
+
+![Designs 1 to 3 on a 6-vial cassette, and a cut through a vial](docs/septum.png)
+
+`dock/septum.py` draws designs 1 to 3 on a 6-vial cassette, with the caps and
+needles of test 1. It is a sketch: nothing in it is printed or sized for
+strength, and a build only draws the picture.
+
+* **The three share most of their geometry.** The vials, their holder and the
+  post are as now. In all three, a bar (yellow) with the inlet needles slides
+  on the post, as the filter bar does, and is lifted 30 mm to take the needles
+  out. A plate (blue) over the caps guides the needles and holds the vials
+  down as they leave. It is lifted 22 mm to change vials.
+* **They differ only in front of the inlet needles.** Design 1 has nothing
+  there: an odor's own outlet needle is pushed in by hand. Design 2 has a
+  second row of hubs, 16 mm higher. Design 3 has arms that carry the carrier
+  tube. So a bar for design 1 can be built first, and exchanged later for one
+  of the others, on the same post and with the same plate.
+* **Design 3 moves the carrier tube.** It lies along the row of vials,
+  122 mm above their bottoms, and goes up and down with the bar. Each
+  cassette then has the tube over it, so two cassettes stand end to end along
+  it and not on either side: 11 vials are about 325 mm of tube, 310 ms from
+  the first to the last. It does not fit the magazine as drawn, where one tube
+  lies between all the cassettes.
+* **The needles' hubs are what is tight.** Two needles fit through a cap only
+  8 mm apart, less than two hubs side by side with plastic around them. They
+  fit as drawn because the inlet needle goes deeper, so its hub is lower, with
+  under 1 mm between one row's fittings and the other's plastic. The hole in
+  the cap is drawn as 12 mm, which is a guess, and leaves 1.4 mm beside each
+  needle. A head built to last would use plain needle tubing without hubs, as
+  the outlet needles of design 3 are drawn.
+* **Design 3's outlet needles are 70 mm** here, not 60, so that the carrier
+  tube is above the fittings on the inlet needles.
+* **Not drawn:** what pushes the bar down (36 to 120 N: a lever or a screw),
+  how a hub is held in the bar, the outlet tubes past their first 50 mm, and
+  a wash position.
 
 ## Cleaning shared needles
 

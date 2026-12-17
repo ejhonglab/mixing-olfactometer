@@ -16,6 +16,7 @@ from . import parts
 from . import reference as ref
 from . import rig as R
 from . import selector as S
+from . import septum as P
 from . import tops as T
 from .params import Geometry
 
@@ -302,6 +303,21 @@ def cassette(g: Geometry):
     return contact_sheet([v for v, _ in views], [n for _, n in views], 2)
 
 
+def septum(g: Geometry):
+    """A sketch of septum_vials.md: the three ways to connect vials with septa, on one cassette."""
+    view = (-0.5, 1, -0.45)
+    x = P.vial_x()[3]
+    near = box(-200, 200, -32, 30, P.ZB - 3, P.ZB + P.Z_OUT_HUB + P.HUB_L + P.FITTING_L + 20)
+    cut = [dataclasses.replace(p, shape=p.shape & near) for p in cut_side(P.items(2), x, x + 14.5) if (p.shape & near) is not None and (p.shape & near).solids()]
+    views = [
+        (draw(P.items(1), view, (1000, 1100)), "1. The bar carries the inlet needles only: each odor keeps its own outlet needle and tube, in front"),
+        (draw(P.items(2, lift=P.STROKE), view, (1000, 1100)), "2. Both rows of needles in the bar, here lifted out of the vials: the plate (blue) holds the vials down"),
+        (draw(P.items(3), view, (1000, 1100)), "3. The outlet needles end in the carrier tube, which the bar carries over the vials"),
+        (draw(cut, (1, 0, 0), (1000, 1100), 0.03), "Cut through a vial of 2: the inlet needle (left, towards the post) ends low in the headspace, the outlet one just under the septum (red)"),
+    ]
+    return contact_sheet([v for v, _ in views], [n for _, n in views], 2)
+
+
 def frame_plate(g: Geometry, positions: dict):
     lay = M.Layout(g.p)
     items = []
@@ -323,6 +339,7 @@ def draw_all(g: Geometry, positions: dict, out: Path, sg: S.Geometry | None = No
             ("selector", lambda g: selector_whole(sg)), ("selector_inside", lambda g: selector_inside(sg)),
             ("selector_exploded", lambda g: selector_exploded(sg)), ("selector_plate", lambda g: selector_plate(sg, selector_positions)),
             ("magazine", magazine), ("frame", frame), ("outlet", outlet), ("rig", lambda g: R.plan(M.Layout(g.p))), ("cassette", cassette), ("magazine_plate", lambda g: frame_plate(g, frame_positions)),
+            ("septum", septum),
         ]
     files = []
     for name, make in pictures:
