@@ -103,12 +103,13 @@ On Linux they are under `/dev/serial/by-id/`. On Windows they are four COM
 ports in this order.
 
 ```sh
-olf -p /dev/serial/by-id/usb-FTDI_Quad_RS232-HS-if00-port0 -f arduino:avr:mega -u config.yaml
+olf -u config.yaml
 arduino-cli compile --upload --fqbn arduino:avr:nano -p /dev/serial/by-id/usb-FTDI_Quad_RS232-HS-if01-port0 control/firmware/selector
 ```
 
-`olf` finds a real Arduino Mega by its USB name. This board has a different
-one, so it needs `-p` and `-f`.
+`olf` finds port A of this board by itself (by its USB IDs, without opening
+any port), as long as no real Arduino is connected, and no other FT4232H (some
+4-port RS-232 adapters use it). Otherwise, pass `-p` with port A.
 
 With two boards on one computer, give each a serial number with FTDI's FT_PROG
 (or `ftdi_eeprom`), which writes the settings memory on the board. Until then
