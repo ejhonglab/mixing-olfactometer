@@ -147,9 +147,7 @@ Things the checks cannot show, most important first:
    clips), the DB9 sockets (how far they overhang the edge) and the USB socket.
 3. **JLCPCB's placement preview.** Their rotation of a few packages differs
    from KiCad's; turn those parts in the preview until pin 1 is right.
-4. **The 74AHCT125** (U4, C36365): I could not read whether JLCPCB stocks it.
-   Every other number in the parts list was read from jlcpcb.com on 2026-12-16.
-5. **The flow controllers** sharing one port has not been tried. It can be
+4. **The flow controllers** sharing one port has not been tried. It can be
    tried before ordering: two controllers on one RS-232 adapter, wired as in
    the manual's multiple device drawing, with `flow_controllers_port` set to
    that adapter's port. See [Setting the port](#setting-the-port).
@@ -160,6 +158,8 @@ Things the checks cannot show, most important first:
 * Assembly, top side: `fab/bom_jlcpcb.csv` and `fab/cpl_jlcpcb.csv`. 183 parts
   of 33 kinds. The chips come to roughly $35 a board (ATmega2560 $12.70,
   FT4232HL $13.46). Nine kinds are "extended" parts, at about $3 each per order.
+  Every number in the parts list was read from jlcpcb.com on 2026-12-16, and
+  all 33 kinds were in stock then.
   I did not get a quote for the boards or the assembly.
 * By hand, or by JLCPCB as through-hole work: the connectors, the fuse clips,
   the socket strips for the stepper modules and the two programming headers,
