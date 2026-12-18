@@ -234,12 +234,43 @@ Things the checks cannot show, most important first:
    with one and two vias, not laid as a pair). They will probably work as they
    are; they are not good practice. The 5 V and 3.3 V tracks are 0.4 mm wide
    where that fits and 0.2 mm elsewhere, which is most of their length.
-2. **Through-hole parts against their data sheets.** The footprints are
-   KiCad's standard ones; I did not compare them with the parts in
-   `fab/by_hand.csv`. Check the fuse clips (two pins 5 mm apart, 20 mm between
-   clips), the DB9 sockets (how far they overhang the edge) and the USB socket.
-3. **JLCPCB's placement preview.** Their rotation of a few packages differs
-   from KiCad's; turn those parts in the preview until pin 1 is right.
+2. **Through-hole parts: the size of their holes.** The footprints are
+   KiCad's standard ones. I compared them with the footprints that JLCPCB's
+   library (EasyEDA's) has for the parts in `fab/by_hand.csv`: every hole is
+   where theirs is, with the same pin number, within 0.05 mm (the fuse clips'
+   apart). The sizes are not the same, and I could not read the parts' data sheets, so check these
+   against the data sheets or the parts themselves:
+
+   | Part | Hole on the board | In JLCPCB's footprint | |
+   |---|---|---|---|
+   | Fuse clips (C3130) | round, 1.05 mm, two 5.0 mm apart | slots 0.6 x 1.8 mm, 5.15 mm apart | **Probably does not fit**: their footprint is for flat legs. If the legs are wider than 1 mm, order the clips KiCad's footprint is drawn for (Littelfuse 111 series), or have the footprint changed |
+   | Socket strips for the stepper modules (C42431840) | 0.8 mm | 1.1 mm | Fits only if the legs are under 0.8 mm corner to corner |
+   | Terminal blocks, 3.81 mm (C8406, C7245, C7246, C14235) | 1.2 mm | 1.26 to 1.5 mm | KiCad's footprint is drawn for Phoenix Contact's part, not this one |
+   | Terminal blocks, 5.08 mm (C3697) | 1.4 mm | 1.7 mm | The same |
+   | USB socket (C720549) | 0.92 mm, and 2.33 mm for the shell | 1.0 mm and 2.5 mm | |
+   | DB9 sockets (C75749) | 1.0 mm, and 3.2 mm for the shell | 1.0 mm and 3.25 mm | Fits. How far they overhang the edge is not checked |
+   | Programming headers (C124384) | 1.0 mm | 1.05 mm | Fits |
+
+3. **JLCPCB's placement preview.** JLCPCB counts a part's angle from the way
+   its own footprint of that part is drawn, which for 11 chips here is not
+   KiCad's way. `fab/cpl_jlcpcb.csv` has their angles: `gen/jlc_check.py`
+   puts JLCPCB's footprint of each of the 197 parts on the board as that file
+   says and compares its pads with the board's, pin for pin
+   (`fab/rotation_check.csv`). It takes JLCPCB's footprints to be EasyEDA's,
+   which JLCPCB does not promise, so look at the preview all the same. Pin 1,
+   the cathode and the plus are marked in the board's print. Look first at
+   the three kinds where the lists that go by the package alone, as other
+   KiCad tools use, say otherwise than the part's own footprint:
+
+   | Part | In the file | By the package alone it would be |
+   |---|---|---|
+   | U3, FT4232HL | KiCad's angle | 270 more |
+   | U1, USBLC6-2SC6 | 270 more than KiCad's | 180 more |
+   | C1, C54, C56, 100 uF electrolytic | KiCad's angle | 180 more |
+
+   Then the other chips (U2, U4 to U12), the 28 LEDs (D2 to D29) and the
+   diode D1. Tell JLCPCB in the order's remarks that pin 1 and the polarity
+   marks on the board are right, so that their engineers go by them.
 4. **The flow controllers** sharing one port has not been tried. It can be
    tried before ordering: two controllers on one RS-232 adapter, wired as in
    the manual's multiple device drawing, with `flow_controllers_port` set to
@@ -428,6 +459,7 @@ one way or the other.
 | `get_freerouting.sh` | Downloads Freerouting 2.6.0 (64-bit Linux, 94 MB) into `tools/`, once |
 | `gen/legend.py` | What is printed on the board |
 | `gen/fab.py` | The parts lists for JLCPCB |
+| `gen/jlc_check.py` | Checks the angles in the placement file against JLCPCB's footprints. Not part of `build.sh`: it reads the footprints from `tools/dl/easyeda/`, where they have to be saved first, one file for each part number. It names the address of any that is missing |
 | `build.sh` | All of it, with KiCad's checks. About two minutes |
 | `render.sh` | The two pictures above, from the built board |
 

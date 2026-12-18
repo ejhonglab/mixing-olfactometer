@@ -3,6 +3,9 @@ manufacturer's number, and whether it is soldered by hand.
 
 The JLCPCB numbers were read from jlcpcb.com on 2026-12-16.  Parts without a
 number are fitted by hand, or not at all.
+
+``JLC_TURN`` is how far JLCPCB's footprint of each placed part is turned from
+KiCad's: ``jlc_check.py`` finds it, and fails if a number here is wrong.
 """
 
 FP = {
@@ -83,4 +86,33 @@ PART = {
     "isp": ("Connector_Generic:Conn_02x03_Odd_Even", "ISP", "isp", "C124384", "B-2100S06P-B110", True),
     "header_1x5": ("Connector_Generic:Conn_01x05", "", "header_1x5", "", "", True),
     "stepstick": ("Driver_Motor:Pololu_Breakout_A4988", "", "stepstick", "C42431840", "2 x PM2.54-1X8PM-H85 socket strip", True),
+}
+
+# JLCPCB number: degrees to add to KiCad's angle in the placement file, since
+# JLCPCB counts from the way its own footprint of that part is drawn.  It goes
+# by the part, not the package: of the two SOT-23-6 one needs 270 and one 180,
+# and of the three square packages with leads all round two need 270 and one 0.
+# Every part JLCPCB places is here, so that a new one is not left unchecked.
+# From jlc_check.py, 2026-12-18.
+JLC_TURN = {
+    "C22460": 270,  # ATmega2560, TQFP-100
+    "C14877": 270,  # ATmega328P, TQFP-32
+    "C56742": 0,  # FT4232HL, LQFP-64
+    "C146353": 270,  # TBD62783AFWG, SOIC-18W
+    "C36365": 270,  # SN74AHCT125PWR, TSSOP-14
+    "C13482": 270,  # SP3232EEY, TSSOP-16
+    "C8963": 270,  # SP3485EN, SOIC-8
+    "C190271": 180,  # 93LC56B, SOT-23-6
+    "C7519": 270,  # USBLC6-2SC6, SOT-23-6
+    "C6186": 180,  # AMS1117-3.3, SOT-223
+    "C318884": 0,  # push button
+    "C9002": 0,  # crystals
+    "C13738": 0,
+    "C2297": 0,  # LEDs: cathode on the same side in both
+    "C2296": 0,
+    "C19077580": 0,  # SMBJ26A: cathode on the same side in both
+    "C3151829": 0,  # electrolytic: plus on the same side in both
+    # and the parts that go either way round
+    **{n: 0 for n in ("C14663", "C1779", "C15850", "C13585", "C107045", "C38523", "C1002", "C720075", "C269134")},
+    **{n: 0 for n in ("C22962", "C21190", "C4190", "C25804", "C22790", "C25803", "C22787")},
 }

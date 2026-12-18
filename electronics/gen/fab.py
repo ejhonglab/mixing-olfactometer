@@ -1,6 +1,9 @@
 """Files for JLCPCB from the finished board: the parts list (BOM), where each
 part goes (CPL), and the list of what is soldered by hand.
 
+The angles in the CPL are JLCPCB's, not KiCad's: see ``JLC_TURN`` in
+``parts.py``, and ``jlc_check.py``, which checks them.
+
 Run after ``kicad-cli pcb export pos``; any Python 3.
 """
 
@@ -11,6 +14,7 @@ import sys
 from pathlib import Path
 
 import circuit
+from parts import JLC_TURN
 
 
 def main(folder: Path) -> None:
@@ -38,7 +42,10 @@ def main(folder: Path) -> None:
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         for p in placed:
             r = pos[p.ref]
-            w.writerow([p.ref, f"{float(r['PosX']):.4f}mm", f"{float(r['PosY']):.4f}mm", "Top", f"{float(r['Rot']):.0f}"])
+            if p.lcsc not in JLC_TURN:
+                raise SystemExit(f"{p.ref}: no entry for {p.lcsc} in JLC_TURN of parts.py. Add 0 and run jlc_check.py")
+            angle = (float(r["Rot"]) + JLC_TURN[p.lcsc]) % 360  # KiCad's angle to JLCPCB's
+            w.writerow([p.ref, f"{float(r['PosX']):.4f}mm", f"{float(r['PosY']):.4f}mm", "Top", f"{angle:.0f}"])
 
     by_hand: dict = {}
     for p in parts:
