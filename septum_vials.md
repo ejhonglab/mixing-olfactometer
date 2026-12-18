@@ -114,7 +114,7 @@ What could take its place:
   [swapping.md](swapping.md) lacked. So with design 2 or 3, a tray of sets
   could move under one head, in place of the pinch selector and its 55 outlet
   tubes. It takes two axes, or a person who changes trays between recordings.
-  Not drawn.
+  "By machine" below sketches it.
 * **17 vials at once** are 34 needles and a longer row. Three bars of 6, 6 and
   5 are easier than one stroke of 100 to 340 N.
 * **Design 4** needs no needles, but a vial is open from the moment it is
@@ -125,42 +125,142 @@ detectable contamination between channels
 ([doi:10.1093/chemse/bjz005](https://doi.org/10.1093/chemse/bjz005)). How
 they get there was not read for this note.
 
-## A sketch
+## Sketches
 
-![Designs 1 to 3 on a 6-vial cassette, and a cut through a vial](docs/septum.png)
+`dock/septum.py` and `dock/septum_stage.py` draw designs 1 to 3 on a 6-vial
+cassette, with the caps and needles of test 1, and a stage that changes sets
+by itself. They are sketches to see how it could work: nothing in them is
+printed, exported or sized for strength. `make sketch` draws the pictures,
+which is not part of a build.
 
-`dock/septum.py` draws designs 1 to 3 on a 6-vial cassette, with the caps and
-needles of test 1. It is a sketch: nothing in it is printed or sized for
-strength, and a build only draws the picture.
+In every picture, clean air and what carries it are blue, and odor and what
+carries it orange. Each animation shows one step every few seconds; the link
+under it has all its steps in one picture.
 
-* **The three share most of their geometry.** The vials, their holder and the
-  post are as now. In all three, a bar (yellow) with the inlet needles slides
-  on the post, as the filter bar does, and is lifted 30 mm to take the needles
-  out. A plate (blue) over the caps guides the needles and holds the vials
-  down as they leave. It is lifted 22 mm to change vials.
-* **They differ only in front of the inlet needles.** Design 1 has nothing
-  there: an odor's own outlet needle is pushed in by hand. Design 2 has a
-  second row of hubs, 16 mm higher. Design 3 has arms that carry the carrier
-  tube. So a bar for design 1 can be built first, and exchanged later for one
-  of the others, on the same post and with the same plate.
-* **Design 3 moves the carrier tube.** It lies along the row of vials,
-  122 mm above their bottoms, and goes up and down with the bar. Each
-  cassette then has the tube over it, so two cassettes stand end to end along
-  it and not on either side: 11 vials are about 325 mm of tube, 310 ms from
-  the first to the last. It does not fit the magazine as drawn, where one tube
-  lies between all the cassettes.
+### Where the needles end
+
+![A vial cut through, and both ways an outlet ends in the carrier tube](docs/septum_cuts.png)
+
+* **In the vial:** both needles go through the septum, 8 mm apart. The inlet
+  needle ends low in the headspace, as the needle of a top does now, and the
+  outlet needle just under the septum.
+* **In the carrier tube, designs 1 and 2:** as now. Each outlet tube ends on a
+  needle, a clamp holds six of those, and pushes them through holes in the
+  side of the carrier tube.
+* **In the carrier tube, design 3:** the tube lies over the row of vials, and
+  a plain needle for each vial is fixed in a hole in its underside. The same
+  needle goes through the septum, so there is no outlet tube.
+
+### By hand
+
+A bar (yellow) carries the needles and slides on the cassette's post, as the
+filter bar does. A plate (green) over the caps guides the needles, and holds
+the vials down when they are pulled out.
+
+![Design 1, step by step](docs/septum_1.gif)
+
+[Design 1, all steps](docs/septum_1.png)
+
+![Design 2, step by step](docs/septum_2.gif)
+
+[Design 2, all steps](docs/septum_2.png)
+
+![Design 3, step by step](docs/septum_3.gif)
+
+[Design 3, all steps](docs/septum_3.png)
+
+| | What moves | Moves to connect a cassette, once its six vials are in |
+|---|---|---|
+| 1 | The plate and the bar, 30 mm. By hand: each odor's outlet needle, and the clamp | 9: the plate, six outlet needles, the clamp, the bar |
+| 2 | The plate and the bar, 30 mm. The outlet tubes bend with it | 2: the plate, the bar |
+| 3 | The plate and the bar, 30 mm, and the carrier tube with it | 2: the plate, the bar |
+
+* **The three share most of their geometry.** The vials, their holder, the
+  post, the plate and the bar's row of inlet needles are the same. They differ
+  only in front of the inlet needles: nothing, a second row of hubs 16 mm
+  higher, or arms that carry the carrier tube. So a bar for design 1 can be
+  built first, and exchanged later for one of the others.
+* **The plate and the bar could be one move**, if the plate hung from the bar
+  on springs and reached the caps first. As drawn they are two, each locked by
+  a wing nut. The plate is lifted another 22 mm to change vials.
+* **Design 3 by hand moves the carrier tube**, 30 mm with the bar, and its end
+  at the fly must not move. That is a reason to move the vials instead, as the
+  stage below does.
+* **Design 3 puts the carrier tube over every cassette**, so two cassettes
+  stand end to end along it and not on either side: 11 vials are about 325 mm
+  of tube, 310 ms from the first to the last. It does not fit the magazine as
+  drawn, where one tube lies between all the cassettes.
 * **The needles' hubs are what is tight.** Two needles fit through a cap only
   8 mm apart, less than two hubs side by side with plastic around them. They
-  fit as drawn because the inlet needle goes deeper, so its hub is lower, with
-  under 1 mm between one row's fittings and the other's plastic. The hole in
-  the cap is drawn as 12 mm, which is a guess, and leaves 1.4 mm beside each
+  fit as drawn because the inlet needle goes deeper, so its hub is lower, and
+  because each hub lies in a slot that is open to the front. Under 1 mm is
+  left between one row's fittings and the other's plastic. The hole in the
+  cap is drawn as 12 mm, which is a guess, and leaves 1.4 mm beside each
   needle. A head built to last would use plain needle tubing without hubs, as
   the outlet needles of design 3 are drawn.
 * **Design 3's outlet needles are 70 mm** here, not 60, so that the carrier
   tube is above the fittings on the inlet needles.
 * **Not drawn:** what pushes the bar down (36 to 120 N: a lever or a screw),
-  how a hub is held in the bar, the outlet tubes past their first 50 mm, and
-  a wash position.
+  and the outlet tubes at their full 300 mm. Where the carrier tube is, for 1
+  and 2, is arbitrary.
+
+### By machine: changing sets, and washing the needles
+
+![The stage going from set 1 to set 2 by way of the wash row](docs/septum_stage.gif)
+
+[All six steps](docs/septum_stage.png), and
+[the same stage with the head of design 3](docs/septum_stage_3.png)
+
+The head is fixed: the bar of design 2 or 3 with all its needles, the tubes,
+and the carrier tube. What moves is a tray under it, with a row of six vials
+for each set and, in front, a row of clean, empty vials with septa: the wash
+row.
+
+* **Stepper 1 moves the tray to a row.** It turns a leadscrew between the two
+  rods the tray slides on, 34 mm from one row to the next.
+* **Stepper 2 lifts the tray onto the needles.** It turns a leadscrew under
+  the platform that carries those rods and stepper 1, which slides on four
+  upright rods. 32 mm takes the needles out of the vials and clear of the lid.
+* **A lid on the tray** (green) guides the needles, and holds the vials down
+  when the tray comes down. The tray is loaded on the bench: vials in, lid on,
+  four thumb nuts. Nothing is connected per vial.
+* **A change of sets is six moves**, with every valve shut: down, to the wash
+  row, up, flush, down, to the next set, up. To flush, every valve opens for
+  a few minutes, so clean air goes in through each inlet needle, through a
+  clean vial, and out through its outlet needle into the carrier tube.
+  Without washing it is three moves.
+* **Between recordings the needles can stand in the wash row**, shut off from
+  the room.
+* **No tube that carries odor moves**, in either design, and the carrier
+  tube's end at the fly stays where it is. Design 2 keeps its six outlet tubes
+  and their clamp on the rig for good. Design 3 has none.
+* **It would replace the pinch selector and the magazine**, with their tees
+  and 55 outlet tubes. The driver board has three sockets for stepper drivers,
+  so it could run both steppers. As for the selector, something has to tell
+  which row is up before a recording starts: a wrong row means mislabeled
+  odors. Both leadscrews hold without power, so the motors can be off while
+  recording.
+* **Design 1 cannot be changed over like this**, as each of its outlet needles
+  is put in by hand.
+
+What the sketch leaves open:
+
+* **Eleven vials per set.** It is drawn with one row of six. Eleven would be
+  two rows per set under a head with two rows of needle pairs, with twice the
+  force, or two stages.
+* **Its size.** As drawn, with the wash row and three sets, it stands on
+  300 x 345 mm and is 430 mm tall. Each further set adds a row, and 68 mm of
+  depth: 34 mm of tray and 34 mm of travel. It has not been placed on a rig.
+* **The force.** 36 to 120 N for a row of six, by the same guess as above,
+  and the weight of the tray and the platform. By swapping.md's estimate, a
+  leadscrew of 2 mm lead needs about 0.2 N m for 150 N, which a NEMA 17
+  gives.
+* **The wash vials collect what the needles carry**, so they are changed with
+  the tray, and a tray may want a wash row per change of sets. A well on
+  house vacuum in place of the wash vials would take the flush away from the
+  fly ("Cleaning shared needles").
+* **What holds the carrier tube** for design 2, switches or encoders, and the
+  firmware.
 
 ## Cleaning shared needles
 
@@ -170,7 +270,8 @@ tilted tray, air will not clean it: change the needle.
 * **A wash position first.** A row of clean, empty vials with septa, which the
   head pierces between sets, with every valve open for a few minutes. Clean
   air then goes through the inlet needle, the vial and the outlet needle.
-  The same vials are the carry-over test.
+  The same vials are the carry-over test. "By machine" above shows a stage
+  that does this by itself.
 * **The material matters more than the method.** Bare stainless steel holds
   on to acids and amines, and needles with a silica coating much less. Keep
   silicone, Viton and long pieces of PTFE out of anything that is shared.
