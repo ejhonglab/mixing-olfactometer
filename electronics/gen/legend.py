@@ -15,7 +15,8 @@ PINS = {
     "RS-485": ["A", "B", "GND"],
     "PRESSURE": ["5V", "IN", "GND"],
     "TRIGGER": ["GND"] + [f"D{p}" for p, _ in C.TRIGGER_PINS] + ["5V"],
-    "SELECTOR": ["1A", "1B", "2A", "2B", "GND", "5V", "ENC", "GND"],
+    "STEPPER": ["1A", "1B", "2A", "2B", "GND", "5V", "ENC", "GND"],
+    "SENSORS": ["5V", "GND"] + [f"IN{i}" for i in range(1, len(C.SENSOR_PINS) + 1)],
 }
 
 

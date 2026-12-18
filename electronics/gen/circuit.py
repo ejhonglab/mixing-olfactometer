@@ -4,7 +4,9 @@ One USB cable reaches four serial ports: the valve controller (an ATmega2560,
 wired as an Arduino Mega 2560), the selector controller (an ATmega328P, wired
 as an Arduino Nano), an RS-232 port for mass flow controllers and an RS-485
 port.  24 valve outputs switch the valve supply onto each valve, as the
-MIC2981 boards do now.  Three sockets take stepper driver modules.
+MIC2981 boards do now.  Two sockets take stepper driver modules, for two
+selectors or for the two axes of the stage (septum_vials.md), and six inputs
+take the stage's switches.
 """
 
 from __future__ import annotations
@@ -17,7 +19,8 @@ BOARD = (160.0, 120.0)
 HOLES = [(4.5, 4.5), (155.5, 4.5), (4.5, 115.5), (155.5, 115.5)]
 EDGE = 8.0  # from an edge to the pins of a 3.81 mm terminal block there
 DB9_X = [30.5, 63.5, 96.5, 129.5]  # middle of each valve connector, on the bottom edge
-SELECTOR_Y = [27.0, 61.0, 95.0]  # middle of each selector's terminal block, on the right edge
+STEPPER_Y = [27.0, 61.0]  # middle of each stepper's terminal block, on the right edge
+SENSORS_Y = 95.0  # and of the sensors' terminal block
 MFC_X = [68.0, 87.0, 106.0, 125.0]  # middle of each flow controller's terminal block, on the top edge
 
 
@@ -36,7 +39,7 @@ def left(y, n):
 
 VALVES = 24
 PER_CABLE = 6
-SELECTORS = 3
+STEPPERS = 2
 MFC_PORTS = 4
 # The three valve drivers, each next to the pins of the controller that feed it: x, y, angle.
 # Their outputs cross the board to the connectors on the bottom layer.
@@ -51,13 +54,18 @@ MEGA_PINS = {
     2: "PE4", 3: "PE5", 4: "PG5", 5: "PE3", 6: "PH3", 7: "PH4", 8: "PH5",
 }  # fmt: skip
 VALVE_PINS = list(MEGA_PINS)  # output n is on Arduino pin VALVE_PINS[n - 1]
-# Selector n: Arduino Nano pins of step, direction, enable and encoder, and
-# the ATmega328P port pins they are.  The first two are as control/README.md.
-SELECTOR_PINS = [
+# Stepper n: Arduino Nano pins of step, direction, enable and encoder, and
+# the ATmega328P port pins they are, as control/README.md has them for the
+# two selectors.
+STEPPER_PINS = [
     {"STEP": (2, "PD2"), "DIR": (3, "PD3"), "EN": (4, "PD4"), "ENC": ("A0", "PC0")},
     {"STEP": (5, "PD5"), "DIR": (6, "PD6"), "EN": (7, "PD7"), "ENC": ("A1", "PC1")},
-    {"STEP": (8, "PB0"), "DIR": (9, "PB1"), "EN": (10, "PB2"), "ENC": ("A2", "PC2")},
 ]
+# Sensor input n: its Arduino Nano pin and port pin.  All six can be read as
+# digital pins.  For the stage: the tray's home switch, the head's upper and
+# lower switch, and three Hall switches that give the row in binary.
+SENSOR_PINS = [("D8", "PB0"), ("D9", "PB1"), ("D10", "PB2"), ("A3", "PC3"), ("A4", "PC4"), ("A5", "PC5")]
+SENSOR_USE = ["tray home", "head up", "head down", "row, 1", "row, 2", "row, 4"]
 # The unpopulated trigger connector: Arduino Mega pin and port pin.  The
 # firmware's external timing input is pin 20.
 TRIGGER_PINS = [(20, "PD1"), (21, "PD0"), (18, "PD3"), (19, "PD2")]
@@ -310,22 +318,24 @@ def selector(d: Board) -> None:
     u["XTAL1/PB6"] = "S_XTAL1"
     u["XTAL2/PB7"] = "S_XTAL2"
     u["~{RESET}/PC6"] = "S_RESET"
-    for n, pins in enumerate(SELECTOR_PINS, 1):
+    for n, pins in enumerate(STEPPER_PINS, 1):
         u.connect(**{pins["STEP"][1]: f"STEP{n}", pins["DIR"][1]: f"DIR{n}", pins["EN"][1]: f"EN{n}", pins["ENC"][1]: f"S_A{n - 1}"})
-    u.connect(PC3="S_A3", PC4="S_A4", PC5="S_A5", ADC6="S_A6", ADC7="S_A7")
+    for pin, port in SENSOR_PINS:
+        u[port] = f"S_{pin}"
+    u.connect(PC2="S_A2", ADC6="S_A6", ADC7="S_A7")
     x = g(70)
     at = {"button": (86.0, 74.0, 0), "isp": (95.0, 70.0, 0), "xtal": (92.3, 58.4, 90)}
     _avr_support(d, s, x, g(14), "S", "S_RESET", "SEL_DTR", ("S_XTAL1", "S_XTAL2"), {"MISO": "S_MISO", "SCK": "S_SCK", "MOSI": "S_MOSI"}, "AVCC_S", u, at)
     d.caps(s, x, g(54), ["c100n", "c100n", "c10u"], "+5V", near=u)
     d.led(s, x, g(64), "led_yellow", "r1k", "S_SCK", "S_LED13", pos=(106.0, 72.0))
-    d.text(s, x, g(70), "Spare analog pins (header not fitted). A4 and A5 are also I2C.")
-    j = d.part("J", "header_1x7", s, (x + g(4), g(82)), 180, value="SPARE", dnp=True, pos=(112.0, 48.0, 0))
-    j.connect(Pin_1="+5V", Pin_2="S_A3", Pin_3="S_A4", Pin_4="S_A5", Pin_5="S_A6", Pin_6="S_A7", Pin_7="GND")
+    d.text(s, x, g(70), "Spare analog pins (header not fitted). A6 and A7 can only be read as analog inputs.")
+    j = d.part("J", "header_1x5", s, (x + g(4), g(80)), 180, value="SPARE", dnp=True, pos=(112.0, 48.0, 0))
+    j.connect(Pin_1="+5V", Pin_2="S_A2", Pin_3="S_A6", Pin_4="S_A7", Pin_5="GND")
 
-    d.text(s, g(112), g(6), "Sockets for stepper driver modules (TMC2209 'StepStick'). One cable per selector: motor and encoder.")
-    for n in range(1, SELECTORS + 1):
+    d.text(s, g(112), g(6), "Sockets for stepper driver modules (TMC2209 'StepStick'). One cable per stepper: motor and encoder.")
+    for n in range(1, STEPPERS + 1):
         x, y = g(128), g(26 + 30 * (n - 1))
-        cy = SELECTOR_Y[n - 1]
+        cy = STEPPER_Y[n - 1]
         m = d.part(f"A{n}", "stepstick", s, (x, y), value=f"DRIVER {n} socket", pos=(133.0 + 6.35, cy - 4.0 + 8.89, 180))
         m.connect(VMOT="VIN", VDD="+5V", GND="GND", STEP=f"STEP{n}", DIR=f"DIR{n}", MS1=f"MS1_{n}", MS2=f"MS2_{n}", MS3=f"PDN{n}")
         m["~{ENABLE}"] = f"EN{n}"
@@ -339,12 +349,24 @@ def selector(d: Board) -> None:
         d.r(s, x - g(30), y + g(5), "r10k", f"PDN{n}", "GND")
         d.r(s, x - g(30), y + g(8), "jumper_closed", f"CLK{n}", "GND", prefix="JP")
         d.r(s, x - g(30), y + g(11), "jumper_open", f"P5_{n}", f"CLK{n}", prefix="JP")
-        j = d.part("J", "term381_8", s, (x + g(40), y), 180, value=f"SELECTOR {n}", pos=right(cy, 8))
+        j = d.part("J", "term381_8", s, (x + g(40), y), 180, value=f"STEPPER {n}", pos=right(cy, 8))
         j.connect(Pin_1=f"M{n}_1A", Pin_2=f"M{n}_1B", Pin_3=f"M{n}_2A", Pin_4=f"M{n}_2B", Pin_5="GND", Pin_6="+5V", Pin_7=f"ENC{n}", Pin_8="GND")
         d.r(s, x + g(56), y - g(2), "r1k", f"ENC{n}", f"S_A{n - 1}")
         d.r(s, x + g(56), y + g(1), "r100k", f"ENC{n}", "GND")
         d.c(s, x + g(70), y + g(3), "c100n", f"S_A{n - 1}")
     d.text(s, g(112), g(10), "MS1, MS2 open: 8 microsteps on a TMC2209. For an A4988 or DRV8825: open the CLK bridge and close the one next to it.")
+
+    d.text(s, g(112), g(74), "Sensor inputs, for switches to GND and open-collector Hall switches: each is pulled up to 5 V, and filtered on its way to the controller.")
+    d.text(s, g(112), g(77), "For the stage: " + ", ".join(f"IN{i} {use}" for i, use in enumerate(SENSOR_USE, 1)) + ".")
+    x, y = g(112), g(84)
+    j = d.part("J", "term381_8", s, (x + g(56), y + g(8)), 180, value="SENSORS", pos=right(SENSORS_Y, 8))
+    j.connect(Pin_1="+5V", Pin_2="GND")
+    for i, (pin, _) in enumerate(SENSOR_PINS, 1):
+        j[f"Pin_{i + 2}"] = f"SENS{i}"
+        row = y + g(3) * (i - 1)
+        d.r(s, x, row, "r10k", "+5V", f"SENS{i}", near=(j.ref, f"SENS{i}"))
+        d.r(s, x + g(14), row, "r1k", f"SENS{i}", f"S_{pin}", near=(j.ref, f"SENS{i}"))
+        d.r(s, x + g(28), row, "c100n_r", f"S_{pin}", "GND", prefix="C")
 
 
 # ----------------------------------------------------------------------

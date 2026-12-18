@@ -501,22 +501,6 @@
         "pattern": "/Selector controller (Arduino Nano compatible) and steppers/M2_2B"
       },
       {
-        "netclass": "Power",
-        "pattern": "/Selector controller (Arduino Nano compatible) and steppers/M3_1A"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "/Selector controller (Arduino Nano compatible) and steppers/M3_1B"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "/Selector controller (Arduino Nano compatible) and steppers/M3_2A"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "/Selector controller (Arduino Nano compatible) and steppers/M3_2B"
-      },
-      {
         "netclass": "Short",
         "pattern": "/Selector controller (Arduino Nano compatible) and steppers/S_XTAL1"
       },

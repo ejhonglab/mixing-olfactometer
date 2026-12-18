@@ -125,6 +125,12 @@ def main(folder: Path, name: str = "olf_driver") -> None:
     ses = route(folder, name, work)
     if not pcbnew.ImportSpecctraSES(board, str(ses)):
         raise SystemExit(f"could not read {ses}")
+    # Freerouting now and then returns a track of no length, which joins nothing and which KiCad reports as a loose end
+    empty = [t for t in board.GetTracks() if t.Type() != pcbnew.PCB_VIA_T and t.GetStart() == t.GetEnd()]
+    for t in empty:
+        board.Remove(t)
+    if empty:
+        print(f"  {len(empty)} tracks of no length removed")
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     bad = report(board, folder, name)
     pcbnew.SaveBoard(str(pcb), board)

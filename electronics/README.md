@@ -26,7 +26,8 @@ above, and the stepper modules are not plugged in.
 | Valve controller | ATmega2560, wired and numbered as an Arduino Mega 2560, so the [olfactometer](https://github.com/tom-f-oconnell/olfactometer) firmware and its configs work unchanged |
 | 24 valve outputs | Three TBD62783A drivers (what replaced the MIC2981): each output switches the valve supply onto its valve, and the valves share GND, as now. One LED per output |
 | Selector controller | ATmega328P, wired as an Arduino Nano, for [control/firmware/selector](../control/firmware/selector) |
-| 3 stepper sockets | For TMC2209 "StepStick" modules, each with an encoder input. The firmware handles two selectors so far |
+| 2 stepper sockets | For TMC2209 "StepStick" modules, each with an encoder input: for two selectors, or for the two axes of the [stage](../septum_stage.md) that changes sets of septum vials |
+| 6 sensor inputs | For switches to GND and open-collector Hall switches, each pulled up to 5 V: the stage's home and limit switches and its row sensors. No firmware reads them yet |
 | 2 pressure inputs | For the 0.5 to 4.5 V sensor (SSI P51), on Arduino pins A0 and A1 |
 | USB | One cable, four serial ports (FT4232H): valve controller, selector controller, RS-232, RS-485 |
 | Flow controllers | Four terminals that share the RS-232 port and carry the supply, like a multi-drop box. Checked against the Alicat manual, not tried. Name the port in the hardware config ([below](#setting-the-port)) |
@@ -60,7 +61,8 @@ on the board.
 |---|---|
 | 12-24 V IN | +, GND |
 | VALVES 1-6, 7-12, 13-18, 19-24 (DB9 sockets) | pins 1 to 6: the six valves, in order. Pins 7 to 9 and the shell: GND, for the valves' other wires |
-| SELECTOR 1 to 3 | 1A, 1B (one motor coil), 2A, 2B (the other), GND (shield), 5V, ENC, GND (the encoder) |
+| STEPPER 1, 2 | 1A, 1B (one motor coil), 2A, 2B (the other), GND (shield), 5V, ENC, GND (the encoder) |
+| SENSORS | 5V, GND, IN1 to IN6 |
 | PRESSURE 1, 2 | 5V, IN, GND |
 | MFC 1 to 4 | RX (from the controller's TX), TX (to its RX), G, V+ (the supply, each through its own 1.1 A self-resetting fuse). [Wire colours](#flow-controllers) |
 | RS-485 | A, B, GND |
@@ -73,15 +75,30 @@ on the board.
 | Arduino Mega pin | 37 to 53 | 2 to 8 |
 
 Outputs 1 to 18 are the pins the 18-valve rig uses now (37 to 53, and 2).
-Pin 13 has an LED, as on a Mega.
+Pin 13 has an LED, as on a Mega. The stage's vacuum valve, which is an
+ordinary 24 V valve, is meant for output 24 (pin 8): the board needs nothing
+more for it.
 
-| Selector | STEP | DIR | EN (low is on) | Encoder |
+The selector controller's pins, numbered as on an Arduino Nano:
+
+| Stepper | STEP | DIR | EN (low is on) | Encoder |
 |---|---|---|---|---|
 | 1 | D2 | D3 | D4 | A0 |
 | 2 | D5 | D6 | D7 | A1 |
-| 3 | D8 | D9 | D10 | A2 |
 
-The first two are the pins the selector firmware uses already.
+These are the pins the selector firmware uses.
+
+| Sensor input | IN1 | IN2 | IN3 | IN4 | IN5 | IN6 |
+|---|---|---|---|---|---|---|
+| Pin | D8 | D9 | D10 | A3 | A4 | A5 |
+| Meant for, on the stage | tray home | head up | head down | row, 1 | row, 2 | row, 4 |
+
+Each input has 10 k to 5 V at the terminal, then 1 k in series and 100 nF to
+GND at the controller. So an open input reads high, and a switch or Hall
+switch that closes to GND reads low. All six can be read as digital pins.
+
+A header that is not fitted, SPARE, has what is left: 5V, A2, A6, A7, GND.
+A6 and A7 can only be read as analog inputs.
 
 ### Stepper modules
 
@@ -89,6 +106,33 @@ Plug each module in with its EN pin at the corner marked EN. With the bridges
 as made, a TMC2209 runs at 8 microsteps, which is what the firmware expects.
 Set the motor current with the module's trimmer. For an A4988 or DRV8825, open
 the bridge from the sixth pin to GND and close the one next to it.
+
+The stage's two motors are NEMA 17 ones rated for 1.5 to 2 A, one of them
+with a 5:1 gearbox. A TMC2209 module runs such a motor at about 1 to 1.2 A
+RMS, which is less than its rating and enough here, so the drivers stay as
+they are. Set the trimmer for about 1 A RMS, and put the heat sink that comes
+with the module on it. This is from the modules' usual ratings, not from a
+test.
+
+### Wiring the stage
+
+The [stage](../septum_stage.md) is not built, and no firmware for it exists
+yet. This is how the board is meant to serve it:
+
+| Connector | To |
+|---|---|
+| STEPPER 1 | The motor that moves the tray. Pins 1 to 4 are its two coils, pin 5 the cable's shield |
+| STEPPER 2 | The motor that lifts the head, wired the same way |
+| SENSORS, pin 1 (5V) and pin 2 (GND) | Supply of the three Hall switches, and the common wire of the three switches |
+| SENSORS, IN1 | Tray home: a switch to GND |
+| SENSORS, IN2 and IN3 | Head up and head down: a switch to GND each |
+| SENSORS, IN4 to IN6 | Three Hall switches with open-collector outputs, which read the row under the head as a binary number from magnets on the tray |
+| VALVES 19-24, pin 6 (output 24) | The vacuum valve of the wash row |
+
+* 5 V on pin 1 comes from USB, through the board's 0.5 A self-resetting fuse.
+  Three Hall switches take a few mA each.
+* The encoder pins of STEPPER 1 and 2 (5V, ENC, GND) can stay open.
+* Eight wires go to the sensors, which is what a network cable has.
 
 ## The serial ports
 
@@ -173,7 +217,7 @@ Things the checks cannot show, most important first:
 ## Ordering
 
 * Board: upload `fab/gerber_jlcpcb.zip`. Four layers, 1.6 mm, 160 x 120 mm.
-* Assembly, top side: `fab/bom_jlcpcb.csv` and `fab/cpl_jlcpcb.csv`. 183 parts
+* Assembly, top side: `fab/bom_jlcpcb.csv` and `fab/cpl_jlcpcb.csv`. 195 parts
   of 33 kinds. The chips come to roughly $35 a board (ATmega2560 $12.70,
   FT4232HL $13.46). Nine kinds are "extended" parts, at about $3 each per order.
   Every number in the parts list was read from jlcpcb.com on 2026-12-16, and
@@ -193,8 +237,9 @@ counted.
 
 ### Plugs for the terminals
 
-The board needs three 8-pin plugs (selectors), four 4-pin (flow controllers),
-three 3-pin (two pressure sensors, RS-485) and one 2-pin at 5.08 mm (supply).
+The board needs three 8-pin plugs (two steppers and the sensors), four 4-pin
+(flow controllers), three 3-pin (two pressure sensors, RS-485) and one 2-pin
+at 5.08 mm (supply).
 Buy one of these sets:
 
 | Plug | 8-pin | 4-pin | 3-pin | 2-pin, 5.08 mm | The set |
@@ -249,7 +294,7 @@ blocks that are soldered in, which JLCPCB lists as "extended" parts. Per board:
 
 | Part | What it is for | Price | How many | Total |
 |---|---|---|---|---|
-| Stepper module: [TMC2209 SilentStepStick](https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/TMC2209SILENTSTEPSTICK/10232488) | One per selector, in the sockets DRIVER 1 to 3 | $15.44 | 2 | $30.88 |
+| Stepper module: [TMC2209 SilentStepStick](https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/TMC2209SILENTSTEPSTICK/10232488) | One per stepper, in the sockets DRIVER 1 and 2: two selectors, or the stage's two axes | $15.44 | 2 | $30.88 |
 | Power supply, 24 V 5 A, on a DIN rail: [Mean Well NDR-120-24](https://www.digikey.com/en/products/detail/mean-well-usa-inc/NDR-120-24/7705220) | The board's one supply. 5 A is what the fuse allows | $30.00 | 1 | $30.00 |
 | Fuse, 5 A slow, 5 x 20 mm: [Littelfuse 0218005.MXP](https://www.digikey.com/en/products/detail/littelfuse-inc/0218005-MXP/777604) | F1, and a spare | $1.56 | 2 | $3.12 |
 | USB cable, A to B, 2 m: [StarTech USB2HAB2M](https://www.digikey.com/en/products/detail/startech-com/USB2HAB2M/21399112) | To the computer | $6.03 | 1 | $6.03 |

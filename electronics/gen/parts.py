@@ -28,7 +28,7 @@ FP = {
     "db9": "Connector_Dsub:DSUB-9_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm",
     "usb_b": "Connector_USB:USB_B_OST_USB-B1HSxx_Horizontal",
     "isp": "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical",
-    "header_1x7": "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical",
+    "header_1x5": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
     "fuse_holder": "Fuse:Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal",
     "button": "Button_Switch_THT:SW_PUSH_6mm",
     "stepstick": "Module:Pololu_Breakout-16_15.2x20.3mm",
@@ -81,6 +81,6 @@ PART = {
     "db9": ("Connector:DE9_Socket_MountingHoles", "", "db9", "C75749", "DS1037-09FNAKT74-0CC", True),
     "usb_b": ("Connector:USB_B", "USB B", "usb_b", "C720549", "USB-B10-BRW", True),
     "isp": ("Connector_Generic:Conn_02x03_Odd_Even", "ISP", "isp", "C124384", "B-2100S06P-B110", True),
-    "header_1x7": ("Connector_Generic:Conn_01x07", "", "header_1x7", "", "", True),
+    "header_1x5": ("Connector_Generic:Conn_01x05", "", "header_1x5", "", "", True),
     "stepstick": ("Driver_Motor:Pololu_Breakout_A4988", "", "stepstick", "C42431840", "2 x PM2.54-1X8PM-H85 socket strip", True),
 }

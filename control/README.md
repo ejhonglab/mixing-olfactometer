@@ -43,8 +43,9 @@ If your driver or pins differ, change the constants at the top of the sketch.
 
 The [driver board](../electronics/README.md) has all of this on it, wired to
 these pins: its selector controller is the Arduino, with sockets for the
-drivers and a terminal block per selector for the motor and encoder. It also
-has a third socket, on D8, D9, D10 and A2, which the sketch does not use yet.
+drivers and a terminal block per selector (STEPPER 1 and 2) for the motor and
+encoder. It also has six sensor inputs, on D8 to D10 and A3 to A5, which the
+sketch does not use.
 
 ## Uploading
 

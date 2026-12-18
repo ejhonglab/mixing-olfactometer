@@ -2053,8 +2053,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "2f574be4-403f-5472-846f-6ff96d6bd686")
-		(property "Reference" "C60"
+		(uuid "7ee25643-bcf1-5b8b-87ca-000ad5053616")
+		(property "Reference" "C64"
 			(at 37.86 45.72 90)
 			(effects
 				(font (size 1.27 1.27))
@@ -2101,12 +2101,12 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "4ebc25fe-796e-5dff-bcde-c493d1ac9fee"))
-		(pin "2" (uuid "29ca981b-ea40-5228-a962-3576b06051de"))
+		(pin "1" (uuid "e37ee8bf-d888-5597-a61f-9c67e2cdb3b5"))
+		(pin "2" (uuid "cdedf920-e1dc-5d0d-aad6-b9532cc0ff03"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
-					(reference "C60")
+					(reference "C64")
 					(unit 1)
 				)
 			)
@@ -2115,7 +2115,7 @@
 	(wire
 		(pts (xy 31.75 45.72) (xy 29.21 45.72))
 		(stroke (width 0) (type default))
-		(uuid "c61c2092-eef3-59a6-accc-29044ca31273")
+		(uuid "b127ef85-5cef-5312-b4ff-c3374d341023")
 	)
 	(label "CP1P"
 		(at 29.21 45.72 180)
@@ -2123,12 +2123,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "890ee228-412e-5765-bcf9-a412944d8831")
+		(uuid "3991cece-4b6f-56c9-978d-94019e5ca246")
 	)
 	(wire
 		(pts (xy 39.37 45.72) (xy 41.91 45.72))
 		(stroke (width 0) (type default))
-		(uuid "2f0367ce-8a8e-5c05-9635-bfca60d4202c")
+		(uuid "f1f2f1a3-e16a-5592-aea5-039f98679e0c")
 	)
 	(label "CP1N"
 		(at 41.91 45.72 0)
@@ -2136,7 +2136,7 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "d8e3be4f-f0ae-50aa-894f-94c031bb5f22")
+		(uuid "4bb16280-5d62-5a98-b208-30f8e1a13cba")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -2147,8 +2147,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "104b7fb9-6d4c-5ff6-b64c-336590ca8d8a")
-		(property "Reference" "C61"
+		(uuid "9361cd38-58f1-5b93-8e8e-00cd720eee5d")
+		(property "Reference" "C65"
 			(at 164.86 45.72 90)
 			(effects
 				(font (size 1.27 1.27))
@@ -2195,12 +2195,12 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "10ddbbce-b511-5b67-8bb3-a432ae88eedb"))
-		(pin "2" (uuid "76832fd7-64c6-5691-a716-e231380b3543"))
+		(pin "1" (uuid "1f5b4571-c26a-5020-9ffa-4937dfd9003b"))
+		(pin "2" (uuid "ce895e3a-f130-50fe-ab0c-84bbf3b30741"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
-					(reference "C61")
+					(reference "C65")
 					(unit 1)
 				)
 			)
@@ -2209,7 +2209,7 @@
 	(wire
 		(pts (xy 158.75 45.72) (xy 156.21 45.72))
 		(stroke (width 0) (type default))
-		(uuid "33dcda8c-ed92-50d7-a121-410bd3b618e0")
+		(uuid "d55ed7b2-41a7-5065-ac5c-f4ef3704a86f")
 	)
 	(label "CP2P"
 		(at 156.21 45.72 180)
@@ -2217,12 +2217,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "5ab75a23-a032-556d-9ec4-0939c7996dd1")
+		(uuid "d5a0b9ae-7945-56d4-a35b-85c7f661cdec")
 	)
 	(wire
 		(pts (xy 166.37 45.72) (xy 168.91 45.72))
 		(stroke (width 0) (type default))
-		(uuid "5eec296b-8979-5de5-b3b4-566e531f6b22")
+		(uuid "79740bbe-5f00-5b29-a0b4-e051af41a68e")
 	)
 	(label "CP2N"
 		(at 168.91 45.72 0)
@@ -2230,7 +2230,7 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "6d569215-fef0-509d-804c-e0e916b0c230")
+		(uuid "70885a52-8971-5176-842f-b58a20f687ae")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -2241,8 +2241,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "95fc3840-10e7-52c5-b76f-38dc6fd7be82")
-		(property "Reference" "C62"
+		(uuid "1cd3410d-b6c9-5278-bf1f-74fd81cb8f3d")
+		(property "Reference" "C66"
 			(at 181.8 100.6 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -2289,12 +2289,12 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "031f6ebf-6e10-597b-8e36-242ec2a638e9"))
-		(pin "2" (uuid "76825f28-8987-58b6-ad5b-4f504083df9f"))
+		(pin "1" (uuid "e7b846ba-8d83-5e0d-affa-3c9828f464b6"))
+		(pin "2" (uuid "9be01336-c448-53df-9ec1-2ea7e1bc0ee2"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
-					(reference "C62")
+					(reference "C66")
 					(unit 1)
 				)
 			)
@@ -2303,7 +2303,7 @@
 	(wire
 		(pts (xy 177.8 97.79) (xy 177.8 95.25))
 		(stroke (width 0) (type default))
-		(uuid "f023b6cb-f44a-5b59-a480-8fc04f1b4cef")
+		(uuid "623ad476-e48a-56a4-b9c6-9fcff68746eb")
 	)
 	(label "RS_VP"
 		(at 177.8 95.25 90)
@@ -2311,12 +2311,12 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "5e5ddf93-1de6-56a1-ae5a-122524e4d8eb")
+		(uuid "5b8c1ea3-f242-544c-a3a1-08584f355c8e")
 	)
 	(wire
 		(pts (xy 177.8 105.41) (xy 177.8 107.95))
 		(stroke (width 0) (type default))
-		(uuid "a7c584d7-1141-5afd-9a85-337c3e693e11")
+		(uuid "82e8d534-822b-5c5c-b76f-32dd6aec5e72")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2327,7 +2327,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "230d0223-0b7a-54e4-a190-aa2196105117")
+		(uuid "a96e8930-22a7-5661-b58e-99f744c2db4f")
 		(property "Reference" "#PWRMFC004"
 			(at 177.8 107.95 0)
 			(hide yes)
@@ -2362,7 +2362,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "6dbfa796-7e38-538e-a0e2-9cf3eda8bc2e"))
+		(pin "1" (uuid "0dedb4cf-fbd4-5759-a318-aaed237a8562"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
@@ -2381,8 +2381,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "4e314af2-06df-584a-968d-70cfabfb5d6b")
-		(property "Reference" "C63"
+		(uuid "8d719c72-7899-5291-88ef-0135602adba1")
+		(property "Reference" "C67"
 			(at 180.1 121.92 90)
 			(effects
 				(font (size 1.27 1.27))
@@ -2429,12 +2429,12 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "56bcb90a-df63-544c-9892-4e0abb099110"))
-		(pin "2" (uuid "273f66cc-ec5a-5525-a54b-212d28403109"))
+		(pin "1" (uuid "4dbeb7a8-1f11-581a-9783-e0ded408cd48"))
+		(pin "2" (uuid "7ed638e2-a952-5ecd-840f-4746cc0aee90"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
-					(reference "C63")
+					(reference "C67")
 					(unit 1)
 				)
 			)
@@ -2443,7 +2443,7 @@
 	(wire
 		(pts (xy 173.99 121.92) (xy 171.45 121.92))
 		(stroke (width 0) (type default))
-		(uuid "0c55731f-78f4-58ad-801d-16457012e093")
+		(uuid "30331b52-19f1-58dc-a7f4-4ff45412333f")
 	)
 	(label "RS_VN"
 		(at 171.45 121.92 180)
@@ -2451,12 +2451,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "d1047ec4-6925-5f8c-a94a-1ae98afe22f9")
+		(uuid "db3c49b5-71bd-5c93-bb57-0d8f11a4c545")
 	)
 	(wire
 		(pts (xy 181.61 121.92) (xy 184.15 121.92))
 		(stroke (width 0) (type default))
-		(uuid "0d2eddff-54d5-56d1-8a03-d81e95dddbcb")
+		(uuid "42af2e24-9266-54b1-9ada-ee09bbc4a50c")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2467,7 +2467,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "e4bc789d-268b-5b01-b6d8-d0c077594983")
+		(uuid "c1cedb7d-2d7f-5934-bcdb-78b5e52ba2f1")
 		(property "Reference" "#PWRMFC005"
 			(at 184.15 121.92 90)
 			(hide yes)
@@ -2502,7 +2502,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "c69f1a00-3730-5adc-8ce3-df21fe2b138f"))
+		(pin "1" (uuid "f2000f06-24f0-5a6d-9788-930209a934c1"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
@@ -2521,8 +2521,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7ee25643-bcf1-5b8b-87ca-000ad5053616")
-		(property "Reference" "C64"
+		(uuid "d773d090-817f-59f4-9cb6-9245d8674ec1")
+		(property "Reference" "C68"
 			(at 136.08 59.96 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -2569,12 +2569,12 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "e37ee8bf-d888-5597-a61f-9c67e2cdb3b5"))
-		(pin "2" (uuid "cdedf920-e1dc-5d0d-aad6-b9532cc0ff03"))
+		(pin "1" (uuid "8e2a21de-2591-5682-9815-6679f4383eb8"))
+		(pin "2" (uuid "096d9051-69e1-5e55-9ff0-ec8c79477cbd"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
-					(reference "C64")
+					(reference "C68")
 					(unit 1)
 				)
 			)
@@ -2583,7 +2583,7 @@
 	(wire
 		(pts (xy 132.08 57.15) (xy 132.08 54.61))
 		(stroke (width 0) (type default))
-		(uuid "b127ef85-5cef-5312-b4ff-c3374d341023")
+		(uuid "b46aa074-df01-5844-a6b6-d97701d4b291")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -2594,7 +2594,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "36390efb-f11c-5f62-b2b3-694c3007bb2c")
+		(uuid "c1fcdbb0-c057-5285-ad35-d3d76bf5d7ed")
 		(property "Reference" "#PWRMFC006"
 			(at 132.08 54.61 0)
 			(hide yes)
@@ -2629,7 +2629,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "55572885-0eaf-5293-83c0-5e6e28c36bc5"))
+		(pin "1" (uuid "76f57f83-4bab-5d63-8b31-83fb752f29dd"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
@@ -2642,7 +2642,7 @@
 	(wire
 		(pts (xy 132.08 64.77) (xy 132.08 67.31))
 		(stroke (width 0) (type default))
-		(uuid "f1f2f1a3-e16a-5592-aea5-039f98679e0c")
+		(uuid "f31368b9-f647-5592-9a7b-8f64291cdba0")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2653,7 +2653,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "e565f9f6-d13f-511e-846d-24f73ef543d0")
+		(uuid "569a664b-e793-53d6-89bf-e21dbcef9fb4")
 		(property "Reference" "#PWRMFC007"
 			(at 132.08 67.31 0)
 			(hide yes)
@@ -2688,7 +2688,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "8068f99a-3e48-5963-9197-33d37398e831"))
+		(pin "1" (uuid "a3d63e61-ac50-5e46-9063-5bb6e4fd97e8"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
@@ -4061,8 +4061,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3808c563-8ef9-5fc4-9e30-10f2c0d70c7c")
-		(property "Reference" "R59"
+		(uuid "61c5c008-5d48-562c-a97a-7d54d3bb8b13")
+		(property "Reference" "R67"
 			(at 37.86 274.32 90)
 			(effects
 				(font (size 1.27 1.27))
@@ -4109,12 +4109,12 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "bc15aa09-a0ed-5d44-8922-72f2ea581d16"))
-		(pin "2" (uuid "a59bf3e3-5949-5819-9079-cb756b7d1fcb"))
+		(pin "1" (uuid "40c397b4-ae56-5ccd-aede-5dff8aa4afa9"))
+		(pin "2" (uuid "bf880d3e-36ac-537f-8774-7d9b7456c12f"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
-					(reference "R59")
+					(reference "R67")
 					(unit 1)
 				)
 			)
@@ -4123,7 +4123,7 @@
 	(wire
 		(pts (xy 31.75 274.32) (xy 29.21 274.32))
 		(stroke (width 0) (type default))
-		(uuid "c1b92b90-a0f9-5dfd-b740-79c9b99b1bb3")
+		(uuid "c5b53118-c3a1-581a-ace4-922d0bd74fb8")
 	)
 	(global_label "RS485_DE"
 		(shape passive)
@@ -4132,12 +4132,12 @@
 			(font (size 1.27 1.27))
 			(justify right)
 		)
-		(uuid "623ead87-d691-571e-8341-93ba36556886")
+		(uuid "22c266af-3aa5-5c85-b6eb-1e6dbcdfc226")
 	)
 	(wire
 		(pts (xy 39.37 274.32) (xy 41.91 274.32))
 		(stroke (width 0) (type default))
-		(uuid "1c99e650-f680-5a26-9e9a-4c96623520d3")
+		(uuid "a42d511f-e310-5163-a9ca-5af08e42c117")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4148,7 +4148,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "9e9dc728-737c-51ab-92d0-ae2aa984691d")
+		(uuid "a6f02e9c-037e-592f-9010-58b137acaf4c")
 		(property "Reference" "#PWRMFC014"
 			(at 41.91 274.32 90)
 			(hide yes)
@@ -4183,7 +4183,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "332abc7e-182b-5fc7-9d57-5ec7f2fcb6dc"))
+		(pin "1" (uuid "29024bd2-90bb-5bf2-ad78-cf86b5384303"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
@@ -4202,8 +4202,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9361cd38-58f1-5b93-8e8e-00cd720eee5d")
-		(property "Reference" "C65"
+		(uuid "af954058-ac14-58fe-909c-e695c3391832")
+		(property "Reference" "C69"
 			(at 136.08 222.52 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -4250,12 +4250,12 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "1f5b4571-c26a-5020-9ffa-4937dfd9003b"))
-		(pin "2" (uuid "ce895e3a-f130-50fe-ab0c-84bbf3b30741"))
+		(pin "1" (uuid "f07fb0aa-4044-541b-af65-3c8d82e3c08e"))
+		(pin "2" (uuid "d22bffaf-1f47-5f43-89b9-3edb67b8565e"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
-					(reference "C65")
+					(reference "C69")
 					(unit 1)
 				)
 			)
@@ -4264,7 +4264,7 @@
 	(wire
 		(pts (xy 132.08 219.71) (xy 132.08 217.17))
 		(stroke (width 0) (type default))
-		(uuid "d55ed7b2-41a7-5065-ac5c-f4ef3704a86f")
+		(uuid "cc7207cd-613b-5c29-9d93-63e62468307e")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -4275,7 +4275,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "dd21c97d-fc5b-5670-825c-f0e9b06842da")
+		(uuid "72f3e4a5-5773-5985-95c0-5f536d1866dc")
 		(property "Reference" "#PWRMFC015"
 			(at 132.08 217.17 0)
 			(hide yes)
@@ -4310,7 +4310,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "24373f27-d4a1-5db7-9699-a534eca3b33e"))
+		(pin "1" (uuid "032bd88a-616c-5d32-a643-e6d253cefbe2"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
@@ -4323,7 +4323,7 @@
 	(wire
 		(pts (xy 132.08 227.33) (xy 132.08 229.87))
 		(stroke (width 0) (type default))
-		(uuid "79740bbe-5f00-5b29-a0b4-e051af41a68e")
+		(uuid "2ea79b53-707d-598a-9288-f3259d260589")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4334,7 +4334,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "12a16326-6b36-56c4-a155-39825c5cd5f0")
+		(uuid "a940730b-6b73-57b3-b820-cb9c502e25b6")
 		(property "Reference" "#PWRMFC016"
 			(at 132.08 229.87 0)
 			(hide yes)
@@ -4369,7 +4369,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "784f55b9-2ec7-5103-ba72-b2c113a4b437"))
+		(pin "1" (uuid "7c19fb00-1d85-5763-bd8d-669229ef864b"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
@@ -4549,8 +4549,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6cfd3dde-2a37-5036-bbab-d36228e7d0b0")
-		(property "Reference" "R60"
+		(uuid "06b2abfe-a226-5411-acba-80fb7bf4c148")
+		(property "Reference" "R68"
 			(at 180.1 264.16 90)
 			(effects
 				(font (size 1.27 1.27))
@@ -4597,12 +4597,12 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "4d890037-baf2-527d-af05-5016b53eea2b"))
-		(pin "2" (uuid "0c0e184a-4c21-547b-84ed-6df8c3363992"))
+		(pin "1" (uuid "48669334-db6c-5d14-9343-ed2de7b1193d"))
+		(pin "2" (uuid "d9599506-3370-567b-829a-091f88e82a41"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
-					(reference "R60")
+					(reference "R68")
 					(unit 1)
 				)
 			)
@@ -4611,7 +4611,7 @@
 	(wire
 		(pts (xy 173.99 264.16) (xy 171.45 264.16))
 		(stroke (width 0) (type default))
-		(uuid "a729bf4b-b22a-5ded-af0b-2a033a8b2e9f")
+		(uuid "257ba736-df9b-5172-9e3f-edcb75f653d2")
 	)
 	(label "RS485_A"
 		(at 171.45 264.16 180)
@@ -4619,12 +4619,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "19538c49-837f-5622-b560-0c3b1137c9ae")
+		(uuid "ff1e35ca-8caf-5574-93af-534a7ce0af23")
 	)
 	(wire
 		(pts (xy 181.61 264.16) (xy 184.15 264.16))
 		(stroke (width 0) (type default))
-		(uuid "f83aeb78-c50f-5ae9-a667-eead7a0c91c6")
+		(uuid "944e723e-c58e-5542-8e57-0e89df05a7c1")
 	)
 	(label "RS485_T"
 		(at 184.15 264.16 0)
@@ -4632,7 +4632,7 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "b10cc110-1875-521f-8562-ea9d764a077f")
+		(uuid "8ea0a026-9493-56cd-b010-fa47ad4f561c")
 	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_2_Open")
@@ -4643,8 +4643,8 @@
 		(on_board yes)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "75c7f1be-df0e-5b17-8ad1-ca94769a2a18")
-		(property "Reference" "JP14"
+		(uuid "c56650a5-de95-504b-82f4-9ef315ccda2d")
+		(property "Reference" "JP10"
 			(at 213.36 261.86 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -4677,12 +4677,12 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "04e63add-bf02-5345-917a-1804a6a0fa9b"))
-		(pin "2" (uuid "958b2571-7c4b-5219-93d1-40e4a4606648"))
+		(pin "1" (uuid "127b78db-ab95-5678-9be6-5099104da90c"))
+		(pin "2" (uuid "1c64e52b-afce-52c2-8a12-c3930eccb60b"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
-					(reference "JP14")
+					(reference "JP10")
 					(unit 1)
 				)
 			)
@@ -4691,7 +4691,7 @@
 	(wire
 		(pts (xy 208.28 264.16) (xy 205.74 264.16))
 		(stroke (width 0) (type default))
-		(uuid "053dc356-45e8-5a51-a2af-afaed259660c")
+		(uuid "e5fa076f-1cfd-5e45-a413-6aed3b3b72a4")
 	)
 	(label "RS485_T"
 		(at 205.74 264.16 180)
@@ -4699,12 +4699,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "598c1256-b018-5f25-9326-1c6395e43818")
+		(uuid "7cdb5c94-cd50-571d-85cf-87d5e7cefff0")
 	)
 	(wire
 		(pts (xy 218.44 264.16) (xy 220.98 264.16))
 		(stroke (width 0) (type default))
-		(uuid "463f2cf4-320a-5741-8008-98bc71193298")
+		(uuid "10ebbf2f-d53d-5a13-ba79-ed0ce0e48345")
 	)
 	(label "RS485_B"
 		(at 220.98 264.16 0)
@@ -4712,7 +4712,7 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "7b08dea7-56cd-556a-8f57-8c028151006b")
+		(uuid "399a4013-a6e8-5d3e-90dd-0ff0ba433cc7")
 	)
 	(text "RS-232 for flow controllers: all ports share one line, as in a multi-drop box. Each port also carries the supply."
 		(exclude_from_sim no)
