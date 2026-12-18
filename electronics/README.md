@@ -98,6 +98,8 @@ GND at the controller. So an open input reads high, and a switch or Hall
 switch that closes to GND reads low. All six can be read as digital pins.
 
 A header that is not fitted, SPARE, has what is left: 5V, A2, A6, A7, GND.
+A2 is also the serial line to the stepper drivers
+([below](#the-drivers-serial-line)).
 A6 and A7 can only be read as analog inputs.
 
 ### Stepper modules
@@ -105,7 +107,36 @@ A6 and A7 can only be read as analog inputs.
 Plug each module in with its EN pin at the corner marked EN. With the bridges
 as made, a TMC2209 runs at 8 microsteps, which is what the firmware expects.
 Set the motor current with the module's trimmer. For an A4988 or DRV8825, open
-the bridge from the sixth pin to GND and close the one next to it.
+the bridge from the sixth pin to GND (JP4, JP10) and the serial line's (JP6,
+JP12), and close the one between them (JP5, JP11).
+
+### The drivers' serial line
+
+One line from the selector controller's pin A2 reaches both sockets, through
+1 k, with 10 k to 5 V. A TMC2209 talks on a single wire, so the controller
+sends and listens on the same pin. Over it, firmware can set a driver's
+current and microsteps, read whether a motor is plugged in or the driver is
+hot, and set up its stall detection. **No firmware uses it yet**: the
+selector firmware leaves the pin alone, and the modules then run from their
+pins and trimmer as before.
+
+| Bridge | Driver 1 | Driver 2 | As made | What it does |
+|---|---|---|---|---|
+| Serial line to the module's fifth pin | JP6 | JP12 | closed | Where a Trinamic TMC2209 SilentStepStick has its PDN_UART pin |
+| Serial line to the module's fourth pin | JP7 | JP13 | open | Where a BIGTREETECH TMC2209 has it, as it comes. Close this one for such a module, and open the other |
+| MS1 to 5 V | JP2 | JP8 | open | A driver's address on the line is its MS1 and MS2. Close JP8 to make driver 2 number 1, or both drivers answer as number 0 |
+| MS2 to 5 V | JP3 | JP9 | open | |
+
+* **With JP8 closed and no firmware that uses the line, driver 2 does not
+  run at 8 microsteps** (at 32, by Trinamic's data sheet): MS1 is both.
+  Firmware that uses the line sets the microsteps itself.
+* The fourth pin has 100 k to GND. On a SilentStepStick it is SPREAD, which
+  low leaves the quiet mode on.
+* **A driver's DIAG pin**, which goes high at a stall, is on two extra pins
+  at the end of a module and not on the socket. To use it, run a wire from
+  it to a free input of SENSORS.
+* Which pin is which on the modules is from their makers' pages, not from a
+  module on the bench.
 
 The stage's two motors are NEMA 17 ones rated for 1.5 to 2 A, one of them
 with a 5:1 gearbox. A TMC2209 module runs such a motor at about 1 to 1.2 A
@@ -217,7 +248,7 @@ Things the checks cannot show, most important first:
 ## Ordering
 
 * Board: upload `fab/gerber_jlcpcb.zip`. Four layers, 1.6 mm, 160 x 120 mm.
-* Assembly, top side: `fab/bom_jlcpcb.csv` and `fab/cpl_jlcpcb.csv`. 195 parts
+* Assembly, top side: `fab/bom_jlcpcb.csv` and `fab/cpl_jlcpcb.csv`. 197 parts
   of 33 kinds. The chips come to roughly $35 a board (ATmega2560 $12.70,
   FT4232HL $13.46). Nine kinds are "extended" parts, at about $3 each per order.
   Every number in the parts list was read from jlcpcb.com on 2026-12-16, and

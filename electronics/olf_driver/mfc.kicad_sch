@@ -4061,8 +4061,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "61c5c008-5d48-562c-a97a-7d54d3bb8b13")
-		(property "Reference" "R67"
+		(uuid "7245ce3a-4be5-557e-a854-bfe535398eda")
+		(property "Reference" "R69"
 			(at 37.86 274.32 90)
 			(effects
 				(font (size 1.27 1.27))
@@ -4109,12 +4109,12 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "40c397b4-ae56-5ccd-aede-5dff8aa4afa9"))
-		(pin "2" (uuid "bf880d3e-36ac-537f-8774-7d9b7456c12f"))
+		(pin "1" (uuid "97dc9144-7196-544d-8e82-2709e6ddb063"))
+		(pin "2" (uuid "00cf5d0e-c055-51c0-8dc4-cf51a91c4dac"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
-					(reference "R67")
+					(reference "R69")
 					(unit 1)
 				)
 			)
@@ -4123,7 +4123,7 @@
 	(wire
 		(pts (xy 31.75 274.32) (xy 29.21 274.32))
 		(stroke (width 0) (type default))
-		(uuid "c5b53118-c3a1-581a-ace4-922d0bd74fb8")
+		(uuid "6ca25b58-2047-52f2-87c2-267e894848a8")
 	)
 	(global_label "RS485_DE"
 		(shape passive)
@@ -4132,12 +4132,12 @@
 			(font (size 1.27 1.27))
 			(justify right)
 		)
-		(uuid "22c266af-3aa5-5c85-b6eb-1e6dbcdfc226")
+		(uuid "460e16e8-dada-5e73-9f0d-c9396efa289a")
 	)
 	(wire
 		(pts (xy 39.37 274.32) (xy 41.91 274.32))
 		(stroke (width 0) (type default))
-		(uuid "a42d511f-e310-5163-a9ca-5af08e42c117")
+		(uuid "bced913b-7fa4-5dea-896a-2e341eb39482")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4148,7 +4148,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "a6f02e9c-037e-592f-9010-58b137acaf4c")
+		(uuid "003f86c4-fc85-5d48-9e90-de97bb5ced3b")
 		(property "Reference" "#PWRMFC014"
 			(at 41.91 274.32 90)
 			(hide yes)
@@ -4183,7 +4183,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "29024bd2-90bb-5bf2-ad78-cf86b5384303"))
+		(pin "1" (uuid "768d62f9-815b-5498-950d-804c2bc1a78c"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
@@ -4549,8 +4549,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "06b2abfe-a226-5411-acba-80fb7bf4c148")
-		(property "Reference" "R68"
+		(uuid "15c0f394-8bcf-5044-bf8b-64b57340b0b5")
+		(property "Reference" "R70"
 			(at 180.1 264.16 90)
 			(effects
 				(font (size 1.27 1.27))
@@ -4597,12 +4597,12 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "48669334-db6c-5d14-9343-ed2de7b1193d"))
-		(pin "2" (uuid "d9599506-3370-567b-829a-091f88e82a41"))
+		(pin "1" (uuid "cc64ac1a-8ce8-5958-9348-02a0a76dc10b"))
+		(pin "2" (uuid "ea963038-b718-58c3-be35-c3a7482de8bd"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
-					(reference "R68")
+					(reference "R70")
 					(unit 1)
 				)
 			)
@@ -4611,7 +4611,7 @@
 	(wire
 		(pts (xy 173.99 264.16) (xy 171.45 264.16))
 		(stroke (width 0) (type default))
-		(uuid "257ba736-df9b-5172-9e3f-edcb75f653d2")
+		(uuid "04d1b157-6901-58ad-a8d6-f67fd3327cd6")
 	)
 	(label "RS485_A"
 		(at 171.45 264.16 180)
@@ -4619,12 +4619,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "ff1e35ca-8caf-5574-93af-534a7ce0af23")
+		(uuid "a662cfa6-5763-5d31-b5fb-9a5df51a2f9a")
 	)
 	(wire
 		(pts (xy 181.61 264.16) (xy 184.15 264.16))
 		(stroke (width 0) (type default))
-		(uuid "944e723e-c58e-5542-8e57-0e89df05a7c1")
+		(uuid "c2adc542-b8ee-57a3-b2b2-d0bae8ba7a21")
 	)
 	(label "RS485_T"
 		(at 184.15 264.16 0)
@@ -4632,7 +4632,7 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "8ea0a026-9493-56cd-b010-fa47ad4f561c")
+		(uuid "bed57609-2c1d-52b8-baf7-0e6a781d5029")
 	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_2_Open")
@@ -4643,8 +4643,8 @@
 		(on_board yes)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "c56650a5-de95-504b-82f4-9ef315ccda2d")
-		(property "Reference" "JP10"
+		(uuid "75c7f1be-df0e-5b17-8ad1-ca94769a2a18")
+		(property "Reference" "JP14"
 			(at 213.36 261.86 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -4677,12 +4677,12 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "127b78db-ab95-5678-9be6-5099104da90c"))
-		(pin "2" (uuid "1c64e52b-afce-52c2-8a12-c3930eccb60b"))
+		(pin "1" (uuid "04e63add-bf02-5345-917a-1804a6a0fa9b"))
+		(pin "2" (uuid "958b2571-7c4b-5219-93d1-40e4a4606648"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/7bf0614e-1d81-59a0-8d63-b1090a7b6abc"
-					(reference "JP10")
+					(reference "JP14")
 					(unit 1)
 				)
 			)
@@ -4691,7 +4691,7 @@
 	(wire
 		(pts (xy 208.28 264.16) (xy 205.74 264.16))
 		(stroke (width 0) (type default))
-		(uuid "e5fa076f-1cfd-5e45-a413-6aed3b3b72a4")
+		(uuid "053dc356-45e8-5a51-a2af-afaed259660c")
 	)
 	(label "RS485_T"
 		(at 205.74 264.16 180)
@@ -4699,12 +4699,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "7cdb5c94-cd50-571d-85cf-87d5e7cefff0")
+		(uuid "598c1256-b018-5f25-9326-1c6395e43818")
 	)
 	(wire
 		(pts (xy 218.44 264.16) (xy 220.98 264.16))
 		(stroke (width 0) (type default))
-		(uuid "10ebbf2f-d53d-5a13-ba79-ed0ce0e48345")
+		(uuid "463f2cf4-320a-5741-8008-98bc71193298")
 	)
 	(label "RS485_B"
 		(at 220.98 264.16 0)
@@ -4712,7 +4712,7 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "399a4013-a6e8-5d3e-90dd-0ff0ba433cc7")
+		(uuid "7b08dea7-56cd-556a-8f57-8c028151006b")
 	)
 	(text "RS-232 for flow controllers: all ports share one line, as in a multi-drop box. Each port also carries the supply."
 		(exclude_from_sim no)

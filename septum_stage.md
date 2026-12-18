@@ -275,6 +275,8 @@ generator, and rebuilt (KiCad's checks pass; it is still not made or tested):
   which is enough: the lift has its gearbox.
 * **Two stepper sockets instead of three**, STEPPER 1 (tray) and 2 (lift).
   They also still serve two pinch selectors.
+* **A serial line to both drivers**, from the controller's pin A2, to set
+  their current and read their state. No firmware uses it yet.
 * **A connector SENSORS** where the third socket's was: 5 V, GND, and six
   inputs with pull-ups, for switches to GND and open-drain Hall switches.
 
@@ -332,16 +334,17 @@ Two of the six. The rest check that nothing went wrong, and can wait.
   would say so before a recording, and they cost $6. Their holes in the
   tray's floor can stay empty, and the board keeps the inputs.
 * **Sensing the motor's current instead of switches: not worth it here.**
-  No new chip is needed: the TMC2209 on the modules detects a stall. But the
-  board wires the modules to run by themselves, and this needs a serial line
-  to each (to set the threshold) and its DIAG pin on an input, firmware for
-  that, and tuning. It works from the motor's speed, so not when it is slow.
-  And it finds an end by running into it: the lift can push about 1 kN
-  through its gearbox, which is no way to find the top. For the tray (about
-  70 N) it would work, and replace a $2 switch.
-* **The serial line by itself would be worth having on a later board**: the
-  firmware could then set each motor's current, and see an unplugged motor
-  or a hot driver.
+  No new chip is needed: the TMC2209 on the modules detects a stall. It
+  takes a serial line to each driver, which the board now has, the driver's
+  DIAG pin wired to a free sensor input, firmware for both, and tuning. It
+  works from the motor's speed, so not when it is slow. And it finds an end
+  by running into it: the lift can push about 1 kN through its gearbox,
+  which is no way to find the top. For the tray (about 70 N) it would work,
+  and replace a $2 switch.
+* **The serial line is on the board for what else it gives**
+  ([electronics/README.md](electronics/README.md), "The drivers' serial
+  line"): firmware can set each motor's current, which the lift wants low,
+  and see an unplugged motor or a hot driver.
 
 ## Control
 
