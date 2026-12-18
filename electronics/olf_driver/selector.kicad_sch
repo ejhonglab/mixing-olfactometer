@@ -6011,7 +6011,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Module:Pololu_Breakout-16_15.2x20.3mm"
+		(property "Footprint" "olf_driver:Pololu_Breakout-16_15.2x20.3mm"
 			(at 325.12 66.04 0)
 			(hide yes)
 			(effects
@@ -7486,7 +7486,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Connector_Phoenix_MC:PhoenixContact_MC_1,5_8-G-3.81_1x08_P3.81mm_Horizontal"
+		(property "Footprint" "olf_driver:PhoenixContact_MC_1,5_8-G-3.81_1x08_P3.81mm_Horizontal"
 			(at 426.72 66.04 0)
 			(hide yes)
 			(effects
@@ -8183,7 +8183,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Module:Pololu_Breakout-16_15.2x20.3mm"
+		(property "Footprint" "olf_driver:Pololu_Breakout-16_15.2x20.3mm"
 			(at 325.12 142.24 0)
 			(hide yes)
 			(effects
@@ -9658,7 +9658,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Connector_Phoenix_MC:PhoenixContact_MC_1,5_8-G-3.81_1x08_P3.81mm_Horizontal"
+		(property "Footprint" "olf_driver:PhoenixContact_MC_1,5_8-G-3.81_1x08_P3.81mm_Horizontal"
 			(at 426.72 142.24 0)
 			(hide yes)
 			(effects
@@ -10589,7 +10589,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Connector_Phoenix_MC:PhoenixContact_MC_1,5_8-G-3.81_1x08_P3.81mm_Horizontal"
+		(property "Footprint" "olf_driver:PhoenixContact_MC_1,5_8-G-3.81_1x08_P3.81mm_Horizontal"
 			(at 426.72 233.68 0)
 			(hide yes)
 			(effects

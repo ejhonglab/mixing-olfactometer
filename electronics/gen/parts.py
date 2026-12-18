@@ -39,6 +39,24 @@ FP = {
     "stepstick": "Module:Pololu_Breakout-16_15.2x20.3mm",
 }
 
+# Kind: the hole its pins get, mm, where the part that is ordered needs a
+# larger one than KiCad's footprint has, which is drawn for another maker's
+# part.  From the data sheets of the parts in PART, read 2026-12-18.
+HOLE = {
+    "fuse_holder": 1.4,  # legs of 1.1 x 0.35 mm, 1.15 from corner to corner; KiCad has 1.05
+    "stepstick": 1.0,  # the socket strip's legs are 0.64 x 0.4 mm, its data sheet asks for 1.02; KiCad has 0.8
+    "term508_2": 1.6,  # pins 1 mm square, data sheet 1.6; KiCad has 1.4
+    **{f"term381_{n}": 1.4 for n in (3, 4, 6, 8)},  # pins 0.8 mm wide, data sheet 1.4; KiCad has 1.2
+}
+# Those footprints are copies in the project's own library, olf_driver/olf_driver.pretty,
+# which layout.py writes: KiCad's check compares each footprint on the board with its library.
+LOCAL = "olf_driver"
+WIDER = {}  # footprint: (KiCad's library it is copied from, hole)
+for _kind, _hole in HOLE.items():
+    _lib, _name = FP[_kind].split(":")
+    WIDER[_name] = (_lib, _hole)
+    FP[_kind] = f"{LOCAL}:{_name}"
+
 # kind: (symbol, value, footprint, JLCPCB number, manufacturer's number, by hand)
 PART = {
     "mega2560": ("MCU_Microchip_ATmega:ATmega2560-16A", "ATmega2560-16AU", "Package_QFP:TQFP-100_14x14mm_P0.5mm", "C22460", "ATMEGA2560-16AU", False),

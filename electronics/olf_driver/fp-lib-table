@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "olf_driver") (type "KiCad") (uri "${KIPRJMOD}/olf_driver.pretty") (options "") (descr "KiCad's footprints with the holes that the parts ordered need: written by gen/layout.py"))
+)

@@ -15,6 +15,7 @@ import pcbnew
 
 import circuit
 from model import uid
+from parts import LOCAL, WIDER
 
 FP_DIR = Path(os.environ["KICAD10_FOOTPRINT_DIR"])
 OX, OY = 40.0, 40.0  # of the board's corner, on KiCad's page
@@ -54,8 +55,16 @@ def overlap(a, b) -> bool:
 
 
 class Layout:
-    def __init__(self, design):
+    def __init__(self, design, out: Path):
         self.d = design
+        self.out = out
+        self.copied: set[str] = set()
+        for old in (out / f"{LOCAL}.pretty").glob("*.kicad_mod"):
+            old.unlink()
+        (out / "fp-lib-table").write_text(
+            f'(fp_lib_table\n\t(version 7)\n\t(lib (name "{LOCAL}") (type "KiCad") (uri "${{KIPRJMOD}}/{LOCAL}.pretty") (options "")'
+            ' (descr "KiCad\'s footprints with the holes that the parts ordered need: written by gen/layout.py"))\n)\n'
+        )
         self.board = pcbnew.BOARD()
         self.board.SetCopperLayerCount(4)
         self.nets = {}
@@ -71,9 +80,26 @@ class Layout:
         self.root = uid("root", design.name)
 
     # ------------------------------------------------------------------
+    def library(self, lib: str, name: str) -> Path:
+        """The folder a footprint is read from: KiCad's, or the project's own for a copy with other holes."""
+        if lib != LOCAL:
+            return FP_DIR / f"{lib}.pretty"
+        folder = self.out / f"{LOCAL}.pretty"
+        if name not in self.copied:
+            source, hole = WIDER[name]
+            fp = pcbnew.FootprintLoad(str(FP_DIR / f"{source}.pretty"), name)
+            for pad in fp.Pads():
+                if pad.GetDrillSize().x:
+                    pad.SetDrillSize(pcbnew.VECTOR2I(mm(hole), mm(hole)))
+            io = pcbnew.PCB_IO_MGR.FindPlugin(pcbnew.PCB_IO_MGR.KICAD_SEXP)
+            folder.mkdir(exist_ok=True)  # a library is a folder of footprint files
+            io.FootprintSave(str(folder), fp)
+            self.copied.add(name)
+        return folder
+
     def load(self, part):
         lib, name = part.footprint.split(":")
-        fp = pcbnew.FootprintLoad(str(FP_DIR / f"{lib}.pretty"), name)
+        fp = pcbnew.FootprintLoad(str(self.library(lib, name)), name)
         if fp is None:
             raise ValueError(f"{part.ref}: no footprint {part.footprint}")
         fp.SetFPID(pcbnew.LIB_ID(lib, name))
@@ -286,7 +312,7 @@ class Layout:
 
 def build(out: Path):
     d = circuit.build()
-    lay = Layout(d)
+    lay = Layout(d, out)
     lay.place()
     lay.outline()
     lay.zone("GND", pcbnew.In1_Cu)

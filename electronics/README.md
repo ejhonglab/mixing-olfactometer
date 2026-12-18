@@ -265,27 +265,29 @@ Things the checks cannot show, most important first:
    [Freerouting](https://github.com/freerouting/freerouting), which keeps
    widths and gaps and knows nothing else about the circuit. The tracks I
    would lay again by hand are the short ones that matter: the three crystals'
-   (8 to 18 mm, two of the six with two vias) and USB's two (22 and 25 mm,
+   (8 to 18 mm, two of the six with two vias) and USB's two (22 and 26 mm,
    with one and two vias, not laid as a pair). They will probably work as they
    are; they are not good practice. The 5 V and 3.3 V tracks are 0.4 mm wide
    where that fits and 0.2 mm elsewhere, which is most of their length.
-2. **Through-hole parts: the size of their holes.** The footprints are
-   KiCad's standard ones. I compared them with the footprints that JLCPCB's
-   library (EasyEDA's) has for the parts in `fab/by_hand.csv`: every hole is
-   where theirs is, with the same pin number, within 0.05 mm (the fuse clips'
-   apart). The sizes are not the same, and I could not read the parts' data sheets, so check these
-   against the data sheets or the parts themselves:
+2. **Through-hole parts.** The footprints are KiCad's standard ones, drawn
+   for other makers' parts than those in `fab/by_hand.csv`. I compared them
+   with those parts' data sheets, and with the footprints JLCPCB's library
+   (EasyEDA's) has for them: every hole is where the part's pin is, with the
+   same pin number. Four kinds of holes were too small, and are now as large
+   as the data sheets ask (`HOLE` in `gen/parts.py`; the changed footprints
+   are in `olf_driver/olf_driver.pretty`):
 
-   | Part | Hole on the board | In JLCPCB's footprint | |
+   | Part | Its legs | Hole, mm | KiCad's footprint had |
    |---|---|---|---|
-   | Fuse clips (C3130) | round, 1.05 mm, two 5.0 mm apart | slots 0.6 x 1.8 mm, 5.15 mm apart | **Probably does not fit**: their footprint is for flat legs. If the legs are wider than 1 mm, order the clips KiCad's footprint is drawn for (Littelfuse 111 series), or have the footprint changed |
-   | Socket strips for the stepper modules (C42431840) | 0.8 mm | 1.1 mm | Fits only if the legs are under 0.8 mm corner to corner |
-   | Terminal blocks, 3.81 mm (C8406, C7245, C7246, C14235) | 1.2 mm | 1.26 to 1.5 mm | KiCad's footprint is drawn for Phoenix Contact's part, not this one |
-   | Terminal blocks, 5.08 mm (C3697) | 1.4 mm | 1.7 mm | The same |
-   | USB socket (C720549) | 0.92 mm, and 2.33 mm for the shell | 1.0 mm and 2.5 mm | |
-   | DB9 sockets (C75749) | 1.0 mm, and 3.2 mm for the shell | 1.0 mm and 3.25 mm | Fits. How far they overhang the edge is not checked |
-   | Programming headers (C124384) | 1.0 mm | 1.05 mm | Fits |
+   | Fuse clips (C3130) | flat, 1.1 x 0.35 mm, two 4.8 +/- 0.3 mm apart | 1.4, two 5.0 mm apart | 1.05: less than the leg from corner to corner, 1.15 |
+   | Socket strips for the stepper modules (C42431840) | 0.64 x 0.4 mm | 1.0 (data sheet: 1.02) | 0.8: 0.05 mm to spare |
+   | Terminal blocks, 3.81 mm (C8406, C7245, C7246, C14235) | 0.8 mm wide | 1.4 (data sheet: 1.4) | 1.2 |
+   | Terminal blocks, 5.08 mm (C3697) | 1 mm square | 1.6 (data sheet: 1.6) | 1.4: less than the pin from corner to corner |
 
+   The USB socket (C720549) and the DB9 sockets (C75749) have exactly the
+   holes their data sheets draw. The data sheet of the fuse clips draws no
+   holes: 1.4 mm is the leg from corner to corner and 0.25 mm. How far the
+   DB9 sockets overhang the edge is not checked.
 3. **JLCPCB's placement preview.** JLCPCB counts a part's angle from the way
    its own footprint of that part is drawn, which for 12 chips here is not
    KiCad's way. `fab/cpl_jlcpcb.csv` has their angles: `gen/jlc_check.py`
