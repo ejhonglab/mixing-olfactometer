@@ -5,8 +5,8 @@
 
 For each design, the steps of loading a cassette by hand, as one picture and
 as an animation that shows a step every few seconds; the same for the stage
-that changes sets and washes the needles by itself; and cuts that show where
-the needles end.  They are not part of a build, as they take about half a
+of params.toml, which changes sets and washes the needles by itself, with its
+laser-cut plates; and cuts that show where the needles end.  They are not part of a build, as they take about half a
 minute per pose.
 """
 
@@ -26,6 +26,7 @@ from PIL import Image, ImageDraw
 from . import assembly as A
 from . import septum as P
 from . import septum_stage as G
+from .params import load
 from .pictures import cut_side
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,7 +35,7 @@ SIZE = (1300, 960)
 TOP = 120  # pixels above the drawing, for the title and what the step does
 SIDE = 285  # and on each side of it, for the callouts
 INK = {"ink": (55, 55, 60), "air": (30, 100, 195), "odor": (200, 95, 10)}
-STAGE_SIZE = (1400, 1260)  # the stage is taller than a cassette
+STAGE_SIZE = (1800, 1150)  # the stage is much longer than a cassette
 SECONDS = 3.5  # each step is shown this long in an animation
 
 
@@ -129,22 +130,41 @@ def by_hand(design: int) -> list[Image.Image]:
     ]
 
 
-STAGE_TITLE = "Changing sets and washing the needles with two steppers (head of design {})"
+STAGE_VIEW = (-1.0, 0.75, -0.5)  # from the front and the left, so that the tray's travel shows
 
 
-def stage(design: int = 2) -> list[Image.Image]:
-    """The stage going from one set to the next by way of the wash row, one picture per move."""
-    steps = G.steps()
-    poses = [meshes_of(G.items(design, s.at, s.up), 0.12) for s in steps]
-    shot = Shot(poses, size=STAGE_SIZE)
-    return [shot.draw(m, STAGE_TITLE.format(design), f"Step {i + 1} of {len(steps)}. {s.text}", G.callouts(design, s)) for i, (m, s) in enumerate(zip(poses, steps))]
+def stage(p=None) -> list[Image.Image]:
+    """The stage of params.toml going from one set to the next by way of the wash rows, one picture per move."""
+    st = G.Geometry(p or load(ROOT / "params.toml"))
+    steps = G.steps(st)
+    title = f"The stage: {st.rows} row{'s' if st.rows > 1 else ''} of six vials per set, {st.sets} sets and the wash rows"
+    poses = [meshes_of(G.items(st, s.at, s.down), 0.12) for s in steps]
+    shot = Shot(poses, STAGE_VIEW, STAGE_SIZE, side=330)
+    return [shot.draw(m, title, f"Step {i + 1} of {len(steps)}. {s.text}", G.callouts(st, s)) for i, (m, s) in enumerate(zip(poses, steps))]
 
 
-def stage_with(design: int) -> Image.Image:
-    """One picture of the stage with another head, connected to a set."""
-    s = G.Step("The same stage with the other head. The carrier tube is fixed too:\nits outlet needles go into a row's vials when stepper 2 lifts the tray.", 1, True)
-    poses = [meshes_of(G.items(design, s.at, up), 0.12) for up in (True, False)]
-    return Shot(poses, size=STAGE_SIZE).draw(poses[0], STAGE_TITLE.format(design), s.text, G.callouts(design, s))
+def plates(p=None, px: float = 2.0) -> Image.Image:
+    """The stage's laser-cut plates, side by side, as the SVG files of a build have them."""
+    st = G.Geometry(p or load(ROOT / "params.toml"))
+    flats, gap, top = G.flats(st), 30.0, 70
+    w = sum(f.size[0] for f in flats) + gap * (len(flats) + 1)
+    h = max(f.size[1] for f in flats) + 2 * gap
+    img = Image.new("RGB", (round(w * px), round(h * px) + top), "white")
+    d = ImageDraw.Draw(img)
+    d.text((18, 12), "The stage's plates for the laser cutter (out/laser/*.svg): red is cut", fill=(20, 20, 20), font=_font(27))
+    x0 = gap
+    for f in flats:
+        fx = lambda x: (x0 + x - f.x0) * px  # noqa: E731, B023
+        fy = lambda y: top + (gap + f.y1 - y) * px  # noqa: E731, B023
+        d.rectangle([fx(f.x0), fy(f.y1), fx(f.x1), fy(f.y0)], outline=(220, 30, 30), width=2)
+        for x, y, dia in f.holes:
+            d.ellipse([fx(x - dia / 2), fy(y + dia / 2), fx(x + dia / 2), fy(y - dia / 2)], outline=(220, 30, 30), width=2)
+        for a, b, c, e in f.slots:
+            d.rectangle([fx(a), fy(e), fx(b), fy(c)], outline=(220, 30, 30), width=2)
+        n = G.flat_count(st, f.name)
+        d.text((fx(f.x0), fy(f.y0) + 8), f"{f.name}\n{f.size[0]:.0f} x {f.size[1]:.0f} mm, {f.t:g} mm sheet" + (f", {n} of them" if n > 1 else ""), fill=(40, 40, 40), font=_font(17))
+        x0 += f.size[0] + gap
+    return img
 
 
 def _cut(items, x0: float, x1: float, keep) -> list[Mesh]:
@@ -213,8 +233,8 @@ def main(argv=None) -> int:
         if name == "cuts":
             files = [save(cuts(), out / "septum_cuts.png")]
         elif name == "stage":
-            frames = stage(2)
-            files = [save(sheet(frames), out / "septum_stage.png"), animation(frames, out / "septum_stage.gif"), save(stage_with(3), out / "septum_stage_3.png")]
+            frames = stage()
+            files = [save(sheet(frames), out / "septum_stage.png"), animation(frames, out / "septum_stage.gif"), save(plates(), out / "septum_stage_plates.png")]
         else:
             frames = by_hand(int(name))
             files = [save(sheet(frames), out / f"septum_{name}.png"), animation(frames, out / f"septum_{name}.gif")]

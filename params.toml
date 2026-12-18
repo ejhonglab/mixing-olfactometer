@@ -295,3 +295,40 @@ tongue_t = 1.2
 # plate to the selector's wall.
 level = 7.0
 reach = 27.0
+
+# ----------------------------------------------------------------------
+[stage]
+# The stage that changes sets of vials with septa, and washes the needles, by
+# itself (septum_stage.md).  A set is `rows` rows of six vials, connected at
+# once: 1 row for a 6-vial test, 2 for the 12-valve system (11 odors), 3 for
+# the 18-valve one (17).  `sets` is how many to change between; a group of
+# wash rows is added.
+rows = 2
+sets = 5
+# Between rows of vials on the tray.  The vials are 28 mm across.
+row_pitch = 30.0
+# The room there is for it: along the rows (x), along the tray's travel (y),
+# and its height.  A build fails if the stage is larger, and says which
+# numbers of rows and sets would fit.  These are the strip beside the
+# microscope's head on the downstairs rig (README, "On the downstairs rig").
+room_x = 260.0
+room_y = 850.0
+room_z = 1000.0
+# Length of the two 1/2 in posts the head slides on (Thorlabs TR12).
+post_len = 304.8
+# Newtons to push one needle through a septum.  A GUESS, which test 1 of
+# septum_vials.md measures.  The lift has to push all of a set's at once.
+needle_force = 5.0
+# The lift: holding torque of its motor in N m at the current its driver
+# gives (about 1 A), the ratio of its gearbox, and its leadscrew's lead.
+lift_torque = 0.25
+lift_gear = 5.18
+lift_lead = 2.0
+# Lead of the leadscrew that moves the tray.
+row_lead = 8.0
+# Thickness of the laser-cut sheet for the plates, and for the lid.
+sheet = 6.0
+lid_sheet = 3.0
+# The laser cutter's bed.  A GUESS: set it to the lab's.
+laser_x = 600.0
+laser_y = 400.0

@@ -305,7 +305,7 @@ def magazine_lines(p) -> list[str]:
     return lines
 
 
-def write(g: Geometry, results, path: Path, sg: S.Geometry | None = None) -> Path:
+def write(g: Geometry, results, path: Path, sg: S.Geometry | None = None, st=None) -> Path:
     r = g.p.restrictor
     psi = flow.psi_for(r.part, r.slot_flow)
     low, high = flow.psi_window(g.p, 0.05)
@@ -328,6 +328,10 @@ def write(g: Geometry, results, path: Path, sg: S.Geometry | None = None) -> Pat
     ]
     if sg is not None:
         lines += selector_lines(sg) + magazine_lines(sg.p)
+    if st is not None:
+        from . import septum_stage
+
+        lines += septum_stage.report_lines(st)
     lines += ["", "## Checks", "", "| | Check | Result |", "|---|---|---|"]
     lines += [f"| {'ok' if ok else '**FAIL**'} | {name} | {detail} |" for name, ok, detail in results]
     path.write_text("\n".join(lines) + "\n")

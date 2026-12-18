@@ -277,11 +277,16 @@ BAR_Z = (Z_IN_HUB - 6.0, Z_KEPT + 16.0, Z_KEPT + 6.0)
 PLATE_Z = (Z_PLATE, Z_PLATE + 16.0, Z_PLATE + 11.0)
 
 
-def needle_bar(design: int, lines: int = 6):
-    """The bar that carries the needles: one row of hubs, two, or one and the carrier tube."""
+def needle_bar(design: int, lines: int = 6, saddle: bool = True):
+    """The bar that carries the needles: one row of hubs, two, or one and the carrier tube.
+
+    Without its ``saddle`` it is as deep behind the inlet needles as in front
+    of them, to hang under a plate next to other bars (septum_stage.py)."""
     low = ZB + Z_IN_HUB + HUB_L - RIM - TIER
     y_in = Y + DY - FRONT  # the front of the inlet hubs' row
-    part = _tier(lines, Y + DY, Y_BACK, Z_IN_HUB) + _saddle(BAR_Z)
+    part = _tier(lines, Y + DY, Y_BACK if saddle else Y + DY + FRONT, Z_IN_HUB)
+    if saddle:
+        part += _saddle(BAR_Z)
     if design == 2:  # a second row, in front and higher, for the outlet needles' hubs
         y = Y - DY
         x0, x1 = _span(lines)
@@ -323,15 +328,16 @@ def row(lines: int = 6, y: float = Y, name: str = "", wash: bool = False) -> lis
     return out if wash else out + [Placed(f"liquid{name}", _sum(liquid(x, y) for x in xs), "liquid", "")]
 
 
-def head(design: int, lines: int = 6) -> list[Placed]:
+def head(design: int, lines: int = 6, saddle: bool = True) -> list[Placed]:
     """The bar and everything it carries, where its needles are in the vials."""
     if design not in (1, 2, 3):
         raise ValueError(f"design {design}: 1, 2 or 3")
     xs = vial_x(lines)
     yi, yo = Y + DY, Y - DY
-    out = [
-        Placed("needle_bar", needle_bar(design, lines), "needle_bar", ""),
-        Placed("needle_bar_bolt", bolt(BAR_Z), "steel", ""),
+    out = [Placed("needle_bar", needle_bar(design, lines, saddle), "needle_bar", "")]
+    if saddle:
+        out.append(Placed("needle_bar_bolt", bolt(BAR_Z), "steel", ""))
+    out += [
         Placed("inlet_keeper", keeper(lines, yi, Z_IN_HUB), "keeper", ""),
         Placed("inlet_needles", _sum(needle(x, yi, IN_TIP, IN_GAUGE) for x in xs), "steel", ""),
         Placed("inlet_fittings", _sum(fitting(x, yi, IN_TIP) for x in xs), "air", ""),

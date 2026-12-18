@@ -4,9 +4,11 @@ from cad_build import checks
 from cad_build.geom import box
 from cad_render import mesh_of
 
+from dock import build
 from dock import septum as P
 from dock import septum_pictures as D
 from dock import septum_stage as G
+from dock.params import load
 
 # a needle goes through its septum
 MEANT = (("inlet_needles", "septa"), ("outlet_needles", "septa"))
@@ -18,7 +20,6 @@ def named(items):
 
 def test_sketches_have_room_where_they_are_tight():
     assert all(v > 0.3 for v in P.clearances().values()), P.clearances()
-    assert all(v > 0.3 for v in G.clearances().values()), G.clearances()
 
 
 @pytest.mark.parametrize("design", [1, 2, 3])
@@ -69,52 +70,167 @@ def test_lifted_plate_lets_a_vial_out():
 def test_unknown_design():
     with pytest.raises(ValueError, match="1, 2 or 3"):
         P.items(4)
-    with pytest.raises(ValueError, match="only 2 and 3"):
-        G.items(1)
-    with pytest.raises(ValueError, match="row 4"):
-        G.items(2, at=G.ROWS)
+    with pytest.raises(ValueError, match="group 3"):
+        G.items(stage(sets=2), at=3)
+    with pytest.raises(ValueError, match="stage.rows"):
+        stage(rows=4)
 
 
 # ----------------------------------------------------------------------
 # The stage
 # ----------------------------------------------------------------------
-def stage_meant():
-    rows = [(n, f"septa_{r}") for r in range(G.ROWS) for n in ("inlet_needles", "outlet_needles")]
-    # a motor's shaft is in its coupler, or in the end of its leadscrew
-    return rows + [("lift_motor", "lift_screw"), ("row_motor", "rods")]
+def stage(**changes):
+    return G.Geometry(load(None, [f"stage.{k}={v}" for k, v in changes.items()]))
 
 
-@pytest.mark.parametrize("design,at", [(2, 0), (2, 1), (2, 2), (2, 3), (3, 1)])
-def test_stage_collides_nowhere(design, at):
-    for up in (True, False):
-        items = G.items(design, at, up)
-        assert checks.interferences(items, 1.0, stage_meant()) == [], (at, up)
-        it = named(items)
-        through = [checks.overlap_volume(it[n], it[f"septa_{r}"]) for n in ("inlet_needles", "outlet_needles") for r in range(G.ROWS)]
-        if up:  # every needle is in the row under it, and in no other
-            assert sorted(i for i, v in enumerate(through) if v > 1.0) == [at, G.ROWS + at]
-        else:  # and free of the lid, so that the tray may move
-            assert max(through) == 0.0
-            assert min(it[n].bounding_box().min.Z for n in ("inlet_needles", "outlet_needles")) > it["lid"].bounding_box().max.Z
+def stage_meant(st):
+    """A needle goes through the septum or the wash strip under it; a leadscrew's end is in its coupler; a tube is pushed over its needle."""
+    under = [f"septa_{g}_{j}" for g in range(1, st.groups) for j in range(st.rows)] + [f"wash_strip_{j}" for j in range(st.rows)]
+    pairs = [(f"{n}_{j}", u) for j in range(st.rows) for n in ("inlet_needles", "outlet_needles") for u in under]
+    return pairs + [("row_screw", "row_coupler"), ("lift_screw", "lift_coupler"), ("clamp_needles", "outlet_tubes")]
 
 
-def test_only_the_tray_and_platform_move():
-    a, b = named(G.items(2, 1, True)), named(G.items(2, 3, False))
-    still = [n for n in a if a[n].bounding_box().min.Z == pytest.approx(b[n].bounding_box().min.Z) and a[n].bounding_box().min.Y == pytest.approx(b[n].bounding_box().min.Y)]
-    # the head, its tubes and the carrier tube are among what stays put
-    assert {"needle_bar", "inlet_needles", "outlet_needles", "inlet_tubes", "outlet_tubes", "carrier_tube", "clamp", "frame", "base", "lift_motor"} <= set(still)
-    assert not {"tray", "lid", "platform", "rods", "row_motor", "vials_0", "vials_2"} & set(still)
-    # the platform's stepper lifts the other one, but not the other way round
-    assert a["row_motor"].bounding_box().min.Z - b["row_motor"].bounding_box().min.Z == pytest.approx(G.DROP)
-    assert a["row_motor"].bounding_box().min.Y == pytest.approx(b["row_motor"].bounding_box().min.Y)
+def failed(st):
+    return [(name, detail) for name, ok, detail in G.checks(st) if not ok]
 
 
-def test_change_of_sets_goes_by_the_wash_row():
-    steps = G.steps(1, 2)
-    assert [(s.at, s.up) for s in steps] == [(1, True), (1, False), (0, False), (0, True), (2, False), (2, True)]
-    # the tray only moves along its rods while it is down
-    assert all(not a.up or not b.up or a.at == b.at for a, b in zip(steps, steps[1:]))
-    assert named(G.items(2, 0, True))["caps_0"].bounding_box().min.Y == pytest.approx(named(P.items(2))["caps"].bounding_box().min.Y)
+@pytest.mark.parametrize("rows,sets", [(2, 5), (1, 1), (1, 6), (2, 2), (3, 3)])
+def test_stage_passes_its_checks(rows, sets):
+    st = stage(rows=rows, sets=sets)
+    assert failed(st) == []
+    assert all(v > 0.3 for v in G.clearances(st).values()), G.clearances(st)
+    assert st.length + st.travel <= st.rail_len < st.length + st.travel + 50
+
+
+def test_params_file_is_the_default_stage():
+    assert load(build.ROOT / "params.toml").stage == load(None).stage
+
+
+def test_stage_that_does_not_fit_says_what_would():
+    name, detail = failed(stage(rows=3, sets=5))[0]
+    assert name == "stage: fits its room"
+    assert "too long by" in detail and "3 rows with up to 3 sets" in detail and "2 rows with up to 5 sets" in detail and "at most 3 sets" in detail
+    # a room that is too narrow for any
+    name, detail = failed(stage(room_x=200))[0]
+    assert "too wide by" in detail and "No number of rows and sets fits" in detail
+    # one that only takes a single row
+    name, detail = failed(stage(rows=2, sets=5, room_y=300))[0]
+    assert "What fits: 1 row with up to 2 sets (2 rows of six do not fit with any number of sets)" in detail
+    assert G.options(load(None)) == {1: 6, 2: 5, 3: 3}
+
+
+def test_stage_size_follows_rows_and_sets():
+    w, d, h = stage(rows=2, sets=5).size()
+    for rows, sets in ((1, 5), (2, 4)):
+        w2, d2, h2 = stage(rows=rows, sets=sets).size()
+        assert (w2, h2) == (w, h) and d2 < d
+    # each further set adds a group to the tray and one to its travel
+    assert stage(rows=2, sets=5).half - stage(rows=2, sets=4).half == pytest.approx(60.0)
+
+
+def test_weak_lift_and_short_posts_are_noticed():
+    assert [n for n, _ in failed(stage(rows=3, sets=3, lift_gear=1.0, needle_force=10))] == ["stage: the lift is strong enough"]
+    assert [n for n, _ in failed(stage(post_len=254.0))] == ["stage: nothing is in the way of what moves", "stage: the posts are long enough"]
+    assert [n for n, _ in failed(stage(laser_x=300, laser_y=200))] == ["stage: the plates fit the laser's bed"]
+
+
+@pytest.mark.parametrize("rows", [1, 2, 3])
+def test_stage_collides_nowhere(rows):
+    st = stage(rows=rows, sets=2)
+    for at, down in ((1, True), (0, True), (2, False)):
+        items = G.items(st, at, down)
+        assert checks.interferences(items, 1.0, stage_meant(st)) == [], (at, down)
+
+
+@pytest.mark.parametrize("rows", [1, 3])
+def test_head_reaches_the_group_under_it_and_no_other(rows):
+    st = stage(rows=rows, sets=2)
+    for at in range(st.groups):
+        it = named(G.items(st, at, True))
+        under = [f"wash_strip_{j}" for j in range(rows)] if at == 0 else [f"septa_{at}_{j}" for j in range(rows)]
+        for j in range(rows):
+            for needles in (f"inlet_needles_{j}", f"outlet_needles_{j}"):
+                hit = [n for n in it if n.startswith(("septa_", "wash_strip_")) and checks.overlap_volume(it[needles], it[n]) > 0.5]
+                assert hit == [under[j]], (at, needles)
+    it = named(G.items(st, 1, False))  # lifted: clear of the lid, so that the tray may move
+    assert min(it[n].bounding_box().min.Z for n in it if "needles_" in n and not n.startswith("clamp")) > it["lid"].bounding_box().max.Z + 1.0
+
+
+def test_only_the_head_and_the_tray_move():
+    st = stage(rows=2, sets=2)
+    a, b = named(G.items(st, 1, True)), named(G.items(st, 2, False))
+    box = lambda s: s.bounding_box()  # noqa: E731
+    moved_y = {n for n in a if abs(box(a[n]).min.Y - box(b[n]).min.Y) > 0.01}
+    moved_z = {n for n in a if abs(box(a[n]).min.Z - box(b[n]).min.Z) > 0.01}
+    # the tray and what is on it only move along the rails, by one group
+    assert {"tray_floor", "tray_holes", "lid", "blocks", "row_nut", "magnets", "wash_block_0", "vials_1_0"} <= moved_y and not moved_y & moved_z - {"outlet_tubes"}
+    assert box(a["lid"]).min.Y - box(b["lid"]).min.Y == pytest.approx(st.group)
+    # the head only moves up and down, by the lift
+    assert {"head_plate", "spines", "bridge", "lift_nut", "bushing_blocks", "needle_bar_0", "inlet_needles_1", "outlet_needles_0", "inlet_tubes_0"} <= moved_z
+    assert box(b["head_plate"]).min.Z - box(a["head_plate"]).min.Z == pytest.approx(st.drop)
+    # the carrier tube, its clamps, both motors and both leadscrews stay where they are
+    still = set(a) - moved_y - moved_z
+    assert {"carrier_tube", "clamps", "clamp_needles", "posts", "beam", "rails", "row_motor", "lift_motor", "row_screw", "lift_screw", "rollers", "row_sensors"} <= still
+
+
+def test_every_group_of_rows_has_its_own_number():
+    st = stage(rows=2, sets=6)
+    plate = G.carriage_plate(st)
+    magnets = {(round(x, 3), round(y, 3)) for x, y, d in plate.holes if d == G.MAGNET_D}
+    assert len(magnets) == len(st.magnets())
+    seen = []
+    for g in range(st.groups):  # with group g under the head, which switches have a magnet over them
+        cy = st.carriage_y(g)
+        seen.append(sum(1 << k for k, x in enumerate(G.SENSOR_X) if (round(x, 3), round(G.SENSOR_Y - cy, 3)) in magnets))
+    assert seen == [st.code(g) for g in range(st.groups)] == [1, 2, 3, 4, 5, 6, 7]
+    # between groups no magnet is over a switch
+    cy = (st.carriage_y(0) + st.carriage_y(1)) / 2
+    assert not any((round(x, 3), round(G.SENSOR_Y - cy, 3)) in magnets for x in G.SENSOR_X)
+
+
+@pytest.mark.parametrize("rows,sets", [(1, 1), (2, 5), (3, 3)])
+def test_plates_for_the_laser(rows, sets, tmp_path):
+    import xml.etree.ElementTree as ET
+
+    st = stage(rows=rows, sets=sets)
+    flats = {f.name: f for f in G.flats(st)}
+    assert set(flats) == {"stage_tray_floor", "stage_tray_holes", "stage_lid", "stage_head_plate", "stage_wash_clamp"}
+    n = rows * 6
+    assert sum(d == G.VIAL_HOLE for _, _, d in flats["stage_tray_holes"].holes) == n * sets and len(flats["stage_tray_holes"].slots) == rows
+    assert sum(d == G.NEEDLE_HOLE for _, _, d in flats["stage_lid"].holes) == 2 * n * (sets + 1)
+    for f in flats.values():
+        assert f.problems() == []
+        root = ET.parse(f.write(tmp_path)).getroot()
+        ns = "{http://www.w3.org/2000/svg}"
+        assert root.get("width") == f"{f.size[0]:.3f}mm" and root.get("viewBox") == f"0 0 {f.size[0]:.3f} {f.size[1]:.3f}"
+        assert len(root.findall(f"{ns}circle")) == len(f.holes) and len(root.findall(f"{ns}rect")) == 1 + len(f.slots)
+        for c in root.findall(f"{ns}circle"):  # every hole is inside the plate
+            assert 0 < float(c.get("cx")) < f.size[0] and 0 < float(c.get("cy")) < f.size[1]
+        area = f.size[0] * f.size[1] - sum(3.141592653589793 * d * d / 4 for _, _, d in f.holes) - sum((b - a) * (e - c) for a, b, c, e in f.slots)
+        assert f.solid().volume == pytest.approx(area * f.t, rel=1e-3)
+    # a needle's hole in the lid is over its vial, and over a hole in the head's plate when that group is under the head
+    lid, head = flats["stage_lid"], flats["stage_head_plate"]
+    cy = st.carriage_y(1)
+    over = {(round(x, 2), round(y + cy, 2)) for x, y, d in lid.holes if d == G.NEEDLE_HOLE}
+    assert {(round(x, 2), round(y, 2)) for x, y, d in head.holes if d in (2 * P.HUB_R, 2 * P.IN_TUBE_R + 1.6)} <= over
+
+
+def test_flat_notices_holes_that_are_too_close():
+    from dock.flats import Flat
+
+    f = Flat("x", 0, 50, 0, 30, 3.0, holes=[(10, 10, 6), (16.5, 10, 6), (49, 15, 3)], slots=[(20, 30, 5, 12)])
+    text = " ".join(f.problems())
+    assert "hole of 6 at (10.0, 10.0) and hole of 6 at (16.5, 10.0)" in text and "hole of 3 at (49.0, 15.0) is within" in text and "opening" in text
+    assert Flat("y", 0, 50, 0, 30, 3.0, holes=[(10, 10, 6), (20, 10, 6)]).problems() == []
+
+
+def test_change_of_sets_goes_by_the_wash_rows():
+    st = stage(rows=2, sets=3)
+    steps = G.steps(st, 1, 2)
+    assert [(s.at, s.down) for s in steps] == [(1, True), (1, False), (0, False), (0, True), (0, False), (2, False), (2, True)]
+    # the tray only moves while the head is up
+    assert all(a.at == b.at or (not a.down and not b.down) for a, b in zip(steps, steps[1:]))
+    assert G.steps(stage(sets=1))[-1].at == 1  # with one set, back to it
 
 
 # ----------------------------------------------------------------------
@@ -145,7 +261,8 @@ def test_every_callout_is_near_something_drawn():
             items = P.items(design, lift=s.lift, plate_lift=s.plate_lift, outlets=s.outlets)
             for text, point, _ in P.callouts(design, s):
                 assert any(near(p.shape, point) for p in items), (design, s.text, text)
-    for design, s in [(2, s) for s in G.steps()] + [(3, G.steps()[0])]:
-        items = G.items(design, s.at, s.up)
-        for text, point, _ in G.callouts(design, s):
-            assert any(near(p.shape, point) for p in items), (design, s.text, text)
+    st = stage(rows=2, sets=2)
+    for s in G.steps(st):
+        items = G.items(st, s.at, s.down)
+        for text, point, _ in G.callouts(st, s):
+            assert any(near(p.shape, point) for p in items), (s.text, text)

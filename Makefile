@@ -1,9 +1,11 @@
 # make              set up the toolchain if needed, then build everything into out/
+#                   (parts to print in out/stl, plates for the laser cutter in out/laser)
 #                   (only if params.toml, the code or ARGS changed since the last build)
 # make ARGS="--set lever.handle_radius=70 --no-previews"
 # make docs         build if needed and copy the pictures into docs/ (for the README)
-# make sketch       draw the sketches of vials with septa (septum_vials.md) into out/ and docs/;
-#                   not part of a build, as it takes about 10 minutes
+# make sketch       draw the sketches of vials with septa and of the stage (septum_vials.md,
+#                   septum_stage.md) into out/ and docs/; not part of a build, as it takes
+#                   about 15 minutes
 # make test         run the test suite
 # make clean        delete the generated files (the next make builds from scratch)
 

@@ -406,10 +406,12 @@ T-bolts with wing nuts (10), and the smaller screws.
 
 **To do without a top made per odor**: [septum_vials.md](septum_vials.md)
 discusses stock vials with a septum, pierced by needles on the rig. It has
-sketches of three ways to do it, step by step, and of a stage with two
-steppers that changes sets and washes the needles by itself (`dock/septum.py`,
-`dock/septum_stage.py`, drawn by `make sketch`), the tests that would decide
-between them, and the parts for the first test.
+sketches of three ways to do it, step by step (`dock/septum.py`, drawn by
+`make sketch`), the tests that would decide between them, and the parts for
+the first test. [septum_stage.md](septum_stage.md) is a stage that connects 6,
+12 or 18 such vials at once, changes sets with two steppers, and washes the
+needles (`[stage]` in `params.toml`, `dock/septum_stage.py`): its sizes, its
+laser-cut plates, and its parts with prices. A build checks that it fits.
 
 **To test whether a check valve can replace a filter**: [check_valve_test.md](check_valve_test.md) says how, and what else it takes. Six of each:
 

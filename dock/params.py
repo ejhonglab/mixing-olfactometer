@@ -208,6 +208,26 @@ class Rack:
 
 
 @dataclass
+class Stage:
+    rows: int = 2
+    sets: int = 5
+    row_pitch: float = 30.0
+    room_x: float = 260.0
+    room_y: float = 850.0
+    room_z: float = 1000.0
+    post_len: float = 304.8
+    needle_force: float = 5.0
+    lift_torque: float = 0.25
+    lift_gear: float = 5.18
+    lift_lead: float = 2.0
+    row_lead: float = 8.0
+    sheet: float = 6.0
+    lid_sheet: float = 3.0
+    laser_x: float = 600.0
+    laser_y: float = 400.0
+
+
+@dataclass
 class Params(ParamSet):
     block: Block = field(default_factory=Block)
     seal: Seal = field(default_factory=Seal)
@@ -226,6 +246,7 @@ class Params(ParamSet):
     rig: Rig = field(default_factory=Rig)
     tops: Tops = field(default_factory=Tops)
     rack: Rack = field(default_factory=Rack)
+    stage: Stage = field(default_factory=Stage)
 
     def validate(self) -> "Params":
         b, s, v, f = self.block, self.seal, self.lever, self.frame
@@ -332,6 +353,23 @@ class Params(ParamSet):
         in_range("tops.tongue_t", o.tongue_t, 0.8, 2.4)
         in_range("rack.level", y.level, t.od + 2.5, 12.0)
         in_range("rack.reach", y.reach, 20.0, 50.0)
+        g = self.stage
+        in_range("stage.rows", g.rows, 1, 3)  # of six vials: 18 valves have 17 odors
+        in_range("stage.sets", g.sets, 1, 6)  # with the wash rows, seven numbers that three sensors can tell apart
+        in_range("stage.row_pitch", g.row_pitch, 29.5, 45.0)
+        in_range("stage.room_x", g.room_x, 100.0, 3000.0)
+        in_range("stage.room_y", g.room_y, 100.0, 3000.0)
+        in_range("stage.room_z", g.room_z, 100.0, 3000.0)
+        in_range("stage.post_len", g.post_len, 150.0, 600.0)
+        in_range("stage.needle_force", g.needle_force, 0.5, 30.0)
+        in_range("stage.lift_torque", g.lift_torque, 0.05, 2.0)
+        in_range("stage.lift_gear", g.lift_gear, 1.0, 30.0)
+        in_range("stage.lift_lead", g.lift_lead, 1.0, 8.0)
+        in_range("stage.row_lead", g.row_lead, 1.0, 8.0)
+        in_range("stage.sheet", g.sheet, 4.0, 10.0)
+        in_range("stage.lid_sheet", g.lid_sheet, 2.0, 6.0)
+        in_range("stage.laser_x", g.laser_x, 100.0, 2000.0)
+        in_range("stage.laser_y", g.laser_y, 100.0, 2000.0)
 
 
 def load(path: str | Path | None = None, overrides: list[str] | None = None) -> Params:

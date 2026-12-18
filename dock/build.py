@@ -1,5 +1,6 @@
-"""Build everything into ``out/``: STL, STEP, the print plates, the report and
-the pictures.  Exits with an error if a check fails.
+"""Build everything into ``out/``: STL, STEP, the print plates, the drawings
+for the laser cutter, the report and the pictures.  Exits with an error if a
+check fails.
 
     python -m dock.build --set lever.handle_radius=70 --no-previews
 """
@@ -19,6 +20,7 @@ from . import frame as F
 from . import parts, report, verify
 from . import magazine as M
 from . import selector as S
+from . import septum_stage as stage
 from . import tops as T
 from .params import Geometry, load
 
@@ -116,9 +118,14 @@ def main(argv=None) -> int:
     tops_at = plate_copies(g, tops_meshes, {"filter_bar": BAR_COPIES})
     write_plate(out / "filter_bars.3mf", tops_meshes, tops_at)
 
+    st = stage.Geometry(g.p)
+    for flat in stage.flats(st):  # the stage's plates, for the laser cutter
+        flat.write(out / "laser")
+
     print("checks ...", flush=True)
     results = verify.run(g, meshes) + verify.run_selector(sg, selector_meshes) + verify.run_magazine(g, lay, frame_meshes, tg, tops_meshes)
-    report.write(g, results, out / "report.md", sg)
+    results += stage.checks(st)
+    report.write(g, results, out / "report.md", sg, st)
 
     if not args.no_previews:
         from . import pictures

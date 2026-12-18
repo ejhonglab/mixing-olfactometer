@@ -114,7 +114,7 @@ What could take its place:
   [swapping.md](swapping.md) lacked. So with design 2 or 3, a tray of sets
   could move under one head, in place of the pinch selector and its 55 outlet
   tubes. It takes two axes, or a person who changes trays between recordings.
-  "By machine" below sketches it.
+  [septum_stage.md](septum_stage.md) is that machine.
 * **17 vials at once** are 34 needles and a longer row. Three bars of 6, 6 and
   5 are easier than one stroke of 100 to 340 N.
 * **Design 4** needs no needles, but a vial is open from the moment it is
@@ -127,11 +127,10 @@ they get there was not read for this note.
 
 ## Sketches
 
-`dock/septum.py` and `dock/septum_stage.py` draw designs 1 to 3 on a 6-vial
-cassette, with the caps and needles of test 1, and a stage that changes sets
-by itself. They are sketches to see how it could work: nothing in them is
-printed, exported or sized for strength. `make sketch` draws the pictures,
-which is not part of a build.
+`dock/septum.py` draws designs 1 to 3 on a 6-vial cassette, with the caps
+and needles of test 1. They are sketches to see how it could work: nothing in
+them is printed, exported or sized for strength. `make sketch` draws the
+pictures, which is not part of a build.
 
 In every picture, clean air and what carries it are blue, and odor and what
 carries it orange. Each animation shows one step every few seconds; the link
@@ -183,9 +182,9 @@ the vials down when they are pulled out.
 * **The plate and the bar could be one move**, if the plate hung from the bar
   on springs and reached the caps first. As drawn they are two, each locked by
   a wing nut. The plate is lifted another 22 mm to change vials.
-* **Design 3 by hand moves the carrier tube**, 30 mm with the bar, and its end
-  at the fly must not move. That is a reason to move the vials instead, as the
-  stage below does.
+* **Design 3 moves the carrier tube**, 30 mm with the bar, and its end at the
+  fly must not move. With design 3 the vials would have to be lifted to the
+  needles instead.
 * **Design 3 puts the carrier tube over every cassette**, so two cassettes
   stand end to end along it and not on either side: 11 vials are about 325 mm
   of tube, 310 ms from the first to the last. It does not fit the magazine as
@@ -204,63 +203,38 @@ the vials down when they are pulled out.
   and the outlet tubes at their full 300 mm. Where the carrier tube is, for 1
   and 2, is arbitrary.
 
-### By machine: changing sets, and washing the needles
+### By machine
 
-![The stage going from set 1 to set 2 by way of the wash row](docs/septum_stage.gif)
+![The stage going from set 1 to set 2 by way of the wash rows](docs/septum_stage.gif)
 
-[All six steps](docs/septum_stage.png), and
-[the same stage with the head of design 3](docs/septum_stage_3.png)
+[septum_stage.md](septum_stage.md) describes a stage that connects a set of
+6, 12 or 18 vials at once, changes to the next set with two steppers, and
+washes the needles in wells on house vacuum in between. It has the head of
+design 2. Its sizes, what fits the rig, its laser-cut plates and its parts
+with prices are there; it is not built.
 
-The head is fixed: the bar of design 2 or 3 with all its needles, the tubes,
-and the carrier tube. What moves is a tray under it, with a row of six vials
-for each set and, in front, a row of clean, empty vials with septa: the wash
-row.
+## Choosing between the designs
 
-* **Stepper 1 moves the tray to a row.** It turns a leadscrew between the two
-  rods the tray slides on, 34 mm from one row to the next.
-* **Stepper 2 lifts the tray onto the needles.** It turns a leadscrew under
-  the platform that carries those rods and stepper 1, which slides on four
-  upright rods. 32 mm takes the needles out of the vials and clear of the lid.
-* **A lid on the tray** (green) guides the needles, and holds the vials down
-  when the tray comes down. The tray is loaded on the bench: vials in, lid on,
-  four thumb nuts. Nothing is connected per vial.
-* **A change of sets is six moves**, with every valve shut: down, to the wash
-  row, up, flush, down, to the next set, up. To flush, every valve opens for
-  a few minutes, so clean air goes in through each inlet needle, through a
-  clean vial, and out through its outlet needle into the carrier tube.
-  Without washing it is three moves.
-* **Between recordings the needles can stand in the wash row**, shut off from
-  the room.
-* **No tube that carries odor moves**, in either design, and the carrier
-  tube's end at the fly stays where it is. Design 2 keeps its six outlet tubes
-  and their clamp on the rig for good. Design 3 has none.
-* **It would replace the pinch selector and the magazine**, with their tees
-  and 55 outlet tubes. The driver board has three sockets for stepper drivers,
-  so it could run both steppers. As for the selector, something has to tell
-  which row is up before a recording starts: a wrong row means mislabeled
-  odors. Both leadscrews hold without power, so the motors can be off while
-  recording.
-* **Design 1 cannot be changed over like this**, as each of its outlet needles
-  is put in by hand.
+* **Design 1 is the test rig, and the fallback.** Tests 1 to 3 need exactly
+  its parts: caps with septa, a bar of inlet needles, and an outlet needle
+  and tube per odor. It is loaded by hand, so nothing changes sets by
+  itself. If shared outlets cannot be kept clean, it is what remains, and it
+  still does away with the charcoal, the glue and the luer locks.
+* **Design 2 or 3 is needed for a machine**, since only they have every
+  needle on the head. Neither can be ruled out from the drawings. What
+  decides, most important first:
 
-What the sketch leaves open:
+| What decides | Design 2: outlet tubes to the clamps | Design 3: needles into the carrier tube |
+|---|---|---|
+| **Carry-over from what is shared** (test 2) | An 18 gauge needle and 300 mm of PTFE tube per vial. Passes only if the tubes flush clean | 60 to 70 mm of needle per vial. Much less to clean |
+| Onsets within a set | As now: all needles within 25 mm on the carrier tube, per row | 140 ms from the first to the last vial of a row, to be made up by opening valves early |
+| 12 or 18 vials at once | A clamp per row on one carrier tube, as the cassettes have now | The carrier tube has to pass over every row: about 325 mm and 310 ms for 11 vials, more for 17 |
+| What moves when the head does | Thin tubes bend by 32 mm | The carrier tube, unless the vials are lifted instead |
 
-* **Eleven vials per set.** It is drawn with one row of six. Eleven would be
-  two rows per set under a head with two rows of needle pairs, with twice the
-  force, or two stages.
-* **Its size.** As drawn, with the wash row and three sets, it stands on
-  300 x 345 mm and is 430 mm tall. Each further set adds a row, and 68 mm of
-  depth: 34 mm of tray and 34 mm of travel. It has not been placed on a rig.
-* **The force.** 36 to 120 N for a row of six, by the same guess as above,
-  and the weight of the tray and the platform. By swapping.md's estimate, a
-  leadscrew of 2 mm lead needs about 0.2 N m for 150 N, which a NEMA 17
-  gives.
-* **The wash vials collect what the needles carry**, so they are changed with
-  the tray, and a tray may want a wash row per change of sets. A well on
-  house vacuum in place of the wash vials would take the flush away from the
-  fly ("Cleaning shared needles").
-* **What holds the carrier tube** for design 2, switches or encoders, and the
-  firmware.
+* **So the stage is drawn for design 2**, and test 2 is what it stands on.
+  If the tubes do not flush clean and the bare needles do, design 3 is the
+  one to draw, for one row first. If neither does, design 1.
+* **Test 2 comes before any part of the stage is bought.**
 
 ## Cleaning shared needles
 
@@ -270,8 +244,7 @@ tilted tray, air will not clean it: change the needle.
 * **A wash position first.** A row of clean, empty vials with septa, which the
   head pierces between sets, with every valve open for a few minutes. Clean
   air then goes through the inlet needle, the vial and the outlet needle.
-  The same vials are the carry-over test. "By machine" above shows a stage
-  that does this by itself.
+  The same vials are the carry-over test.
 * **The material matters more than the method.** Bare stainless steel holds
   on to acids and amines, and needles with a silica coating much less. Keep
   silicone, Viton and long pieces of PTFE out of anything that is shared.
@@ -288,7 +261,8 @@ tilted tray, air will not clean it: change the needle.
 * **House vacuum** strips little more than a flow of clean air does. It is
   useful as a drain: a wash well on vacuum, behind one valve, pulls carrier
   air backwards through the outlet needles and takes what the flush carries
-  away from the fly and out of the box.
+  away from the fly and out of the box. [septum_stage.md](septum_stage.md)
+  has the wells, the valve and how it is connected.
 * **What to expect.** Volatile esters, alcohols and ketones should leave steel
   within minutes. Acids, amines, indole and long chains may not, and an animal
   sees less than a PID does. If cleaning fails for some odors, those keep a
