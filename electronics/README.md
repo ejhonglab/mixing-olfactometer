@@ -294,20 +294,24 @@ Things the checks cannot show, most important first:
    puts JLCPCB's footprint of each of the 155 parts on the board as that file
    says and compares its pads with the board's, pin for pin
    (`fab/rotation_check.csv`). It takes JLCPCB's footprints to be EasyEDA's,
-   which JLCPCB does not promise, so look at the preview all the same. Pin 1,
-   the cathode and the plus are marked in the board's print. Look first at
-   the three kinds where the lists that go by the package alone, as other
-   KiCad tools use, say otherwise than the part's own footprint:
+   which JLCPCB does not promise, so it was compared with their preview too:
+   on 2026-12-18, with the files as they were before the valves' current
+   sensor (commit `846027f`), the preview showed pin 1 of all twelve chips
+   then on the board, the plus of the three electrolytic capacitors, and the
+   cathodes of the LEDs and of D1, where the board's print marks them. That
+   includes the three kinds where the lists that go by the package alone, as
+   other KiCad tools use, say otherwise than the part's own footprint:
 
    | Part | In the file | By the package alone it would be |
    |---|---|---|
    | U3, FT4232HL | KiCad's angle | 270 more |
    | U1, USBLC6-2SC6 | 270 more than KiCad's | 180 more |
-   | C1, C56, C58, 100 uF electrolytic | KiCad's angle | 180 more |
+   | 100 uF electrolytic | KiCad's angle | 180 more |
 
-   Then the other chips (U2, U4 to U13), the 4 LEDs (D2 to D5) and the
-   diode D1. Tell JLCPCB in the order's remarks that pin 1 and the polarity
-   marks on the board are right, so that their engineers go by them.
+   U13, the current sensor's amplifier, came after that: it has passed
+   `jlc_check.py` and not the preview. Look at it, and at any part that is
+   changed later, in the preview of the order: pin 1, the cathode and the
+   plus are marked in the board's print.
 4. **The flow controllers** sharing one port has not been tried. It can be
    tried before ordering: two controllers on one RS-232 adapter, wired as in
    the manual's multiple device drawing, with `flow_controllers_port` set to
@@ -318,8 +322,10 @@ Things the checks cannot show, most important first:
 * Board: upload `fab/gerber_jlcpcb.zip`. Four layers, 1.6 mm, 160 x 120 mm.
 * Assembly, top side: `fab/bom_jlcpcb.csv` and `fab/cpl_jlcpcb.csv`. 155 parts
   of 37 kinds. The chips come to roughly $36 a board (ATmega2560 $12.70,
-  FT4232HL $13.46). Eleven kinds are "extended" parts, at about $3 each per
-  order. Every number in the parts list was read from jlcpcb.com on 2026-12-16
+  FT4232HL $13.46). At least twelve kinds are "extended" parts, at about $3
+  each per order: JLCPCB's parts table for an upload of 2026-12-18 marks
+  twelve of the 33 kinds the board had then, which it still has, and for five
+  boards priced those 33 at $182 together. Every number in the parts list was read from jlcpcb.com on 2026-12-16
   (the four kinds of the valves' current sensor on 2026-12-18), and all 37
   kinds were in stock then.
   I did not get a quote for the boards or the assembly.
