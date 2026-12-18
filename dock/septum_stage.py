@@ -16,8 +16,8 @@ the vials down when the head is lifted.
 It stands on the rig's breadboard, or on the table: the posts are the lab's
 1/2 in optical posts, in holes of the 1 in grid, and what lies flat on it is
 held by feet at holes of that grid.  The large flat parts are cut from sheet
-with a laser (``flats``, written as SVG by a build); the rest is bought, or
-printed.
+with a laser (``flats``, written as SVG by a build, with cad_build.flat); the
+rest is bought, or printed.
 
 **How far this goes.**  Sizes, travels, the fit in ``stage.room_*`` and the
 laser-cut plates with their holes are worked out, and checked by a build and
@@ -35,14 +35,14 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from build123d import Align, Compound, Cylinder, Plane, Pos, Sphere
-from cad_build.geom import box, cyl_x, cyl_y, cyl_z
+from build123d import Compound, Pos
+from cad_build.flat import Flat
+from cad_build.geom import bent_rod, box, cyl_x, cyl_y, cyl_z
 
 from . import magazine as M
 from . import reference as ref
 from . import septum as P
 from .assembly import PALETTE, Placed
-from .flats import Flat
 from .params import Params
 
 PALETTE.update({"brass": (0.80, 0.66, 0.35), "print": (0.93, 0.55, 0.20), "sensor": (0.75, 0.15, 0.15), "table": (0.35, 0.37, 0.42)})
@@ -458,15 +458,6 @@ def carrier(st: Geometry):
     return part - P._sum(cyl_y(P.CLAMP_NEEDLE_R + 0.05, y, y + M.TUBE_OD, x=x0 + n, z=z) for x0 in clamp_x(st) for n in P.clamp_x(LINES))
 
 
-def _bent_tube(points, r: float) -> list:
-    """A tube through ``points`` in straight pieces, as separate solids: a rod between each two, and a ball at each bend."""
-    out = []
-    for a, b in zip(points, points[1:]):
-        d = tuple(q - p for p, q in zip(a, b))
-        out.append(Plane(origin=a, z_dir=d) * Cylinder(r, math.dist(a, b), align=(Align.CENTER, Align.CENTER, Align.MIN)))
-    return out + [Pos(*p) * Sphere(r) for p in points[1:-1]]
-
-
 def outlet_path(st: Geometry, j: int, i: int, lift: float) -> list[tuple[float, float, float]]:
     """Vial ``i`` of row ``j``: up between the spines to above the bridge, forward over the front spine, across to its
     place in the row's clamp, and onto its needle there.  Rows further back pass over those in front."""
@@ -482,7 +473,7 @@ def outlet_tubes(st: Geometry, lift: float):
     out = []
     for j in range(st.rows):
         for i in range(LINES):
-            out += _bent_tube(outlet_path(st, j, i, lift), P.OUT_TUBE_R)
+            out += bent_rod(outlet_path(st, j, i, lift), P.OUT_TUBE_R).solids()
     return Compound(children=out)  # not fused: they may touch where they come together
 
 
@@ -630,7 +621,7 @@ def checks(st: Geometry) -> list[tuple[str, bool, str]]:
     s = st.p.stage
     tight = {k: v for k, v in clearances(st).items() if v <= 0.3}
     need, have = st.lift_need(), st.lift_force()
-    large = [f"{f.name} ({f.size[0]:.0f} x {f.size[1]:.0f} mm)" for f in flats(st) if not (max(f.size) <= max(s.laser_x, s.laser_y) and min(f.size) <= min(s.laser_x, s.laser_y))]
+    large = [f"{f.name} ({f.size[0]:.0f} x {f.size[1]:.0f} mm)" for f in flats(st) if not f.fits(s.laser_x, s.laser_y)]
     webs = [f"{f.name}: {p}" for f in flats(st) for p in f.problems()[:2]]
     sizes = ", ".join(f"{f.name} {f.size[0]:.0f} x {f.size[1]:.0f}" for f in flats(st))
     return [

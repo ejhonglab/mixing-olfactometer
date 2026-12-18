@@ -9,6 +9,6 @@ cadquery-ocp-proxy==8.0.1.1.0
 numpy==2.5.5
 scipy==1.18.1
 pillow==13.0.0           # preview pictures
-cad-render @ git+https://github.com/tom-f-oconnell/cad-render@9bed4deead5f85ad40a56dd47010f44c52e0ad21  # preview renderer, 0.2.0 (dimension lines)
-cad-build @ git+https://github.com/tom-f-oconnell/cad-build@v0.1.0  # build tools
+cad-render @ git+https://github.com/tom-f-oconnell/cad-render@v0.3.0  # preview renderer
+cad-build @ git+https://github.com/tom-f-oconnell/cad-build@v0.2.0  # build tools
 pytest==9.2.0            # test suite

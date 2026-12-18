@@ -3,6 +3,7 @@ import pytest
 from cad_build import checks
 from cad_build.geom import box
 from cad_render import mesh_of
+from PIL import Image
 
 from dock import build
 from dock import septum as P
@@ -216,7 +217,7 @@ def test_plates_for_the_laser(rows, sets, tmp_path):
 
 
 def test_flat_notices_holes_that_are_too_close():
-    from dock.flats import Flat
+    from cad_build.flat import Flat
 
     f = Flat("x", 0, 50, 0, 30, 3.0, holes=[(10, 10, 6), (16.5, 10, 6), (49, 15, 3)], slots=[(20, 30, 5, 12)])
     text = " ".join(f.problems())
@@ -236,18 +237,26 @@ def test_change_of_sets_goes_by_the_wash_rows():
 # ----------------------------------------------------------------------
 # The pictures
 # ----------------------------------------------------------------------
-def test_callouts_point_at_the_model():
+def test_step_pictures_have_their_title_and_callouts():
     block = [mesh_of(box(0, 100, 0, 40, 0, 60))]
-    shot = D.Shot([block], size=(500, 400), top=60, side=110)
-    assert len(shot.anchor.triangles) == 0
-    assert shot.px((50, 20, 30)) == pytest.approx((250, 60 + 170))
-    marks = [("one", (0, 0, 60), "air"), ("two\nlines", (0, 0, 55), "odor"), ("three", (100, 40, 0), "ink")]
-    img = np.asarray(shot.draw(block, "Title", "What is done", marks))
+    frame = D.shot([block], size=(500, 400), side=110)
+    assert frame.px((50, 20, 30)) == pytest.approx((250, D.TOP + (400 - D.TOP) / 2))
+    notes = [("one", (0, 0, 60), "air"), ("two\nlines", (0, 0, 55), "odor"), ("three", (100, 40, 0), "ink")]
+    img = np.asarray(frame.draw(block, "Title", "What is done", D.marks(notes)))
     assert img.shape == (400, 500, 3)
     for colour in D.INK.values():  # each text and its line are there, in its colour
         assert (img == np.array(colour)).all(axis=2).sum() > 50
-    corners = [shot.px(p) for p in ((0, 0, 0), (100, 40, 60), (0, 40, 60), (100, 0, 0))]
-    assert all(110 <= x <= 390 and 60 <= y <= 400 for x, y in corners)  # the drawing leaves the margins free
+    assert D.sheet([Image.fromarray(img)] * 3).size == (1000, 800)
+    # every colour that the sketches' callouts name is one the pictures have
+    used = {c for d in (1, 2, 3) for s in P.steps(d) for _, _, c in P.callouts(d, s)} | {c for _, _, c in G.callouts(stage(), G.steps(stage())[0])}
+    assert used <= set(D.INK)
+
+
+def test_plates_picture_shows_every_plate():
+    st = stage(rows=1, sets=1)
+    img = D.plates(st.p, px=1.0)
+    assert img.width == pytest.approx(sum(f.size[0] for f in G.flats(st)) + 30 * 6, abs=1) and img.height > max(f.size[1] for f in G.flats(st))
+    assert (np.asarray(img) == np.array((220, 30, 30))).all(axis=2).sum() > 1000  # the cut lines
 
 
 def near(shape, point, margin: float = 4.0) -> bool:
