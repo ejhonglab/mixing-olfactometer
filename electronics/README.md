@@ -265,7 +265,7 @@ Things the checks cannot show, most important first:
    [Freerouting](https://github.com/freerouting/freerouting), which keeps
    widths and gaps and knows nothing else about the circuit. The tracks I
    would lay again by hand are the short ones that matter: the three crystals'
-   (8 to 18 mm, two of the six with two vias) and USB's two (22 and 26 mm,
+   (8 to 19 mm, two of the six with two vias) and USB's two (22 and 25 mm,
    with one and two vias, not laid as a pair). They will probably work as they
    are; they are not good practice. The 5 V and 3.3 V tracks are 0.4 mm wide
    where that fits and 0.2 mm elsewhere, which is most of their length.
@@ -308,10 +308,15 @@ Things the checks cannot show, most important first:
    | U1, USBLC6-2SC6 | 270 more than KiCad's | 180 more |
    | 100 uF electrolytic | KiCad's angle | 180 more |
 
-   U13, the current sensor's amplifier, came after that: it has passed
-   `jlc_check.py` and not the preview. Look at it, and at any part that is
-   changed later, in the preview of the order: pin 1, the cathode and the
-   plus are marked in the board's print.
+   Two parts came after that. U13, the current sensor's amplifier, has passed
+   `jlc_check.py` and not the preview. The 100 uF capacitors (C1, C56, C58)
+   are another maker's now, which JLCPCB places in its Economic service
+   ([Ordering](#ordering)): of the same size, but with a footprint of its own
+   in JLCPCB's library that `jlc_check.py` did not have, so they are **not
+   checked at all**. A capacitor like this the wrong way round on 24 V bursts.
+   Look at these four, and at any part that is changed later, in the preview
+   of the order: pin 1, the cathode and the plus are marked in the board's
+   print, and the preview draws the plus of each capacitor in magenta.
 4. **The flow controllers** sharing one port has not been tried. It can be
    tried before ordering: two controllers on one RS-232 adapter, wired as in
    the manual's multiple device drawing, with `flow_controllers_port` set to
@@ -321,13 +326,19 @@ Things the checks cannot show, most important first:
 
 * Board: upload `fab/gerber_jlcpcb.zip`. Four layers, 1.6 mm, 160 x 120 mm.
 * Assembly, top side: `fab/bom_jlcpcb.csv` and `fab/cpl_jlcpcb.csv`. 155 parts
-  of 37 kinds. The chips come to roughly $36 a board (ATmega2560 $12.70,
+  of 37 kinds, all of them ones JLCPCB places in its Economic service: the
+  100 uF capacitors were ROQANG's (C3151829), which it places only in the
+  Standard service, at $25 more for the setup and with rails on the board.
+  They are KNSCHA's 189RV0057 (C18203137) now, of the same size; if that is
+  short, ACMECON's RVT1H101M0607 (C22383806) is another that JLCPCB lists for
+  both services. The chips come to roughly $36 a board (ATmega2560 $12.70,
   FT4232HL $13.46). At least twelve kinds are "extended" parts, at about $3
   each per order: JLCPCB's parts table for an upload of 2026-12-18 marks
-  twelve of the 33 kinds the board had then, which it still has, and for five
-  boards priced those 33 at $182 together. Every number in the parts list was read from jlcpcb.com on 2026-12-16
-  (the four kinds of the valves' current sensor on 2026-12-18), and all 37
-  kinds were in stock then.
+  twelve of the 33 kinds the board had then, and for five boards priced those
+  33 at $182 together. Every number in the parts list was read from
+  jlcpcb.com on 2026-12-16 (the four kinds of the valves' current sensor and
+  the 100 uF capacitor on 2026-12-18), and all kinds were in stock then but
+  the new capacitor, whose stock I could not read.
   I did not get a quote for the boards or the assembly.
 * By hand, or by JLCPCB as through-hole work: the connectors, the fuse clips,
   the socket strips for the stepper modules and the two programming headers,

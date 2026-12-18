@@ -80,7 +80,9 @@ PART = {
     "c4u7": ("Device:C", "4.7u 25V", "c0805", "C1779", "CL21A475KAQNNNE", False),
     "c10u": ("Device:C", "10u 25V", "c0805", "C15850", "CL21A106KAYNNNE", False),
     "c10u50": ("Device:C", "10u 50V", "c1206", "C13585", "CL31A106KBHNNNE", False),
-    "c100u": ("Device:C_Polarized", "100u 50V", "elec", "C3151829", "RVT1H101M0607", False),
+    # 6.3 x 7.7 mm.  JLCPCB places this one in its Economic service; ROQANG's RVT1H101M0607 (C3151829), which was
+    # here first, only in Standard.  ACMECON's RVT1H101M0607 (C22383806) is a second of the same size that it does.
+    "c100u": ("Device:C_Polarized", "100u 50V", "elec", "C18203137", "189RV0057", False),
     "r120": ("Device:R", "120", "r0603", "C22787", "0603WAF1200T5E", False),
     "r220": ("Device:R", "220", "r0603", "C22962", "0603WAF2200T5E", False),
     "r1k": ("Device:R", "1k", "r0603", "C21190", "0603WAF1001T5E", False),
@@ -135,7 +137,7 @@ JLC_TURN = {
     "C2297": 0,  # LEDs: cathode on the same side in both
     "C2296": 0,
     "C19077580": 0,  # SMBJ26A: cathode on the same side in both
-    "C3151829": 0,  # electrolytic: plus on the same side in both
+    "C18203137": 0,  # electrolytic.  NOT CHECKED against its footprint, which jlc_check.py did not have: see the preview
     # and the parts that go either way round
     **{n: 0 for n in ("C14663", "C1779", "C15850", "C13585", "C107045", "C38523", "C1002", "C720075", "C269134")},
     **{n: 0 for n in ("C22962", "C21190", "C4190", "C25804", "C22790", "C25803", "C22787")},

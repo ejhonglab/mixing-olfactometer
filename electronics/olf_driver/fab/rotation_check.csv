@@ -1,5 +1,5 @@
 LCSC Part #,Footprint,JLCPCB's footprint (EasyEDA),Parts,"Worst pad off, mm",Result
-C3151829,CP_Elec_6.3x7.7,CAP-SMD_BD6.3-L6.6-W6.6-LS7.6-RD,3,0.03,pads agree
+C18203137,CP_Elec_6.3x7.7,,3,,NOT CHECKED: no footprint in electronics/tools/dl/easyeda. Save EasyEDA's record of the part there as C18203137.json: https://easyeda.com/api/products/C18203137/components?version=6.4.19.5
 C1779,C_0805_2012Metric,C0805,4,0.05,pads agree
 C13585,C_1206_3216Metric,C1206,4,0.12,pads agree
 C107045,C_0603_1608Metric,C0603,2,0.07,pads agree

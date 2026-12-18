@@ -4394,14 +4394,14 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C3151829"
+		(property "LCSC" "C18203137"
 			(at 106.68 50.8 0)
 			(hide yes)
 			(effects
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "RVT1H101M0607"
+		(property "MPN" "189RV0057"
 			(at 106.68 50.8 0)
 			(hide yes)
 			(effects
