@@ -35,6 +35,9 @@ NEAR = 0.4  # mm: how far a pad's middle may be off.  The two libraries' pads di
 KICAD_PAD1 = {"LED_SMD": "K", "Diode_SMD": "K", "Capacitor_SMD:CP_": "A"}
 # The same for EasyEDA, from its symbol's pin names: anode or plus is A, cathode or minus is K.
 NAMES = {"A": "A", "+": "A", "ANODE": "A", "K": "K", "C": "K", "-": "K", "CATHODE": "K"}
+# Parts with no footprint saved here, whose angle was read off JLCPCB's own
+# preview of an order instead: the day it was seen to be right.
+SEEN = {"C18203137": "2026-12-18"}
 # Where the names do not say, from the footprint's drawing.
 POLARITY = {
     "C3151829": {"1": "A", "2": "K"},  # ROQANG's electrolytic, not used now: the plus sign and the base's cut corners are at pad 1
@@ -140,7 +143,9 @@ def main(folder: Path) -> int:
         w = csv.writer(f)
         w.writerow(["LCSC Part #", "Footprint", "JLCPCB's footprint (EasyEDA)", "Parts", "Worst pad off, mm", "Result"])
         for (lcsc, fp, name), k in sorted(kinds.items(), key=lambda kv: kv[1]["refs"][0]):
-            if "why" in k:
+            if "why" in k and lcsc in SEEN:
+                result = f"no footprint here: right in JLCPCB's preview on {SEEN[lcsc]}"
+            elif "why" in k:
                 result = "NOT CHECKED: " + k["why"]
             elif not k["more"]:
                 result = "pads agree"
@@ -148,12 +153,13 @@ def main(folder: Path) -> int:
                 result = "PADS DO NOT FIT at any turn: compare the footprints"
             else:
                 result = f"TURNED WRONG: add {k['more'].pop()} to JLC_TURN[{lcsc!r}] in parts.py"
-            bad += result != "pads agree"
+            bad += result != "pads agree" and lcsc not in SEEN
             w.writerow([lcsc, fp, name, len(k["refs"]), "" if "why" in k else f"{k['off']:.2f}", result])
-            if result != "pads agree":
+            if result != "pads agree" and lcsc not in SEEN:
                 print(f"{lcsc} {fp} ({k['refs'][0]}{', ...' if len(k['refs']) > 1 else ''}): {result}")
     n = sum(len(k["refs"]) for k in kinds.values())
-    print(f"{n} parts of {len(kinds)} kinds against JLCPCB's footprints: " + (f"{bad} kinds wrong or not checked" if bad else "all pads agree"))
+    print(f"{n} parts of {len(kinds)} kinds against JLCPCB's footprints: " + (f"{bad} kinds wrong or not checked" if bad else "all pads agree")
+          + "".join(f"; {lcsc} by the preview alone" for (lcsc, _, _), k in kinds.items() if "why" in k and lcsc in SEEN))
     return 1 if bad else 0
 
 

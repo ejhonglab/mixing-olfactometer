@@ -36,11 +36,12 @@ def project(d, out: Path) -> None:
     }
     rules = pro["board"]["design_settings"].setdefault("rules", {})
     rules.update({"min_clearance": 0.15, "min_track_width": 0.2, "min_via_diameter": 0.5, "min_through_hole_diameter": 0.3, "min_via_annular_width": 0.1,
-                  "min_copper_edge_clearance": 0.3, "min_hole_clearance": 0.25, "min_hole_to_hole": 0.25, "min_silk_clearance": 0.0,
-                  "min_text_height": 0.6, "min_text_thickness": 0.08, "solder_mask_to_copper_clearance": 0.0, "use_height_for_length_calcs": True})
-    # Connectors on the edges have their outlines drawn past it, and references sit close to pads: not faults.
+                  "min_copper_edge_clearance": 0.3, "min_hole_clearance": 0.25, "min_hole_to_hole": 0.25, "min_silk_clearance": 0.15,
+                  "min_text_height": 1.0, "min_text_thickness": 0.15, "solder_mask_to_copper_clearance": 0.0, "use_height_for_length_calcs": True})
+    # What JLCPCB prints: letters 1 mm high of 0.15 mm lines, 0.15 mm from pads.  legend.py keeps the texts apart, and
+    # these two checks hold it to that.  Connectors on the edges have their outlines drawn past it: not a fault.
     pro["board"]["design_settings"].setdefault("rule_severities", {}).update(
-        {"silk_edge_clearance": "ignore", "silk_overlap": "ignore", "silk_over_copper": "ignore"})
+        {"silk_edge_clearance": "ignore", "silk_overlap": "error", "silk_over_copper": "error"})
     (out / f"{d.name}.kicad_pro").write_text(json.dumps(pro, indent=2, sort_keys=True) + "\n")
 
 

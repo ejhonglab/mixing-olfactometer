@@ -44,7 +44,7 @@ STEPPERS = 2
 MFC_PORTS = 4
 # The three valve drivers, each next to the pins of the controller that feed it: x, y, angle.
 # Their outputs cross the board to the connectors on the bottom layer.
-DRIVERS = [(50.0, 84.0, 270), (33.0, 84.0, 270), (17.5, 59.0, 180)]
+DRIVERS = [(50.0, 84.0, 270), (33.0, 84.0, 270), (20.0, 59.0, 180)]
 
 # Arduino Mega pin of each valve output, in order, and the ATmega2560 port pin
 # it is.  Outputs 1 to 18 are the pins the 18-valve rig uses now (37 to 53,
@@ -141,7 +141,7 @@ def power(d: Board) -> None:
     s = "power"
     d.text(s, g(8), g(8), "Supply in: 12 to 24 V DC, the voltage of the valves")
     j = d.part("J1", "term508_2", s, (g(12), g(16)), 180, value="12-24 V IN", pos=(18.54, 10.0, 180)).connect(Pin_1="VIN_RAW", Pin_2="GND")
-    f = d.r(s, g(26), g(15), "fuse_holder", "VIN_RAW", "VIN", prefix="F", value="5 A slow, 5x20 mm", pos=(10.0, 24.0, 0))
+    f = d.r(s, g(26), g(15), "fuse_holder", "VIN_RAW", "VIN", prefix="F", value="5 A slow, 5x20 mm", pos=(10.0, 25.5, 0))
     d.part("D", "tvs", s, (g(36), g(20)), 270, pos=(36.5, 26.0, 90)).connect(K="VIN", A="GND")
     d.c(s, g(42), g(20), "c100u", "VIN", pos=(17.5, 34.0, 0))
     d.c(s, g(46), g(20), "c10u50", "VIN", pos=(25.5, 31.0, 0))
@@ -153,7 +153,7 @@ def power(d: Board) -> None:
     d.flag(s, g(26), g(22), "VIN")
 
     d.text(s, g(8), g(30), "Valve supply: the bridge joins it to the supply. To feed the valves separately, cut it and fit J2.")
-    d.r(s, g(26), g(36), "jumper_closed", "VIN", "VVALVE", prefix="JP", pos=(36.5, 17.0, 0))
+    d.r(s, g(26), g(36), "jumper_closed", "VIN", "VVALVE", prefix="JP", pos=(37.5, 17.0, 0))
     d.part("J2", "term508_2", s, (g(12), g(37)), 180, value="VALVE SUPPLY", dnp=True, pos=(34.54, 10.0, 180)).connect(Pin_1="VVALVE", Pin_2="GND")
     d.flag(s, g(34), g(40), "VVALVE")
 
@@ -313,8 +313,8 @@ def valves(d: Board) -> None:
     x, y = g(24), g(102)
     d.text(s, g(8), g(90), "The valves' supply current, to pin A2: 4 V for each A, so 0.11 V (23 counts) for one 24 V valve of 0.67 W. Up to 1.25 A.")
     d.text(s, g(8), g(93), "Not needed: to do without, leave off the six parts and close the bridge.")
-    sh = d.r(s, x, y, "shunt", "VVALVE", "VVALVE_S", near=("JP1", "VVALVE"))
-    d.r(s, x, y + g(6), "jumper_open", "VVALVE", "VVALVE_S", prefix="JP15", near=(sh.ref, "VVALVE_S"))
+    sh = d.r(s, x, y, "shunt", "VVALVE", "VVALVE_S", pos=(29.9, 18.6, 180))
+    d.r(s, x, y + g(6), "jumper_open", "VVALVE", "VVALVE_S", prefix="JP15", pos=(23.4, 18.0, 0))
     a = d.part("U13", "ina169", s, (x + g(24), y + g(2)), near=(sh.ref, "VVALVE_S"))
     a.connect(**{"+": "VVALVE", "-": "VVALVE_S", "V+": "VVALVE", "GND": "GND", "1": "VALVE_I"})
     d.caps(s, x + g(40), y - g(2), ["c100n"], "VVALVE", near=a)
@@ -350,7 +350,7 @@ def selector(d: Board) -> None:
     for n in range(1, STEPPERS + 1):
         x, y = g(128), g(26 + 30 * (n - 1))
         cy = STEPPER_Y[n - 1]
-        m = d.part(f"A{n}", "stepstick", s, (x, y), value=f"DRIVER {n} socket", pos=(133.0 + 6.35, cy - 4.0 + 8.89, 180))
+        m = d.part(f"A{n}", "stepstick", s, (x, y), value=f"DRIVER {n} socket", pos=(133.0 + 6.35, cy - 2.6 + 8.89, 180))
         m.connect(VMOT="VIN", VDD="+5V", GND="GND", STEP=f"STEP{n}", DIR=f"DIR{n}", MS1=f"MS1_{n}", MS2=f"MS2_{n}", MS3=f"PDN{n}")
         m["~{ENABLE}"] = f"EN{n}"
         m["~{RESET}"] = f"P5_{n}"
@@ -411,16 +411,16 @@ def mfc(d: Board) -> None:
         x, y = g(100), g(20 + 14 * i)
         j = d.part("J", "term381_4", s, (x, y), 180, value=f"MFC {i + 1}", pos=top(MFC_X[i], 4))
         j.connect(Pin_1=f"VMFC{i + 1}", Pin_2="GND", Pin_3="RS232_TX", Pin_4="RS232_RX")
-        d.r(s, x + g(16), y - g(3), "ptc_24", "VIN", f"VMFC{i + 1}", prefix="F", pos=(MFC_X[i] - 4.0, 14.0, 0))
+        d.r(s, x + g(16), y - g(3), "ptc_24", "VIN", f"VMFC{i + 1}", prefix="F", pos=(MFC_X[i] - 4.0, 14.75, 0))
     d.text(s, g(86), g(74), "Terminals: 1 supply, 2 GND, 3 to the controller's RX, 4 from its TX")
 
     d.text(s, g(8), g(84), "RS-485, half duplex. It only transmits once TXDEN is turned on in the settings memory.")
-    u = d.part("U", "sp3485", s, (g(40), g(100)), pos=(145.5, 16.0, 0))
+    u = d.part("U", "sp3485", s, (g(40), g(100)), pos=(143.7, 34.0, 90))
     u.connect(VCC="+3V3", GND="GND", RO="RS485_RO", DI="RS485_DI", DE="RS485_DE", A="RS485_A", B="RS485_B")
     u["~{RE}"] = "RS485_DE"
     d.r(s, g(14), g(108), "r10k", "RS485_DE", "GND")
     d.c(s, g(52), g(88), "c100n", "+3V3", near=(u.ref, "+3V3"))
-    j = d.part("J", "term381_3", s, (g(100), g(98)), 180, value="RS-485", pos=top(142.0, 3))
+    j = d.part("J", "term381_3", s, (g(100), g(98)), 180, value="RS-485", pos=top(141.0, 3))
     j.connect(Pin_1="RS485_A", Pin_2="RS485_B", Pin_3="GND")
     d.r(s, g(70), g(104), "r120", "RS485_A", "RS485_T")
     d.r(s, g(84), g(104), "jumper_open", "RS485_T", "RS485_B", prefix="JP")

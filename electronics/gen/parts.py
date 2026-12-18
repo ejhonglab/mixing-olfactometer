@@ -137,7 +137,7 @@ JLC_TURN = {
     "C2297": 0,  # LEDs: cathode on the same side in both
     "C2296": 0,
     "C19077580": 0,  # SMBJ26A: cathode on the same side in both
-    "C18203137": 0,  # electrolytic.  NOT CHECKED against its footprint, which jlc_check.py did not have: see the preview
+    "C18203137": 0,  # electrolytic: as JLCPCB's preview drew it on 2026-12-18.  jlc_check.py has no footprint of it
     # and the parts that go either way round
     **{n: 0 for n in ("C14663", "C1779", "C15850", "C13585", "C107045", "C38523", "C1002", "C720075", "C269134")},
     **{n: 0 for n in ("C22962", "C21190", "C4190", "C25804", "C22790", "C25803", "C22787")},

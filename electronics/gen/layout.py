@@ -77,6 +77,7 @@ class Layout:
         self.fps: dict[str, pcbnew.FOOTPRINT] = {}
         self.rects: list[tuple[tuple, str]] = []
         self.served: dict[tuple[str, str], int] = {}
+        self.keep: list[tuple] = []  # where texts are printed: no part goes there
         self.root = uid("root", design.name)
 
     # ------------------------------------------------------------------
@@ -199,6 +200,8 @@ class Layout:
                     continue
                 if any(overlap(rect, (r[0] - self.margin(ref), r[1] - self.margin(ref), r[2] + self.margin(ref), r[3] + self.margin(ref))) for r, ref in self.rects):
                     continue
+                if any(overlap(rect, k) for k in self.keep):
+                    continue
                 a = math.radians(angle)
                 qx = x + px * math.cos(a) + py * math.sin(a)
                 qy = y - px * math.sin(a) + py * math.cos(a)
@@ -223,6 +226,10 @@ class Layout:
                 self.put(p, fp, *p.pos[:3])
             else:
                 waiting.append((p, fp))
+        import legend
+
+        self.silk = legend.Silk(self)
+        legend.draw(self)  # the connectors' texts, which the small parts then keep off
         # crystals' capacitors and supply capacitors first: they matter most
         waiting.sort(key=lambda pf: (0 if any("XTAL" in n or "OSC" in n for n in pf[0].nets.values()) else 1 if pf[0].near else 2))
         while waiting:
@@ -293,21 +300,12 @@ class Layout:
         t.SetPosition(at(x, y))
         t.SetLayer(layer)
         t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
-        t.SetTextThickness(mm(max(0.12, size * 0.15)))
+        t.SetTextThickness(mm(max(0.15, size * 0.15)))
         t.SetTextAngleDegrees(angle)
         if justify is not None:
             t.SetHorizJustify(justify)
         self.board.Add(t)
         return t
-
-    def tidy_references(self) -> None:
-        """Small references, and none where they would only clutter."""
-        for ref, fp in self.fps.items():
-            r = fp.Reference()
-            r.SetTextSize(pcbnew.VECTOR2I(mm(0.7), mm(0.7)))
-            r.SetTextThickness(mm(0.11))
-            if ref[0] in "CRD" and ref[1:].isdigit() or ref.startswith(("FB", "H")):
-                r.SetVisible(False)
 
 
 def build(out: Path):
@@ -317,10 +315,9 @@ def build(out: Path):
     lay.outline()
     lay.zone("GND", pcbnew.In1_Cu)
     lay.zone("VIN", pcbnew.In2_Cu)
-    lay.tidy_references()
     import legend
 
-    legend.draw(lay)
+    legend.finish(lay)
     pcbnew.SaveBoard(str(out / f"{d.name}.kicad_pcb"), lay.board)
     return lay
 
@@ -329,3 +326,5 @@ if __name__ == "__main__":
     lay = build(Path(sys.argv[1] if len(sys.argv) > 1 else "../olf_driver"))
     bad = lay.collisions()
     print(f"{len(lay.fps)} footprints placed; {len(bad)} courtyards overlap" + (": " + "; ".join(bad[:20]) if bad else ""))
+    if lay.silk.lost:
+        print("NO ROOM to print: " + ", ".join(lay.silk.lost))

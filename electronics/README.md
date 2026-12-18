@@ -265,10 +265,13 @@ Things the checks cannot show, most important first:
    [Freerouting](https://github.com/freerouting/freerouting), which keeps
    widths and gaps and knows nothing else about the circuit. The tracks I
    would lay again by hand are the short ones that matter: the three crystals'
-   (8 to 19 mm, two of the six with two vias) and USB's two (22 and 25 mm,
+   (8 to 16 mm, three of the six with two vias) and USB's two (22 and 26 mm,
    with one and two vias, not laid as a pair). They will probably work as they
    are; they are not good practice. The 5 V and 3.3 V tracks are 0.4 mm wide
-   where that fits and 0.2 mm elsewhere, which is most of their length.
+   where that fits and 0.2 mm elsewhere, which is most of their length. The
+   small parts are placed by a rule as well, each on the nearest free spot to
+   the pin it serves, once the connectors' print has its room: several of the
+   chips' supply capacitors are 10 to 13 mm from their pins.
 2. **Through-hole parts.** The footprints are KiCad's standard ones, drawn
    for other makers' parts than those in `fab/by_hand.csv`. I compared them
    with those parts' data sheets, and with the footprints JLCPCB's library
@@ -308,15 +311,19 @@ Things the checks cannot show, most important first:
    | U1, USBLC6-2SC6 | 270 more than KiCad's | 180 more |
    | 100 uF electrolytic | KiCad's angle | 180 more |
 
-   Two parts came after that. U13, the current sensor's amplifier, has passed
-   `jlc_check.py` and not the preview. The 100 uF capacitors (C1, C56, C58)
-   are another maker's now, which JLCPCB places in its Economic service
-   ([Ordering](#ordering)): of the same size, but with a footprint of its own
-   in JLCPCB's library that `jlc_check.py` did not have, so they are **not
-   checked at all**. A capacitor like this the wrong way round on 24 V bursts.
-   Look at these four, and at any part that is changed later, in the preview
-   of the order: pin 1, the cathode and the plus are marked in the board's
-   print, and the preview draws the plus of each capacitor in magenta.
+   Two parts came after that, and the preview of a second upload that day
+   (commit `1f01387`) showed both where the board's print marks them: pin 1
+   of U13, the current sensor's amplifier, and the plus of the 100 uF
+   capacitors (C1, C56, C58), which are another maker's now
+   ([Ordering](#ordering)). `jlc_check.py` has no footprint of that
+   capacitor, so for it the preview is all there is. Parts have been moved
+   since, to make room for the print, and one chip (U12) turned: that changes
+   the angles in the file and not how they are counted, and `jlc_check.py`
+   passes for the board as it is. Still, a capacitor like this the wrong way
+   round on 24 V bursts: look at the three, and at any part that is changed
+   later, in the preview of the order itself. Pin 1, the cathode and the plus
+   are marked in the board's print, and the preview draws the plus of each
+   capacitor in magenta.
 4. **The flow controllers** sharing one port has not been tried. It can be
    tried before ordering: two controllers on one RS-232 adapter, wired as in
    the manual's multiple device drawing, with `flow_controllers_port` set to
@@ -512,7 +519,7 @@ one way or the other.
 | `gen/schematic.py`, `gen/layout.py` | Write the schematics, place the parts |
 | `gen/route.py` | Adds the tracks, with Freerouting. Each build gives slightly different tracks |
 | `get_freerouting.sh` | Downloads Freerouting 2.6.0 (64-bit Linux, 94 MB) into `tools/`, once |
-| `gen/legend.py` | What is printed on the board |
+| `gen/legend.py` | What is printed on the board, and where: each text at the first place that is clear of pads, of parts and of other print, in letters as large as JLCPCB asks (1 mm high, lines of 0.15 mm). The connectors' texts are placed before the small parts, which keep off them. `build.sh` fails if KiCad finds print over print or over a pad |
 | `gen/fab.py` | The parts lists for JLCPCB |
 | `gen/jlc_check.py` | Checks the angles in the placement file against JLCPCB's footprints. Not part of `build.sh`: it reads the footprints from `tools/dl/easyeda/`, where they have to be saved first, one file for each part number. It names the address of any that is missing |
 | `build.sh` | All of it, with KiCad's checks. About two minutes |
