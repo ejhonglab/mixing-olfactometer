@@ -27,7 +27,7 @@ from . import assembly as A
 from . import septum as P
 from . import septum_stage as G
 from .params import load
-from .pictures import cut_side
+from .pictures import cut_front, cut_side
 
 ROOT = Path(__file__).resolve().parent.parent
 VIEW = (-0.5, 1, -0.45)
@@ -105,6 +105,36 @@ def plates(p=None, px: float = 2.0) -> Image.Image:
     return img
 
 
+def lift(p=None) -> Image.Image:
+    """The stage's lift, cut through the middle of the head: what the leadscrew hangs from, and what it turns in.  Head down, and head up."""
+    st = G.Geometry(p or load(ROOT / "params.toml"))
+    wanted = ("posts", "beam", "lift_", "bridge", "spines", "head_plate", "bushing_blocks", "needle_bar_", "inlet_", "outlet_needles_", "outlet_fittings_", "lid", "head_switches")
+    low, top = st.lid_top - 6.0, st.post + G.BED + 3.0 + G.COUPLER_L + 6.0 + G.GEARBOX_L + G.GEAR_MOTOR_L
+    poses, notes = [], []
+    for down in (True, False):
+        up = 0.0 if down else st.drop
+        items = [i for i in G.items(st, 1, down) if i.name.startswith(wanted)]
+        poses.append(meshes_of(cut_front(items, 0.0, (low, top + 5.0), (-G.HEAD_X - 12.0, G.HEAD_X + 12.0)), 0.05))
+        nut_top = st.z_bridge + G.BRIDGE_T + up
+        notes.append([
+            ("stepper with a 5:1 gearbox", (-G.MOTOR / 2, 0, top - G.GEAR_MOTOR_L / 2), "ink"),
+            ("coupler: gearbox shaft\nto leadscrew", (-G.COUPLER_D / 2, 0, st.post + G.BED + 3.0 + G.COUPLER_L / 2), "ink"),
+            ("beam of 20 mm extrusion,\nscrewed to the posts' tops", (-70.0, 0, st.post + G.BED / 2), "ink"),
+            ("flanged bearing (KFL08): holds the\nleadscrew, and takes its push", (-24.0, 0, st.post - 6.5), "ink"),
+            ("leadscrew T8, 2 mm lead:\nit turns, and does not move", (4.0, 0, (st.post - 13.0 + nut_top + 3.5) / 2), "odor"),
+            ("brass nut: its flange lies on the\nbridge, held by four M3 screws", (11.0, 0, nut_top + 1.7), "odor"),
+            ("bridge, printed: stands on the\nhead's two spines", (G.BRIDGE_X, 0, st.z_bridge + G.BRIDGE_T / 2 + up), "ink"),
+            ("the leadscrew's end is free:\nonly the nut steadies it", (-4.0, 0, st.z_bridge - 2.0), "odor"),
+            ("spine of 20 mm extrusion\n(the one behind)", (-60.0, st.spine_y, st.z_head + st.t + G.BED / 2 + up), "ink"),
+            ("head's plate, with the\nneedle bars under it", (60.0, 0, st.z_head + st.t / 2 + up), "ink"),
+            ("block with a sleeve bearing,\non a 1/2 in post", (G.POST_X - 6.0, 0, st.z_head + st.t + 20.0 + up), "ink"),
+        ])
+    frame = shot(poses, (0, 1, 0), (1300, 960), side=300)
+    title = "The stage's lift, cut through the middle of the head"
+    texts = ("Head down: the needles are in. The nut is at the leadscrew's end.", f"Head up by {st.drop:.0f} mm: the nut has climbed the leadscrew, whose end is now between the bridge's feet, 3 mm above the plate.")
+    return sheet([frame.draw(m, title, t, marks(n)) for m, t, n in zip(poses, texts, notes)])
+
+
 def _cut(items, x0: float, x1: float, keep) -> list[Mesh]:
     out = []
     for p in cut_side(items, x0, x1):
@@ -164,12 +194,14 @@ def cuts() -> Image.Image:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", default=str(ROOT / "out"))
-    ap.add_argument("--only", nargs="+", default=["1", "2", "3", "stage", "cuts"], choices=["1", "2", "3", "stage", "cuts"])
+    ap.add_argument("--only", nargs="+", default=["1", "2", "3", "stage", "lift", "cuts"], choices=["1", "2", "3", "stage", "lift", "cuts"])
     args = ap.parse_args(argv)
     out, t0 = Path(args.out), time.time()
     for name in args.only:
         if name == "cuts":
             files = [save(cuts(), out / "septum_cuts.png")]
+        elif name == "lift":
+            files = [save(lift(), out / "septum_stage_lift.png")]
         elif name == "stage":
             frames = stage()
             files = [save(sheet(frames), out / "septum_stage.png"), animation(frames, out / "septum_stage.gif", seconds=SECONDS, scale=0.75), save(plates(), out / "septum_stage_plates.png")]

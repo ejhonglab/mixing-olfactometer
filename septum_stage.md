@@ -94,6 +94,20 @@ microscope's head on the downstairs rig, 260 x 850 mm.
 
 ## The lift
 
+![The lift, cut through the middle of the head, with the head down and up](docs/septum_stage_lift.png)
+
+* **The leadscrew hangs from the beam.** A coupler joins it to the gearbox's
+  shaft above the beam, and a flanged bearing under the beam holds it and
+  takes its push. It turns, and does not move up or down.
+* **A brass nut on the head is what it turns in.** The nut's flange lies on
+  a printed bridge, which stands on the head's two spines. Pushing the head
+  down presses the flange onto the bridge; lifting it pulls on the nut's four
+  M3 screws, which are not drawn yet.
+* **The leadscrew's lower end is free.** With the head down it ends 3 mm
+  below the nut. With the head up, the nut has climbed 32 mm, and the end is
+  between the bridge's feet, 3 mm above the head's plate. Only the nut, on a
+  head that two posts guide, steadies it. The flanged bearing lets a shaft
+  tilt, so if the leadscrew wobbles, a second bearing above it is the fix.
 * **Force.** `stage.needle_force` is a guess of 5 N per needle, which test 1
   of septum_vials.md measures. All of a set's needles are counted as if
   pushed at once: 120 N for two rows, 180 N for three.
