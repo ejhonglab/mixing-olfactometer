@@ -88,6 +88,8 @@ class Design:
         self.sheets: dict[str, tuple[str, str]] = {}  # key -> (title, paper)
         self.texts: list[tuple[str, float, float, str, float]] = []  # sheet, x, y, text, size
         self.classes: dict[str, str] = {}  # net -> net class
+        self.tracks: list[tuple[str, str, float, list]] = []  # laid by hand: net, layer, width, its points
+        self.vias: list[tuple[str, float, float, bool]] = []  # and the vias laid by hand: net, x, y, wide
         self._counts: dict[str, int] = {}
 
     def sheet(self, key: str, title: str, paper: str = "A3") -> None:
@@ -113,6 +115,15 @@ class Design:
         part = Part(ref, lib, sym, value, footprint, sheet, tuple(at), angle, **kw)
         self.parts[ref] = part
         return part
+
+    def track(self, net: str, *points, width: float = 0.3, layer: str = "F.Cu") -> None:
+        """Lay a track by hand, through these points on the board: each (x, y), or a pad as "U3.8".
+        Freerouting, which lays all other tracks, leaves it as it is."""
+        self.tracks.append((net, layer, width, list(points)))
+
+    def via(self, net: str, x: float, y: float, wide: bool = False) -> None:
+        """A via laid by hand.  ``wide`` for one that carries the current of the valves."""
+        self.vias.append((net, x, y, wide))
 
     def nets(self) -> dict[str, list[tuple[str, str]]]:
         out: dict[str, list[tuple[str, str]]] = {}

@@ -6065,7 +6065,7 @@
 		(stroke (width 0) (type default))
 		(uuid "097c0c1e-b427-5696-9136-dd980ff7c067")
 	)
-	(label "USB_DM"
+	(label "USB_DP"
 		(at 73.66 152.4 180)
 		(effects
 			(font (size 1.27 1.27))
@@ -6137,7 +6137,7 @@
 		(stroke (width 0) (type default))
 		(uuid "638470ac-1e35-5f3c-9977-7e55a6ebce04")
 	)
-	(label "USB_DP"
+	(label "USB_DM"
 		(at 73.66 154.94 180)
 		(effects
 			(font (size 1.27 1.27))
@@ -6150,7 +6150,7 @@
 		(stroke (width 0) (type default))
 		(uuid "5dbb5c66-7e56-5b81-8c46-fe953ebaadf7")
 	)
-	(label "USB_DP"
+	(label "USB_DM"
 		(at 88.9 154.94 0)
 		(effects
 			(font (size 1.27 1.27))
@@ -6176,7 +6176,7 @@
 		(stroke (width 0) (type default))
 		(uuid "194a4ea3-1fd8-5961-b026-eb2b95aa516f")
 	)
-	(label "USB_DM"
+	(label "USB_DP"
 		(at 88.9 152.4 0)
 		(effects
 			(font (size 1.27 1.27))

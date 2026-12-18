@@ -10,11 +10,13 @@ import schematic
 
 # Track widths and gaps, in mm.  JLCPCB makes 0.09 mm on four layers; these
 # are well inside that.  Where a track of its class's width does not fit, the
-# router may lay it at the board's minimum width, 0.2 mm (see route.py).
+# router may lay it at the board's minimum width, 0.2 mm (see route.py).  It
+# then lays the rest of that net as narrow, so the supplies' class is no wider
+# than the pads their tracks begin at, and they come out at that width throughout.
 CLASSES = {
     "Default": {"track_width": 0.2, "clearance": 0.2, "via_diameter": 0.6, "via_drill": 0.3},
     "Short": {"track_width": 0.2, "clearance": 0.2, "via_diameter": 0.6, "via_drill": 0.3},  # crystals and USB: the router lays these first
-    "Supply": {"track_width": 0.4, "clearance": 0.2, "via_diameter": 0.6, "via_drill": 0.3},  # 5 V and 3.3 V: under 0.5 A; narrower into 0.3 mm pads
+    "Supply": {"track_width": 0.3, "clearance": 0.2, "via_diameter": 0.6, "via_drill": 0.3},  # 5 V and 3.3 V: under 0.5 A; as wide as the chips' pads
     "Feed": {"track_width": 0.4, "clearance": 0.2, "via_diameter": 0.8, "via_drill": 0.4},  # to one valve driver: under 0.5 A
     "Power": {"track_width": 0.8, "clearance": 0.2, "via_diameter": 0.8, "via_drill": 0.4},  # motors, flow controllers, all valves: under 1.5 A
     "Input": {"track_width": 2.0, "clearance": 0.2, "via_diameter": 0.8, "via_drill": 0.4},  # from the supply terminal to the fuse

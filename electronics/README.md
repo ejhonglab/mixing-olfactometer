@@ -260,18 +260,39 @@ Arduino Mega 2560 and the Arduino Nano (new bootloader).
 
 Things the checks cannot show, most important first:
 
-1. **Have someone who lays out boards look at it in KiCad**, the tracks most
-   of all. They are laid by an autorouter,
-   [Freerouting](https://github.com/freerouting/freerouting), which keeps
-   widths and gaps and knows nothing else about the circuit. The tracks I
-   would lay again by hand are the short ones that matter: the three crystals'
-   (8 to 16 mm, three of the six with two vias) and USB's two (22 and 26 mm,
-   with one and two vias, not laid as a pair). They will probably work as they
-   are; they are not good practice. The 5 V and 3.3 V tracks are 0.4 mm wide
-   where that fits and 0.2 mm elsewhere, which is most of their length. The
-   small parts are placed by a rule as well, each on the nearest free spot to
-   the pin it serves, once the connectors' print has its room: several of the
-   chips' supply capacitors are 10 to 13 mm from their pins.
+1. **Have someone who lays out boards look at it in KiCad.** The tracks
+   that matter are laid by hand, in `gen/circuit.py`: 0.5 m of the 7 m of
+   track, and 68 of the 357 vias. They are locked in KiCad. The rest are laid
+   by an autorouter, [Freerouting](https://github.com/freerouting/freerouting),
+   which keeps widths and gaps and knows nothing else about the circuit, and
+   which leaves the locked ones as they are. By hand:
+
+   | | |
+   |---|---|
+   | USB's two lines | Side by side on the top layer, over the GND layer, 0.3 mm wide and 0.2 mm apart: about 90 ohm by the usual formula for JLCPCB's standard four layers, not measured. Through the protection chip, with no via. 23 and 21 mm: D+ is 2.2 mm the longer, as it passes between two pins of the socket |
+   | The three crystals | 3 to 6.5 mm from the chip's pins, each capacitor 2 mm from its crystal (one 4.6 mm), no via. One of the two lines passes between the crystal's pads |
+   | The USB chip's supplies | A capacitor 2 to 3 mm from each of its nine supply pins, and a via into the GND layer under the chip at each GND pin. Its 1.8 V pins are joined under the chip; its 3.3 V pins are fed there on the bottom layer, by a track of their own from the regulator. The resistor of pin 6 is 2.4 mm from it |
+   | The two controllers' supplies | A capacitor 2 to 4 mm from each supply pin, those of the analogue side and its reference too |
+   | The valves' supply | 2 mm wide from the terminal to the fuse; 1 mm through the resistor that measures the current and on to the three drivers' fuses, with two vias at each end. The amplifier's two lines leave the resistor's pads on the inside, apart from the tracks that carry the current |
+
+   What I then looked at on the built board, which KiCad's checks do not
+   show. Neither inner layer is cut (a row of vias can make a slot). No via
+   has its hole in a pad, where it would draw the solder off the part
+   (`gen/route.py` now fails the build on one); 48 vias touch the edge of
+   their own pad with their ring. No part's GND pad is more than 7 mm of
+   track from its via into the GND layer. The other chips' supply capacitors
+   (the valve drivers', the buffer's, the RS-232 chip's, the settings
+   memory's) are 5 to 6 mm of track from their pins, and the RS-485 chip's
+   12 mm: these chips are slow. The 5 V and 3.3 V tracks are 0.3 mm wide
+   throughout, as wide as the pads they begin at. The longest run of an input
+   that is read as a voltage close beside another line is 22 mm, an encoder's
+   beside a stepper driver's enable line, which does not switch while the
+   motor turns. Those of the autorouter's numbers change a little with each
+   build.
+
+   What is left for a person is the autorouter's part: it is untidy, with
+   more vias and longer ways than a person would lay, and carries nothing
+   fast. And none of this is measured: the board is not made.
 2. **Through-hole parts.** The footprints are KiCad's standard ones, drawn
    for other makers' parts than those in `fab/by_hand.csv`. I compared them
    with those parts' data sheets, and with the footprints JLCPCB's library
@@ -514,10 +535,10 @@ one way or the other.
 
 | | |
 |---|---|
-| `gen/circuit.py` | The circuit, and where the main parts go on the board |
+| `gen/circuit.py` | The circuit, where the main parts go on the board, and the tracks laid by hand: `d.track(net, points...)` and `d.via(net, x, y)`, a point being `(x, y)` in mm from the board's top left corner or a pad, `"U3.8"` |
 | `gen/parts.py` | Symbols, footprints and JLCPCB numbers |
-| `gen/schematic.py`, `gen/layout.py` | Write the schematics, place the parts |
-| `gen/route.py` | Adds the tracks, with Freerouting. Each build gives slightly different tracks |
+| `gen/schematic.py`, `gen/layout.py` | Write the schematics, place the parts and lay the tracks that are laid by hand. `ONLY_PLACED=1` before `layout.py` leaves out the parts without a set place: two seconds, to try a track before KiCad's check |
+| `gen/route.py` | Adds the other tracks, with Freerouting, and fails if it changed one laid by hand. Each build gives slightly different tracks |
 | `get_freerouting.sh` | Downloads Freerouting 2.6.0 (64-bit Linux, 94 MB) into `tools/`, once |
 | `gen/legend.py` | What is printed on the board, and where: each text at the first place that is clear of pads, of parts and of other print, in letters as large as JLCPCB asks (1 mm high, lines of 0.15 mm). The connectors' texts are placed before the small parts, which keep off them. `build.sh` fails if KiCad finds print over print or over a pad |
 | `gen/fab.py` | The parts lists for JLCPCB |

@@ -4668,7 +4668,7 @@
 		(stroke (width 0) (type default))
 		(uuid "605f172e-bec1-5aa6-a81c-999e78d9a3dc")
 	)
-	(label "V_XTAL1"
+	(label "V_XTAL2"
 		(at 267.97 76.2 180)
 		(effects
 			(font (size 1.27 1.27))
@@ -4740,153 +4740,13 @@
 		(stroke (width 0) (type default))
 		(uuid "ba9655a5-e6a5-5dd1-ad44-5c7d39c6b255")
 	)
-	(label "V_XTAL2"
+	(label "V_XTAL1"
 		(at 280.67 76.2 0)
 		(effects
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
 		(uuid "d62b0263-2253-58af-b0d0-1e62d1ade943")
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 254 86.36 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0271ee50-0eab-53ab-ac61-f537bd9889c1")
-		(property "Reference" "C29"
-			(at 258 85.36 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "12p"
-			(at 258 87.66 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 254 86.36 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 254 86.36 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 254 86.36 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C38523"
-			(at 254 86.36 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "CL10C120JB8NNNC"
-			(at 254 86.36 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "285bda02-eead-5995-be7b-4b3938950154"))
-		(pin "2" (uuid "41e62faf-a198-5556-a84c-940215679252"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/8baa269f-6148-5fe1-b836-5fa8f06dea23"
-					(reference "C29")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 254 82.55) (xy 254 80.01))
-		(stroke (width 0) (type default))
-		(uuid "c5caf19e-e60b-56af-84df-165b55b48b5e")
-	)
-	(label "V_XTAL1"
-		(at 254 80.01 90)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "371dea18-64c2-5def-855e-09ae63f1527d")
-	)
-	(wire
-		(pts (xy 254 90.17) (xy 254 92.71))
-		(stroke (width 0) (type default))
-		(uuid "d9639d1a-ea9f-5dfd-82d4-e1bb1c4f2fbb")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 254 92.71 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "aeb38372-b4a0-51ab-ad81-19681df72db8")
-		(property "Reference" "#PWRVAL008"
-			(at 254 92.71 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 254 96.31 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 254 92.71 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 254 92.71 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 254 92.71 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "e7c61e27-5810-555b-862c-e9320b3ed541"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/8baa269f-6148-5fe1-b836-5fa8f06dea23"
-					(reference "#PWRVAL008")
-					(unit 1)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -4897,8 +4757,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "db34880b-8104-5de5-92cc-8a1171636e36")
-		(property "Reference" "C30"
+		(uuid "0271ee50-0eab-53ab-ac61-f537bd9889c1")
+		(property "Reference" "C29"
 			(at 298.64 85.36 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -4945,12 +4805,12 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "9ef2de1d-3b23-5550-bf3c-d770d120c008"))
-		(pin "2" (uuid "1ee019b8-24fc-54c4-853f-357d3d264ee9"))
+		(pin "1" (uuid "285bda02-eead-5995-be7b-4b3938950154"))
+		(pin "2" (uuid "41e62faf-a198-5556-a84c-940215679252"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/8baa269f-6148-5fe1-b836-5fa8f06dea23"
-					(reference "C30")
+					(reference "C29")
 					(unit 1)
 				)
 			)
@@ -4959,20 +4819,20 @@
 	(wire
 		(pts (xy 294.64 82.55) (xy 294.64 80.01))
 		(stroke (width 0) (type default))
-		(uuid "a9cf5ca5-03a2-59e8-bb80-2b112277882a")
+		(uuid "c5caf19e-e60b-56af-84df-165b55b48b5e")
 	)
-	(label "V_XTAL2"
+	(label "V_XTAL1"
 		(at 294.64 80.01 90)
 		(effects
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "effb5eef-4b38-5631-8d5f-cc62242613da")
+		(uuid "371dea18-64c2-5def-855e-09ae63f1527d")
 	)
 	(wire
 		(pts (xy 294.64 90.17) (xy 294.64 92.71))
 		(stroke (width 0) (type default))
-		(uuid "39bd5ac4-cd7c-574c-b713-44a429ceb942")
+		(uuid "d9639d1a-ea9f-5dfd-82d4-e1bb1c4f2fbb")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4983,8 +4843,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "c9a2eb19-07d0-5780-a66a-2b0d25b425a2")
-		(property "Reference" "#PWRVAL009"
+		(uuid "aeb38372-b4a0-51ab-ad81-19681df72db8")
+		(property "Reference" "#PWRVAL008"
 			(at 294.64 92.71 0)
 			(hide yes)
 			(effects
@@ -5013,6 +4873,146 @@
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 294.64 92.71 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "e7c61e27-5810-555b-862c-e9320b3ed541"))
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/8baa269f-6148-5fe1-b836-5fa8f06dea23"
+					(reference "#PWRVAL008")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 254 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "db34880b-8104-5de5-92cc-8a1171636e36")
+		(property "Reference" "C30"
+			(at 258 85.36 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "12p"
+			(at 258 87.66 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 254 86.36 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 86.36 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 254 86.36 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C38523"
+			(at 254 86.36 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "CL10C120JB8NNNC"
+			(at 254 86.36 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "9ef2de1d-3b23-5550-bf3c-d770d120c008"))
+		(pin "2" (uuid "1ee019b8-24fc-54c4-853f-357d3d264ee9"))
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/8baa269f-6148-5fe1-b836-5fa8f06dea23"
+					(reference "C30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 254 82.55) (xy 254 80.01))
+		(stroke (width 0) (type default))
+		(uuid "a9cf5ca5-03a2-59e8-bb80-2b112277882a")
+	)
+	(label "V_XTAL2"
+		(at 254 80.01 90)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "effb5eef-4b38-5631-8d5f-cc62242613da")
+	)
+	(wire
+		(pts (xy 254 90.17) (xy 254 92.71))
+		(stroke (width 0) (type default))
+		(uuid "39bd5ac4-cd7c-574c-b713-44a429ceb942")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 254 92.71 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "c9a2eb19-07d0-5780-a66a-2b0d25b425a2")
+		(property "Reference" "#PWRVAL009"
+			(at 254 92.71 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 254 96.31 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 254 92.71 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 92.71 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 254 92.71 0)
 			(hide yes)
 			(effects
 				(font (size 1.27 1.27))

@@ -1,7 +1,9 @@
-"""Put the parts on the board: footprints, nets, outline, planes and labels.
+"""Put the parts on the board: footprints, nets, outline, planes and labels,
+and the tracks that circuit.py lays by hand.
 
-Run with KiCad's Python (it needs ``pcbnew``).  Tracks are added afterwards,
-by ``route.py``.
+Run with KiCad's Python (it needs ``pcbnew``).  The other tracks are added
+afterwards, by ``route.py``.  With ONLY_PLACED=1 only the parts that have a
+set place are put on the board, in two seconds, to try tracks laid by hand.
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ FP_DIR = Path(os.environ["KICAD10_FOOTPRINT_DIR"])
 OX, OY = 40.0, 40.0  # of the board's corner, on KiCad's page
 W, H = circuit.BOARD
 HALO = {True: 2.5, False: 0.35}  # free space kept around big parts, and around small ones
+VIA = {False: (0.6, 0.3), True: (0.8, 0.4)}  # a via laid by hand, and a wide one: its width and its hole
 SUPPLIES = {"GND", "+5V", "+3V3", "VIN", "VVALVE"}
 
 
@@ -77,7 +80,7 @@ class Layout:
         self.fps: dict[str, pcbnew.FOOTPRINT] = {}
         self.rects: list[tuple[tuple, str]] = []
         self.served: dict[tuple[str, str], int] = {}
-        self.keep: list[tuple] = []  # where texts are printed: no part goes there
+        self.keep: list[tuple] = []  # where texts are printed and tracks are laid by hand: no part goes there
         self.root = uid("root", design.name)
 
     # ------------------------------------------------------------------
@@ -226,10 +229,13 @@ class Layout:
                 self.put(p, fp, *p.pos[:3])
             else:
                 waiting.append((p, fp))
+        self.hand()
         import legend
 
         self.silk = legend.Silk(self)
         legend.draw(self)  # the connectors' texts, which the small parts then keep off
+        if os.environ.get("ONLY_PLACED"):
+            return
         # crystals' capacitors and supply capacitors first: they matter most
         waiting.sort(key=lambda pf: (0 if any("XTAL" in n or "OSC" in n for n in pf[0].nets.values()) else 1 if pf[0].near else 2))
         while waiting:
@@ -244,13 +250,69 @@ class Layout:
                 raise ValueError("nothing to put these next to: " + ", ".join(p.ref for p, _ in later))
             waiting = later
 
+    # ------------------------------------------------------------------
+    def point(self, p, net: str) -> tuple[float, float]:
+        """A point of a track laid by hand: (x, y), or the middle of a pad, "U3.8", which must be on the track's net."""
+        if not isinstance(p, str):
+            return p
+        ref, number = p.split(".")
+        if ref not in self.fps:
+            raise ValueError(f"a track of {net} goes to {p}, which has no set place on the board (pos)")
+        pads = [q for q in self.fps[ref].Pads() if q.GetNumber() == number]
+        if not pads or pads[0].GetNetname() != self.full[net]:
+            raise ValueError(f"a track of {net} goes to {p}, which is " + (f"on {pads[0].GetNetname()}" if pads else "not there"))
+        return where(pads[0])
+
+    def hand(self) -> None:
+        """Lay the tracks and vias that circuit.py lays by hand.  They are locked, and Freerouting keeps them."""
+        for net, layer, width, points in self.d.tracks:
+            pts = [self.point(p, net) for p in points]
+            for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+                if (x0, y0) == (x1, y1):
+                    continue
+                t = pcbnew.PCB_TRACK(self.board)
+                t.SetStart(at(x0, y0))
+                t.SetEnd(at(x1, y1))
+                t.SetWidth(mm(width))
+                t.SetLayer(self.board.GetLayerID(layer))
+                t.SetNet(self.nets[net])
+                t.SetLocked(True)
+                self.board.Add(t)
+                if layer == "F.Cu":  # the side the parts are on
+                    n = max(1, math.ceil(math.hypot(x1 - x0, y1 - y0) / 0.4))
+                    r = width / 2 + 0.3
+                    self.keep += [(x - r, y - r, x + r, y + r) for x, y in ((x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(n + 1))]
+        for net, x, y, wide in self.d.vias:
+            v = pcbnew.PCB_VIA(self.board)
+            v.SetPosition(at(x, y))
+            v.SetWidth(pcbnew.F_Cu, mm(VIA[wide][0]))
+            v.SetDrill(mm(VIA[wide][1]))
+            v.SetNet(self.nets[net])
+            v.SetLocked(True)
+            self.board.Add(v)
+            r = VIA[wide][0] / 2 + 0.3
+            self.keep.append((x - r, y - r, x + r, y + r))
+
     def collisions(self) -> list[str]:
+        """The pairs of parts whose courtyards overlap."""
         out = []
         for i, (a, ra) in enumerate(self.rects):
             for b, rb in self.rects[i + 1 :]:
-                if overlap(a, b):
+                if overlap(a, b) and self.touching(ra, rb):
                     out.append(f"{ra} and {rb}")
         return out
+
+    def touching(self, a: str, b: str) -> bool:
+        """Whether two parts' courtyards overlap, and not only the boxes around them."""
+        polys = []
+        for ref in (a, b):
+            found = [p for p in (self.fps[ref].GetCourtyard(layer) for layer in (pcbnew.F_CrtYd, pcbnew.B_CrtYd)) if p.OutlineCount()]
+            if not found:
+                return True
+            polys.append(found[0])
+        both = pcbnew.SHAPE_POLY_SET(polys[0])
+        both.BooleanIntersection(polys[1])
+        return both.Area() > 0
 
     # ------------------------------------------------------------------
     def outline(self) -> None:

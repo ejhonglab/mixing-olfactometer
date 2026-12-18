@@ -11,6 +11,8 @@ take the stage's switches.
 
 from __future__ import annotations
 
+import math
+
 import symlib
 from model import Design
 from parts import FP, PART
@@ -45,6 +47,7 @@ MFC_PORTS = 4
 # The three valve drivers, each next to the pins of the controller that feed it: x, y, angle.
 # Their outputs cross the board to the connectors on the bottom layer.
 DRIVERS = [(50.0, 84.0, 270), (33.0, 84.0, 270), (20.0, 59.0, 180)]
+FUSES = [(54.92, 72.85, 180), (21.92, 77.35, 270), (21.15, 46.92, 270)]  # the fuse of each: its pad 1 is on the valves' supply
 
 # Arduino Mega pin of each valve output, in order, and the ATmega2560 port pin
 # it is.  Outputs 1 to 18 are the pins the 18-valve rig uses now (37 to 53,
@@ -81,6 +84,32 @@ def g(n: float) -> float:
 SHORT = ("XTAL", "OSC", "USB_D", "EE_")
 
 
+def turned(x: float, y: float, angle: float) -> tuple[float, float]:
+    """A point of a footprint when the footprint is turned, as KiCad turns it."""
+    a = math.radians(angle)
+    return (x * math.cos(a) + y * math.sin(a), -x * math.sin(a) + y * math.cos(a))
+
+
+class Quad:
+    """Where the pins of a square chip with leads on four sides are on the board, to put parts at
+    them and lay tracks to them by hand.  ``reach`` is from the chip's middle to the middle of a pad."""
+
+    def __init__(self, part, per_side: int, pitch: float, reach: float):
+        self.ref, self.at, self.per_side, self.pitch, self.reach = part.ref, part.pos, per_side, pitch, reach
+
+    def pin(self, n: int, out: float = 0.0, along: float = 0.0) -> tuple[float, float]:
+        """The middle of pin n's pad, moved ``out`` mm away from the chip and ``along`` mm towards the pins with higher numbers."""
+        side, k = divmod(n - 1, self.per_side)
+        s = (k - (self.per_side - 1) / 2) * self.pitch + along
+        r = self.reach + out
+        dx, dy = turned(*[(-r, s), (s, r), (r, -s), (-s, -r)][side], self.at[2])
+        return (round(self.at[0] + dx, 4), round(self.at[1] + dy, 4))
+
+    def beside(self, n: int, out: float, along: float = 0.0) -> tuple[float, float, int]:
+        """The place of a part with two pads that points at pin n with its pad 1, its middle ``out`` mm outside the pin's pad."""
+        return (*self.pin(n, out, along), (self.at[2] + [180, 270, 0, 90][(n - 1) // self.per_side]) % 360)
+
+
 class Board(Design):
     """The design, with short ways to add the common parts."""
 
@@ -102,6 +131,20 @@ class Board(Design):
         """Capacitors side by side.  ``near`` is the part whose supply pins they belong to."""
         hint = (near.ref, top) if near is not None else None
         return [self.c(sheet, x + i * pitch, y, k, top, bottom, near=hint) for i, k in enumerate(kinds)]
+
+    def ground(self, pad: str, at: tuple[float, float]) -> None:
+        """By hand: a track from a pad on GND to a via into the GND layer."""
+        self.track("GND", pad, at)
+        self.via("GND", *at)
+
+    def bypass(self, sheet, x, y, kind, net, chip: Quad, pin: int, out: float = 2.6, along: float = 0.0):
+        """A capacitor (0603) for one supply pin of a chip: it lies outside that pin and points at it, and its
+        tracks are laid by hand, from the pin and to a via into the GND layer.  ``along`` moves it off the
+        pin's line, away from a neighbouring pin whose track has to pass."""
+        c = self.c(sheet, x, y, kind, net, pos=chip.beside(pin, out, along))
+        self.track(net, f"{chip.ref}.{pin}", chip.pin(pin, out - 0.775), f"{c.ref}.1")
+        self.ground(f"{c.ref}.2", chip.pin(pin, out + 1.725, along))
+        return c
 
     def flag(self, sheet, x, y, net):
         """Tells the electrical check that a net is fed from a connector."""
@@ -164,20 +207,22 @@ def power(d: Board) -> None:
     j["D-"] = "USB_DM"
     d.r(s, g(12), g(72), "r100k", "USB_SHIELD", "GND")
     d.r(s, g(12), g(75), "c100n_r", "USB_SHIELD", "GND", prefix="C")
-    u = d.part("U", "usblc6", s, (g(32), g(60)), pos=(50.0, 21.0, 90))
-    u["I/O1"] = "USB_DM"
-    u["I/O2"] = "USB_DP"
+    u = d.part("U", "usblc6", s, (g(32), g(60)), pos=(50.95, 18.7, 90))
+    u["I/O1"] = "USB_DP"  # its two channels are alike: this way round the two lines need not cross
+    u["I/O2"] = "USB_DM"
     u.connect(VBUS="VBUS", GND="GND")
+    usb_esd = u
     ptc = d.r(s, g(32), g(50), "ptc_usb", "VBUS", "+5V", prefix="F", pos=(44.0, 20.5, 0))
     d.caps(s, g(46), g(56), ["c10u", "c100n"], "+5V", near=ptc)
     d.flag(s, g(42), g(50), "+5V")
     u = d.part("U", "ldo33", s, (g(62), g(56)), pos=(72.0, 22.0, 0)).connect(VI="+5V", VO="+3V3", GND="GND")
+    reg = u
     d.caps(s, g(72), g(60), ["c10u", "c10u", "c100n"], "+3V3", near=u)
     d.led(s, g(46), g(68), "led_green", "r1k", "+5V", "LED_USB", sink="LED_GND", pos=(32.0, 34.5))
 
     d.text(s, g(88), g(8), "USB to four serial ports. A: valve controller. B: selector controller. C: RS-232. D: RS-485.")
-    u = d.part("U", "ft4232", s, (g(118), g(50)), pos=(56.0, 34.0, 270))
-    ft = u
+    u = d.part("U", "ft4232", s, (g(118), g(50)), pos=(56.0, 38.0, 270))
+    q = Quad(u, 16, 0.5, 5.675)  # pins 1 to 16 are its top row, from the right
     u.connect(DP="USB_DP", DM="USB_DM", OSCI="FT_OSCI", OSCO="FT_OSCO", REF="FT_REF", TEST="GND", GND="GND", AGND="GND")
     u["~{RESET}"] = "FT_RESET"
     u.connect(VREGIN="+3V3", VREGOUT="+1V8", VCORE="+1V8", VCCIO="+3V3", VPHY="+3V3_PHY", VPLL="+3V3_PLL")
@@ -191,21 +236,33 @@ def power(d: Board) -> None:
     x, y = g(150), g(14)
     d.r(s, x, y + g(3), "r1k", "VALVE_TXD", "FT_A_RXD")
     d.r(s, x, y + g(9), "r1k", "SEL_TXD", "FT_B_RXD")
-    d.r(s, x, y + g(12), "r12k", "FT_REF", "GND")
+    ref = d.r(s, x, y + g(12), "r12k", "FT_REF", "GND", pos=q.beside(6, 2.9, -0.35))
     d.r(s, x, y + g(15), "r10k", "+3V3", "FT_RESET")
-    d.r(s, x, y + g(18), "ferrite", "+3V3", "+3V3_PHY", prefix="FB")
-    d.r(s, x, y + g(21), "ferrite", "+3V3", "+3V3_PLL", prefix="FB")
-    d.caps(s, g(90), g(84), ["c4u7", "c100n"], "+3V3_PHY", near=ft)
-    d.caps(s, g(100), g(84), ["c4u7", "c100n"], "+3V3_PLL", near=ft)
+    fb_phy = d.r(s, x, y + g(18), "ferrite", "+3V3", "+3V3_PHY", prefix="FB", pos=(59.0, 24.1, 0))
+    fb_pll = d.r(s, x, y + g(21), "ferrite", "+3V3", "+3V3_PLL", prefix="FB", pos=(48.7, 27.0, 0))
+    # The capacitors of the chip's supply pins, each at its pin.  The large ones (4.7 uF) are a little further off.
+    c_phy = d.c(s, g(90), g(84), "c4u7", "+3V3_PHY", pos=(59.0, 25.9, 180))
+    c_phy4 = d.c(s, g(94), g(84), "c100n", "+3V3_PHY", pos=q.beside(4, 3.4, -0.9))
+    c_pll = d.c(s, g(100), g(84), "c4u7", "+3V3_PLL", pos=(52.0, 27.0, 0))
+    c_pll9 = d.bypass(s, g(104), g(84), "c100n", "+3V3_PLL", q, 9, along=0.35)
     d.flag(s, x + g(14), y + g(17), "+3V3_PHY")
     d.flag(s, x + g(14), y + g(20), "+3V3_PLL")
-    d.caps(s, g(110), g(84), ["c100n", "c100n", "c100n", "c4u7"], "+1V8", near=ft)
-    d.caps(s, g(128), g(84), ["c100n", "c100n", "c100n", "c100n", "c100n", "c4u7"], "+3V3", near=ft)
-    y1 = d.part("Y", "xtal12", s, (g(96), g(96)), pos=(59.0, 23.6, 0))
+    c_core12 = d.bypass(s, g(110), g(84), "c100n", "+1V8", q, 12, along=0.35)
+    d.bypass(s, g(114), g(84), "c100n", "+1V8", q, 37, along=-0.3)
+    d.bypass(s, g(118), g(84), "c100n", "+1V8", q, 64, along=0.3)
+    c_out = d.c(s, g(122), g(84), "c4u7", "+1V8", pos=(64.9, 42.9, 0))
+    d.bypass(s, g(128), g(84), "c100n", "+3V3", q, 20, along=-0.3)
+    d.bypass(s, g(132), g(84), "c100n", "+3V3", q, 31, along=0.3)
+    d.bypass(s, g(136), g(84), "c100n", "+3V3", q, 42)
+    c_in = d.bypass(s, g(140), g(84), "c100n", "+3V3", q, 50, along=0.3)
+    d.bypass(s, g(144), g(84), "c100n", "+3V3", q, 56)
+    d.c(s, g(148), g(84), "c4u7", "+3V3", near=(c_in.ref, "+3V3"))
+    y1 = d.part("Y", "xtal12", s, (g(96), g(96)), pos=(63.25, 31.0, 90))
     y1.connect(**{"1": "FT_OSCI", "3": "FT_OSCO"})
     y1["G"] = "GND"
-    d.c(s, g(88), g(100), "c_xtal12", "FT_OSCI", near=(y1.ref, "FT_OSCI"))
-    d.c(s, g(104), g(100), "c_xtal12", "FT_OSCO", near=(y1.ref, "FT_OSCO"))
+    c_osci = d.c(s, g(88), g(100), "c_xtal12", "FT_OSCI", pos=(66.6, 32.1, 0))
+    c_osco = d.c(s, g(104), g(100), "c_xtal12", "FT_OSCO", pos=(62.4, 27.3, 90))
+    usb_tracks(d, q, usb_esd, reg, y1, ref, (c_phy, c_phy4, fb_phy), (c_pll, c_pll9, fb_pll, c_core12), c_out, (c_osci, c_osco))
 
     d.text(s, g(88), g(108), "The serial ports work at 3.3 V and the controllers at 5 V. This buffer lifts what goes to the controllers to 5 V.")
     b = d.part("U", "buffer", s, (g(96), g(118)), pos=(40.0, 44.0, 0))
@@ -225,9 +282,87 @@ def power(d: Board) -> None:
         d.add(f"H{i + 1}", "Mechanical:MountingHole", "M3", FP["hole_m3"], s, (x, y), pos=(*HOLES[i], 0))
 
 
+def usb_tracks(d: Board, q: Quad, esd, reg, xtal, ref, phy, pll, c_out, c_xtal) -> None:
+    """The tracks around the USB chip, all of its own laid by hand: on the top layer unless it says otherwise."""
+    u = q.ref
+    # USB: the two lines side by side (0.3 mm wide, 0.2 mm apart: about 90 ohm over the GND layer), through
+    # the protection chip, with no via, and as long as each other from there on.  D+ passes between two pins
+    # of the socket, which makes it 2 mm the longer.
+    d.track("USB_DP", "J3.3", (50.0, 13.75), f"{esd.ref}.6", f"{esd.ref}.1", (50.0, 21.1), (50.7, 21.8), (50.7, 22.207), (56.25, 27.757), f"{u}.8")
+    d.track("USB_DM", "J3.2", (51.9, 15.15), f"{esd.ref}.4", f"{esd.ref}.3", (51.9, 21.1), (51.2, 21.8), (51.2, 22.0), (56.75, 27.55), f"{u}.7")
+    d.track("VBUS", f"{esd.ref}.5", (50.75, 15.8))
+    d.via("VBUS", 50.75, 15.8)
+    d.ground(f"{esd.ref}.2", (50.95, 20.9))
+
+    # Under the chip.  Its GND pins: each to a via into the GND layer.
+    for pin, out in ((1, -1.375), (5, -1.375), (25, -1.575), (35, -1.225), (47, -1.225)):
+        d.ground(f"{u}.{pin}", q.pin(pin, out))
+    d.track("GND", f"{u}.10", q.pin(10, -0.975), q.pin(10, -1.225, 0.25), q.pin(10, -1.375, 0.25))
+    d.track("GND", f"{u}.11", q.pin(11, -0.975), q.pin(10, -1.225, 0.25))
+    d.via("GND", *q.pin(10, -1.375, 0.25))
+    d.track("GND", f"{u}.13", q.pin(13, -1.075), q.pin(14, -1.575), q.pin(14, -2.075))
+    d.track("GND", f"{u}.15", q.pin(15, -1.075), q.pin(14, -1.575))
+    d.via("GND", *q.pin(14, -2.075))
+    d.track("GND", f"{u}.51", q.pin(51, -1.075), q.pin(52, -1.575))
+    d.via("GND", *q.pin(52, -1.575))
+    # Its 1.8 V pins, joined: 49 makes it, 12, 37 and 64 take it.
+    d.track("+1V8", f"{u}.12", f"{u}.37")
+    d.track("+1V8", f"{u}.64", q.pin(64, -1.475), (58.85, 35.6), (54.25, 35.6))
+    d.track("+1V8", f"{u}.49", (54.25, 41.75))
+    # Its 3.3 V pins: each to a via, and those joined on the bottom layer, where the regulator feeds them.
+    for pin, out in ((20, -1.575), (31, -1.575), (42, -1.225), (56, -1.375)):
+        d.track("+3V3", f"{u}.{pin}", q.pin(pin, out))
+        d.via("+3V3", *q.pin(pin, out))
+    d.track("+3V3", f"{u}.50", q.pin(50, -1.775), q.pin(50, -2.075, 0.25))
+    d.via("+3V3", *q.pin(50, -2.075, 0.25))
+    below = {"width": 0.4, "layer": "B.Cu"}
+    d.track("+3V3", q.pin(20, -1.575), (52.9, 36.75), (52.9, 40.25), q.pin(31, -1.575), **below)
+    d.track("+3V3", (52.9, 38.9), (59.65, 38.9), q.pin(56, -1.375), **below)
+    d.track("+3V3", (56.75, 38.9), q.pin(42, -1.225), **below)
+    d.track("+3V3", (58.5, 38.9), (58.5, 39.9), q.pin(50, -2.075, 0.25), **below)
+    d.track("+3V3", f"{reg.ref}.2", (66.9, 22.0), width=0.5)
+    d.via("+3V3", 66.9, 22.0)
+    d.track("+3V3", (66.9, 22.0), (66.9, 35.6), (64.25, 38.25), q.pin(56, -1.375), width=0.5, layer="B.Cu")
+
+    # The supply of its oscillator (pin 9): from the ferrite to the large capacitor, down to the bottom
+    # layer and up again under the chip, since the pin's other three sides are taken.
+    c_pll, c_pll9, fb_pll, c_core12 = pll
+    d.track("+3V3_PLL", f"{fb_pll.ref}.2", f"{c_pll.ref}.1", (51.05, 28.3), width=0.4)
+    d.via("+3V3_PLL", 51.05, 28.3)
+    d.track("+3V3_PLL", (51.05, 28.3), (51.05, 30.6), (53.35, 32.9), (55.2, 32.9), (55.75, 33.45), q.pin(9, -2.075), layer="B.Cu")
+    d.via("+3V3_PLL", *q.pin(9, -2.075))
+    d.track("+3V3_PLL", q.pin(9, -2.075), f"{u}.9")
+    d.track("GND", f"{c_pll.ref}.2", q.pin(12, 2.6 + 1.725, 0.35))  # to the via of the capacitor on pin 12
+    # The supply of its USB side (pin 4), the same way but all on top.
+    c_phy, c_phy4, fb_phy = phy
+    d.track("+3V3_PHY", f"{u}.4", q.pin(4, 1.125), (58.5, 30.95), (58.5, 30.05), (58.85, 29.7), f"{c_phy4.ref}.1")
+    d.track("+3V3_PHY", f"{c_phy4.ref}.1", (60.4, 29.7), (60.4, 26.6), f"{c_phy.ref}.1", f"{fb_phy.ref}.2", width=0.4)
+    d.ground(f"{c_phy4.ref}.2", (59.15, 27.2))
+    d.ground(f"{c_phy.ref}.2", (57.0, 25.9))
+    # Pin 6: the resistor that sets the USB side's currents.
+    d.track("FT_REF", f"{u}.6", q.pin(6, 2.075), f"{ref.ref}.1", width=0.2)
+    d.ground(f"{ref.ref}.2", (57.6, 27.65))
+    # The 1.8 V it makes (pin 49), to its large capacitor.
+    d.track("+1V8", f"{u}.49", (62.6, 41.75), (63.75, 42.9), f"{c_out.ref}.1")
+    d.ground(f"{c_out.ref}.2", (66.8, 42.9))
+    # Pin 14, whose only way out is past a capacitor: the first part of it.
+    d.track("FT_RESET", f"{u}.14", (53.25, 31.4), (52.45, 30.6), width=0.2)
+
+    # The crystal: one line to its near corner, the other between its pads to the far corner.
+    c_osci, c_osco = c_xtal
+    y = xtal.ref
+    d.track("FT_OSCO", f"{u}.3", (58.75, 31.35), (59.65, 30.45), (61.7, 30.45), f"{y}.3", f"{c_osco.ref}.1", width=0.2)
+    d.track("FT_OSCI", f"{u}.2", (59.25, 31.45), (59.7, 31.0), (63.25, 31.0), (63.8, 31.55), f"{y}.1", f"{c_osci.ref}.1", width=0.2)
+    d.ground(f"{y}.2", (65.3, 29.9))
+    d.ground(f"{y}.4", (62.4, 33.35))
+    d.ground(f"{c_osci.ref}.2", (68.3, 32.1))
+    d.ground(f"{c_osco.ref}.2", (62.4, 25.6))
+
+
 # ----------------------------------------------------------------------
-def _avr_support(d: Board, s: str, x: float, y: float, p: str, reset: str, dtr: str, xtal: tuple[str, str], isp: dict[str, str], avcc: str, u, at: dict) -> None:
-    """Crystal, reset, programming header and decoupling of a controller."""
+def _avr_support(d: Board, s: str, x: float, y: float, p: str, reset: str, dtr: str, xtal: tuple[str, str], isp: dict[str, str], avcc: str, u, at: dict):
+    """Crystal, reset, programming header and decoupling of a controller.  Returns the crystal and its two capacitors,
+    and the ferrite and the two capacitors of the supply of its analogue side."""
     d.text(s, x, y - g(3), "Reset: by its button, by the serial port's DTR (as an Arduino), or by a programmer")
     d.r(s, x, y, "r10k", "+5V", reset)
     d.r(s, x, y + g(3), "c100n_r", dtr, reset, prefix="C")
@@ -236,14 +371,15 @@ def _avr_support(d: Board, s: str, x: float, y: float, p: str, reset: str, dtr: 
     j.connect(Pin_1=isp["MISO"], Pin_2="+5V", Pin_3=isp["SCK"], Pin_4=isp["MOSI"], Pin_5=reset, Pin_6="GND")
     yy = y + g(16)
     q = d.part("Y", "xtal16", s, (x + g(8), yy), pos=at["xtal"])
-    q.connect(**{"1": xtal[0], "3": xtal[1]})
+    q.connect(**{"1": xtal[1], "3": xtal[0]})  # it works either way round: this way its two lines do not cross
     q["G"] = "GND"
-    d.c(s, x, yy + g(4), "c_xtal16", xtal[0], near=(q.ref, xtal[0]))
-    d.c(s, x + g(16), yy + g(4), "c_xtal16", xtal[1], near=(q.ref, xtal[1]))
-    d.r(s, x, yy + g(12), "ferrite", "+5V", avcc, prefix="FB")
-    d.caps(s, x + g(12), yy + g(14), ["c100n"], avcc, near=u)
+    c1 = d.c(s, x + g(16), yy + g(4), "c_xtal16", xtal[0], pos=at["c1"])
+    c2 = d.c(s, x, yy + g(4), "c_xtal16", xtal[1], pos=at["c2"])
+    fb = d.r(s, x, yy + g(12), "ferrite", "+5V", avcc, prefix="FB", pos=at.get("fb"))
+    c_avcc = d.c(s, x + g(12), yy + g(14), "c100n", avcc, pos=at["avcc"])
     d.flag(s, x + g(10), yy + g(9), avcc)
-    d.caps(s, x + g(18), yy + g(14), ["c100n"], f"{p}_AREF", near=u)
+    c_aref = d.c(s, x + g(18), yy + g(14), "c100n", f"{p}_AREF", pos=at["aref"])
+    return q, c1, c2, fb, c_avcc, c_aref
 
 
 def valve_mcu(d: Board) -> None:
@@ -260,9 +396,33 @@ def valve_mcu(d: Board) -> None:
     u.open_rest()
 
     x = g(100)
-    at = {"button": (15.0, 105.0, 0), "isp": (13.5, 93.0, 0), "xtal": (36.0, 73.8, 0)}
-    _avr_support(d, s, x, g(14), "V", "V_RESET", "VALVE_DTR", ("V_XTAL1", "V_XTAL2"), {"MISO": "IN14", "SCK": "IN16", "MOSI": "IN15"}, "AVCC_V", u, at)
-    d.caps(s, x, g(54), ["c100n", "c100n", "c100n", "c100n", "c10u"], "+5V", near=u)
+    q = Quad(u, 25, 0.5, 7.6625)  # pins 1 to 25 are its left side, from the top
+    at = {"button": (15.0, 105.0, 0), "isp": (13.5, 93.0, 0), "xtal": (36.5, 73.1, 0), "c1": (38.4, 76.45, 270), "c2": (35.4, 76.45, 270)}
+    at.update({"avcc": q.beside(100, 2.6, 0.8), "aref": q.beside(98, 2.6, 0.3), "fb": (30.9, 52.5125, 0)})
+    y, c1, c2, fb, c_avcc, c_aref = _avr_support(d, s, x, g(14), "V", "V_RESET", "VALVE_DTR", ("V_XTAL1", "V_XTAL2"), {"MISO": "IN14", "SCK": "IN16", "MOSI": "IN15"}, "AVCC_V", u, at)
+    # By hand: the crystal just below its two pins (33 and 34), one of its lines between its pads; a capacitor
+    # at each supply pin (pin 100 is that of the analogue side, pin 98 its reference); and the GND pins beside
+    # those to vias under the chip.
+    d.track("V_XTAL2", f"{u.ref}.33", (37.5, 70.6), (36.5, 71.6), (36.5, 73.3), (36.1, 73.7), f"{y.ref}.1", f"{c2.ref}.1", width=0.2)
+    d.track("V_XTAL1", f"{u.ref}.34", (38.0, 71.85), f"{y.ref}.3", (38.65, 72.25), (38.65, 75.3), f"{c1.ref}.1", width=0.2)
+    d.ground(f"{y.ref}.4", (34.15, 72.6))
+    d.ground(f"{y.ref}.2", (36.9, 75.2))
+    d.ground(f"{c1.ref}.2", (39.45, 77.225))
+    d.ground(f"{c2.ref}.2", (34.35, 77.225))
+    d.bypass(s, x, g(54), "c100n", "+5V", q, 10)
+    c31 = d.c(s, x + g(4), g(54), "c100n", "+5V", pos=(32.8, 71.5, 180))  # pin 31 is beside the crystal's: its capacitor is to their left
+    d.track("+5V", f"{u.ref}.31", (36.5, 70.55), (35.85, 71.2), (34.3, 71.2), f"{c31.ref}.1")
+    d.ground(f"{c31.ref}.2", (31.1, 71.5))
+    d.bypass(s, x + g(8), g(54), "c100n", "+5V", q, 61)
+    d.bypass(s, x + g(12), g(54), "c100n", "+5V", q, 80)
+    d.c(s, x + g(16), g(54), "c10u", "+5V", near=(u.ref, "+5V"))
+    d.track("AVCC_V", f"{fb.ref}.2", f"{c_avcc.ref}.1")
+    d.track("AVCC_V", f"{u.ref}.100", q.pin(100, 1.04), q.pin(100, 1.44, 0.4), f"{c_avcc.ref}.1")
+    d.ground(f"{c_avcc.ref}.2", q.pin(100, 4.325, 0.8))
+    d.track("V_AREF", f"{u.ref}.98", q.pin(98, 1.825), f"{c_aref.ref}.1")
+    d.ground(f"{c_aref.ref}.2", q.pin(98, 4.325, 0.3))
+    for pin in (11, 32, 62, 81, 99):
+        d.ground(f"{u.ref}.{pin}", q.pin(pin, -1.5))
     d.led(s, x, g(64), "led_yellow", "r1k", "V_D13", "V_LED13", sink="LED_GND", pos=(22.0, 96.0))
 
     d.text(s, x, g(70), "Pressure sensors: 0.5 to 4.5 V from a 5 V supply (SSI P51). Arduino pins A0 and A1.")
@@ -289,11 +449,12 @@ def valve_mcu(d: Board) -> None:
 def valves(d: Board) -> None:
     s = "valves"
     d.text(s, g(8), g(6), "Each output switches the valve supply onto its valve. The valves' other wires share GND (pins 7 to 9 of each cable).")
+    fuses = []
     for k in range(3):
         x, y = g(24 + 52 * k), g(24)
         supply = f"VVALVE{k + 1}"
         u = d.part("U", "tbd62783", s, (x, y), pos=DRIVERS[k]).connect(VCC=supply, GND="GND")
-        d.r(s, x - g(4), y - g(12), "ptc_24", "VVALVE_S", supply, prefix="F", near=(u.ref, supply))
+        fuses.append(d.r(s, x - g(4), y - g(12), "ptc_24", "VVALVE_S", supply, prefix="F", pos=FUSES[k]))
         d.caps(s, x + g(12), y - g(10), ["c100n", "c10u50"], supply, near=u)
         d.flag(s, x + g(6), y - g(14), supply)
         for i in range(8):
@@ -314,13 +475,43 @@ def valves(d: Board) -> None:
     d.text(s, g(8), g(90), "The valves' supply current, to pin A2: 4 V for each A, so 0.11 V (23 counts) for one 24 V valve of 0.67 W. Up to 1.25 A.")
     d.text(s, g(8), g(93), "Not needed: to do without, leave off the six parts and close the bridge.")
     sh = d.r(s, x, y, "shunt", "VVALVE", "VVALVE_S", pos=(29.9, 18.6, 180))
-    d.r(s, x, y + g(6), "jumper_open", "VVALVE", "VVALVE_S", prefix="JP15", pos=(23.4, 18.0, 0))
-    a = d.part("U13", "ina169", s, (x + g(24), y + g(2)), near=(sh.ref, "VVALVE_S"))
+    jp = d.r(s, x, y + g(6), "jumper_open", "VVALVE", "VVALVE_S", prefix="JP15", pos=(23.4, 18.0, 0))
+    a = d.part("U13", "ina169", s, (x + g(24), y + g(2)), pos=(19.2, 18.1, 0))
     a.connect(**{"+": "VVALVE", "-": "VVALVE_S", "V+": "VVALVE", "GND": "GND", "1": "VALVE_I"})
-    d.caps(s, x + g(40), y - g(2), ["c100n"], "VVALVE", near=a)
-    d.r(s, x + g(40), y + g(6), "r20k", "VALVE_I", "GND", near=(a.ref, "VALVE_I"))
+    c = d.c(s, x + g(40), y - g(2), "c100n", "VVALVE", pos=(15.6, 19.05, 180))
+    r = d.r(s, x + g(40), y + g(6), "r20k", "VALVE_I", "GND", pos=(15.6, 17.15, 180))
+    valve_supply_tracks(d, sh.ref, jp.ref, a.ref, c.ref, r.ref, [f.ref for f in fuses])
     d.r(s, x + g(54), y + g(2), "r10k", "VALVE_I", "V_A2")
     d.c(s, x + g(66), y + g(4), "c10n", "V_A2")
+
+
+def valve_supply_tracks(d: Board, sh: str, jp: str, amp: str, c: str, r: str, fuses: list[str]) -> None:
+    """The valves' supply, all laid by hand: from the supply terminal to the fuse, through the resistor that
+    measures the current, and on the bottom layer to the three drivers' fuses."""
+    d.track("VIN_RAW", "J1.1", (18.54, 10.8), (16.5, 12.84), (16.5, 22.5), (15.0, 24.0), (15.0, 25.5), (10.0, 25.5), width=2.0, layer="B.Cu")
+    # to the resistor: from the bridge that joins the valves' supply to the board's, and from the valves' own terminal
+    d.track("VVALVE", "JP1.2", (38.15, 15.5), (32.862, 15.5), f"{sh}.1", width=1.0)
+    d.track("VVALVE", "J2.1", (34.54, 15.5), width=1.0)
+    # The amplifier sees the resistor alone and none of the tracks that carry the current: its two lines leave
+    # the resistor's pads on the inside, under the resistor.  The one before the resistor is also the way to
+    # the bridge that does without the measurement, and carries current only when that bridge is closed.
+    d.track("VVALVE", f"{sh}.1", (31.6, 18.6), (30.9, 17.9), (30.9, 16.2), (22.75, 16.2), f"{jp}.1", width=0.8)
+    d.track("VVALVE", f"{jp}.1", (21.9, 17.15), f"{amp}.5")
+    d.track("VVALVE", f"{amp}.5", (19.6, 17.15), (19.2, 17.55), (19.2, 18.65), (18.8, 19.05), f"{amp}.3", f"{c}.1", width=0.2)
+    d.track("VVALVE_S", f"{sh}.2", (28.2, 18.6), (28.7, 19.1), (28.7, 22.2), (21.9, 22.2), (20.34, 20.64), f"{amp}.4", width=0.2)
+    d.track("VVALVE_S", f"{jp}.2", (25.0, 18.0), (25.6, 18.6), f"{sh}.2", width=0.8)
+    d.track("GND", f"{amp}.2", (13.9, 18.1), width=0.2)
+    d.track("GND", f"{r}.2", (13.9, 18.1))
+    d.ground(f"{c}.2", (13.9, 18.1))
+    d.track("VALVE_I", f"{r}.1", f"{amp}.1", width=0.2)
+    # after the resistor: down, through two vias at a time, and along the bottom layer past the three fuses
+    feeds = [((26.4, 21.3), (27.4, 21.3)), ((58.6, 72.2), (58.6, 73.5)), ((21.3, 73.7), (22.5, 73.7)), ((20.6, 43.3), (21.7, 43.3))]
+    for pad, vias in zip([f"{sh}.2"] + [f"{f}.1" for f in fuses], feeds):
+        for x, y in vias:
+            d.track("VVALVE_S", pad, (x, y), width=0.8)
+            d.via("VVALVE_S", x, y, wide=True)
+    d.track("VVALVE_S", (27.4, 21.3), (22.1, 21.3), (20.6, 22.8), (20.6, 43.3), (21.7, 43.3), width=1.0, layer="B.Cu")
+    d.track("VVALVE_S", (20.6, 43.3), (20.6, 73.0), (21.3, 73.7), (22.5, 73.7), (24.3, 75.5), (24.3, 77.5), (25.8, 79.0), (55.9, 79.0), (58.6, 76.3), (58.6, 72.2), width=1.0, layer="B.Cu")
 
 
 # ----------------------------------------------------------------------
@@ -338,9 +529,27 @@ def selector(d: Board) -> None:
         u[port] = f"S_{pin}"
     u.connect(PC2="S_A2", ADC6="S_A6", ADC7="S_A7")
     x = g(70)
-    at = {"button": (86.0, 74.0, 0), "isp": (95.0, 70.0, 0), "xtal": (92.3, 58.4, 90)}
-    _avr_support(d, s, x, g(14), "S", "S_RESET", "SEL_DTR", ("S_XTAL1", "S_XTAL2"), {"MISO": "S_MISO", "SCK": "S_SCK", "MOSI": "S_MOSI"}, "AVCC_S", u, at)
-    d.caps(s, x, g(54), ["c100n", "c100n", "c10u"], "+5V", near=u)
+    q = Quad(u, 8, 0.8, 4.1625)  # pins 1 to 8 are its left side, from the top
+    at = {"button": (86.0, 74.0, 0), "isp": (95.0, 70.0, 0), "xtal": (92.3, 58.4, 90), "c1": (88.95, 57.3, 180), "c2": (93.15, 62.1, 270)}
+    at.update({"avcc": q.beside(18, 2.6), "aref": q.beside(20, 2.6)})
+    y, c1, c2, _, c_avcc, c_aref = _avr_support(d, s, x, g(14), "S", "S_RESET", "SEL_DTR", ("S_XTAL1", "S_XTAL2"), {"MISO": "S_MISO", "SCK": "S_SCK", "MOSI": "S_MOSI"}, "AVCC_S", u, at)
+    # By hand: the crystal's two lines from pins 7 and 8, one of them between its pads, and a capacitor at the
+    # supply pins: one for pins 4 and 6, as the crystal leaves no room for a second, one for the analogue
+    # side (pin 18) and one for its reference (pin 20).
+    d.track("S_XTAL1", f"{u.ref}.7", (94.6, 58.0), (94.2, 58.4), (92.3, 58.4), (91.8, 57.9), f"{y.ref}.3", f"{c1.ref}.1", width=0.2)
+    d.track("S_XTAL2", f"{u.ref}.8", (94.9, 58.8), (94.4, 59.3), (93.6, 59.3), f"{y.ref}.1", f"{c2.ref}.1", width=0.2)
+    d.ground(f"{y.ref}.4", (91.45, 60.95))
+    d.ground(f"{c1.ref}.2", (87.3, 57.3))
+    d.ground(f"{c2.ref}.2", (93.15, 63.8))
+    c4 = d.bypass(s, x, g(54), "c100n", "+5V", q, 4, along=-0.05)
+    d.track("+5V", f"{u.ref}.6", (94.7, 57.2), (94.2, 56.7), (94.2, 55.8), f"{c4.ref}.1")
+    d.track("GND", f"{y.ref}.2", f"{c4.ref}.2")
+    for pin, c, net in ((18, c_avcc, "AVCC_S"), (20, c_aref, "S_AREF")):
+        d.track(net, f"{u.ref}.{pin}", f"{c.ref}.1")
+        d.ground(f"{c.ref}.2", q.pin(pin, 4.325))
+    for pin in (3, 5, 21):
+        d.ground(f"{u.ref}.{pin}", q.pin(pin, -1.5))
+    d.caps(s, x + g(4), g(54), ["c100n", "c10u"], "+5V", near=u)
     d.led(s, x, g(64), "led_yellow", "r1k", "S_SCK", "S_LED13", sink="LED_GND", pos=(106.0, 72.0))
     d.text(s, x, g(70), "Spare pins (header not fitted). A2 is also the drivers' serial line. A6 and A7 can only be read as analog inputs.")
     j = d.part("J", "header_1x5", s, (x + g(4), g(80)), 180, value="SPARE", dnp=True, pos=(112.0, 48.0, 0))
