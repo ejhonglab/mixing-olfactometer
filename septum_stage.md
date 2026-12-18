@@ -58,7 +58,7 @@ moves the head instead:
   leadscrew through the head into the vials, and through the tray's floor
   into four rollers on the table, right under the head. The rails only guide.
 * **Most of it is low**: the tray's top is 110 mm above the table. Only the
-  head's two posts and the lift on them reach 434 mm.
+  head's two posts and the lift on them reach 454 mm.
 * **What it gives up:** the outlet tubes now bend by 32 mm with the head, as
   they do when a cassette is loaded by hand. With design 3 the carrier tube
   would have to move, which is one reason this stage is drawn for design 2
@@ -97,17 +97,21 @@ microscope's head on the downstairs rig, 260 x 850 mm.
 ![The lift, cut through the middle of the head, with the head down and up](docs/septum_stage_lift.png)
 
 * **The leadscrew hangs from the beam.** A coupler joins it to the gearbox's
-  shaft above the beam, and a flanged bearing under the beam holds it and
-  takes its push. It turns, and does not move up or down.
+  shaft above the beam. Two flanged bearings hold it, one under the beam and
+  one on it, with a shaft collar outside each. It turns, and does not move up
+  or down.
+* **The collars take the force.** Pushing the head down pushes the leadscrew
+  up, which the lower collar passes to the lower bearing. The upper collar
+  carries the head when it is lifted.
+* **Two bearings, because one lets a shaft tilt.** A flanged bearing of this
+  kind aligns itself. Two of them, 33 mm apart, keep the leadscrew upright.
 * **A brass nut on the head is what it turns in.** The nut's flange lies on
-  a printed bridge, which stands on the head's two spines. Pushing the head
-  down presses the flange onto the bridge; lifting it pulls on the nut's four
-  M3 screws, which are not drawn yet.
+  a printed bridge, which stands on the head's two spines, and four M3
+  screws go through the flange into the bridge. Pushing the head down
+  presses the flange onto the bridge; lifting it pulls on those screws.
 * **The leadscrew's lower end is free.** With the head down it ends 3 mm
   below the nut. With the head up, the nut has climbed 32 mm, and the end is
-  between the bridge's feet, 3 mm above the head's plate. Only the nut, on a
-  head that two posts guide, steadies it. The flanged bearing lets a shaft
-  tilt, so if the leadscrew wobbles, a second bearing above it is the fix.
+  between the bridge's feet, 3 mm above the head's plate.
 * **Force.** `stage.needle_force` is a guess of 5 N per needle, which test 1
   of septum_vials.md measures. All of a set's needles are counted as if
   pushed at once: 120 N for two rows, 180 N for three.
@@ -190,8 +194,8 @@ For the stage as set: 2 rows of six, 5 sets. Counts and lengths are those of
 | Leadscrew T8, lead 2 mm, with brass nut, 150 mm | The lift's | [ZYLtech](https://www.zyltech.com/8mm-t8x2-trapezoidal-acme-lead-screw-w-brass-nut-pre-cut-lengths-150mm-2000mm/): the same range | 1 | |
 | Coupler, 5 to 8 mm and 8 to 8 mm | Motor to leadscrew | StepperOnline [ST-FC04](https://www.omc-stepperonline.com/5mm-8mm-flexible-coupling-18x25mm-cnc-stepper-motor-shaft-coupler-st-fc04), [ST-FC08](https://www.omc-stepperonline.com/8mm-8mm-flexible-coupling-18x25mm-cnc-stepper-motor-shaft-coupler-st-fc08) $1.27 | 1 each | $2.54 |
 | Pillow block for 8 mm: KP08 | Both ends of the tray's leadscrew | [Digi-Key](https://www.digikey.com/en/products/detail/olimex-ltd/BEARING-KP08/21662076) $1.49 | 2 | $2.98 |
-| Flanged bearing for 8 mm: KFL08 | Under the beam: takes the lift's push | [Digi-Key](https://www.digikey.com/en/products/detail/olimex-ltd/BEARING-KFL08/21662462) $1.50 | 1 | $1.50 |
-| Shaft collar, 8 mm, 2 | On the lift's leadscrew, either side of its bearing | [goBILDA](https://www.gobilda.com/2920-series-steel-set-screw-collar-8mm-bore-2-pack/) $4.99 | 1 | $4.99 |
+| Flanged bearing for 8 mm: KFL08 | Under the beam and on it: hold the lift's leadscrew | [Digi-Key](https://www.digikey.com/en/products/detail/olimex-ltd/BEARING-KFL08/21662462) $1.50 | 2 | $3.00 |
+| Shaft collar, 8 mm, 2 | On the lift's leadscrew, outside each bearing: they take its push and the head's weight | [goBILDA](https://www.gobilda.com/2920-series-steel-set-screw-collar-8mm-bore-2-pack/) $4.99 | 1 | $4.99 |
 | Ball bearing 8 x 22 x 7 mm (608), 2 | Rollers under the tray, below the head | [goBILDA](https://www.gobilda.com/1600-series-non-flanged-ball-bearing-8mm-id-x-22mm-od-7mm-thickness-2-pack/) $3.99 | 2 | $7.98 |
 | Standoff M4, male-female, 20 mm: Keystone 24353 | Under the plate that holds the vials | [Digi-Key](https://www.digikey.com/en/products/detail/keystone-electronics/24353/1532148) $0.86 at 10 | 14 | $12.04 |
 | Standoff M4, male-female, 35 mm | From that plate to the lid | not found | 14 | |
@@ -284,6 +288,61 @@ generator, and rebuilt (KiCad's checks pass; it is still not made or tested):
 One network cable carries all eight wires to a small terminal board on the
 stage. The vacuum valve is on valve output 24.
 
+### Where the sensors are
+
+![The Hall switches under the tray, the home switch behind it, and the two switches on a post](docs/septum_stage_sensors.png)
+
+* **Row: three Hall switches** on a printed holder, which one screw holds in
+  a hole of the breadboard. They are under the tray's floor, 25 mm behind the
+  middle of the head, between a roller and the right rail, side by side
+  across the tray. **Magnets** of 1/8 in are glued into holes of the laser-cut
+  floor, 1.2 mm over the switches: for each group of rows, one for every 1 in
+  its number written in binary.
+* **Tray home: a microswitch** on a printed post at the back left. The back
+  edge of the tray's floor presses its lever when the wash rows are under
+  the head.
+* **Head up and head down: two microswitches** on printed clamps around the
+  right post. The head's block on that post presses the upper one from below
+  when the head is up. The head's plate presses the lower one from above
+  when the head is down.
+
+### Which of them are needed
+
+Two of the six. The rest check that nothing went wrong, and can wait.
+
+* **Positions come from counting steps**, from the two switches that mark a
+  home. A leadscrew does not slip, a step of the tray is 0.005 mm, and the
+  rows are 30 mm apart by how the plates are cut. So there is no need to
+  find both ends and divide, or for a sensor per row.
+* **How exact it has to be: about 1 mm.** A needle has to find its 3.5 mm
+  hole in the lid, which leaves 1.1 mm either way, and the septum under it is
+  wider than that. In depth, a few mm do not matter. Steps are 200 times
+  finer.
+* **Head up is needed.** The tray must not move with needles in vials, and at
+  power-up the head may be down. Lifting until this switch closes is always
+  safe.
+* **Tray home is needed**, as the place to count from after power-up. With
+  an 8 mm lead the tray can be pushed by hand when the motors are off.
+* **Head down, and the three Hall switches with their magnets, can be left
+  out.** What they catch is a lost step, or a count that started from the
+  wrong place. The firmware can catch the same a little later: the head
+  comes back up after each recording, and the tray comes home to the wash
+  rows at each change of sets, so each switch should close at the count
+  expected, and the recording is flagged if it does not. The Hall switches
+  would say so before a recording, and they cost $6. Their holes in the
+  tray's floor can stay empty, and the board keeps the inputs.
+* **Sensing the motor's current instead of switches: not worth it here.**
+  No new chip is needed: the TMC2209 on the modules detects a stall. But the
+  board wires the modules to run by themselves, and this needs a serial line
+  to each (to set the threshold) and its DIAG pin on an input, firmware for
+  that, and tuning. It works from the motor's speed, so not when it is slow.
+  And it finds an end by running into it: the lift can push about 1 kN
+  through its gearbox, which is no way to find the top. For the tray (about
+  70 N) it would work, and replace a $2 switch.
+* **The serial line by itself would be worth having on a later board**: the
+  firmware could then set each motor's current, and see an unplugged motor
+  or a hot driver.
+
 ## Control
 
 Not written. What it has to do:
@@ -292,11 +351,14 @@ Not written. What it has to do:
   `home`, `go N` (0 for the wash rows), `down`, `up`, and a status line.
 * **Never move the tray unless IN2 says the head is up.** At power-up the
   head may be down, with needles in vials: lift first, then find home.
-* **After a move of the tray, the Hall switches must give the group asked
-  for**, or the command fails. A wrong row means mislabeled odors, as with
-  the selector.
-* **`down` ends at IN3**, not at a count of steps, and fails if IN3 does not
-  close within the travel.
+* **Count steps from the two home switches**, and check them on the way
+  back: IN2 has to close within a few steps of the count when the head comes
+  up, and IN1 when the tray comes home to the wash rows. If not, steps were
+  lost, and the recording before is flagged. A wrong row means mislabeled
+  odors, as with the selector.
+* **If the Hall switches are fitted**, they must give the group asked for
+  after each move of the tray, or the command fails. **If the head-down
+  switch is fitted**, `down` ends at IN3 and fails if it does not close.
 * **A script like `control/run_sets.py`**: for each set, wash (go 0, down,
   vacuum on, flush the valves five at a time, up), go to the set, down, run
   its `olf` config. It tells `olf` the set, for the delay it saves.

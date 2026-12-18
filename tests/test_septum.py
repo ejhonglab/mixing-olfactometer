@@ -131,7 +131,7 @@ def test_stage_size_follows_rows_and_sets():
 
 def test_weak_lift_and_short_posts_are_noticed():
     assert [n for n, _ in failed(stage(rows=3, sets=3, lift_gear=1.0, needle_force=10))] == ["stage: the lift is strong enough"]
-    assert [n for n, _ in failed(stage(post_len=254.0))] == ["stage: nothing is in the way of what moves", "stage: the posts are long enough"]
+    assert [n for n, _ in failed(stage(post_len=275.0))] == ["stage: nothing is in the way of what moves", "stage: the posts are long enough"]
     assert [n for n, _ in failed(stage(laser_x=300, laser_y=200))] == ["stage: the plates fit the laser's bed"]
 
 
@@ -167,11 +167,53 @@ def test_only_the_head_and_the_tray_move():
     assert {"tray_floor", "tray_holes", "lid", "blocks", "row_nut", "magnets", "wash_block_0", "vials_1_0"} <= moved_y and not moved_y & moved_z - {"outlet_tubes"}
     assert box(a["lid"]).min.Y - box(b["lid"]).min.Y == pytest.approx(st.group)
     # the head only moves up and down, by the lift
-    assert {"head_plate", "spines", "bridge", "lift_nut", "bushing_blocks", "needle_bar_0", "inlet_needles_1", "outlet_needles_0", "inlet_tubes_0"} <= moved_z
+    assert {"head_plate", "spines", "bridge", "lift_nut", "lift_nut_screws", "bushing_blocks", "needle_bar_0", "inlet_needles_1", "outlet_needles_0", "inlet_tubes_0"} <= moved_z
     assert box(b["head_plate"]).min.Z - box(a["head_plate"]).min.Z == pytest.approx(st.drop)
     # the carrier tube, its clamps, both motors and both leadscrews stay where they are
     still = set(a) - moved_y - moved_z
-    assert {"carrier_tube", "clamps", "clamp_needles", "posts", "beam", "rails", "row_motor", "lift_motor", "row_screw", "lift_screw", "rollers", "row_sensors"} <= still
+    assert {"carrier_tube", "clamps", "clamp_needles", "posts", "beam", "rails", "row_motor", "lift_motor", "row_screw", "lift_screw", "lift_bearings", "lift_collars", "rollers"} <= still
+    # and so do all six sensors, while the magnets ride on the tray
+    assert {"row_sensors", "row_sensor_holder", "home_switch", "home_switch_post", "head_switches", "head_switch_clamps"} <= still and "magnets" in moved_y
+
+
+def test_switches_are_pressed_where_they_should_be():
+    st = stage(rows=2, sets=2)
+    box = lambda s: s.bounding_box()  # noqa: E731
+    gap = G.SWITCH[1] + 1.7  # from a switch's far side to the tip of its lever, which is what gets pressed
+    # tray home: the lever is at the back edge of the tray's floor with the wash rows under the head, and clear of it otherwise
+    home = named(G.items(st, 0, False))
+    assert box(home["home_switch"]).min.Y == pytest.approx(box(home["tray_floor"]).max.Y)
+    assert box(home["home_switch"]).min.Z < st.zc + st.t / 2 < box(home["home_switch"]).max.Z
+    away = named(G.items(st, 1, False))
+    assert box(away["home_switch"]).min.Y - box(away["tray_floor"]).max.Y == pytest.approx(st.group)
+    # head up: the upper switch's lever is on the block's top; head down: the lower one's is under the plate
+    up, down = named(G.items(st, 1, False)), named(G.items(st, 1, True))
+    sw = box(up["head_switches"])
+    assert sw.max.Z - gap == pytest.approx(box(up["bushing_blocks"]).max.Z) and sw.min.Z + gap < box(up["head_plate"]).min.Z - 20
+    assert sw.min.Z + gap == pytest.approx(box(down["head_plate"]).min.Z) and sw.max.Z - gap > box(down["bushing_blocks"]).max.Z + 20
+    # the Hall switches are 1.2 mm under the magnets, and a magnet is over the middle one for group 2 (number 2 is its bit)
+    it = named(G.items(st, 1, True))
+    assert box(it["magnets"]).min.Z - box(it["row_sensors"]).max.Z == pytest.approx(1.2)
+    assert any(abs(m.center().X - G.SENSOR_X[1]) < 0.01 and abs(m.center().Y - G.SENSOR_Y) < 0.01 for m in it["magnets"].solids())
+
+
+def test_lift_has_two_bearings_with_a_collar_outside_each_and_a_screwed_nut():
+    st = stage()
+    it = named(G.items(st, 1, True))
+    box = lambda s: s.bounding_box()  # noqa: E731
+    bearings, collars = sorted(it["lift_bearings"].solids(), key=lambda s: s.center().Z), sorted(it["lift_collars"].solids(), key=lambda s: s.center().Z)
+    assert len(bearings) == 2 and len(collars) == 2
+    assert box(bearings[0]).max.Z == pytest.approx(st.post) and box(bearings[1]).min.Z == pytest.approx(st.post + G.BED)  # under the beam, and on it
+    assert box(collars[0]).max.Z == pytest.approx(box(bearings[0]).min.Z) and box(collars[1]).min.Z == pytest.approx(box(bearings[1]).max.Z)
+    assert box(it["lift_coupler"]).min.Z > box(collars[1]).max.Z and box(it["lift_screw"]).max.Z > box(it["lift_coupler"]).min.Z
+    # four screws through each nut's flange into the printed part behind it
+    for screws, nut, part in (("lift_nut_screws", "lift_nut", "bridge"), ("row_nut_screws", "row_nut", "row_nut_bracket")):
+        assert len(it[screws].solids()) == 4
+        assert checks.overlap_volume(it[screws], it[nut]) < 0.5 and checks.overlap_volume(it[screws], it[part]) < 0.5
+    assert box(it["lift_nut_screws"]).min.Z < box(it["bridge"]).max.Z - 5 and box(it["lift_nut_screws"]).max.Z > box(it["lift_nut"]).max.Z
+    # lifted, the nut's screws stay under the lower collar
+    up = named(G.items(st, 1, False))
+    assert box(up["lift_nut_screws"]).max.Z < box(collars[0]).min.Z - 4
 
 
 def test_every_group_of_rows_has_its_own_number():
