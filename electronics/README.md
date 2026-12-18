@@ -24,7 +24,9 @@ above, and the stepper modules are not plugged in.
 | | |
 |---|---|
 | Valve controller | ATmega2560, wired and numbered as an Arduino Mega 2560, so the [olfactometer](https://github.com/tom-f-oconnell/olfactometer) firmware and its configs work unchanged |
-| 24 valve outputs | Three TBD62783A drivers (what replaced the MIC2981): each output switches the valve supply onto its valve, and the valves share GND, as now. One LED per output |
+| 24 valve outputs | Three TBD62783A drivers (what replaced the MIC2981): each output switches the valve supply onto its valve, and the valves share GND, as now |
+| Valve current | What all the valves draw together, on Arduino pin A2 of the valve controller, so that firmware can tell a valve that is not plugged in. No firmware reads it yet ([below](#the-valves-current)) |
+| 4 LEDs | Supply, USB, and pin 13 of each controller. One bridge turns them all off ([below](#leds)) |
 | Selector controller | ATmega328P, wired as an Arduino Nano, for [control/firmware/selector](../control/firmware/selector) |
 | 2 stepper sockets | For TMC2209 "StepStick" modules, each with an encoder input: for two selectors, or for the two axes of the [stage](../septum_stage.md) that changes sets of septum vials |
 | 6 sensor inputs | For switches to GND and open-collector Hall switches, each pulled up to 5 V: the stage's home and limit switches and its row sensors. No firmware reads them yet |
@@ -75,9 +77,42 @@ on the board.
 | Arduino Mega pin | 37 to 53 | 2 to 8 |
 
 Outputs 1 to 18 are the pins the 18-valve rig uses now (37 to 53, and 2).
-Pin 13 has an LED, as on a Mega. The stage's vacuum valve, which is an
+Pin 13 has an LED, as on a Mega, and A2 reads the valves' current. The stage's vacuum valve, which is an
 ordinary 24 V valve, is meant for output 24 (pin 8): the board needs nothing
 more for it.
+
+### The valves' current
+
+All the valves are fed through one 0.2 ohm resistor (R21), and an amplifier
+(U13, INA169) puts the voltage across it on **pin A2 of the valve
+controller**: 4 V for each A. A valve that is not plugged in, or whose coil is
+broken, draws nothing, so the controller can tell.
+
+| | 24 V valves | 12 V valves |
+|---|---|---|
+| One valve (0.67 W, as a Clippard EV) | 28 mA: 0.11 V, 23 counts of `analogRead` | 56 mA: 0.22 V, 46 counts |
+| Most the pin reads: 1.25 A | 44 valves at once | 22 valves at once |
+
+* **No firmware reads it yet.** The olfactometer firmware does not use A2, so
+  it runs as before. To use it, read A2 just before a valve is switched on and
+  a few ms after: a rise of under half a valve means no valve, and one far
+  above a valve means a short. It is the sum of all valves, so it says which valve only
+  when one is switched at a time.
+* The reading at no current may be off by up to 4 counts (the amplifier's
+  1 mV), the same before and after, so the rise is what counts. The reading
+  follows the current within 1 ms. How fast a valve's current rises I did not
+  measure.
+* The resistor takes 0.1 V from the valves with 18 of them on.
+* **To do without it**, close the bridge JP15 ("NO SENSE"), which joins the
+  resistor's two ends. The six parts (R21 to R23, U13, C46, C47) can then also
+  be left off the order.
+
+### LEDs
+
+The board has four: supply and USB (green, always on), and pin 13 of each
+controller (yellow). The valve outputs have none. **Cut the bridge JP16
+("LEDS") and all four stay dark**, for a rig where stray light matters; a blob
+of solder closes it again.
 
 The selector controller's pins, numbered as on an Arduino Nano:
 
@@ -252,9 +287,9 @@ Things the checks cannot show, most important first:
    | Programming headers (C124384) | 1.0 mm | 1.05 mm | Fits |
 
 3. **JLCPCB's placement preview.** JLCPCB counts a part's angle from the way
-   its own footprint of that part is drawn, which for 11 chips here is not
+   its own footprint of that part is drawn, which for 12 chips here is not
    KiCad's way. `fab/cpl_jlcpcb.csv` has their angles: `gen/jlc_check.py`
-   puts JLCPCB's footprint of each of the 197 parts on the board as that file
+   puts JLCPCB's footprint of each of the 155 parts on the board as that file
    says and compares its pads with the board's, pin for pin
    (`fab/rotation_check.csv`). It takes JLCPCB's footprints to be EasyEDA's,
    which JLCPCB does not promise, so look at the preview all the same. Pin 1,
@@ -266,9 +301,9 @@ Things the checks cannot show, most important first:
    |---|---|---|
    | U3, FT4232HL | KiCad's angle | 270 more |
    | U1, USBLC6-2SC6 | 270 more than KiCad's | 180 more |
-   | C1, C54, C56, 100 uF electrolytic | KiCad's angle | 180 more |
+   | C1, C56, C58, 100 uF electrolytic | KiCad's angle | 180 more |
 
-   Then the other chips (U2, U4 to U12), the 28 LEDs (D2 to D29) and the
+   Then the other chips (U2, U4 to U13), the 4 LEDs (D2 to D5) and the
    diode D1. Tell JLCPCB in the order's remarks that pin 1 and the polarity
    marks on the board are right, so that their engineers go by them.
 4. **The flow controllers** sharing one port has not been tried. It can be
@@ -279,11 +314,12 @@ Things the checks cannot show, most important first:
 ## Ordering
 
 * Board: upload `fab/gerber_jlcpcb.zip`. Four layers, 1.6 mm, 160 x 120 mm.
-* Assembly, top side: `fab/bom_jlcpcb.csv` and `fab/cpl_jlcpcb.csv`. 197 parts
-  of 33 kinds. The chips come to roughly $35 a board (ATmega2560 $12.70,
-  FT4232HL $13.46). Nine kinds are "extended" parts, at about $3 each per order.
-  Every number in the parts list was read from jlcpcb.com on 2026-12-16, and
-  all 33 kinds were in stock then.
+* Assembly, top side: `fab/bom_jlcpcb.csv` and `fab/cpl_jlcpcb.csv`. 155 parts
+  of 37 kinds. The chips come to roughly $36 a board (ATmega2560 $12.70,
+  FT4232HL $13.46). Eleven kinds are "extended" parts, at about $3 each per
+  order. Every number in the parts list was read from jlcpcb.com on 2026-12-16
+  (the four kinds of the valves' current sensor on 2026-12-18), and all 37
+  kinds were in stock then.
   I did not get a quote for the boards or the assembly.
 * By hand, or by JLCPCB as through-hole work: the connectors, the fuse clips,
   the socket strips for the stepper modules and the two programming headers,

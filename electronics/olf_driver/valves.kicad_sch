@@ -814,252 +814,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:R"
-			(pin_numbers (hide yes))
-			(pin_names (offset 0))
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "R"
-				(at 2.032 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Value" "R"
-				(at 0 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Footprint" ""
-				(at -1.778 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Description" "Resistor"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "ki_keywords" "R res resistor"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "ki_fp_filters" "R_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(symbol "R_0_1"
-				(rectangle
-					(start -1.016 -2.54)
-					(end 1.016 2.54)
-					(stroke (width 0.254) (type default))
-					(fill (type none))
-				)
-			)
-			(symbol "R_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name ""
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-					(number "1"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name ""
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-					(number "2"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Device:LED"
-			(pin_numbers (hide yes))
-			(pin_names (offset 1.016) (hide yes))
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "D"
-				(at 0 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Value" "LED"
-				(at 0 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Description" "Light emitting diode"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Sim.Pins" "1=K 2=A"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "ki_keywords" "LED diode"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(symbol "LED_0_1"
-				(polyline
-					(pts (xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524))
-					(stroke (width 0) (type default))
-					(fill (type none))
-				)
-				(polyline
-					(pts (xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524))
-					(stroke (width 0) (type default))
-					(fill (type none))
-				)
-				(polyline
-					(pts (xy -1.27 0) (xy 1.27 0))
-					(stroke (width 0) (type default))
-					(fill (type none))
-				)
-				(polyline
-					(pts (xy -1.27 -1.27) (xy -1.27 1.27))
-					(stroke (width 0.254) (type default))
-					(fill (type none))
-				)
-				(polyline
-					(pts (xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27))
-					(stroke (width 0.254) (type default))
-					(fill (type none))
-				)
-			)
-			(symbol "LED_1_1"
-				(pin passive line
-					(at -3.81 0 0)
-					(length 2.54)
-					(name "K"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-					(number "1"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-				)
-				(pin passive line
-					(at 3.81 0 180)
-					(length 2.54)
-					(name "A"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-					(number "2"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Connector:DE9_Socket_MountingHoles"
 			(pin_names (offset 1.016) (hide yes))
 			(exclude_from_sim no)
@@ -1370,6 +1124,393 @@
 						)
 					)
 					(number "SH"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:R"
+			(pin_numbers (hide yes))
+			(pin_names (offset 0))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke (width 0.254) (type default))
+					(fill (type none))
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "2"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Jumper:SolderJumper_2_Open"
+			(pin_numbers (hide yes))
+			(pin_names (offset 0) (hide yes))
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at 0 2.032 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Value" "SolderJumper_2_Open"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Description" "Solder Jumper, 2-pole, open"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_keywords" "solder jumper SPST"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_fp_filters" "SolderJumper*Open*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(symbol "SolderJumper_2_Open_0_1"
+				(polyline
+					(pts (xy -0.254 1.016) (xy -0.254 -1.016))
+					(stroke (width 0.1524) (type default))
+					(fill (type none))
+				)
+				(arc
+					(start -0.254 -1.016)
+					(mid -1.2656 0)
+					(end -0.254 1.016)
+					(stroke (width 0.1524) (type default))
+					(fill (type outline))
+				)
+				(arc
+					(start 0.254 1.016)
+					(mid 1.2656 0)
+					(end 0.254 -1.016)
+					(stroke (width 0.1524) (type default))
+					(fill (type outline))
+				)
+				(polyline
+					(pts (xy 0.254 1.016) (xy 0.254 -1.016))
+					(stroke (width 0.1524) (type default))
+					(fill (type none))
+				)
+			)
+			(symbol "SolderJumper_2_Open_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "A"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 3.81)
+					(name "B"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "2"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Amplifier_Current:INA169"
+			(pin_names (offset 0.127))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 3.81 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+					(justify left)
+				)
+			)
+			(property "Value" "INA169"
+				(at 3.81 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/ina169.pdf"
+				(at 0 0.127 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Description" "High-Side Measurement Current Shunt Monitor, 60V, SOT-23-5"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_keywords" "current sense shunt monitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(symbol "INA169_0_1"
+				(polyline
+					(pts (xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08))
+					(stroke (width 0.254) (type default))
+					(fill (type background))
+				)
+			)
+			(symbol "INA169_1_1"
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 -7.62 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font (size 1.016 1.016))
+						)
+					)
+					(number "2"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font (size 1.016 1.016))
+						)
+					)
+					(number "3"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font (size 1.016 1.016))
+						)
+					)
+					(number "4"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 7.62 270)
+					(length 3.81)
+					(name "V+"
+						(effects
+							(font (size 1.016 1.016))
+						)
+					)
+					(number "5"
 						(effects
 							(font (size 1.27 1.27))
 						)
@@ -1824,14 +1965,13 @@
 		(stroke (width 0) (type default))
 		(uuid "19d3a8de-5684-5d71-af71-114335be8d36")
 	)
-	(global_label "VVALVE"
-		(shape passive)
+	(label "VVALVE_S"
 		(at 44.45 30.48 180)
 		(effects
 			(font (size 1.27 1.27))
-			(justify right)
+			(justify right bottom)
 		)
-		(uuid "5596c08a-d5a6-5a7c-9742-424926368a0c")
+		(uuid "d59e3655-ecac-54f1-bdb7-6d4970353105")
 	)
 	(wire
 		(pts (xy 54.61 30.48) (xy 57.15 30.48))
@@ -2195,1814 +2335,6 @@
 		(uuid "40c13784-4317-54c9-8464-f08b422306cb")
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 40.64 101.6 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "aa78ac8f-d3b0-5259-8b2b-6b33d978dec2")
-		(property "Reference" "R21"
-			(at 42.94 101.6 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 38.04 101.6 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 40.64 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 40.64 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 40.64 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 40.64 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 40.64 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "336a7de4-9de5-531d-94e2-9db563b0709b"))
-		(pin "2" (uuid "1842b5b0-26d5-5e49-b6ac-df45952e02bc"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R21")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 36.83 101.6) (xy 34.29 101.6))
-		(stroke (width 0) (type default))
-		(uuid "e453bce7-9bcd-5c86-847f-89468550b26c")
-	)
-	(label "VALVE1"
-		(at 34.29 101.6 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "60ab7980-42f9-56e3-a890-a7a16766d53c")
-	)
-	(wire
-		(pts (xy 44.45 101.6) (xy 46.99 101.6))
-		(stroke (width 0) (type default))
-		(uuid "3feb13e8-cdb0-584c-9c6f-76c100397b88")
-	)
-	(label "LED1"
-		(at 46.99 101.6 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "16dfee00-b025-5225-ba4d-786af151f1ac")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 63.5 101.6 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7184afab-c96c-50b2-ad01-4b4d5fc86e04")
-		(property "Reference" "D5"
-			(at 63.5 103.9 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 63.5 99 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 63.5 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 63.5 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 63.5 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 63.5 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 63.5 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "cc88e580-3a79-5ca6-8cb9-a53dd40426f9"))
-		(pin "2" (uuid "eed4d965-0067-5e26-8657-fe7e829b2459"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 67.31 101.6) (xy 69.85 101.6))
-		(stroke (width 0) (type default))
-		(uuid "d3c5a7be-e9aa-509a-b0a6-ce87859b35cf")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 69.85 101.6 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "aac71421-47f2-5fdc-85fc-57adb5292e1b")
-		(property "Reference" "#PWRVAL004"
-			(at 69.85 101.6 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 69.85 105.6 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 69.85 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 69.85 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 69.85 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "dcb55c53-bfeb-54e2-8224-86bbf0af0c65"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL004")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 59.69 101.6) (xy 46.99 101.6))
-		(stroke (width 0) (type default))
-		(uuid "6173bb79-7cb4-5082-a68a-3d109b3455d8")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 40.64 109.22 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "42f4205b-230f-5935-9c45-2f879b8040eb")
-		(property "Reference" "R22"
-			(at 42.94 109.22 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 38.04 109.22 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 40.64 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 40.64 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 40.64 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 40.64 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 40.64 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "33f7f722-91bf-542e-9a9a-142ed01603c3"))
-		(pin "2" (uuid "4c89c682-4eb3-5ff4-bfba-af6ad6f4b2a8"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R22")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 36.83 109.22) (xy 34.29 109.22))
-		(stroke (width 0) (type default))
-		(uuid "24a76139-3256-5aaa-90c4-25ae733f6777")
-	)
-	(label "VALVE2"
-		(at 34.29 109.22 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "ab791635-a2ba-5298-be37-a05075ecbf2a")
-	)
-	(wire
-		(pts (xy 44.45 109.22) (xy 46.99 109.22))
-		(stroke (width 0) (type default))
-		(uuid "c3963b03-4226-525b-afe0-5fdf1dea5ca4")
-	)
-	(label "LED2"
-		(at 46.99 109.22 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "ada1f581-f730-5a04-938d-7cb60ff722e5")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 63.5 109.22 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5081e26a-6202-5acb-b99b-c7921f8862a1")
-		(property "Reference" "D6"
-			(at 63.5 111.52 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 63.5 106.62 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 63.5 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 63.5 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 63.5 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 63.5 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 63.5 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "dc916ad2-8741-5f7b-a19d-998616db3a2b"))
-		(pin "2" (uuid "3d976b05-9462-5ad9-b66a-16a57819ab83"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 67.31 109.22) (xy 69.85 109.22))
-		(stroke (width 0) (type default))
-		(uuid "6d4342d2-ea65-592b-8fd3-78fab7c24ec2")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 69.85 109.22 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "f4c86dc9-faf5-5c71-b920-4151233cc5a4")
-		(property "Reference" "#PWRVAL005"
-			(at 69.85 109.22 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 69.85 113.22 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 69.85 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 69.85 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 69.85 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "fa207ca2-824f-5257-b1b2-41e5bb18aa2d"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL005")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 59.69 109.22) (xy 46.99 109.22))
-		(stroke (width 0) (type default))
-		(uuid "419d28a9-381a-5d86-8f5d-57b6f2d277fd")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 40.64 116.84 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2af82ee9-0c6d-5db4-90c4-a1a3a314cc42")
-		(property "Reference" "R23"
-			(at 42.94 116.84 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 38.04 116.84 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 40.64 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 40.64 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 40.64 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 40.64 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 40.64 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "2ee2db3a-d71b-55d8-b9c2-61310043dbeb"))
-		(pin "2" (uuid "993cb149-b593-519b-a756-f6ee3a73496a"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R23")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 36.83 116.84) (xy 34.29 116.84))
-		(stroke (width 0) (type default))
-		(uuid "c277e7f3-bc36-5a57-9f64-894b29121afd")
-	)
-	(label "VALVE3"
-		(at 34.29 116.84 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "254c9de6-049e-5824-97d0-3e5049233237")
-	)
-	(wire
-		(pts (xy 44.45 116.84) (xy 46.99 116.84))
-		(stroke (width 0) (type default))
-		(uuid "83067d71-e358-5950-965f-482992d11509")
-	)
-	(label "LED3"
-		(at 46.99 116.84 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "82513a8a-a879-5e71-949b-49e521e9dec2")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 63.5 116.84 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "79661b6c-d78a-5d68-8daa-9f890d9b35dd")
-		(property "Reference" "D7"
-			(at 63.5 119.14 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 63.5 114.24 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 63.5 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 63.5 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 63.5 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 63.5 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 63.5 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "0fe77b2a-d848-543a-9419-d6f4ef3072f5"))
-		(pin "2" (uuid "16d6d47d-5fcb-5822-b0fc-8c52145c66d2"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 67.31 116.84) (xy 69.85 116.84))
-		(stroke (width 0) (type default))
-		(uuid "6deb1ae6-ecc9-58f2-93b9-d6ea7d2c2ac4")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 69.85 116.84 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "5ed1fff1-2732-5c25-922c-cf18b37c9fb7")
-		(property "Reference" "#PWRVAL006"
-			(at 69.85 116.84 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 69.85 120.84 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 69.85 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 69.85 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 69.85 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "15e11bb3-2b87-5a31-bea7-69ba167af61a"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL006")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 59.69 116.84) (xy 46.99 116.84))
-		(stroke (width 0) (type default))
-		(uuid "d6ae789c-640e-5387-981e-8118fa6de194")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 40.64 124.46 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b190107e-67a5-5bd1-a45f-edb31d271b24")
-		(property "Reference" "R24"
-			(at 42.94 124.46 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 38.04 124.46 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 40.64 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 40.64 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 40.64 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 40.64 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 40.64 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "ef58cd8a-ce05-5844-86e9-eeb5cc4740a4"))
-		(pin "2" (uuid "110914e0-4699-581e-b720-0d28ed548b0b"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R24")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 36.83 124.46) (xy 34.29 124.46))
-		(stroke (width 0) (type default))
-		(uuid "a693465b-22c0-5b9a-b35c-71957e09e163")
-	)
-	(label "VALVE4"
-		(at 34.29 124.46 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "84d8063a-d191-5feb-98fc-3c0005831824")
-	)
-	(wire
-		(pts (xy 44.45 124.46) (xy 46.99 124.46))
-		(stroke (width 0) (type default))
-		(uuid "42003daf-e9c3-54de-9ea6-555e85906c99")
-	)
-	(label "LED4"
-		(at 46.99 124.46 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "044988a3-5741-564f-8571-d6961c1e390b")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 63.5 124.46 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6f550253-fbcd-5dbd-b2e8-18ae7affda28")
-		(property "Reference" "D8"
-			(at 63.5 126.76 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 63.5 121.86 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 63.5 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 63.5 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 63.5 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 63.5 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 63.5 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "ebf07990-45f4-5e3f-916f-f216e77d8813"))
-		(pin "2" (uuid "110a0d89-1c64-5ba8-9483-db1f05c30bb0"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 67.31 124.46) (xy 69.85 124.46))
-		(stroke (width 0) (type default))
-		(uuid "0e383de5-d034-5dfc-987a-bb135e631d07")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 69.85 124.46 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "7d322516-5c6d-56ff-82b6-152a02c49578")
-		(property "Reference" "#PWRVAL007"
-			(at 69.85 124.46 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 69.85 128.46 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 69.85 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 69.85 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 69.85 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "255b019e-b5ff-53d5-9b66-9bc563295381"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL007")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 59.69 124.46) (xy 46.99 124.46))
-		(stroke (width 0) (type default))
-		(uuid "a49b4f63-823f-5fad-910a-d751bc0f4e6a")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 40.64 132.08 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8887058e-a0eb-5856-aaa0-06676b0d0d90")
-		(property "Reference" "R25"
-			(at 42.94 132.08 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 38.04 132.08 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 40.64 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 40.64 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 40.64 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 40.64 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 40.64 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "8211e149-23d1-56af-afe6-52dbb67661a7"))
-		(pin "2" (uuid "41b5fe53-caac-51e8-b381-12858a7c1dc0"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R25")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 36.83 132.08) (xy 34.29 132.08))
-		(stroke (width 0) (type default))
-		(uuid "c6242772-fdea-5959-9eb4-ab1f6cd2d563")
-	)
-	(label "VALVE5"
-		(at 34.29 132.08 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "8a9d4c40-eddd-5ccd-a4ef-d9ade4244ee5")
-	)
-	(wire
-		(pts (xy 44.45 132.08) (xy 46.99 132.08))
-		(stroke (width 0) (type default))
-		(uuid "55e42c4d-f572-5bd6-83b3-9408fa74db5d")
-	)
-	(label "LED5"
-		(at 46.99 132.08 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "7b3a257e-e726-5a2e-87cc-845a00b6d8e0")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 63.5 132.08 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b47b4497-1def-5c23-ad8e-94df4c0eab49")
-		(property "Reference" "D9"
-			(at 63.5 134.38 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 63.5 129.48 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 63.5 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 63.5 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 63.5 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 63.5 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 63.5 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "1f5ba8dd-f305-5e9f-b838-eaee8ceb72e2"))
-		(pin "2" (uuid "e19de2f8-a87e-5065-b5ce-7d74696e226f"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 67.31 132.08) (xy 69.85 132.08))
-		(stroke (width 0) (type default))
-		(uuid "bc09e417-8d24-563a-952d-a86d72e96a24")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 69.85 132.08 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "5f8a1f8a-16dc-5016-98cc-42a838c8a049")
-		(property "Reference" "#PWRVAL008"
-			(at 69.85 132.08 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 69.85 136.08 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 69.85 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 69.85 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 69.85 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "99a47a89-023c-544d-9045-0d9337a5ec26"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL008")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 59.69 132.08) (xy 46.99 132.08))
-		(stroke (width 0) (type default))
-		(uuid "014a8543-0e99-578d-ae5d-9350e7aef037")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 40.64 139.7 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ab0f83cf-0a4e-5f1e-8aec-945bf3a48297")
-		(property "Reference" "R26"
-			(at 42.94 139.7 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 38.04 139.7 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 40.64 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 40.64 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 40.64 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 40.64 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 40.64 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "c1d2d7b5-6c85-5984-b9b2-45a47a07dad0"))
-		(pin "2" (uuid "ae7dd429-155d-566e-94fe-58e599d53822"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R26")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 36.83 139.7) (xy 34.29 139.7))
-		(stroke (width 0) (type default))
-		(uuid "5897694f-e412-5f1f-b833-2ac0533d131a")
-	)
-	(label "VALVE6"
-		(at 34.29 139.7 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "df9fa9ba-c627-5515-85e7-e253c37ada0f")
-	)
-	(wire
-		(pts (xy 44.45 139.7) (xy 46.99 139.7))
-		(stroke (width 0) (type default))
-		(uuid "e797a5fd-b821-5726-8bc2-97cc2e436f96")
-	)
-	(label "LED6"
-		(at 46.99 139.7 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "0e939daf-b0a6-54c7-8978-ef5c41e14e1d")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 63.5 139.7 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "41cf87c4-aaf9-5e3f-80cd-bcf3a3cf9065")
-		(property "Reference" "D10"
-			(at 63.5 142 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 63.5 137.1 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 63.5 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 63.5 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 63.5 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 63.5 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 63.5 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "18180aca-f962-5bdf-bb07-2de5c83b84cf"))
-		(pin "2" (uuid "6b26e383-d43d-520b-af29-5153ed49e521"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 67.31 139.7) (xy 69.85 139.7))
-		(stroke (width 0) (type default))
-		(uuid "5a393158-406e-5a90-a1bc-1f9e5aefe76d")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 69.85 139.7 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "c48195a9-4c8d-505e-be19-124071a57d35")
-		(property "Reference" "#PWRVAL009"
-			(at 69.85 139.7 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 69.85 143.7 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 69.85 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 69.85 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 69.85 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "4bba8462-c194-5adf-9a2a-658ee414a5f5"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL009")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 59.69 139.7) (xy 46.99 139.7))
-		(stroke (width 0) (type default))
-		(uuid "7c6f2c5e-ab9b-50d8-be7d-ac77fbf165e1")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 40.64 147.32 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7dc950e9-3733-51bb-92b8-9f1ec92dd8b4")
-		(property "Reference" "R27"
-			(at 42.94 147.32 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 38.04 147.32 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 40.64 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 40.64 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 40.64 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 40.64 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 40.64 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "458d537b-cdb2-58c8-bcf5-9ee674fb407c"))
-		(pin "2" (uuid "ca4bb092-4d82-5f86-9a91-75032dbcb6ed"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R27")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 36.83 147.32) (xy 34.29 147.32))
-		(stroke (width 0) (type default))
-		(uuid "f7f6228b-d5e8-565c-8cb9-6e02b4a700f0")
-	)
-	(label "VALVE7"
-		(at 34.29 147.32 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "3e57c4ad-2771-5bcf-abd9-3b35d1387455")
-	)
-	(wire
-		(pts (xy 44.45 147.32) (xy 46.99 147.32))
-		(stroke (width 0) (type default))
-		(uuid "dbf674f6-00a1-5cc4-a166-2da558c53865")
-	)
-	(label "LED7"
-		(at 46.99 147.32 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "48a71215-c06b-59a9-a733-6a6cbd2c08ef")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 63.5 147.32 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3fe95374-b569-52bb-b3e9-6bd21f4c402b")
-		(property "Reference" "D11"
-			(at 63.5 149.62 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 63.5 144.72 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 63.5 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 63.5 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 63.5 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 63.5 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 63.5 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "93ab2a8a-d500-5aa4-af51-16039afcb533"))
-		(pin "2" (uuid "b03d3612-65a6-5f39-9723-0b103053142e"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 67.31 147.32) (xy 69.85 147.32))
-		(stroke (width 0) (type default))
-		(uuid "f9d5e3d0-568f-5dac-aeb2-320140bbf985")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 69.85 147.32 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "1a77ce4e-ec9a-5d97-95ab-ca9d8c814700")
-		(property "Reference" "#PWRVAL010"
-			(at 69.85 147.32 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 69.85 151.32 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 69.85 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 69.85 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 69.85 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "03a1a44c-758c-5071-97a2-355237888a1a"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL010")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 59.69 147.32) (xy 46.99 147.32))
-		(stroke (width 0) (type default))
-		(uuid "78be1abf-985d-5463-998f-dac9b3620bca")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 40.64 154.94 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "06162ef2-dd40-5729-a39e-dbbdb5e79187")
-		(property "Reference" "R28"
-			(at 42.94 154.94 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 38.04 154.94 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 40.64 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 40.64 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 40.64 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 40.64 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 40.64 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "004de1d5-6c02-5f7d-bf44-85941e00863a"))
-		(pin "2" (uuid "10c448e2-6946-513d-84cc-95a94194a081"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R28")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 36.83 154.94) (xy 34.29 154.94))
-		(stroke (width 0) (type default))
-		(uuid "fc005f9f-9c53-53c4-b444-f8c6810d9da7")
-	)
-	(label "VALVE8"
-		(at 34.29 154.94 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "d6ee89d7-d5c6-5eaf-90ad-81ea4a54b790")
-	)
-	(wire
-		(pts (xy 44.45 154.94) (xy 46.99 154.94))
-		(stroke (width 0) (type default))
-		(uuid "9c0f181d-7769-5cdf-924d-c62f217b9d01")
-	)
-	(label "LED8"
-		(at 46.99 154.94 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "45fef60a-75d9-541e-a7d9-611012348e2a")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 63.5 154.94 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7552cc68-328e-5358-985f-027f1c8ebe45")
-		(property "Reference" "D12"
-			(at 63.5 157.24 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 63.5 152.34 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 63.5 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 63.5 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 63.5 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 63.5 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 63.5 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "d298f588-bf18-57e4-b1b5-fca9476df5f5"))
-		(pin "2" (uuid "af2c5ab7-708e-5e2a-a1e0-0c00b8fb2163"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D12")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 67.31 154.94) (xy 69.85 154.94))
-		(stroke (width 0) (type default))
-		(uuid "d622d0b2-a58f-57cc-aa98-6164d411fcc8")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 69.85 154.94 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "dddba996-909c-5efa-94a1-80ea48122c9b")
-		(property "Reference" "#PWRVAL011"
-			(at 69.85 154.94 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 69.85 158.94 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 69.85 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 69.85 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 69.85 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "6edd6048-c08a-5220-b429-c061352af099"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL011")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 59.69 154.94) (xy 46.99 154.94))
-		(stroke (width 0) (type default))
-		(uuid "3ae669c4-a985-5df0-a310-c98631bdef01")
-	)
-	(symbol
 		(lib_id "Transistor_Array:TBD62783A")
 		(at 193.04 60.96 0)
 		(unit 1)
@@ -4226,7 +2558,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "8a5c9610-fa5d-51b9-9c44-305d13629651")
-		(property "Reference" "#PWRVAL012"
+		(property "Reference" "#PWRVAL004"
 			(at 193.04 78.74 0)
 			(hide yes)
 			(effects
@@ -4264,7 +2596,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL012")
+					(reference "#PWRVAL004")
 					(unit 1)
 				)
 			)
@@ -4447,14 +2779,13 @@
 		(stroke (width 0) (type default))
 		(uuid "71b83ca4-2156-5279-b58f-0d50a9e42030")
 	)
-	(global_label "VVALVE"
-		(shape passive)
+	(label "VVALVE_S"
 		(at 176.53 30.48 180)
 		(effects
 			(font (size 1.27 1.27))
-			(justify right)
+			(justify right bottom)
 		)
-		(uuid "032e1bb9-d8e2-5231-91eb-c505d0c8ddff")
+		(uuid "2d895ed6-00c7-59f4-bf16-39866da928a9")
 	)
 	(wire
 		(pts (xy 186.69 30.48) (xy 189.23 30.48))
@@ -4565,7 +2896,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "b4dc21b3-04a3-5660-adcf-7b36d3c90bf9")
-		(property "Reference" "#PWRVAL013"
+		(property "Reference" "#PWRVAL005"
 			(at 223.52 41.91 0)
 			(hide yes)
 			(effects
@@ -4603,7 +2934,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL013")
+					(reference "#PWRVAL005")
 					(unit 1)
 				)
 			)
@@ -4705,7 +3036,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "857033a7-cc77-584f-b905-607a691414a0")
-		(property "Reference" "#PWRVAL014"
+		(property "Reference" "#PWRVAL006"
 			(at 233.68 41.91 0)
 			(hide yes)
 			(effects
@@ -4743,7 +3074,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL014")
+					(reference "#PWRVAL006")
 					(unit 1)
 				)
 			)
@@ -4816,1814 +3147,6 @@
 			(justify left bottom)
 		)
 		(uuid "aaee9378-c3cb-52a3-af62-c730110a452d")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 172.72 101.6 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9867d119-40ff-51de-a193-70feba3fbc3e")
-		(property "Reference" "R29"
-			(at 175.02 101.6 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 170.12 101.6 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 172.72 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 172.72 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 172.72 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 172.72 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 172.72 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "21e90c99-6032-5ec7-a1ac-89d47cd1eb14"))
-		(pin "2" (uuid "97c453a4-6b31-5126-9a36-7dabc6144b9c"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R29")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 168.91 101.6) (xy 166.37 101.6))
-		(stroke (width 0) (type default))
-		(uuid "3915d2fb-1a7a-5005-8f1f-5681a0d5f62b")
-	)
-	(label "VALVE9"
-		(at 166.37 101.6 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "c56ee4e7-74af-5b95-a150-e61738c6d6a2")
-	)
-	(wire
-		(pts (xy 176.53 101.6) (xy 179.07 101.6))
-		(stroke (width 0) (type default))
-		(uuid "34c526e3-075c-543d-bb03-13034b4f9aa7")
-	)
-	(label "LED9"
-		(at 179.07 101.6 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "972f008d-3db0-5b0f-a065-d4f37c6446b0")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 195.58 101.6 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4f5033e9-985b-5781-89d0-617770fe8ba5")
-		(property "Reference" "D13"
-			(at 195.58 103.9 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 195.58 99 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 195.58 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 195.58 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 195.58 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 195.58 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 195.58 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "900591cf-b974-51ac-8e2e-a8b014c17003"))
-		(pin "2" (uuid "30281d04-6784-5d22-9276-dfd4f1429ad1"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D13")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 199.39 101.6) (xy 201.93 101.6))
-		(stroke (width 0) (type default))
-		(uuid "70e8eaa7-d3a0-5e70-8488-34087f302c37")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 201.93 101.6 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "6ee3fdc5-71e9-5b3f-8b6a-4caa606ca293")
-		(property "Reference" "#PWRVAL015"
-			(at 201.93 101.6 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 201.93 105.6 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 201.93 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 201.93 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 201.93 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "dea691c2-6451-5241-a345-8feddb7fd42f"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL015")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 191.77 101.6) (xy 179.07 101.6))
-		(stroke (width 0) (type default))
-		(uuid "8c7c5447-1e19-5263-bc72-6fb33d067f57")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 172.72 109.22 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4b0e32a5-ea63-5936-ab81-5c140e903c24")
-		(property "Reference" "R30"
-			(at 175.02 109.22 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 170.12 109.22 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 172.72 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 172.72 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 172.72 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 172.72 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 172.72 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "f7ecc1a7-80ac-5af2-8ad2-e0de04d4948f"))
-		(pin "2" (uuid "4e90432a-11c6-5de8-b461-2bb7669828a3"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R30")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 168.91 109.22) (xy 166.37 109.22))
-		(stroke (width 0) (type default))
-		(uuid "ccaf71a7-aa37-5fd3-9ce4-ed1caf7fe5ae")
-	)
-	(label "VALVE10"
-		(at 166.37 109.22 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "6227b608-4201-56a9-9fb0-89d2784d0f6a")
-	)
-	(wire
-		(pts (xy 176.53 109.22) (xy 179.07 109.22))
-		(stroke (width 0) (type default))
-		(uuid "89713506-e380-59a8-a3ca-3afe33f99e4b")
-	)
-	(label "LED10"
-		(at 179.07 109.22 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "51523f8c-c04c-5e82-9148-fb1c0db3d8f1")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 195.58 109.22 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5133e303-b6eb-5109-b030-afb12cb814c9")
-		(property "Reference" "D14"
-			(at 195.58 111.52 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 195.58 106.62 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 195.58 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 195.58 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 195.58 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 195.58 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 195.58 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "c0b93181-aba8-5536-ba61-eb4893fedf7d"))
-		(pin "2" (uuid "923eb508-bca2-544f-8506-0d9fac0f34f9"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D14")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 199.39 109.22) (xy 201.93 109.22))
-		(stroke (width 0) (type default))
-		(uuid "6297eebf-1b05-524e-8c88-fb02a011ec89")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 201.93 109.22 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "f497eb36-ed8f-5758-a492-35b0cc4685c4")
-		(property "Reference" "#PWRVAL016"
-			(at 201.93 109.22 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 201.93 113.22 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 201.93 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 201.93 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 201.93 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "52636396-5468-5d45-9cab-500c8268bb72"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL016")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 191.77 109.22) (xy 179.07 109.22))
-		(stroke (width 0) (type default))
-		(uuid "a3c5b4b8-26b8-5761-b64e-5ec6426269b4")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 172.72 116.84 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bcc86145-49e0-5f12-afa1-f5c13647bd02")
-		(property "Reference" "R31"
-			(at 175.02 116.84 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 170.12 116.84 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 172.72 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 172.72 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 172.72 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 172.72 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 172.72 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "ba87dec6-8ddc-5de4-a348-760c9ad48ef6"))
-		(pin "2" (uuid "0cb625af-1584-5ec5-9e8e-8cba2d3f8721"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R31")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 168.91 116.84) (xy 166.37 116.84))
-		(stroke (width 0) (type default))
-		(uuid "a6ee4a35-2e69-5f30-b9a8-2884ce693383")
-	)
-	(label "VALVE11"
-		(at 166.37 116.84 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "1c8eabaf-1ab2-5720-8767-1342a66c7777")
-	)
-	(wire
-		(pts (xy 176.53 116.84) (xy 179.07 116.84))
-		(stroke (width 0) (type default))
-		(uuid "26491e77-d047-561b-b69d-1f23cf10ff32")
-	)
-	(label "LED11"
-		(at 179.07 116.84 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "683cab2c-969e-5b7d-aeec-ab3b4b941c04")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 195.58 116.84 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "233109e3-2575-5b1b-a7de-48a7c6fe8af4")
-		(property "Reference" "D15"
-			(at 195.58 119.14 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 195.58 114.24 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 195.58 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 195.58 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 195.58 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 195.58 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 195.58 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "e7e1b2bc-b39d-566b-910e-7a0da6a2ad81"))
-		(pin "2" (uuid "c41100d7-008a-58bf-9942-4cae474f2d85"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D15")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 199.39 116.84) (xy 201.93 116.84))
-		(stroke (width 0) (type default))
-		(uuid "9dbe4661-44f2-5233-a72f-7010fda8c607")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 201.93 116.84 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "ec055c52-7cf9-5411-82ef-0d0daf8e4148")
-		(property "Reference" "#PWRVAL017"
-			(at 201.93 116.84 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 201.93 120.84 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 201.93 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 201.93 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 201.93 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "57a6467a-043b-5165-b04e-08e1b106a8c9"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL017")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 191.77 116.84) (xy 179.07 116.84))
-		(stroke (width 0) (type default))
-		(uuid "3f04e3e6-43a4-5be9-9a8d-57f5c41a964b")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 172.72 124.46 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6092ef78-eff5-5533-ac19-0c0619ec85ea")
-		(property "Reference" "R32"
-			(at 175.02 124.46 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 170.12 124.46 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 172.72 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 172.72 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 172.72 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 172.72 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 172.72 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "e9912764-4340-5503-95a2-726ea517741f"))
-		(pin "2" (uuid "86c89118-c448-57ec-b71e-9a83f0b54f52"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R32")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 168.91 124.46) (xy 166.37 124.46))
-		(stroke (width 0) (type default))
-		(uuid "abb5a2a8-6b9d-5bc1-958a-5b7b1142b887")
-	)
-	(label "VALVE12"
-		(at 166.37 124.46 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "f5ef39ca-cd08-5020-a7cd-0dfb0dbe85cd")
-	)
-	(wire
-		(pts (xy 176.53 124.46) (xy 179.07 124.46))
-		(stroke (width 0) (type default))
-		(uuid "0e502b4d-ad81-55f0-b5e0-596a12621013")
-	)
-	(label "LED12"
-		(at 179.07 124.46 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "2ebc14e9-3f1b-5b38-b1c8-8afc7840b8ae")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 195.58 124.46 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a82fa276-014e-526a-b249-d19a0e001d33")
-		(property "Reference" "D16"
-			(at 195.58 126.76 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 195.58 121.86 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 195.58 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 195.58 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 195.58 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 195.58 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 195.58 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "7219ea14-09fe-5a72-8a2c-9eee69acb9f6"))
-		(pin "2" (uuid "67a73f64-4be1-5ff2-b38a-2895a01eb701"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D16")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 199.39 124.46) (xy 201.93 124.46))
-		(stroke (width 0) (type default))
-		(uuid "05778fc9-8175-5d21-8b24-c062254f0966")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 201.93 124.46 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "ba0942bd-81bb-54bd-b051-fb6940afd48e")
-		(property "Reference" "#PWRVAL018"
-			(at 201.93 124.46 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 201.93 128.46 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 201.93 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 201.93 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 201.93 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "287cbe41-1931-5f08-a068-2377420eed5f"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL018")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 191.77 124.46) (xy 179.07 124.46))
-		(stroke (width 0) (type default))
-		(uuid "e1103855-a174-56fb-aa83-07301e2d60f8")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 172.72 132.08 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dffb6b3a-f2b5-5675-a7b3-9ec0b14ac6a3")
-		(property "Reference" "R33"
-			(at 175.02 132.08 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 170.12 132.08 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 172.72 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 172.72 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 172.72 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 172.72 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 172.72 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "0aa36caf-87a2-58d7-bbb7-8e4618e6495e"))
-		(pin "2" (uuid "a48d792f-d7fb-5497-95c4-5621a9d50901"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R33")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 168.91 132.08) (xy 166.37 132.08))
-		(stroke (width 0) (type default))
-		(uuid "8bc3b80e-8916-5948-b3dd-1ed4b98504e1")
-	)
-	(label "VALVE13"
-		(at 166.37 132.08 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "bb9c4f4b-ac50-51bb-a038-d73aedcb5db9")
-	)
-	(wire
-		(pts (xy 176.53 132.08) (xy 179.07 132.08))
-		(stroke (width 0) (type default))
-		(uuid "8d87460e-8e25-5911-b4c4-f392ad9d01c5")
-	)
-	(label "LED13"
-		(at 179.07 132.08 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "1cc53eec-88df-5bb7-be7f-5c42ea17320d")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 195.58 132.08 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5b1f7482-68fc-56b8-b871-a93583416546")
-		(property "Reference" "D17"
-			(at 195.58 134.38 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 195.58 129.48 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 195.58 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 195.58 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 195.58 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 195.58 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 195.58 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "e95531b7-0e99-51c0-a48f-b0c8a089d8ed"))
-		(pin "2" (uuid "fcba64cc-c2d4-55d7-8c3e-97d1cdb3a8fe"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D17")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 199.39 132.08) (xy 201.93 132.08))
-		(stroke (width 0) (type default))
-		(uuid "92a8818a-0824-5f01-b3d9-083591709ac2")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 201.93 132.08 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "0b57422c-bee6-537f-9bec-e27c5d144681")
-		(property "Reference" "#PWRVAL019"
-			(at 201.93 132.08 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 201.93 136.08 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 201.93 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 201.93 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 201.93 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "78a6d77b-9f6e-5f07-851d-045faa4eb8cb"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL019")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 191.77 132.08) (xy 179.07 132.08))
-		(stroke (width 0) (type default))
-		(uuid "23da1625-8d95-5437-a414-c08449966712")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 172.72 139.7 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bc6ff978-1b2c-58e7-8abe-ff512e864b10")
-		(property "Reference" "R34"
-			(at 175.02 139.7 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 170.12 139.7 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 172.72 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 172.72 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 172.72 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 172.72 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 172.72 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "dab06b5f-8a7c-5271-b613-381845c34176"))
-		(pin "2" (uuid "02d8fd4d-b836-526d-a9ec-38b5eadc4a49"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R34")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 168.91 139.7) (xy 166.37 139.7))
-		(stroke (width 0) (type default))
-		(uuid "47d553e4-c577-567c-a3df-d39a81a14bf7")
-	)
-	(label "VALVE14"
-		(at 166.37 139.7 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "82761bf1-2c2b-5b19-8efc-a9c97378b5f8")
-	)
-	(wire
-		(pts (xy 176.53 139.7) (xy 179.07 139.7))
-		(stroke (width 0) (type default))
-		(uuid "c308c13e-9108-5796-8799-87bcbb0bff54")
-	)
-	(label "LED14"
-		(at 179.07 139.7 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "57c1cbfe-de7a-5b44-8728-f07e4c80195c")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 195.58 139.7 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4aaabbda-00b1-548b-981b-c732ccd231ee")
-		(property "Reference" "D18"
-			(at 195.58 142 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 195.58 137.1 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 195.58 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 195.58 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 195.58 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 195.58 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 195.58 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "8dade6a3-c916-50f4-8b0b-41324b664c3e"))
-		(pin "2" (uuid "fed54cdb-5186-5025-b78b-58c10b163188"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D18")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 199.39 139.7) (xy 201.93 139.7))
-		(stroke (width 0) (type default))
-		(uuid "7145ea7d-7b99-5b32-b457-55d4409687f6")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 201.93 139.7 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "87ea5d90-43eb-5b45-a894-cd938af16dde")
-		(property "Reference" "#PWRVAL020"
-			(at 201.93 139.7 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 201.93 143.7 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 201.93 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 201.93 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 201.93 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "892a82a3-e46e-503e-acd8-6792bde7710b"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL020")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 191.77 139.7) (xy 179.07 139.7))
-		(stroke (width 0) (type default))
-		(uuid "5a1d6f28-b926-5378-bbf9-925787abad0f")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 172.72 147.32 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "70e60c72-a0da-599a-8cb2-6d8b1422dea7")
-		(property "Reference" "R35"
-			(at 175.02 147.32 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 170.12 147.32 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 172.72 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 172.72 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 172.72 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 172.72 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 172.72 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "037b4185-69ff-5874-b591-4e8025c4b0b4"))
-		(pin "2" (uuid "cb923e56-f8df-5822-bdd2-eef204347375"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R35")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 168.91 147.32) (xy 166.37 147.32))
-		(stroke (width 0) (type default))
-		(uuid "1dd3334a-0515-5c7d-9d44-59b14880b026")
-	)
-	(label "VALVE15"
-		(at 166.37 147.32 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "804ddf19-f055-5263-aac2-49e1d1e88def")
-	)
-	(wire
-		(pts (xy 176.53 147.32) (xy 179.07 147.32))
-		(stroke (width 0) (type default))
-		(uuid "daa9c00f-58bd-59ce-bc08-10fb19211484")
-	)
-	(label "LED15"
-		(at 179.07 147.32 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "16056965-c32d-5ffb-a0b3-7f46edc4bbf0")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 195.58 147.32 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ec533761-ca5f-5cc4-8f0d-52a2c40345be")
-		(property "Reference" "D19"
-			(at 195.58 149.62 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 195.58 144.72 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 195.58 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 195.58 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 195.58 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 195.58 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 195.58 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "8bf54121-6814-5686-99a5-9084550c7427"))
-		(pin "2" (uuid "0ab3a5e5-fe56-559e-85ee-88e5e63b740a"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D19")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 199.39 147.32) (xy 201.93 147.32))
-		(stroke (width 0) (type default))
-		(uuid "7823c626-d296-5354-9b47-7f631941ca78")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 201.93 147.32 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "c25d11a0-b3de-537f-a382-49250aeeca26")
-		(property "Reference" "#PWRVAL021"
-			(at 201.93 147.32 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 201.93 151.32 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 201.93 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 201.93 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 201.93 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "ceecb426-0cd1-5c63-a90a-0f7813ab2ef1"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL021")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 191.77 147.32) (xy 179.07 147.32))
-		(stroke (width 0) (type default))
-		(uuid "93ac0abe-42eb-5885-89d8-6c86265cb9bf")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 172.72 154.94 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9a536341-c062-5e4e-994c-c70c84239c2c")
-		(property "Reference" "R36"
-			(at 175.02 154.94 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 170.12 154.94 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 172.72 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 172.72 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 172.72 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 172.72 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 172.72 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "d636bb46-2430-5e15-940e-2e73d33ae0e7"))
-		(pin "2" (uuid "612852a2-c266-5314-9ab4-66c1959c63ec"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R36")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 168.91 154.94) (xy 166.37 154.94))
-		(stroke (width 0) (type default))
-		(uuid "c3575a4c-01f1-5db0-868f-422da57735ab")
-	)
-	(label "VALVE16"
-		(at 166.37 154.94 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "f7328f2a-0046-5bbd-9b74-0d994396fe17")
-	)
-	(wire
-		(pts (xy 176.53 154.94) (xy 179.07 154.94))
-		(stroke (width 0) (type default))
-		(uuid "5e1e866d-8e37-5466-a6fb-5aff7c4d2d06")
-	)
-	(label "LED16"
-		(at 179.07 154.94 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "fbea1bc7-cd19-55fe-826d-3abf52df71c8")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 195.58 154.94 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c8cc8ccd-de45-5ec5-9737-892855f4a155")
-		(property "Reference" "D20"
-			(at 195.58 157.24 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 195.58 152.34 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 195.58 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 195.58 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 195.58 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 195.58 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 195.58 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "0b175e8c-74da-5da1-a2c4-3812a60d1aeb"))
-		(pin "2" (uuid "b07f8629-8194-5c91-b358-523035f532b6"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 199.39 154.94) (xy 201.93 154.94))
-		(stroke (width 0) (type default))
-		(uuid "87de71b3-f86c-5306-b736-3d3c1d382fe8")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 201.93 154.94 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "f8b0123e-40d4-5cbb-bf89-0f025835dde2")
-		(property "Reference" "#PWRVAL022"
-			(at 201.93 154.94 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 201.93 158.94 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 201.93 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 201.93 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 201.93 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "d707ee47-72ce-58c3-8dd2-986dc217005b"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL022")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 191.77 154.94) (xy 179.07 154.94))
-		(stroke (width 0) (type default))
-		(uuid "96339979-d860-58e4-8d28-e8ba7b86572c")
 	)
 	(symbol
 		(lib_id "Transistor_Array:TBD62783A")
@@ -6849,7 +3372,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "f8e41dae-d02b-5832-8dfc-d515fb25b590")
-		(property "Reference" "#PWRVAL023"
+		(property "Reference" "#PWRVAL007"
 			(at 325.12 78.74 0)
 			(hide yes)
 			(effects
@@ -6887,7 +3410,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL023")
+					(reference "#PWRVAL007")
 					(unit 1)
 				)
 			)
@@ -7070,14 +3593,13 @@
 		(stroke (width 0) (type default))
 		(uuid "a1a865d1-d4b9-53d0-8a8d-f21e2b809f7b")
 	)
-	(global_label "VVALVE"
-		(shape passive)
+	(label "VVALVE_S"
 		(at 308.61 30.48 180)
 		(effects
 			(font (size 1.27 1.27))
-			(justify right)
+			(justify right bottom)
 		)
-		(uuid "449ebf3d-0e4b-527a-aa3c-0fb38cbd4e53")
+		(uuid "66f82585-e3ad-5e9f-bf76-19192a6b1ee7")
 	)
 	(wire
 		(pts (xy 318.77 30.48) (xy 321.31 30.48))
@@ -7188,7 +3710,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "5087d097-38a1-56ec-81ba-631da2648d0f")
-		(property "Reference" "#PWRVAL024"
+		(property "Reference" "#PWRVAL008"
 			(at 355.6 41.91 0)
 			(hide yes)
 			(effects
@@ -7226,7 +3748,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL024")
+					(reference "#PWRVAL008")
 					(unit 1)
 				)
 			)
@@ -7328,7 +3850,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "0f821116-cd07-5351-bb3e-bda2ba1a8f49")
-		(property "Reference" "#PWRVAL025"
+		(property "Reference" "#PWRVAL009"
 			(at 365.76 41.91 0)
 			(hide yes)
 			(effects
@@ -7366,7 +3888,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL025")
+					(reference "#PWRVAL009")
 					(unit 1)
 				)
 			)
@@ -7439,1814 +3961,6 @@
 			(justify left bottom)
 		)
 		(uuid "5d42d1cb-33cc-5d1f-bb59-c2452831a0d1")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 304.8 101.6 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1dc91613-9a2f-52df-98cc-bb5b759774a7")
-		(property "Reference" "R37"
-			(at 307.1 101.6 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 302.2 101.6 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 304.8 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 304.8 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 304.8 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 304.8 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 304.8 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "5d70ed3f-d10c-5079-9ddf-791a2bea7d90"))
-		(pin "2" (uuid "7c6f62a6-a6ba-50ff-8519-f134053a25d2"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R37")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 300.99 101.6) (xy 298.45 101.6))
-		(stroke (width 0) (type default))
-		(uuid "0bbc4081-383c-5758-9842-a153d7974f17")
-	)
-	(label "VALVE17"
-		(at 298.45 101.6 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "e82f5035-9835-5452-be87-6fdc2865a786")
-	)
-	(wire
-		(pts (xy 308.61 101.6) (xy 311.15 101.6))
-		(stroke (width 0) (type default))
-		(uuid "9590a5d3-8bd7-58ab-bf1e-119899af225d")
-	)
-	(label "LED17"
-		(at 311.15 101.6 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "44a95479-293d-5d9f-839d-189cebfa5e3a")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 327.66 101.6 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "63d289b8-1f5f-5949-b74a-fe774799ca91")
-		(property "Reference" "D21"
-			(at 327.66 103.9 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 327.66 99 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 327.66 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 327.66 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 327.66 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 327.66 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 327.66 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "794dbe83-4559-5fc0-8d2c-c23caa3644de"))
-		(pin "2" (uuid "acc5479e-12ec-5c04-a1d5-6541b470aed6"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D21")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 331.47 101.6) (xy 334.01 101.6))
-		(stroke (width 0) (type default))
-		(uuid "54525339-45f8-5185-bb9d-d69d6e4d0640")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 334.01 101.6 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "0b4fd35f-4ad3-5955-bb33-9e4a002f51d4")
-		(property "Reference" "#PWRVAL026"
-			(at 334.01 101.6 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 334.01 105.6 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 334.01 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 334.01 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 334.01 101.6 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "9571e774-3940-5e14-8b02-1652de1f71c0"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL026")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 323.85 101.6) (xy 311.15 101.6))
-		(stroke (width 0) (type default))
-		(uuid "84cb40cd-a8e8-543f-899c-23b0a589b10a")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 304.8 109.22 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "df08eaf1-1312-5b07-a28e-cc50b60a126c")
-		(property "Reference" "R38"
-			(at 307.1 109.22 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 302.2 109.22 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 304.8 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 304.8 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 304.8 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 304.8 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 304.8 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "9a6efdb7-672e-5248-b885-2ef58e2deee8"))
-		(pin "2" (uuid "e9df98f7-64e5-52f2-ad6f-082c9dbf1bae"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R38")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 300.99 109.22) (xy 298.45 109.22))
-		(stroke (width 0) (type default))
-		(uuid "a0d8cb35-aed8-55ec-a2f1-f31601bab19c")
-	)
-	(label "VALVE18"
-		(at 298.45 109.22 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "c62f7239-e142-53f1-8cb9-566c4ff203a7")
-	)
-	(wire
-		(pts (xy 308.61 109.22) (xy 311.15 109.22))
-		(stroke (width 0) (type default))
-		(uuid "8c4e009d-5040-589a-9d67-a3b7291ae121")
-	)
-	(label "LED18"
-		(at 311.15 109.22 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "c1cd74dd-c492-570d-b003-1a1da05d3fbb")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 327.66 109.22 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7eb5a3cb-ec03-5456-b5b7-cdcb2bd6faa9")
-		(property "Reference" "D22"
-			(at 327.66 111.52 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 327.66 106.62 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 327.66 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 327.66 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 327.66 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 327.66 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 327.66 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "eec3c11d-cb76-5223-968d-18d6d967cbfc"))
-		(pin "2" (uuid "ba264138-51ba-56db-bb0c-6000f1bd6fd5"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D22")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 331.47 109.22) (xy 334.01 109.22))
-		(stroke (width 0) (type default))
-		(uuid "8278b483-cae8-5532-ba77-e05d1289a99a")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 334.01 109.22 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "0312aa3e-1851-54c5-88b3-dac54d2a7bc6")
-		(property "Reference" "#PWRVAL027"
-			(at 334.01 109.22 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 334.01 113.22 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 334.01 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 334.01 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 334.01 109.22 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "85a37c26-c8a7-5df9-9677-5dff27b2af6a"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL027")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 323.85 109.22) (xy 311.15 109.22))
-		(stroke (width 0) (type default))
-		(uuid "e9bb5e14-eb5f-5d9c-a807-30faae5e5600")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 304.8 116.84 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7dc3e67a-38e9-5122-930c-03dbd2673e2c")
-		(property "Reference" "R39"
-			(at 307.1 116.84 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 302.2 116.84 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 304.8 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 304.8 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 304.8 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 304.8 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 304.8 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "af2a0fe0-e988-524a-9325-bbd8294bbc8e"))
-		(pin "2" (uuid "c72d2b4c-a084-58ed-8787-26d3ed6a9b49"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R39")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 300.99 116.84) (xy 298.45 116.84))
-		(stroke (width 0) (type default))
-		(uuid "b95b12b4-f2c1-51de-9ac7-371ebc0caf4b")
-	)
-	(label "VALVE19"
-		(at 298.45 116.84 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "3ce68db7-d9b2-506d-8a3e-de441ebd71d8")
-	)
-	(wire
-		(pts (xy 308.61 116.84) (xy 311.15 116.84))
-		(stroke (width 0) (type default))
-		(uuid "4399a0ee-38e1-5806-bc5c-2b9d71faff56")
-	)
-	(label "LED19"
-		(at 311.15 116.84 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "1c2c312f-f9ab-5adc-8f05-395e6a2e350b")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 327.66 116.84 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f9c74486-1c80-5b2c-877c-70b99241c8a2")
-		(property "Reference" "D23"
-			(at 327.66 119.14 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 327.66 114.24 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 327.66 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 327.66 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 327.66 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 327.66 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 327.66 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "c3e2ff83-333e-50d1-83cc-4cc537e4581a"))
-		(pin "2" (uuid "9a258ab6-4ac1-5798-ac1f-66c31c739021"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D23")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 331.47 116.84) (xy 334.01 116.84))
-		(stroke (width 0) (type default))
-		(uuid "363a57e9-a166-52e6-8ec7-48ade6862221")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 334.01 116.84 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "272bdbba-5f51-5a5b-8fd2-951b7963a33f")
-		(property "Reference" "#PWRVAL028"
-			(at 334.01 116.84 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 334.01 120.84 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 334.01 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 334.01 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 334.01 116.84 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "e87791d4-fa59-5ca6-af8f-2ebde3905fb0"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL028")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 323.85 116.84) (xy 311.15 116.84))
-		(stroke (width 0) (type default))
-		(uuid "cd3386dc-ecb8-5893-96bc-1b0d6bba91ca")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 304.8 124.46 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0759e772-bb86-545c-9624-3a532a4b6e72")
-		(property "Reference" "R40"
-			(at 307.1 124.46 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 302.2 124.46 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 304.8 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 304.8 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 304.8 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 304.8 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 304.8 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "fe439bf3-bec1-557a-9085-cc4fd3e14fda"))
-		(pin "2" (uuid "1fe44efd-d0d5-5c9f-be44-3470e91dc9be"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R40")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 300.99 124.46) (xy 298.45 124.46))
-		(stroke (width 0) (type default))
-		(uuid "d1c018d8-214d-5b96-8cdc-bbfd5605854e")
-	)
-	(label "VALVE20"
-		(at 298.45 124.46 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "2dbef947-1213-5a1c-9c6b-23c5499bc5eb")
-	)
-	(wire
-		(pts (xy 308.61 124.46) (xy 311.15 124.46))
-		(stroke (width 0) (type default))
-		(uuid "29ee7d56-9b3f-5063-96f6-9f507660a819")
-	)
-	(label "LED20"
-		(at 311.15 124.46 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "ec0ff248-b030-513a-bd49-c7e77ff83176")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 327.66 124.46 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c149d103-cf9e-51de-a366-760ba9859aff")
-		(property "Reference" "D24"
-			(at 327.66 126.76 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 327.66 121.86 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 327.66 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 327.66 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 327.66 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 327.66 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 327.66 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "354129fd-5f93-5037-aeb4-c66a2a696dec"))
-		(pin "2" (uuid "6536c33e-3a81-5f8f-9ad1-a113f8c7c7c7"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D24")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 331.47 124.46) (xy 334.01 124.46))
-		(stroke (width 0) (type default))
-		(uuid "2722965e-ca17-5d93-b375-06eeb50927dc")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 334.01 124.46 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "48a91ebd-9ea5-5045-b219-b3a5236d14fd")
-		(property "Reference" "#PWRVAL029"
-			(at 334.01 124.46 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 334.01 128.46 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 334.01 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 334.01 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 334.01 124.46 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "8dc8f76b-20db-59f7-a139-a1373d4b3357"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL029")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 323.85 124.46) (xy 311.15 124.46))
-		(stroke (width 0) (type default))
-		(uuid "76855c03-74f6-5613-b4b1-195c5ac1d742")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 304.8 132.08 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "00d7e5a9-2580-5cae-b249-f9304aa575fd")
-		(property "Reference" "R41"
-			(at 307.1 132.08 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 302.2 132.08 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 304.8 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 304.8 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 304.8 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 304.8 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 304.8 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "0cbef499-67ff-559b-94f4-1a99a4500a06"))
-		(pin "2" (uuid "df3e00e6-2e4e-5b3a-bbca-bf1882dc88d2"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R41")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 300.99 132.08) (xy 298.45 132.08))
-		(stroke (width 0) (type default))
-		(uuid "651f32fc-6c33-50f8-bc21-1e0d346bef48")
-	)
-	(label "VALVE21"
-		(at 298.45 132.08 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "f5a845bb-fca6-553a-bd2d-81deb51a35c0")
-	)
-	(wire
-		(pts (xy 308.61 132.08) (xy 311.15 132.08))
-		(stroke (width 0) (type default))
-		(uuid "e9b9f7b9-2060-5560-97e3-98ad91830fe6")
-	)
-	(label "LED21"
-		(at 311.15 132.08 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "2963a526-5bbe-5dc6-a4dd-68ade7f741b9")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 327.66 132.08 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d7481d70-0cca-5a12-8451-8685c8199d91")
-		(property "Reference" "D25"
-			(at 327.66 134.38 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 327.66 129.48 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 327.66 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 327.66 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 327.66 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 327.66 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 327.66 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "15b53c9e-71aa-5c56-915c-2d73a2a79ae7"))
-		(pin "2" (uuid "a2e77446-4817-5e3a-bed7-11150e36a716"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D25")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 331.47 132.08) (xy 334.01 132.08))
-		(stroke (width 0) (type default))
-		(uuid "f0e8fe0f-9c8d-5277-9fc6-2c58009a6e67")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 334.01 132.08 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "04f6f56d-1985-5b62-b938-18a27258b926")
-		(property "Reference" "#PWRVAL030"
-			(at 334.01 132.08 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 334.01 136.08 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 334.01 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 334.01 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 334.01 132.08 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "ddf37c4b-54c0-5f1a-9e48-4ab3274681e2"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL030")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 323.85 132.08) (xy 311.15 132.08))
-		(stroke (width 0) (type default))
-		(uuid "086be979-1db8-57a4-af0e-d0cf3c8bc1a3")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 304.8 139.7 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bfe0c456-9a20-54d1-9581-ea59067eaef5")
-		(property "Reference" "R42"
-			(at 307.1 139.7 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 302.2 139.7 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 304.8 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 304.8 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 304.8 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 304.8 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 304.8 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "2c04fa9e-daf5-5eeb-a04c-dd91e4221afd"))
-		(pin "2" (uuid "a6b0dc9e-4714-5e8e-be55-7d21e8305c57"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R42")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 300.99 139.7) (xy 298.45 139.7))
-		(stroke (width 0) (type default))
-		(uuid "25af4012-4b9e-5be4-a20e-77c845434888")
-	)
-	(label "VALVE22"
-		(at 298.45 139.7 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "0a70ec22-2dee-5191-9859-e65ebe49f342")
-	)
-	(wire
-		(pts (xy 308.61 139.7) (xy 311.15 139.7))
-		(stroke (width 0) (type default))
-		(uuid "2cc16965-8e03-5776-8887-7d91fadfa5ea")
-	)
-	(label "LED22"
-		(at 311.15 139.7 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "0e651f39-575a-5abe-8368-ea9fa3c0b329")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 327.66 139.7 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d73c2a25-5852-571d-8472-eeaeae798bcd")
-		(property "Reference" "D26"
-			(at 327.66 142 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 327.66 137.1 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 327.66 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 327.66 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 327.66 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 327.66 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 327.66 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "0bc6c01e-cce2-5cb3-9d21-f95c5ba45d23"))
-		(pin "2" (uuid "8fe74a4e-47b9-517a-9051-5b30befadcb5"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D26")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 331.47 139.7) (xy 334.01 139.7))
-		(stroke (width 0) (type default))
-		(uuid "644df538-7973-5128-9da4-bcf35ade1446")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 334.01 139.7 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "5c4c8c04-1b4c-5246-9992-e492aac288ce")
-		(property "Reference" "#PWRVAL031"
-			(at 334.01 139.7 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 334.01 143.7 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 334.01 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 334.01 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 334.01 139.7 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "6518c9b3-b81d-5df9-af0a-72cdabd36948"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL031")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 323.85 139.7) (xy 311.15 139.7))
-		(stroke (width 0) (type default))
-		(uuid "cfcec503-55d1-59f8-b81e-57c5765b99a9")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 304.8 147.32 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8ee4a8b8-e888-52fa-9695-9a91a4decd3a")
-		(property "Reference" "R43"
-			(at 307.1 147.32 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 302.2 147.32 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 304.8 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 304.8 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 304.8 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 304.8 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 304.8 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "02d009c0-433a-5bb7-9e28-97c2a5b1317d"))
-		(pin "2" (uuid "50f8faae-09f5-5e59-88fe-738d1ee946bd"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R43")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 300.99 147.32) (xy 298.45 147.32))
-		(stroke (width 0) (type default))
-		(uuid "3aa8ac90-00f3-5d29-aef4-5ea207017242")
-	)
-	(label "VALVE23"
-		(at 298.45 147.32 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "0eb79442-d61c-58cc-9b28-44bb2cfa1073")
-	)
-	(wire
-		(pts (xy 308.61 147.32) (xy 311.15 147.32))
-		(stroke (width 0) (type default))
-		(uuid "c108ee17-4ed9-5d0a-81f0-173ee8a8b743")
-	)
-	(label "LED23"
-		(at 311.15 147.32 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "372c3087-55cb-586e-8f9b-8a46934466f0")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 327.66 147.32 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "40d36ef5-a055-5b57-ab1d-9aead74ce1ef")
-		(property "Reference" "D27"
-			(at 327.66 149.62 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 327.66 144.72 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 327.66 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 327.66 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 327.66 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 327.66 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 327.66 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "723b7e52-5ac5-5078-8fbc-6b83b7221a26"))
-		(pin "2" (uuid "0f9f003d-e42f-5319-b8ba-32d344e11a61"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D27")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 331.47 147.32) (xy 334.01 147.32))
-		(stroke (width 0) (type default))
-		(uuid "0e740344-e360-57b6-8ce4-e2f7279ae636")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 334.01 147.32 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "0be6ff90-c700-5393-9701-558d29b582b9")
-		(property "Reference" "#PWRVAL032"
-			(at 334.01 147.32 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 334.01 151.32 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 334.01 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 334.01 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 334.01 147.32 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "ff007102-e65a-5fcf-8b03-7954f40dca1d"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL032")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 323.85 147.32) (xy 311.15 147.32))
-		(stroke (width 0) (type default))
-		(uuid "4645b1c2-7f8d-5307-bcd6-db3b240f858e")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 304.8 154.94 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5d2250d0-9e24-5dc9-8fd0-39e23c7ef8e0")
-		(property "Reference" "R44"
-			(at 307.1 154.94 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10k"
-			(at 302.2 154.94 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 304.8 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 304.8 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resistor"
-			(at 304.8 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 304.8 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 304.8 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "4c3c56d9-5c52-5d63-82d8-1e791b382395"))
-		(pin "2" (uuid "c9926ecd-9a5b-561f-83fd-a084a18fbb27"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "R44")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 300.99 154.94) (xy 298.45 154.94))
-		(stroke (width 0) (type default))
-		(uuid "b870e0d2-2777-53fa-a584-6de6bfe739a6")
-	)
-	(label "VALVE24"
-		(at 298.45 154.94 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "4d445069-e39b-590c-bef2-147c92210484")
-	)
-	(wire
-		(pts (xy 308.61 154.94) (xy 311.15 154.94))
-		(stroke (width 0) (type default))
-		(uuid "3557c8db-2868-57b5-b615-8d93cc400fc1")
-	)
-	(label "LED24"
-		(at 311.15 154.94 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "0469c08c-9e2d-50a5-b811-17a5ee28d902")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 327.66 154.94 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "98472172-bb01-5962-850c-a12edf35e3bc")
-		(property "Reference" "D28"
-			(at 327.66 157.24 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "green"
-			(at 327.66 152.34 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 327.66 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 327.66 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 327.66 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C2297"
-			(at 327.66 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "KT-0805G"
-			(at 327.66 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "72f44edd-588e-5c4f-801e-e22b0fa47dac"))
-		(pin "2" (uuid "25dc42a5-42c1-54cf-b3b7-b9ea640cbdd4"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "D28")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 331.47 154.94) (xy 334.01 154.94))
-		(stroke (width 0) (type default))
-		(uuid "8e5934fc-76c6-55ef-bbc0-8040c9c6ab14")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 334.01 154.94 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "48901a23-5113-52bc-93a1-f3272a6b4e9f")
-		(property "Reference" "#PWRVAL033"
-			(at 334.01 154.94 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 334.01 158.94 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 334.01 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 334.01 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 334.01 154.94 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "90978186-c919-5b1f-a70a-40db058cc3c5"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL033")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 323.85 154.94) (xy 311.15 154.94))
-		(stroke (width 0) (type default))
-		(uuid "c12b19a6-0fa0-529a-8964-cb92bdcef1cb")
 	)
 	(symbol
 		(lib_id "Connector:DE9_Socket_MountingHoles")
@@ -9424,7 +4138,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "d5746d0a-1f09-5d65-a6be-d0e3aed6ce1f")
-		(property "Reference" "#PWRVAL034"
+		(property "Reference" "#PWRVAL010"
 			(at 60.96 195.58 90)
 			(hide yes)
 			(effects
@@ -9462,7 +4176,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL034")
+					(reference "#PWRVAL010")
 					(unit 1)
 				)
 			)
@@ -9483,7 +4197,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "b2c0da1a-af66-5780-929d-057b2be6d3be")
-		(property "Reference" "#PWRVAL035"
+		(property "Reference" "#PWRVAL011"
 			(at 60.96 190.5 90)
 			(hide yes)
 			(effects
@@ -9521,7 +4235,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL035")
+					(reference "#PWRVAL011")
 					(unit 1)
 				)
 			)
@@ -9542,7 +4256,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "e0a90866-919e-56c7-a83c-13dc9030c324")
-		(property "Reference" "#PWRVAL036"
+		(property "Reference" "#PWRVAL012"
 			(at 60.96 185.42 90)
 			(hide yes)
 			(effects
@@ -9580,7 +4294,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL036")
+					(reference "#PWRVAL012")
 					(unit 1)
 				)
 			)
@@ -9601,7 +4315,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "4d7b774e-5ef2-5401-9c59-87d6e7912e0c")
-		(property "Reference" "#PWRVAL037"
+		(property "Reference" "#PWRVAL013"
 			(at 50.8 175.26 0)
 			(hide yes)
 			(effects
@@ -9639,7 +4353,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL037")
+					(reference "#PWRVAL013")
 					(unit 1)
 				)
 			)
@@ -9821,7 +4535,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "8a73bcaa-af10-5a49-99b4-e6e488241245")
-		(property "Reference" "#PWRVAL038"
+		(property "Reference" "#PWRVAL014"
 			(at 152.4 195.58 90)
 			(hide yes)
 			(effects
@@ -9859,7 +4573,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL038")
+					(reference "#PWRVAL014")
 					(unit 1)
 				)
 			)
@@ -9880,7 +4594,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "f165babb-5d8e-5cdc-b1c4-eeb37df13056")
-		(property "Reference" "#PWRVAL039"
+		(property "Reference" "#PWRVAL015"
 			(at 152.4 190.5 90)
 			(hide yes)
 			(effects
@@ -9918,7 +4632,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL039")
+					(reference "#PWRVAL015")
 					(unit 1)
 				)
 			)
@@ -9939,7 +4653,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "c7288777-567d-591f-a62b-e6924d9cbe06")
-		(property "Reference" "#PWRVAL040"
+		(property "Reference" "#PWRVAL016"
 			(at 152.4 185.42 90)
 			(hide yes)
 			(effects
@@ -9977,7 +4691,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL040")
+					(reference "#PWRVAL016")
 					(unit 1)
 				)
 			)
@@ -9998,7 +4712,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "51d0576a-138b-5f80-afba-9380e5c5f03e")
-		(property "Reference" "#PWRVAL041"
+		(property "Reference" "#PWRVAL017"
 			(at 142.24 175.26 0)
 			(hide yes)
 			(effects
@@ -10036,7 +4750,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL041")
+					(reference "#PWRVAL017")
 					(unit 1)
 				)
 			)
@@ -10218,7 +4932,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "009ada34-0cd3-5385-b364-1a75b6c125d2")
-		(property "Reference" "#PWRVAL042"
+		(property "Reference" "#PWRVAL018"
 			(at 243.84 195.58 90)
 			(hide yes)
 			(effects
@@ -10256,7 +4970,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL042")
+					(reference "#PWRVAL018")
 					(unit 1)
 				)
 			)
@@ -10277,7 +4991,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "bbe0903e-035b-53cb-86a2-65f728ea7ee5")
-		(property "Reference" "#PWRVAL043"
+		(property "Reference" "#PWRVAL019"
 			(at 243.84 190.5 90)
 			(hide yes)
 			(effects
@@ -10315,7 +5029,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL043")
+					(reference "#PWRVAL019")
 					(unit 1)
 				)
 			)
@@ -10336,7 +5050,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "0cee176e-3458-5de7-8aae-fe1db04dacfb")
-		(property "Reference" "#PWRVAL044"
+		(property "Reference" "#PWRVAL020"
 			(at 243.84 185.42 90)
 			(hide yes)
 			(effects
@@ -10374,7 +5088,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL044")
+					(reference "#PWRVAL020")
 					(unit 1)
 				)
 			)
@@ -10395,7 +5109,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "2a0dc708-3284-523d-9091-58e372e28c5c")
-		(property "Reference" "#PWRVAL045"
+		(property "Reference" "#PWRVAL021"
 			(at 233.68 175.26 0)
 			(hide yes)
 			(effects
@@ -10433,7 +5147,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL045")
+					(reference "#PWRVAL021")
 					(unit 1)
 				)
 			)
@@ -10615,7 +5329,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "ad4667da-9026-5d0f-ae68-2ca2efb30312")
-		(property "Reference" "#PWRVAL046"
+		(property "Reference" "#PWRVAL022"
 			(at 335.28 195.58 90)
 			(hide yes)
 			(effects
@@ -10653,7 +5367,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL046")
+					(reference "#PWRVAL022")
 					(unit 1)
 				)
 			)
@@ -10674,7 +5388,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "12a72a04-6952-525e-94d2-614f98951533")
-		(property "Reference" "#PWRVAL047"
+		(property "Reference" "#PWRVAL023"
 			(at 335.28 190.5 90)
 			(hide yes)
 			(effects
@@ -10712,7 +5426,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL047")
+					(reference "#PWRVAL023")
 					(unit 1)
 				)
 			)
@@ -10733,7 +5447,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "5499dd9a-da33-5818-9483-e2452c4d7665")
-		(property "Reference" "#PWRVAL048"
+		(property "Reference" "#PWRVAL024"
 			(at 335.28 185.42 90)
 			(hide yes)
 			(effects
@@ -10771,7 +5485,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL048")
+					(reference "#PWRVAL024")
 					(unit 1)
 				)
 			)
@@ -10792,7 +5506,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "701c1fd9-1f10-56c1-aa12-0cc9de4a86c5")
-		(property "Reference" "#PWRVAL049"
+		(property "Reference" "#PWRVAL025"
 			(at 325.12 175.26 0)
 			(hide yes)
 			(effects
@@ -10830,7 +5544,884 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL049")
+					(reference "#PWRVAL025")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 60.96 259.08 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "aa78ac8f-d3b0-5259-8b2b-6b33d978dec2")
+		(property "Reference" "R21"
+			(at 63.26 259.08 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "0.2 1% 3W"
+			(at 58.36 259.08 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
+			(at 60.96 259.08 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 60.96 259.08 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Resistor"
+			(at 60.96 259.08 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C2903473"
+			(at 60.96 259.08 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "HoJLR2512-3W-200mR-1%"
+			(at 60.96 259.08 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "336a7de4-9de5-531d-94e2-9db563b0709b"))
+		(pin "2" (uuid "1842b5b0-26d5-5e49-b6ac-df45952e02bc"))
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
+					(reference "R21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 57.15 259.08) (xy 54.61 259.08))
+		(stroke (width 0) (type default))
+		(uuid "e453bce7-9bcd-5c86-847f-89468550b26c")
+	)
+	(global_label "VVALVE"
+		(shape passive)
+		(at 54.61 259.08 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "3c8580a3-d02c-515b-9b98-f1b431c02a87")
+	)
+	(wire
+		(pts (xy 64.77 259.08) (xy 67.31 259.08))
+		(stroke (width 0) (type default))
+		(uuid "3feb13e8-cdb0-584c-9c6f-76c100397b88")
+	)
+	(label "VVALVE_S"
+		(at 67.31 259.08 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "16dfee00-b025-5225-ba4d-786af151f1ac")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 60.96 274.32 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "b1e94f9a-4685-58ee-ad28-56c017bf5317")
+		(property "Reference" "JP15"
+			(at 60.96 272.02 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "open"
+			(at 60.96 276.92 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+			(at 60.96 274.32 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 60.96 274.32 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 60.96 274.32 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "37305eed-3472-56b8-8b74-b81e1da604e9"))
+		(pin "2" (uuid "e8d31666-8b38-53f7-97b2-4fa3a5aa80c7"))
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
+					(reference "JP15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 55.88 274.32) (xy 53.34 274.32))
+		(stroke (width 0) (type default))
+		(uuid "54e7d5cd-81cf-5b44-8ad1-e6152799fde5")
+	)
+	(global_label "VVALVE"
+		(shape passive)
+		(at 53.34 274.32 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "332f04c4-075d-54de-8fc8-38a8247b9d23")
+	)
+	(wire
+		(pts (xy 66.04 274.32) (xy 68.58 274.32))
+		(stroke (width 0) (type default))
+		(uuid "f6d6caf1-adb8-57f7-afe0-bfa6c2f08eaf")
+	)
+	(label "VVALVE_S"
+		(at 68.58 274.32 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "51018eda-7a70-543b-9f94-acc8564f9df3")
+	)
+	(symbol
+		(lib_id "Amplifier_Current:INA169")
+		(at 121.92 264.16 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0c985e26-cb31-5a0d-9404-f180db9aad25")
+		(property "Reference" "U13"
+			(at 120.3 253.34 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "INA169"
+			(at 120.3 275.38 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 121.92 264.16 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/ina169.pdf"
+			(at 121.92 264.16 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "High-Side Measurement Current Shunt Monitor, 60V, SOT-23-5"
+			(at 121.92 264.16 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C44322"
+			(at 121.92 264.16 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "INA169NA/3K"
+			(at 121.92 264.16 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "f5c829fe-49e0-5cf2-8507-e57ae32d724a"))
+		(pin "2" (uuid "343f5933-e9ba-5e36-af74-5f3fc60b3463"))
+		(pin "3" (uuid "39f512c3-4ed7-5397-9c77-21b05471517d"))
+		(pin "4" (uuid "83081305-62ad-54e1-bb2f-bf468aad5ef9"))
+		(pin "5" (uuid "03b450d8-0904-55bb-b14e-d02eb3bfcd3e"))
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
+					(reference "U13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 129.54 264.16) (xy 132.08 264.16))
+		(stroke (width 0) (type default))
+		(uuid "5a9be384-d327-56ad-8c41-cbd65a30d222")
+	)
+	(label "VALVE_I"
+		(at 132.08 264.16 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "4d08268f-ee5b-5a89-a175-b5aef0183c2a")
+	)
+	(wire
+		(pts (xy 119.38 271.78) (xy 119.38 274.32))
+		(stroke (width 0) (type default))
+		(uuid "96ee2fba-27e4-540b-ab59-c88ab51c1170")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 119.38 274.32 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "a929b294-f93d-5b31-8afc-ff05fcbea926")
+		(property "Reference" "#PWRVAL026"
+			(at 119.38 274.32 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 119.38 277.92 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 119.38 274.32 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 274.32 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 119.38 274.32 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "dda4c09e-2c4c-5b66-9028-b7c4be13cabc"))
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
+					(reference "#PWRVAL026")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 114.3 261.62) (xy 111.76 261.62))
+		(stroke (width 0) (type default))
+		(uuid "c6cf0a77-beca-5db0-930b-785175f46417")
+	)
+	(global_label "VVALVE"
+		(shape passive)
+		(at 111.76 261.62 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "0fc8772a-4078-5c7e-a299-80d251629647")
+	)
+	(wire
+		(pts (xy 114.3 266.7) (xy 111.76 266.7))
+		(stroke (width 0) (type default))
+		(uuid "6e56465e-6375-5af2-871f-90a6ca2937c1")
+	)
+	(label "VVALVE_S"
+		(at 111.76 266.7 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "aac4d8af-abb6-59d9-86bd-3d6f3198d099")
+	)
+	(wire
+		(pts (xy 119.38 256.54) (xy 119.38 254))
+		(stroke (width 0) (type default))
+		(uuid "f4447ba2-574c-5635-b5cf-694e0537787d")
+	)
+	(global_label "VVALVE"
+		(shape passive)
+		(at 119.38 254 90)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "32bd6a6e-9967-55c3-84e1-e3e728949560")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 162.56 254 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f19baaa7-c779-58a4-9a61-908c0d62f693")
+		(property "Reference" "C46"
+			(at 166.56 253 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "100n 50V"
+			(at 166.56 255.3 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 162.56 254 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 254 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 162.56 254 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 162.56 254 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 162.56 254 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "b7137c52-e7c5-5cb8-bac8-bbfdbda187d9"))
+		(pin "2" (uuid "61208b8e-3da9-597a-9968-169d1e47f45f"))
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
+					(reference "C46")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 162.56 250.19) (xy 162.56 247.65))
+		(stroke (width 0) (type default))
+		(uuid "2eeb1c65-ca11-5611-a4dc-52e28a3f9325")
+	)
+	(global_label "VVALVE"
+		(shape passive)
+		(at 162.56 247.65 90)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "9501b361-257a-53f5-b0e6-5dc3122dded7")
+	)
+	(wire
+		(pts (xy 162.56 257.81) (xy 162.56 260.35))
+		(stroke (width 0) (type default))
+		(uuid "677bf425-5e85-57e1-ae09-840b5207096c")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 162.56 260.35 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "fe69750b-0c69-5fb6-aa8c-96632d9ea93c")
+		(property "Reference" "#PWRVAL027"
+			(at 162.56 260.35 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 162.56 263.95 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 162.56 260.35 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 260.35 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 162.56 260.35 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "ee06367d-74c8-5149-a473-99a28ea08c69"))
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
+					(reference "#PWRVAL027")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 162.56 274.32 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "42f4205b-230f-5935-9c45-2f879b8040eb")
+		(property "Reference" "R22"
+			(at 164.86 274.32 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "20k 1%"
+			(at 159.96 274.32 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 162.56 274.32 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 274.32 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Resistor"
+			(at 162.56 274.32 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C4184"
+			(at 162.56 274.32 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "0603WAF2002T5E"
+			(at 162.56 274.32 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "33f7f722-91bf-542e-9a9a-142ed01603c3"))
+		(pin "2" (uuid "4c89c682-4eb3-5ff4-bfba-af6ad6f4b2a8"))
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
+					(reference "R22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 158.75 274.32) (xy 156.21 274.32))
+		(stroke (width 0) (type default))
+		(uuid "24a76139-3256-5aaa-90c4-25ae733f6777")
+	)
+	(label "VALVE_I"
+		(at 156.21 274.32 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "ab791635-a2ba-5298-be37-a05075ecbf2a")
+	)
+	(wire
+		(pts (xy 166.37 274.32) (xy 168.91 274.32))
+		(stroke (width 0) (type default))
+		(uuid "c3963b03-4226-525b-afe0-5fdf1dea5ca4")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 168.91 274.32 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "9fc843cd-bfbf-5b1a-967d-364071af3f4d")
+		(property "Reference" "#PWRVAL028"
+			(at 168.91 274.32 90)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 168.91 278.32 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 168.91 274.32 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 168.91 274.32 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 168.91 274.32 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "2148242d-49d0-5f01-99f3-3d8c926f814a"))
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
+					(reference "#PWRVAL028")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 198.12 264.16 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2af82ee9-0c6d-5db4-90c4-a1a3a314cc42")
+		(property "Reference" "R23"
+			(at 200.42 264.16 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "10k"
+			(at 195.52 264.16 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 198.12 264.16 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 198.12 264.16 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Resistor"
+			(at 198.12 264.16 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 198.12 264.16 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 198.12 264.16 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "2ee2db3a-d71b-55d8-b9c2-61310043dbeb"))
+		(pin "2" (uuid "993cb149-b593-519b-a756-f6ee3a73496a"))
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
+					(reference "R23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 194.31 264.16) (xy 191.77 264.16))
+		(stroke (width 0) (type default))
+		(uuid "c277e7f3-bc36-5a57-9f64-894b29121afd")
+	)
+	(label "VALVE_I"
+		(at 191.77 264.16 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "254c9de6-049e-5824-97d0-3e5049233237")
+	)
+	(wire
+		(pts (xy 201.93 264.16) (xy 204.47 264.16))
+		(stroke (width 0) (type default))
+		(uuid "83067d71-e358-5950-965f-482992d11509")
+	)
+	(global_label "V_A2"
+		(shape passive)
+		(at 204.47 264.16 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "fcf5c8ff-994b-589f-b673-a74e6353cf22")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 228.6 269.24 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1427696a-13b4-5e92-804e-a63fc33ae796")
+		(property "Reference" "C47"
+			(at 232.6 268.24 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "10n 50V"
+			(at 232.6 270.54 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 228.6 269.24 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 228.6 269.24 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 228.6 269.24 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C57112"
+			(at 228.6 269.24 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "0603B103K500NT"
+			(at 228.6 269.24 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "fce69f96-53ef-5df4-b32e-cdf11950355b"))
+		(pin "2" (uuid "46dab05c-0fdf-5757-bff0-56f00fff9caa"))
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
+					(reference "C47")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 228.6 265.43) (xy 228.6 262.89))
+		(stroke (width 0) (type default))
+		(uuid "28ac9a51-cd4d-507d-8331-9af8895c48de")
+	)
+	(global_label "V_A2"
+		(shape passive)
+		(at 228.6 262.89 90)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "425de70d-16bd-5323-9579-60511c7e9567")
+	)
+	(wire
+		(pts (xy 228.6 273.05) (xy 228.6 275.59))
+		(stroke (width 0) (type default))
+		(uuid "14f7a10f-a274-55ab-a36e-4535666c5950")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 228.6 275.59 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "6f727f03-7b1c-59e7-b098-29987d80e984")
+		(property "Reference" "#PWRVAL029"
+			(at 228.6 275.59 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 228.6 279.19 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 228.6 275.59 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 228.6 275.59 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 228.6 275.59 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "c8d499ab-64a7-5d9e-a1f5-5d657d510d52"))
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
+					(reference "#PWRVAL029")
 					(unit 1)
 				)
 			)
@@ -10844,6 +6435,24 @@
 			(justify left bottom)
 		)
 		(uuid "d0f560f5-0263-58aa-bf78-c0d1fb9744ed")
+	)
+	(text "The valves' supply current, to pin A2: 4 V for each A, so 0.11 V (23 counts) for one 24 V valve of 0.67 W. Up to 1.25 A."
+		(exclude_from_sim no)
+		(at 20.32 228.6 0)
+		(effects
+			(font (size 2.5 2.5))
+			(justify left bottom)
+		)
+		(uuid "e6586305-4ec0-5043-ab02-6b7df7aeea60")
+	)
+	(text "Not needed: to do without, leave off the six parts and close the bridge."
+		(exclude_from_sim no)
+		(at 20.32 236.22 0)
+		(effects
+			(font (size 2.5 2.5))
+			(justify left bottom)
+		)
+		(uuid "2f24d527-ea0a-5b87-84b1-086eb73bd7c9")
 	)
 	(embedded_fonts no)
 )

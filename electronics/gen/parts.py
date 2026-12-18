@@ -1,7 +1,8 @@
 """The parts the circuit uses: symbol, value, footprint, JLCPCB part number,
 manufacturer's number, and whether it is soldered by hand.
 
-The JLCPCB numbers were read from jlcpcb.com on 2026-12-16.  Parts without a
+The JLCPCB numbers were read from jlcpcb.com on 2026-12-16, and those of the
+valves' current sensor on 2026-12-18.  Parts without a
 number are fitted by hand, or not at all.
 
 ``JLC_TURN`` is how far JLCPCB's footprint of each placed part is turned from
@@ -10,6 +11,7 @@ KiCad's: ``jlc_check.py`` finds it, and fails if a number here is wrong.
 
 FP = {
     "r0603": "Resistor_SMD:R_0603_1608Metric",
+    "r2512": "Resistor_SMD:R_2512_6332Metric",
     "c0603": "Capacitor_SMD:C_0603_1608Metric",
     "c0805": "Capacitor_SMD:C_0805_2012Metric",
     "c1206": "Capacitor_SMD:C_1206_3216Metric",
@@ -43,6 +45,7 @@ PART = {
     "mega328": ("MCU_Microchip_ATmega:ATmega328P-A", "ATmega328P-AU", "Package_QFP:TQFP-32_7x7mm_P0.8mm", "C14877", "ATMEGA328P-AU", False),
     "ft4232": ("Interface_USB:FT4232H", "FT4232HL", "Package_QFP:LQFP-64_10x10mm_P0.5mm", "C56742", "FT4232HL-REEL", False),
     "tbd62783": ("Transistor_Array:TBD62783A", "TBD62783AFWG", "Package_SO:SOIC-18W_7.5x11.6mm_P1.27mm", "C146353", "TBD62783AFWG,EL", False),
+    "ina169": ("Amplifier_Current:INA169", "INA169", "Package_TO_SOT_SMD:SOT-23-5", "C44322", "INA169NA/3K", False),
     "buffer": ("74xx:74AHCT125", "SN74AHCT125PWR", "Package_SO:TSSOP-14_4.4x5mm_P0.65mm", "C36365", "SN74AHCT125PWR", False),
     "max3232": ("Interface_UART:MAX3232", "SP3232EEY", "Package_SO:TSSOP-16_4.4x5mm_P0.65mm", "C13482", "SP3232EEY-L/TR", False),
     "sp3485": ("Interface_UART:SP3485EN", "SP3485EN", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "C8963", "SP3485EN-L/TR", False),
@@ -55,6 +58,7 @@ PART = {
     "c_xtal12": ("Device:C", "27p", "c0603", "C107045", "CC0603JRNPO9BN270", False),
     "c100n": ("Device:C", "100n 50V", "c0603", "C14663", "CC0603KRX7R9BB104", False),
     "c100n_r": ("Device:C", "100n 50V", "c0603", "C14663", "CC0603KRX7R9BB104", False),
+    "c10n": ("Device:C", "10n 50V", "c0603", "C57112", "0603B103K500NT", False),
     "c4u7": ("Device:C", "4.7u 25V", "c0805", "C1779", "CL21A475KAQNNNE", False),
     "c10u": ("Device:C", "10u 25V", "c0805", "C15850", "CL21A106KAYNNNE", False),
     "c10u50": ("Device:C", "10u 50V", "c1206", "C13585", "CL31A106KBHNNNE", False),
@@ -65,7 +69,9 @@ PART = {
     "r2k2": ("Device:R", "2.2k", "r0603", "C4190", "0603WAF2201T5E", False),
     "r10k": ("Device:R", "10k", "r0603", "C25804", "0603WAF1002T5E", False),
     "r12k": ("Device:R", "12k 1%", "r0603", "C22790", "0603WAF1202T5E", False),
+    "r20k": ("Device:R", "20k 1%", "r0603", "C4184", "0603WAF2002T5E", False),
     "r100k": ("Device:R", "100k", "r0603", "C25803", "0603WAF1003T5E", False),
+    "shunt": ("Device:R", "0.2 1% 3W", "r2512", "C2903473", "HoJLR2512-3W-200mR-1%", False),
     "ferrite": ("Device:FerriteBead", "600R@100MHz", "fb0603", "C1002", "GZ1608D601TF", False),
     "led_green": ("Device:LED", "green", "led0805", "C2297", "KT-0805G", False),
     "led_yellow": ("Device:LED", "yellow", "led0805", "C2296", "KT-0805Y", False),
@@ -115,4 +121,6 @@ JLC_TURN = {
     # and the parts that go either way round
     **{n: 0 for n in ("C14663", "C1779", "C15850", "C13585", "C107045", "C38523", "C1002", "C720075", "C269134")},
     **{n: 0 for n in ("C22962", "C21190", "C4190", "C25804", "C22790", "C25803", "C22787")},
+    **{n: 0 for n in ("C2903473", "C4184", "C57112")},
+    "C44322": 180,  # INA169NA/3K, SOT-23-5
 }

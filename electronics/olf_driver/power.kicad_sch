@@ -935,93 +935,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "power:PWR_FLAG"
-			(power global)
-			(pin_numbers (hide yes))
-			(pin_names (offset 0) (hide yes))
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#FLG"
-				(at 0 1.905 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Value" "PWR_FLAG"
-				(at 0 3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Description" "Special symbol for telling ERC where power comes from"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "ki_keywords" "flag power"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(symbol "PWR_FLAG_0_0"
-				(pin power_out line
-					(at 0 0 90)
-					(length 0)
-					(name ""
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-					(number "1"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-				)
-			)
-			(symbol "PWR_FLAG_0_1"
-				(polyline
-					(pts (xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27))
-					(stroke (width 0) (type default))
-					(fill (type none))
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Jumper:SolderJumper_2_Bridged"
 			(pin_numbers (hide yes))
 			(pin_names (offset 0) (hide yes))
@@ -1151,6 +1064,93 @@
 							(font (size 1.27 1.27))
 						)
 					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers (hide yes))
+			(pin_names (offset 0) (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts (xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27))
+					(stroke (width 0) (type default))
+					(fill (type none))
 				)
 			)
 			(embedded_fonts no)
@@ -4942,51 +4942,138 @@
 		(stroke (width 0) (type default))
 		(uuid "0d9b31ed-aa00-53d2-9bf2-c006365e7216")
 	)
+	(global_label "LED_GND"
+		(shape passive)
+		(at 181.61 38.1 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "d8e8e01f-5c9e-5167-9b1d-8d601c76da6e")
+	)
+	(wire
+		(pts (xy 171.45 38.1) (xy 158.75 38.1))
+		(stroke (width 0) (type default))
+		(uuid "f03d7832-34cf-560b-b30a-624a0f55dae7")
+	)
 	(symbol
-		(lib_id "power:GND")
-		(at 181.61 38.1 90)
+		(lib_id "Jumper:SolderJumper_2_Bridged")
+		(at 218.44 38.1 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "a6cfb18d-47ca-5cfd-8aab-f6363ae294fb")
-		(property "Reference" "#PWRPOW006"
-			(at 181.61 38.1 90)
-			(hide yes)
+		(uuid "2190bb42-b93a-5091-9eff-fee02c4cae49")
+		(property "Reference" "JP16"
+			(at 218.44 35.8 0)
 			(effects
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Value" "GND"
-			(at 181.61 42.1 90)
+		(property "Value" "bridged"
+			(at 218.44 40.7 0)
 			(effects
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" ""
-			(at 181.61 38.1 0)
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
+			(at 218.44 38.1 0)
 			(hide yes)
 			(effects
 				(font (size 1.27 1.27))
 			)
 		)
 		(property "Datasheet" ""
-			(at 181.61 38.1 0)
+			(at 218.44 38.1 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
+			(at 218.44 38.1 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "7edbb1b6-1784-5819-8582-4917626fd279"))
+		(pin "2" (uuid "4967ed22-c7fa-5e8b-9a29-4950ccea9ee6"))
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
+					(reference "JP16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 213.36 38.1) (xy 210.82 38.1))
+		(stroke (width 0) (type default))
+		(uuid "02762b09-aa66-5059-807a-ce6459f43d6e")
+	)
+	(global_label "LED_GND"
+		(shape passive)
+		(at 210.82 38.1 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "6b0dfd7e-fcd0-5467-8218-50ada41efa41")
+	)
+	(wire
+		(pts (xy 223.52 38.1) (xy 226.06 38.1))
+		(stroke (width 0) (type default))
+		(uuid "c9a55059-6058-5013-8860-5410026edfb0")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 226.06 38.1 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "7b131780-cb12-5257-9570-6b33dcdfbea0")
+		(property "Reference" "#PWRPOW006"
+			(at 226.06 38.1 90)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 226.06 42.1 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 226.06 38.1 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 38.1 0)
 			(hide yes)
 			(effects
 				(font (size 1.27 1.27))
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 181.61 38.1 0)
+			(at 226.06 38.1 0)
 			(hide yes)
 			(effects
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "55690535-4e25-57b5-88a6-c0f0882eb5c3"))
+		(pin "1" (uuid "0c35067d-8507-5381-b4e5-5caa9e810742"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
@@ -4995,11 +5082,6 @@
 				)
 			)
 		)
-	)
-	(wire
-		(pts (xy 171.45 38.1) (xy 158.75 38.1))
-		(stroke (width 0) (type default))
-		(uuid "f03d7832-34cf-560b-b30a-624a0f55dae7")
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -7745,59 +7827,14 @@
 		(stroke (width 0) (type default))
 		(uuid "c5f82438-b8fe-5492-8648-15cfe0f9f7ce")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 146.05 172.72 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "b4d9894e-3344-5870-8acd-d7c946b6edba")
-		(property "Reference" "#PWRPOW028"
-			(at 146.05 172.72 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
+	(global_label "LED_GND"
+		(shape passive)
+		(at 146.05 172.72 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
 		)
-		(property "Value" "GND"
-			(at 146.05 176.72 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 146.05 172.72 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 146.05 172.72 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 146.05 172.72 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "eedb5674-dc18-55df-891e-656154820e7b"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW028")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "a5134e9c-4d73-5f6f-a6d2-0434b3774e49")
 	)
 	(wire
 		(pts (xy 135.89 172.72) (xy 123.19 172.72))
@@ -7949,7 +7986,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "a05ab637-e2fc-5c13-a368-c80cd6c226ca")
-		(property "Reference" "#PWRPOW029"
+		(property "Reference" "#PWRPOW028"
 			(at 289.56 182.88 0)
 			(hide yes)
 			(effects
@@ -7987,7 +8024,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW029")
+					(reference "#PWRPOW028")
 					(unit 1)
 				)
 			)
@@ -8047,7 +8084,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "6fc9b1ef-1cf0-5714-a818-f413ef437ea3")
-		(property "Reference" "#PWRPOW030"
+		(property "Reference" "#PWRPOW029"
 			(at 292.1 182.88 0)
 			(hide yes)
 			(effects
@@ -8085,7 +8122,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW030")
+					(reference "#PWRPOW029")
 					(unit 1)
 				)
 			)
@@ -8158,7 +8195,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "e86e6fda-787a-50ea-be40-9cbf69261601")
-		(property "Reference" "#PWRPOW031"
+		(property "Reference" "#PWRPOW030"
 			(at 284.48 182.88 0)
 			(hide yes)
 			(effects
@@ -8196,7 +8233,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW031")
+					(reference "#PWRPOW030")
 					(unit 1)
 				)
 			)
@@ -8217,7 +8254,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "62eb6358-7675-5d7b-a629-d919c229e20d")
-		(property "Reference" "#PWRPOW032"
+		(property "Reference" "#PWRPOW031"
 			(at 294.64 182.88 0)
 			(hide yes)
 			(effects
@@ -8255,7 +8292,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW032")
+					(reference "#PWRPOW031")
 					(unit 1)
 				)
 			)
@@ -8289,7 +8326,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "3b5164d5-7313-5cef-83d3-debd67988aa9")
-		(property "Reference" "#PWRPOW033"
+		(property "Reference" "#PWRPOW032"
 			(at 266.7 172.72 90)
 			(hide yes)
 			(effects
@@ -8327,7 +8364,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW033")
+					(reference "#PWRPOW032")
 					(unit 1)
 				)
 			)
@@ -8361,7 +8398,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "3a873bdc-f5bc-5a87-ba1a-c5eef615bb66")
-		(property "Reference" "#PWRPOW034"
+		(property "Reference" "#PWRPOW033"
 			(at 297.18 182.88 0)
 			(hide yes)
 			(effects
@@ -8399,7 +8436,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW034")
+					(reference "#PWRPOW033")
 					(unit 1)
 				)
 			)
@@ -8448,7 +8485,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "1d0d42a3-f6c5-5787-95b7-b605df057226")
-		(property "Reference" "#PWRPOW035"
+		(property "Reference" "#PWRPOW034"
 			(at 304.8 68.58 0)
 			(hide yes)
 			(effects
@@ -8486,7 +8523,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW035")
+					(reference "#PWRPOW034")
 					(unit 1)
 				)
 			)
@@ -8523,7 +8560,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "6f01b11b-3689-5878-9d88-e17103dbac64")
-		(property "Reference" "#PWRPOW036"
+		(property "Reference" "#PWRPOW035"
 			(at 299.72 182.88 0)
 			(hide yes)
 			(effects
@@ -8561,7 +8598,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW036")
+					(reference "#PWRPOW035")
 					(unit 1)
 				)
 			)
@@ -8623,7 +8660,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "fcf07e4b-2105-551e-b7c5-734bd9167463")
-		(property "Reference" "#PWRPOW037"
+		(property "Reference" "#PWRPOW036"
 			(at 307.34 68.58 0)
 			(hide yes)
 			(effects
@@ -8661,7 +8698,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW037")
+					(reference "#PWRPOW036")
 					(unit 1)
 				)
 			)
@@ -8685,7 +8722,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "7797c41c-359b-5739-8c31-ed40359cdde5")
-		(property "Reference" "#PWRPOW038"
+		(property "Reference" "#PWRPOW037"
 			(at 302.26 182.88 0)
 			(hide yes)
 			(effects
@@ -8723,7 +8760,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW038")
+					(reference "#PWRPOW037")
 					(unit 1)
 				)
 			)
@@ -8788,7 +8825,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "66078258-0b1d-5859-ba5c-8e33f86456a1")
-		(property "Reference" "#PWRPOW039"
+		(property "Reference" "#PWRPOW038"
 			(at 309.88 68.58 0)
 			(hide yes)
 			(effects
@@ -8826,7 +8863,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW039")
+					(reference "#PWRPOW038")
 					(unit 1)
 				)
 			)
@@ -8851,7 +8888,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "7faf6086-a70e-5d94-a89b-079fb9b0d0a8")
-		(property "Reference" "#PWRPOW040"
+		(property "Reference" "#PWRPOW039"
 			(at 304.8 182.88 0)
 			(hide yes)
 			(effects
@@ -8889,7 +8926,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW040")
+					(reference "#PWRPOW039")
 					(unit 1)
 				)
 			)
@@ -8937,7 +8974,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "7fc2f687-60d5-566c-8576-18a04a41a972")
-		(property "Reference" "#PWRPOW041"
+		(property "Reference" "#PWRPOW040"
 			(at 266.7 78.74 90)
 			(hide yes)
 			(effects
@@ -8975,7 +9012,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW041")
+					(reference "#PWRPOW040")
 					(unit 1)
 				)
 			)
@@ -8996,7 +9033,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "4ba2c9d1-5152-51a2-b7e7-784bb67bf34c")
-		(property "Reference" "#PWRPOW042"
+		(property "Reference" "#PWRPOW041"
 			(at 307.34 182.88 0)
 			(hide yes)
 			(effects
@@ -9034,7 +9071,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW042")
+					(reference "#PWRPOW041")
 					(unit 1)
 				)
 			)
@@ -9072,7 +9109,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "52381693-4c66-59ef-b320-ab9d82c303af")
-		(property "Reference" "#PWRPOW043"
+		(property "Reference" "#PWRPOW042"
 			(at 312.42 68.58 0)
 			(hide yes)
 			(effects
@@ -9110,7 +9147,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW043")
+					(reference "#PWRPOW042")
 					(unit 1)
 				)
 			)
@@ -9471,7 +9508,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "1d97b62a-3426-5e5e-9eae-57872e85687c")
-		(property "Reference" "#PWRPOW044"
+		(property "Reference" "#PWRPOW043"
 			(at 387.35 66.04 90)
 			(hide yes)
 			(effects
@@ -9509,7 +9546,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW044")
+					(reference "#PWRPOW043")
 					(unit 1)
 				)
 			)
@@ -9598,7 +9635,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "4a98e6e3-f638-5c58-8958-0363cfd083f5")
-		(property "Reference" "#PWRPOW045"
+		(property "Reference" "#PWRPOW044"
 			(at 374.65 73.66 90)
 			(hide yes)
 			(effects
@@ -9636,7 +9673,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW045")
+					(reference "#PWRPOW044")
 					(unit 1)
 				)
 			)
@@ -9738,7 +9775,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "21efdb98-ade4-5e77-9bc3-ca2a1212b749")
-		(property "Reference" "#PWRPOW046"
+		(property "Reference" "#PWRPOW045"
 			(at 374.65 81.28 90)
 			(hide yes)
 			(effects
@@ -9776,7 +9813,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW046")
+					(reference "#PWRPOW045")
 					(unit 1)
 				)
 			)
@@ -9878,7 +9915,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "44ee9f97-a00e-56ad-b799-c3ca9f8132cb")
-		(property "Reference" "#PWRPOW047"
+		(property "Reference" "#PWRPOW046"
 			(at 374.65 88.9 90)
 			(hide yes)
 			(effects
@@ -9916,7 +9953,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW047")
+					(reference "#PWRPOW046")
 					(unit 1)
 				)
 			)
@@ -10031,7 +10068,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "09bc5547-72be-5c41-8b13-08290e0a425b")
-		(property "Reference" "#PWRPOW048"
+		(property "Reference" "#PWRPOW047"
 			(at 228.6 219.71 0)
 			(hide yes)
 			(effects
@@ -10069,7 +10106,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW048")
+					(reference "#PWRPOW047")
 					(unit 1)
 				)
 			)
@@ -10171,7 +10208,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "ebd23774-4f4c-530b-a844-092cb79eaddd")
-		(property "Reference" "#PWRPOW049"
+		(property "Reference" "#PWRPOW048"
 			(at 238.76 219.71 0)
 			(hide yes)
 			(effects
@@ -10209,7 +10246,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW049")
+					(reference "#PWRPOW048")
 					(unit 1)
 				)
 			)
@@ -10311,7 +10348,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "36ab3d6e-d2c0-53fb-adaf-ee590147d87d")
-		(property "Reference" "#PWRPOW050"
+		(property "Reference" "#PWRPOW049"
 			(at 254 219.71 0)
 			(hide yes)
 			(effects
@@ -10349,7 +10386,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW050")
+					(reference "#PWRPOW049")
 					(unit 1)
 				)
 			)
@@ -10451,7 +10488,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "ccc17939-2225-56a0-a838-572baa77ef41")
-		(property "Reference" "#PWRPOW051"
+		(property "Reference" "#PWRPOW050"
 			(at 264.16 219.71 0)
 			(hide yes)
 			(effects
@@ -10489,7 +10526,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW051")
+					(reference "#PWRPOW050")
 					(unit 1)
 				)
 			)
@@ -10727,7 +10764,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "8527abf2-cb3d-57c4-8ebb-865d5b612e3b")
-		(property "Reference" "#PWRPOW052"
+		(property "Reference" "#PWRPOW051"
 			(at 279.4 219.71 0)
 			(hide yes)
 			(effects
@@ -10765,7 +10802,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW052")
+					(reference "#PWRPOW051")
 					(unit 1)
 				)
 			)
@@ -10867,7 +10904,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "963b00b5-42fe-53e5-b28d-7bec2ebb4b36")
-		(property "Reference" "#PWRPOW053"
+		(property "Reference" "#PWRPOW052"
 			(at 289.56 219.71 0)
 			(hide yes)
 			(effects
@@ -10905,7 +10942,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW053")
+					(reference "#PWRPOW052")
 					(unit 1)
 				)
 			)
@@ -11007,7 +11044,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "8859cfff-ff69-5fba-a44d-a1788a9447ac")
-		(property "Reference" "#PWRPOW054"
+		(property "Reference" "#PWRPOW053"
 			(at 299.72 219.71 0)
 			(hide yes)
 			(effects
@@ -11045,7 +11082,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW054")
+					(reference "#PWRPOW053")
 					(unit 1)
 				)
 			)
@@ -11147,7 +11184,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "a9ce427e-33b6-59f1-81f5-ea428c02f619")
-		(property "Reference" "#PWRPOW055"
+		(property "Reference" "#PWRPOW054"
 			(at 309.88 219.71 0)
 			(hide yes)
 			(effects
@@ -11185,7 +11222,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW055")
+					(reference "#PWRPOW054")
 					(unit 1)
 				)
 			)
@@ -11274,7 +11311,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "7bc12e1e-659d-5235-8646-6d5484a7289c")
-		(property "Reference" "#PWRPOW056"
+		(property "Reference" "#PWRPOW055"
 			(at 325.12 207.01 0)
 			(hide yes)
 			(effects
@@ -11312,7 +11349,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW056")
+					(reference "#PWRPOW055")
 					(unit 1)
 				)
 			)
@@ -11333,7 +11370,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "40a07f7a-c00f-5cfb-a3a6-51445500dea6")
-		(property "Reference" "#PWRPOW057"
+		(property "Reference" "#PWRPOW056"
 			(at 325.12 219.71 0)
 			(hide yes)
 			(effects
@@ -11371,7 +11408,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW057")
+					(reference "#PWRPOW056")
 					(unit 1)
 				)
 			)
@@ -11460,7 +11497,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "895c5d90-055b-54ea-8c8e-05589359a36c")
-		(property "Reference" "#PWRPOW058"
+		(property "Reference" "#PWRPOW057"
 			(at 335.28 207.01 0)
 			(hide yes)
 			(effects
@@ -11498,7 +11535,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW058")
+					(reference "#PWRPOW057")
 					(unit 1)
 				)
 			)
@@ -11519,7 +11556,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "57c93d41-da6e-53de-95aa-a40c4b224a24")
-		(property "Reference" "#PWRPOW059"
+		(property "Reference" "#PWRPOW058"
 			(at 335.28 219.71 0)
 			(hide yes)
 			(effects
@@ -11557,7 +11594,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW059")
+					(reference "#PWRPOW058")
 					(unit 1)
 				)
 			)
@@ -11646,7 +11683,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "b960c32f-25cd-50bb-bc4a-02a3932f0a84")
-		(property "Reference" "#PWRPOW060"
+		(property "Reference" "#PWRPOW059"
 			(at 345.44 207.01 0)
 			(hide yes)
 			(effects
@@ -11684,7 +11721,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW060")
+					(reference "#PWRPOW059")
 					(unit 1)
 				)
 			)
@@ -11705,7 +11742,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "160741c6-4f23-5b0b-a668-02cae5b7096f")
-		(property "Reference" "#PWRPOW061"
+		(property "Reference" "#PWRPOW060"
 			(at 345.44 219.71 0)
 			(hide yes)
 			(effects
@@ -11743,7 +11780,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW061")
+					(reference "#PWRPOW060")
 					(unit 1)
 				)
 			)
@@ -11832,7 +11869,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "3f7adde0-46c5-54e2-98c7-bccc7173c4f7")
-		(property "Reference" "#PWRPOW062"
+		(property "Reference" "#PWRPOW061"
 			(at 355.6 207.01 0)
 			(hide yes)
 			(effects
@@ -11870,7 +11907,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW062")
+					(reference "#PWRPOW061")
 					(unit 1)
 				)
 			)
@@ -11891,7 +11928,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "56c65030-a9fe-56b6-bd68-d1b90337ad3c")
-		(property "Reference" "#PWRPOW063"
+		(property "Reference" "#PWRPOW062"
 			(at 355.6 219.71 0)
 			(hide yes)
 			(effects
@@ -11929,7 +11966,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW063")
+					(reference "#PWRPOW062")
 					(unit 1)
 				)
 			)
@@ -12018,7 +12055,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "586c519e-d563-5f40-8e70-b20ad110070a")
-		(property "Reference" "#PWRPOW064"
+		(property "Reference" "#PWRPOW063"
 			(at 365.76 207.01 0)
 			(hide yes)
 			(effects
@@ -12056,7 +12093,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW064")
+					(reference "#PWRPOW063")
 					(unit 1)
 				)
 			)
@@ -12077,7 +12114,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "f10ac0e0-9dc3-5c5a-b59f-429d208df2d1")
-		(property "Reference" "#PWRPOW065"
+		(property "Reference" "#PWRPOW064"
 			(at 365.76 219.71 0)
 			(hide yes)
 			(effects
@@ -12115,7 +12152,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW065")
+					(reference "#PWRPOW064")
 					(unit 1)
 				)
 			)
@@ -12204,7 +12241,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "035fc7ac-69dc-573c-8eee-7046c8baa3c1")
-		(property "Reference" "#PWRPOW066"
+		(property "Reference" "#PWRPOW065"
 			(at 375.92 207.01 0)
 			(hide yes)
 			(effects
@@ -12242,7 +12279,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW066")
+					(reference "#PWRPOW065")
 					(unit 1)
 				)
 			)
@@ -12263,7 +12300,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "46285080-726d-592f-af82-ddb13089486a")
-		(property "Reference" "#PWRPOW067"
+		(property "Reference" "#PWRPOW066"
 			(at 375.92 219.71 0)
 			(hide yes)
 			(effects
@@ -12301,7 +12338,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW067")
+					(reference "#PWRPOW066")
 					(unit 1)
 				)
 			)
@@ -12405,7 +12442,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "db679afc-423e-59a4-9b14-3a0caa64f9ca")
-		(property "Reference" "#PWRPOW068"
+		(property "Reference" "#PWRPOW067"
 			(at 243.84 251.46 0)
 			(hide yes)
 			(effects
@@ -12443,7 +12480,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW068")
+					(reference "#PWRPOW067")
 					(unit 1)
 				)
 			)
@@ -12558,7 +12595,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "e46c37fb-ac3d-5d85-b924-785af6ec95c9")
-		(property "Reference" "#PWRPOW069"
+		(property "Reference" "#PWRPOW068"
 			(at 223.52 260.35 0)
 			(hide yes)
 			(effects
@@ -12596,7 +12633,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW069")
+					(reference "#PWRPOW068")
 					(unit 1)
 				)
 			)
@@ -12698,7 +12735,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "35e4dfd0-1d29-5750-9a68-4dd915a53ae2")
-		(property "Reference" "#PWRPOW070"
+		(property "Reference" "#PWRPOW069"
 			(at 264.16 260.35 0)
 			(hide yes)
 			(effects
@@ -12736,7 +12773,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW070")
+					(reference "#PWRPOW069")
 					(unit 1)
 				)
 			)
@@ -13101,7 +13138,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "fdd74fa9-7052-5f1b-9bbe-7395d3594ae1")
-		(property "Reference" "#PWRPOW071"
+		(property "Reference" "#PWRPOW070"
 			(at 243.84 308.61 0)
 			(hide yes)
 			(effects
@@ -13139,7 +13176,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW071")
+					(reference "#PWRPOW070")
 					(unit 1)
 				)
 			)
@@ -13187,7 +13224,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "fcb58e08-cfe4-5c90-8639-6de430aeec0e")
-		(property "Reference" "#PWRPOW072"
+		(property "Reference" "#PWRPOW071"
 			(at 274.32 308.61 0)
 			(hide yes)
 			(effects
@@ -13225,7 +13262,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW072")
+					(reference "#PWRPOW071")
 					(unit 1)
 				)
 			)
@@ -13300,7 +13337,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "f52c1e14-64c1-53cf-9849-48abe8af3bad")
-		(property "Reference" "#PWRPOW073"
+		(property "Reference" "#PWRPOW072"
 			(at 304.8 308.61 0)
 			(hide yes)
 			(effects
@@ -13338,7 +13375,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW073")
+					(reference "#PWRPOW072")
 					(unit 1)
 				)
 			)
@@ -13386,7 +13423,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "a0e1ad38-5a68-545e-a63c-79a66d9761b7")
-		(property "Reference" "#PWRPOW074"
+		(property "Reference" "#PWRPOW073"
 			(at 335.28 308.61 0)
 			(hide yes)
 			(effects
@@ -13424,7 +13461,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW074")
+					(reference "#PWRPOW073")
 					(unit 1)
 				)
 			)
@@ -13445,7 +13482,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "a4dc5c9e-dff7-5c6c-b455-148d5214a90b")
-		(property "Reference" "#PWRPOW075"
+		(property "Reference" "#PWRPOW074"
 			(at 365.76 314.96 0)
 			(hide yes)
 			(effects
@@ -13483,7 +13520,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW075")
+					(reference "#PWRPOW074")
 					(unit 1)
 				)
 			)
@@ -13504,7 +13541,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "0e90a3f2-dc12-5958-994a-002fe8a26cd2")
-		(property "Reference" "#PWRPOW076"
+		(property "Reference" "#PWRPOW075"
 			(at 365.76 284.48 0)
 			(hide yes)
 			(effects
@@ -13542,7 +13579,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW076")
+					(reference "#PWRPOW075")
 					(unit 1)
 				)
 			)
@@ -13631,7 +13668,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "c7cc6c79-744f-5622-81c3-536a82984086")
-		(property "Reference" "#PWRPOW077"
+		(property "Reference" "#PWRPOW076"
 			(at 381 267.97 0)
 			(hide yes)
 			(effects
@@ -13669,7 +13706,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW077")
+					(reference "#PWRPOW076")
 					(unit 1)
 				)
 			)
@@ -13690,7 +13727,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "3a1f74be-8473-5696-bf1f-1140b211d345")
-		(property "Reference" "#PWRPOW078"
+		(property "Reference" "#PWRPOW077"
 			(at 381 280.67 0)
 			(hide yes)
 			(effects
@@ -13728,7 +13765,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW078")
+					(reference "#PWRPOW077")
 					(unit 1)
 				)
 			)
@@ -13834,7 +13871,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "6019fd57-a081-51e7-b953-5a799d1af5f9")
-		(property "Reference" "#PWRPOW079"
+		(property "Reference" "#PWRPOW078"
 			(at 396.24 152.4 0)
 			(hide yes)
 			(effects
@@ -13872,7 +13909,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW079")
+					(reference "#PWRPOW078")
 					(unit 1)
 				)
 			)
@@ -13932,7 +13969,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "55b1abb9-6697-5c18-aa50-3da24af4f51c")
-		(property "Reference" "#PWRPOW080"
+		(property "Reference" "#PWRPOW079"
 			(at 396.24 132.08 0)
 			(hide yes)
 			(effects
@@ -13970,7 +14007,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW080")
+					(reference "#PWRPOW079")
 					(unit 1)
 				)
 			)
@@ -14153,7 +14190,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "5f589c65-6d74-53e3-ba6d-05167fa5a43e")
-		(property "Reference" "#PWRPOW081"
+		(property "Reference" "#PWRPOW080"
 			(at 374.65 175.26 90)
 			(hide yes)
 			(effects
@@ -14191,7 +14228,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW081")
+					(reference "#PWRPOW080")
 					(unit 1)
 				)
 			)
@@ -14293,7 +14330,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "97515e4f-44f4-5983-abb3-1a8d63781bc0")
-		(property "Reference" "#PWRPOW082"
+		(property "Reference" "#PWRPOW081"
 			(at 431.8 146.05 0)
 			(hide yes)
 			(effects
@@ -14331,7 +14368,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW082")
+					(reference "#PWRPOW081")
 					(unit 1)
 				)
 			)
@@ -14352,7 +14389,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "9fc6cc8f-67bd-5151-a5b7-a808ca26ae93")
-		(property "Reference" "#PWRPOW083"
+		(property "Reference" "#PWRPOW082"
 			(at 431.8 158.75 0)
 			(hide yes)
 			(effects
@@ -14390,7 +14427,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/c9ed6ce1-67b7-524b-adf8-359967d1c6fc"
-					(reference "#PWRPOW083")
+					(reference "#PWRPOW082")
 					(unit 1)
 				)
 			)
@@ -14612,6 +14649,15 @@
 			(justify left bottom)
 		)
 		(uuid "9ab67258-b823-553a-9cd8-962d7cd54cdd")
+	)
+	(text "All four LEDs return through this bridge: cut it and the board is dark."
+		(exclude_from_sim no)
+		(at 142.24 27.94 0)
+		(effects
+			(font (size 2 2))
+			(justify left bottom)
+		)
+		(uuid "c31acf02-59b4-56d2-bbc0-b8d584946e6c")
 	)
 	(text "Valve supply: the bridge joins it to the supply. To feed the valves separately, cut it and fit J2."
 		(exclude_from_sim no)

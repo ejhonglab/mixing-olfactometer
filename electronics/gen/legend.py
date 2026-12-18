@@ -68,8 +68,10 @@ def draw(lay) -> None:
             t("RESET", x, y + 4.4, 0.8, justify=M)
         elif name == "USB B":
             t("USB", where(pads[0])[0] + 1.2, 18.4, 1.0, justify=M)
-    for n in range(1, C.VALVES + 1):
-        cable, place = divmod(n - 1, C.PER_CABLE)
-        t(str(n), C.DB9_X[cable] + (place - 2.5) * 3.0, 100.4, 0.8, justify=M)
+    for c in range(C.VALVES // C.PER_CABLE):
+        t(f"VALVES {C.PER_CABLE * c + 1}-{C.PER_CABLE * (c + 1)}", C.DB9_X[c], 100.4, 1.0, justify=M)
     t("PWR", 29.5, 30.6, 0.7, justify=M)
     t("USB", 32.0, 39.0, 0.7, justify=M)
+    t("LEDS", C.LED_BRIDGE[0], C.LED_BRIDGE[1] + 2.0, 0.7, justify=M)
+    x, y = where(lay.fps["JP15"])
+    t("NO SENSE", x, y + 2.0, 0.7, justify=M)

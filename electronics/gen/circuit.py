@@ -20,6 +20,7 @@ HOLES = [(4.5, 4.5), (155.5, 4.5), (4.5, 115.5), (155.5, 115.5)]
 EDGE = 8.0  # from an edge to the pins of a 3.81 mm terminal block there
 DB9_X = [30.5, 63.5, 96.5, 129.5]  # middle of each valve connector, on the bottom edge
 STEPPER_Y = [27.0, 61.0]  # middle of each stepper's terminal block, on the right edge
+LED_BRIDGE = (35.5, 36.0, 0)  # the bridge that all four LEDs return through
 SENSORS_Y = 95.0  # and of the sensors' terminal block
 MFC_X = [68.0, 87.0, 106.0, 125.0]  # middle of each flow controller's terminal block, on the top edge
 
@@ -128,7 +129,7 @@ def build() -> Board:
     selector(d)
     mfc(d)
     d.classes.update({n: "Power" for n in d.nets() if n.startswith(("VVALVE", "VMFC")) or (n.startswith("M") and n[1:2].isdigit())})
-    d.classes.update({n: "Feed" for n in d.nets() if n.startswith("VVALVE") and n != "VVALVE"})
+    d.classes.update({n: "Feed" for n in d.nets() if n.startswith("VVALVE") and n not in ("VVALVE", "VVALVE_S")})
     d.classes.update({n: "Supply" for n in ("+5V", "+3V3", "VBUS", "+1V8", "+3V3_PHY", "+3V3_PLL", "AVCC_V", "AVCC_S")})
     d.classes.update({"VIN_RAW": "Input", "VIN": "Plane", "GND": "Plane"})
     d.classes.update({n: "Short" for n in d.nets() if any(k in n for k in SHORT)})
@@ -145,7 +146,9 @@ def power(d: Board) -> None:
     d.c(s, g(42), g(20), "c100u", "VIN", pos=(17.5, 34.0, 0))
     d.c(s, g(46), g(20), "c10u50", "VIN", pos=(25.5, 31.0, 0))
     d.c(s, g(50), g(20), "c100n", "VIN", pos=(25.5, 34.5, 0))
-    d.led(s, g(60), g(15), "led_green", "r10k", "VIN", "LED_PWR", pos=(29.5, 34.5))
+    pw = d.led(s, g(60), g(15), "led_green", "r10k", "VIN", "LED_PWR", sink="LED_GND", pos=(29.5, 34.5))
+    d.text(s, g(56), g(11), "All four LEDs return through this bridge: cut it and the board is dark.", size=2.0)
+    d.r(s, g(86), g(15), "jumper_closed", "LED_GND", "GND", prefix="JP16", pos=LED_BRIDGE)
     d.flag(s, g(20), g(22), "VIN_RAW")
     d.flag(s, g(26), g(22), "VIN")
 
@@ -170,7 +173,7 @@ def power(d: Board) -> None:
     d.flag(s, g(42), g(50), "+5V")
     u = d.part("U", "ldo33", s, (g(62), g(56)), pos=(72.0, 22.0, 0)).connect(VI="+5V", VO="+3V3", GND="GND")
     d.caps(s, g(72), g(60), ["c10u", "c10u", "c100n"], "+3V3", near=u)
-    d.led(s, g(46), g(68), "led_green", "r1k", "+5V", "LED_USB", pos=(32.0, 34.5))
+    d.led(s, g(46), g(68), "led_green", "r1k", "+5V", "LED_USB", sink="LED_GND", pos=(32.0, 34.5))
 
     d.text(s, g(88), g(8), "USB to four serial ports. A: valve controller. B: selector controller. C: RS-232. D: RS-485.")
     u = d.part("U", "ft4232", s, (g(118), g(50)), pos=(56.0, 34.0, 270))
@@ -251,7 +254,7 @@ def valve_mcu(d: Board) -> None:
     u["~{RESET}"] = "V_RESET"
     for n, pin in enumerate(VALVE_PINS, 1):
         u[MEGA_PINS[pin]] = f"IN{n}"
-    u.connect(PB7="V_D13", PF0="V_A0", PF1="V_A1")
+    u.connect(PB7="V_D13", PF0="V_A0", PF1="V_A1", PF2="V_A2")
     for (pin, port) in TRIGGER_PINS:
         u[port] = f"V_D{pin}"
     u.open_rest()
@@ -260,7 +263,7 @@ def valve_mcu(d: Board) -> None:
     at = {"button": (15.0, 105.0, 0), "isp": (13.5, 93.0, 0), "xtal": (36.0, 73.8, 0)}
     _avr_support(d, s, x, g(14), "V", "V_RESET", "VALVE_DTR", ("V_XTAL1", "V_XTAL2"), {"MISO": "IN14", "SCK": "IN16", "MOSI": "IN15"}, "AVCC_V", u, at)
     d.caps(s, x, g(54), ["c100n", "c100n", "c100n", "c100n", "c10u"], "+5V", near=u)
-    d.led(s, x, g(64), "led_yellow", "r1k", "V_D13", "V_LED13", pos=(22.0, 96.0))
+    d.led(s, x, g(64), "led_yellow", "r1k", "V_D13", "V_LED13", sink="LED_GND", pos=(22.0, 96.0))
 
     d.text(s, x, g(70), "Pressure sensors: 0.5 to 4.5 V from a 5 V supply (SSI P51). Arduino pins A0 and A1.")
     for i in range(2):
@@ -290,15 +293,13 @@ def valves(d: Board) -> None:
         x, y = g(24 + 52 * k), g(24)
         supply = f"VVALVE{k + 1}"
         u = d.part("U", "tbd62783", s, (x, y), pos=DRIVERS[k]).connect(VCC=supply, GND="GND")
-        d.r(s, x - g(4), y - g(12), "ptc_24", "VVALVE", supply, prefix="F", near=(u.ref, supply))
+        d.r(s, x - g(4), y - g(12), "ptc_24", "VVALVE_S", supply, prefix="F", near=(u.ref, supply))
         d.caps(s, x + g(12), y - g(10), ["c100n", "c10u50"], supply, near=u)
         d.flag(s, x + g(6), y - g(14), supply)
         for i in range(8):
             n = 8 * k + i + 1
             u[f"I{i + 1}"] = f"IN{n}"
             u[f"O{i + 1}"] = f"VALVE{n}"
-            cable, place = divmod(n - 1, PER_CABLE)
-            d.led(s, x - g(8), y + g(16 + 3 * i), "led_green", "r10k", f"VALVE{n}", f"LED{n}", pos=(DB9_X[cable] + (place - 2.5) * 3.0, 104.7))
     for c in range(VALVES // PER_CABLE):
         x, y = g(20 + 36 * c), g(76)
         j = d.part("J", "db9", s, (x, y), 180, value=f"VALVES {PER_CABLE * c + 1}-{PER_CABLE * c + PER_CABLE}", pos=(DB9_X[c] + 5.54, BOARD[1] - 7.7, 0))
@@ -307,6 +308,19 @@ def valves(d: Board) -> None:
         for i in (7, 8, 9):
             j[str(i)] = "GND"
         j["PAD"] = "GND"
+
+    # What the valves draw together, for the controller to see whether a valve is there.
+    x, y = g(24), g(102)
+    d.text(s, g(8), g(90), "The valves' supply current, to pin A2: 4 V for each A, so 0.11 V (23 counts) for one 24 V valve of 0.67 W. Up to 1.25 A.")
+    d.text(s, g(8), g(93), "Not needed: to do without, leave off the six parts and close the bridge.")
+    sh = d.r(s, x, y, "shunt", "VVALVE", "VVALVE_S", near=("JP1", "VVALVE"))
+    d.r(s, x, y + g(6), "jumper_open", "VVALVE", "VVALVE_S", prefix="JP15", near=(sh.ref, "VVALVE_S"))
+    a = d.part("U13", "ina169", s, (x + g(24), y + g(2)), near=(sh.ref, "VVALVE_S"))
+    a.connect(**{"+": "VVALVE", "-": "VVALVE_S", "V+": "VVALVE", "GND": "GND", "1": "VALVE_I"})
+    d.caps(s, x + g(40), y - g(2), ["c100n"], "VVALVE", near=a)
+    d.r(s, x + g(40), y + g(6), "r20k", "VALVE_I", "GND", near=(a.ref, "VALVE_I"))
+    d.r(s, x + g(54), y + g(2), "r10k", "VALVE_I", "V_A2")
+    d.c(s, x + g(66), y + g(4), "c10n", "V_A2")
 
 
 # ----------------------------------------------------------------------
@@ -327,7 +341,7 @@ def selector(d: Board) -> None:
     at = {"button": (86.0, 74.0, 0), "isp": (95.0, 70.0, 0), "xtal": (92.3, 58.4, 90)}
     _avr_support(d, s, x, g(14), "S", "S_RESET", "SEL_DTR", ("S_XTAL1", "S_XTAL2"), {"MISO": "S_MISO", "SCK": "S_SCK", "MOSI": "S_MOSI"}, "AVCC_S", u, at)
     d.caps(s, x, g(54), ["c100n", "c100n", "c10u"], "+5V", near=u)
-    d.led(s, x, g(64), "led_yellow", "r1k", "S_SCK", "S_LED13", pos=(106.0, 72.0))
+    d.led(s, x, g(64), "led_yellow", "r1k", "S_SCK", "S_LED13", sink="LED_GND", pos=(106.0, 72.0))
     d.text(s, x, g(70), "Spare pins (header not fitted). A2 is also the drivers' serial line. A6 and A7 can only be read as analog inputs.")
     j = d.part("J", "header_1x5", s, (x + g(4), g(80)), 180, value="SPARE", dnp=True, pos=(112.0, 48.0, 0))
     j.connect(Pin_1="+5V", Pin_2="S_A2", Pin_3="S_A6", Pin_4="S_A7", Pin_5="GND")

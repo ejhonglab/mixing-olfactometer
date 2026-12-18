@@ -561,6 +561,10 @@
         "pattern": "/Valve outputs/VVALVE3"
       },
       {
+        "netclass": "Power",
+        "pattern": "/Valve outputs/VVALVE_S"
+      },
+      {
         "netclass": "Short",
         "pattern": "/Valve controller (Arduino Mega 2560 compatible)/V_XTAL1"
       },
