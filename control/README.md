@@ -13,7 +13,8 @@ been built for a computer, with a simulated motor and encoder, by `make test`.
 | `firmware/selector/selector.ino` | The Arduino sketch, for one or two selectors |
 | `select_set.py` | Asks for a set from a computer; a command and a small Python class |
 | `run_sets.py` | Runs one olfactometer config per set, or a flush of every set, selecting each set first |
-| `sim/` | Stand-ins for the Arduino's functions, to test the sketch without hardware |
+| `firmware/stage/stage.ino` | The sketch for the [septum stage](#the-septum-stage), in place of the selector's |
+| `sim/` | Stand-ins for the Arduino's functions, to test the sketches without hardware |
 
 ## Wiring
 
@@ -44,8 +45,8 @@ If your driver or pins differ, change the constants at the top of the sketch.
 The [driver board](../electronics/README.md) has all of this on it, wired to
 these pins: its selector controller is the Arduino, with sockets for the
 drivers and a terminal block per selector (STEPPER 1 and 2) for the motor and
-encoder. It also has six sensor inputs, on D8 to D10 and A3 to A5, which the
-sketch does not use.
+encoder. It also has six sensor inputs, on D8 to D10 and A3 to A5, which only
+the stage's sketch uses.
 
 ## Uploading
 
@@ -148,3 +149,99 @@ control/run_sets.py /dev/ttyUSB0 --flush --sets 1,2,3 -- -n 4
 | `z 0` | Selector 0 is held at position 0 |
 | `o 0` | Selector 0 is held at position 1 |
 | `n 2` | Two selectors are connected |
+
+## The septum stage
+
+`firmware/stage/stage.ino` runs the [septum stage](../septum_stage.md) from the
+driver board's selector controller (port B), in place of the selector sketch.
+**It has only run in simulation** (`tests/test_stage.py`); no stage is built.
+It compiles for a Nano to about 15 of its 30 kB of flash, and 346 bytes of its 2 kB of RAM.
+
+```sh
+arduino-cli compile --upload --fqbn arduino:avr:nano -p <port B> control/firmware/stage
+```
+
+Wiring is that of [Wiring the stage](../electronics/README.md#wiring-the-stage):
+the tray's motor on STEPPER 1, the lift's on STEPPER 2, tray home on IN1, head
+up on IN2, head down on IN3, the Hall switches on IN4 to IN6 (IN4 is bit 1).
+Close JP8, so that the lift's driver answers on the serial line as number 1.
+
+### Commands
+
+115200 baud, one per line; each answer is one line, starting `ok` or `err`.
+Nothing moves until asked, and the motors are only powered while they move.
+
+| | |
+|---|---|
+| `?` | `ok at=2 head=down tray=119.00 lift=32.00 lost=00 in=001110 seen=111110 hall=3 fitted=00 drv=ok,ok fw=1`, as below |
+| `home` | Lift until IN2 closes, then move the tray until IN1 closes, and count from both. Needed after power-up and after `set` |
+| `go 3` | Bring set 3 under the head (`go 0`: the wash rows). Refused unless the head is up |
+| `down`, `up` | Lower the head (needles in), lift it. `up` works before `home` too |
+| `set` | List the settings. `set lift_mm 31.5` changes one, kept in EEPROM |
+| `defaults` | The settings as made |
+
+In the status line: `at`, the group under the head by the count (`-` between
+groups); `head`, up, down or `-`; `tray` and `lift`, mm from where IN1 and IN2
+close; `lost`, tray and lift, 1 if its switch closed away from the count since
+the last `home`; `in`, IN1 to IN6 now (1 is active); `seen`, the inputs that
+have been active since power-up; `hall`, what the Hall switches read; `fitted`,
+the head-down and Hall settings; `drv`, each driver's state, `-` if it does not
+answer, or flags of its DRV_STATUS: `otpw`, `ot` (hot, too hot), `s2ga`,
+`s2gb`, `s2vsa`, `s2vsb` (shorts), `ola`, `olb` (no motor, read during the last
+move).
+
+### What it checks
+
+* **The tray only moves while IN2 says the head is up**, checked at each step.
+* **Lost steps**: when the head comes up, IN2 has to close within `tol_mm`
+  (0.5) of the count, and IN1 when the tray comes home with `go 0`. If one
+  closes early, the command fails with `lost steps`, `lost` stays set until the
+  next `home`, and counting starts from the switch again. If it does not close
+  where it should, the move stops there and fails.
+* **The lift's travel is limited by the count**: `down` goes `lift_mm` and no
+  further (with the head-down switch, `tol_mm` further at most). Before `home`
+  the head's place is not known, so `up` and `home` lift at most `lift_mm` +
+  `tol_mm` + 1 mm, or `lift_mm` + `tol_mm` if the head-down switch is fitted and
+  closed. **Without a working IN2 that pushes into the top**, so check it first.
+* **A switch stuck closed**: IN1 and IN2 have to open within 3 and 1 mm of
+  leaving them.
+* **Drivers**: before each move the sketch sets each driver's microsteps (8),
+  its current (`tray_current`, `lift_current`, percent of what its trimmer
+  sets: the lift's is lower, as it can push 1 kN), and reads its state during
+  the move. A driver that is hot or shorted stops the move. **A driver that
+  does not answer runs from its pins**, and the lift's then runs at 32
+  microsteps with JP8 closed: a quarter of the way. Check `drv=ok,ok` first.
+
+### Optional sensors: configured, and what is detected
+
+An input that is not wired reads the same as a switch that is open, so
+whether the head-down switch and the Hall switches are fitted is a setting:
+`set head_down 1`, `set hall 1`. What the sketch can tell:
+
+* **Fitted, but not wired or broken**: `down` fails if IN3 does not close
+  within `tol_mm` past `lift_mm` ("not connected?"); after each tray move the
+  Hall switches have to read the group asked for, and read nothing means
+  "not connected?".
+* **Wired, but not set as fitted**: `seen` shows each input that has ever been
+  active, so after a `down` and a few moves the wired ones show 1.
+* **Misplaced**: IN3 closing more than `tol_mm` from `lift_mm`; the Hall
+  switches reading a group where the count says it is between two groups,
+  or another group than asked for.
+
+### Settings
+
+| Name | As made | |
+|---|---|---|
+| `tray_steps_per_mm`, `lift_steps_per_mm` | 200, 4145.5 | 8 microsteps; 8 mm lead; 5.18:1 gearbox and 2 mm lead |
+| `group_mm` | 60 | Between groups of rows: `stage.rows` x `stage.row_pitch` |
+| `home_mm` | 1 | How far past where IN1 closes the wash rows are under the head |
+| `lift_mm` | 32 | Head up (IN2) to down: how far the head is lifted (32 mm as `params.toml` is set) |
+| `tol_mm` | 0.5 | How far from the count a switch may close |
+| `tray_mm_s`, `lift_mm_s` | 20, 2 | Speeds |
+| `sets` | 5 | `stage.sets` |
+| `head_down`, `hall` | 0, 0 | Which optional sensors are fitted |
+| `tray_reverse`, `lift_reverse` | 0, 0 | 1 if the motor turns the other way (DIR high: away from home, and down) |
+| `tray_current`, `lift_current` | 100, 60 | Percent; the lift's is a guess, to lower until it still goes down |
+
+Not written yet: a script like `run_sets.py` that washes, changes sets and runs
+`olf` for each (septum_stage.md, "Control").

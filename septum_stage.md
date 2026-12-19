@@ -10,7 +10,7 @@ selector and the magazine.
 worked out, and checked by a build: its sizes and travels, whether it fits
 the room given, and the laser-cut plates with their holes. The printed parts
 are drawn as plain shapes without their screws, and are not ready to print.
-There is no firmware. Prices are from search results of December 2026, and
+The firmware has only run in simulation. Prices are from search results of December 2026, and
 most were not read on the seller's own page.
 
 ![The stage going from set 1 to set 2 by way of the wash rows](docs/septum_stage.gif)
@@ -276,7 +276,7 @@ generator, and rebuilt (KiCad's checks pass; it is still not made or tested):
 * **Two stepper sockets instead of three**, STEPPER 1 (tray) and 2 (lift).
   They also still serve two pinch selectors.
 * **A serial line to both drivers**, from the controller's pin A2, to set
-  their current and read their state. No firmware uses it yet.
+  their current and read their state.
 * **A connector SENSORS** where the third socket's was: 5 V, GND, and six
   inputs with pull-ups, for switches to GND and open-drain Hall switches.
 
@@ -343,12 +343,15 @@ Two of the six. The rest check that nothing went wrong, and can wait.
   and replace a $2 switch.
 * **The serial line is on the board for what else it gives**
   ([electronics/README.md](electronics/README.md), "The drivers' serial
-  line"): firmware can set each motor's current, which the lift wants low,
-  and see an unplugged motor or a hot driver.
+  line"): the firmware sets each motor's current, which the lift wants low,
+  and sees an unplugged motor or a hot driver.
 
 ## Control
 
-Not written. What it has to do:
+**The firmware is written**, [control/firmware/stage](control/firmware/stage/stage.ino),
+and tested only in simulation: its commands, settings and checks are in
+[control/README.md](control/README.md#the-septum-stage). It does what this
+list asks, except the script. What it has to do:
 
 * **Firmware on the board's second controller**, in place of the selector's:
   `home`, `go N` (0 for the wash rows), `down`, `up`, and a status line.
@@ -362,7 +365,7 @@ Not written. What it has to do:
 * **If the Hall switches are fitted**, they must give the group asked for
   after each move of the tray, or the command fails. **If the head-down
   switch is fitted**, `down` ends at IN3 and fails if it does not close.
-* **A script like `control/run_sets.py`**: for each set, wash (go 0, down,
+* **A script like `control/run_sets.py`** (not written): for each set, wash (go 0, down,
   vacuum on, flush the valves five at a time, up), go to the set, down, run
   its `olf` config. It tells `olf` the set, for the delay it saves.
 * **Motors off while recording.**
