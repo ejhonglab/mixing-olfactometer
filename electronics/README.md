@@ -37,12 +37,12 @@ fitted (J2, J7, J13) are bare holes.
 |---|---|
 | Valve controller | ATmega2560, wired and numbered as an Arduino Mega 2560, so the [olfactometer](https://github.com/tom-f-oconnell/olfactometer) firmware and its configs work unchanged |
 | 24 valve outputs | Three TBD62783A drivers (what replaced the MIC2981): each output switches the valve supply onto its valve, and the valves share GND, as now |
-| Valve current | What all the valves draw together, on Arduino pin A2 of the valve controller, so that firmware can tell a valve that is not plugged in. No firmware reads it yet ([below](#the-valves-current)) |
+| Valve current | What all the valves draw together, on Arduino pin A2 of the valve controller, so that firmware can tell a valve that is not plugged in. The [olfactometer](https://github.com/tom-f-oconnell/olfactometer#valves-their-supply-and-fuses-driver-board) reads it, untried on a board ([below](#the-valves-current)) |
 | Valve fuses | An electronic fuse in the supply of each driver, since a shorted valve or cable would otherwise destroy the driver. Its limit follows the supply, 12 or 24 V, by itself ([below](#the-valves-fuses)) |
 | 4 LEDs | Supply, USB, and pin 13 of each controller. One bridge turns them all off ([below](#leds)) |
 | Selector controller | ATmega328P, wired as an Arduino Nano, for [control/firmware/selector](../control/firmware/selector) |
 | 2 stepper sockets | For TMC2209 "StepStick" modules, each with an encoder input: for two selectors, or for the two axes of the [stage](../septum_stage.md) that changes sets of septum vials |
-| 6 sensor inputs | For switches to GND and open-collector Hall switches, each pulled up to 5 V: the stage's home and limit switches and its row sensors. No firmware reads them yet |
+| 6 sensor inputs | For switches to GND and open-collector Hall switches, each pulled up to 5 V: the stage's home and limit switches and its row sensors. Read by the [stage firmware](../control/README.md), tried only in simulation |
 | 2 pressure inputs | For the 0.5 to 4.5 V sensor (SSI P51), on Arduino pins A0 and A1 |
 | USB | One cable, four serial ports (FT4232H): valve controller, selector controller, RS-232, RS-485 |
 | Flow controllers | Four terminals that share the RS-232 port and carry the supply, like a multi-drop box. Checked against the Alicat manual, not tried. Name the port in the hardware config ([below](#setting-the-port)) |
@@ -107,10 +107,10 @@ broken, draws nothing, so the controller can tell.
 | One valve (0.67 W, as a Clippard EV) | 28 mA: 0.11 V, 23 counts of `analogRead` | 56 mA: 0.22 V, 46 counts |
 | Most the pin reads: 1.25 A | 44 valves at once | 22 valves at once |
 
-* **No firmware reads it yet.** The olfactometer firmware does not use A2, so
-  it runs as before. To use it, read A2 just before a valve is switched on and
-  a few ms after: a rise of under half a valve means no valve, and one far
-  above a valve means a short. It is the sum of all valves, so it says which valve only
+* **The [olfactometer](https://github.com/tom-f-oconnell/olfactometer#valves-their-supply-and-fuses-driver-board) firmware reads it**, as built for this board
+  (`olf` picks that build by the board's serial number): A2 just before each
+  trial's valves are switched on and 5 ms after. A rise of under half a valve
+  means no valve, and one far above a valve means a short. It is the sum of all valves, so it says which valve only
   when one is switched at a time.
 * The reading at no current may be off by up to 4 counts (the amplifier's
   1 mV), the same before and after, so the rise is what counts. The reading
@@ -161,8 +161,8 @@ a limit above that, a short at one valve is still cut off within the
 microsecond, and then held at more than the output is rated for until the fuse
 switches itself off.
 
-What the valve controller can read, if firmware is written for it (none is
-yet):
+What the valve controller can read. The [olfactometer](https://github.com/tom-f-oconnell/olfactometer#valves-their-supply-and-fuses-driver-board) firmware built for this
+board reads all of it, and warns about each; it has not run on a board:
 
 | Arduino pin | |
 |---|---|
@@ -226,9 +226,10 @@ One line from the selector controller's pin A2 reaches both sockets, through
 1 k, with 10 k to 5 V. A TMC2209 talks on a single wire, so the controller
 sends and listens on the same pin. Over it, firmware can set a driver's
 current and microsteps, read whether a motor is plugged in or the driver is
-hot, and set up its stall detection. **No firmware uses it yet**: the
-selector firmware leaves the pin alone, and the modules then run from their
-pins and trimmer as before.
+hot, and set up its stall detection. The [stage firmware](../control/README.md)
+uses it to set the drivers' current and microsteps and to read their state
+(not tried on a module). The selector firmware leaves the pin alone, and the
+modules then run from their pins and trimmer as before.
 
 | Bridge | Driver 1 | Driver 2 | As made | What it does |
 |---|---|---|---|---|
@@ -280,8 +281,9 @@ it, which is too much without a second look.
 
 ### Wiring the stage
 
-The [stage](../septum_stage.md) is not built, and no firmware for it exists
-yet. This is how the board is meant to serve it:
+The [stage](../septum_stage.md) is not built, and its
+[firmware](../control/README.md) has only run in simulation. This is how the
+board is meant to serve it:
 
 | Connector | To |
 |---|---|
