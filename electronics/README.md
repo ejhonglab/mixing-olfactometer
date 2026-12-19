@@ -315,9 +315,15 @@ settings](#usb-settings-once-per-board)). On Windows they are four COM ports in
 this order.
 
 ```sh
-olf config.yaml      # uploads the firmware first, if not current
-arduino-cli compile --upload --fqbn arduino:avr:nano -p /dev/serial/by-id/usb-FTDI_Quad_RS232-HS_OLF0001-if01-port0 control/firmware/selector
+olf config.yaml                  # uploads the valve controller's firmware first, if not current
+olf-upload --second selector     # the selector controller's: selector or stage firmware
 ```
+
+`olf-upload` uploads the selector controller's firmware from prebuilt files,
+without arduino-cli ([control/README.md](../control/README.md#uploading)). For
+development, `arduino-cli compile --upload --fqbn arduino:avr:nano -p
+/dev/serial/by-id/usb-FTDI_Quad_RS232-HS_OLF0001-if01-port0
+control/firmware/selector` still works.
 
 `olf` finds port A of this board by itself, by its serial number (starting
 with OLF), without opening any port. If an Arduino is also connected, pass `-p`
@@ -343,6 +349,11 @@ program it. Windows gives the board new COM port numbers afterwards.
 Neither has been run on hardware.
 
 ## Bootloaders, once per board
+
+**`olf-setup-board`**, of the [olfactometer](https://github.com/tom-f-oconnell/olfactometer)
+app, does this, the [USB settings](#usb-settings-once-per-board) and the
+firmware of both chips in one step, without arduino-cli. The scripts here do
+the same steps one at a time.
 
 JLCPCB fits blank chips. [flash_bootloaders.sh](flash_bootloaders.sh) burns
 both bootloaders with an Arduino you already have (Uno, Nano or Mega) as the

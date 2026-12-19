@@ -86,5 +86,7 @@ selector controller (an Arduino Nano). On Linux:
 
 If not done yet, write its USB settings (electronics/write_usb_settings.sh).
 
-See electronics/README.md for uploading the firmware.
+See electronics/README.md for uploading the firmware. olf-setup-board, of
+the olfactometer app, does the USB settings, the bootloaders and the firmware
+of both chips in one step.
 EOF

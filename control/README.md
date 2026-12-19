@@ -50,11 +50,28 @@ the stage's sketch uses.
 
 ## Uploading
 
-Open `firmware/selector/selector.ino` in the Arduino IDE and upload it, or:
+The [olfactometer](https://github.com/tom-f-oconnell/olfactometer) app
+uploads this firmware, or the stage's, to the driver board's second chip
+without arduino-cli, from the prebuilt files in `firmware/prebuilt/`:
+
+```sh
+olf-upload --second selector      # or: olf-upload --second stage
+olf-setup-board                   # a new board: USB settings, bootloaders, and the firmware of both chips
+```
+
+For development, the Arduino IDE or arduino-cli still work, here on an
+Arduino of its own:
 
 ```sh
 arduino-cli compile --upload --fqbn arduino:avr:nano -p /dev/ttyUSB0 control/firmware/selector
 ```
+
+The firmware reports which sketch it is and the hash of the sources it was
+built from (`sketch=selector src=...`; `src=-` from the IDE).
+`select_set.py` refuses a chip that runs the stage's firmware, and warns if
+the selector's is not built from the sources here.
+`build_firmware.py` builds `firmware/prebuilt/` (with arduino-cli), and does
+so by itself on GitHub whenever a sketch changes.
 
 ## Calibrating, once
 
@@ -158,7 +175,8 @@ driver board's selector controller (port B), in place of the selector sketch.
 It compiles for a Nano to about 15 of its 30 kB of flash, and 346 bytes of its 2 kB of RAM.
 
 ```sh
-arduino-cli compile --upload --fqbn arduino:avr:nano -p <port B> control/firmware/stage
+olf-upload --second stage        # with the olfactometer app, no arduino-cli needed
+arduino-cli compile --upload --fqbn arduino:avr:nano -p <port B> control/firmware/stage   # for development
 ```
 
 Wiring is that of [Wiring the stage](../electronics/README.md#wiring-the-stage):

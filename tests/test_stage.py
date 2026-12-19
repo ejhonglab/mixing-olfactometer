@@ -91,6 +91,7 @@ def safe(s):
 def test_home_lifts_first_then_finds_the_wash_rows(stage, env):
     s = stage(**env)
     assert s.ready.startswith("ok ready") and fields(s.ready)["at"] == "-"
+    assert fields(s.ready)["sketch"] == "stage" and fields(s.ready)["src"] == "-"
     state = s.ok("home")
     assert state["at"] == "0" and state["head"] == "up" and state["lost"] == "00"
     sim = safe(s)

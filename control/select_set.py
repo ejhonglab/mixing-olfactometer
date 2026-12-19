@@ -22,6 +22,10 @@ from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from firmware_hash import FIRMWARE, source_hash  # noqa: E402
 
 POSITIONS = 6
 
@@ -67,8 +71,22 @@ class Selector:
         return dict(item.split("=", 1) for item in line.split() if "=" in item)
 
     def ready(self) -> dict[str, str]:
-        """Read the line the firmware sends when it starts."""
-        return self._reply()
+        """Read the line the firmware sends when it starts, and check that it is the selector's.
+
+        Raises SelectorError if the chip runs other firmware (such as the
+        stage's), and warns if it was built from other sources than these.
+        """
+        reply = self._reply()
+        sketch = reply.get("sketch")
+        if sketch is not None and sketch != "selector":
+            raise SelectorError(f"this chip runs the {sketch} firmware, not the selector's: upload it with `olf-upload --second selector`")
+        src = reply.get("src")
+        if src not in (None, "-") and src != source_hash(FIRMWARE / "selector"):
+            print(
+                f"warning: the selector's firmware (src={src}) was not built from these sources; to update it: olf-upload --second selector",
+                file=sys.stderr,
+            )
+        return reply
 
     def command(self, text: str) -> dict[str, str]:
         """Send one command; the ``key=value`` items of its answer."""

@@ -20,6 +20,16 @@
 #include <EEPROM.h>
 
 #define VERSION 1
+
+// The hash of the sources (control/firmware_hash.py), defined by
+// control/build_firmware.py; "-" in other builds.
+#ifdef SOURCE_HASH
+#define STRINGIZE_(x) #x
+#define STRINGIZE(x) STRINGIZE_(x)
+#define SOURCE_HASH_STR STRINGIZE(SOURCE_HASH)
+#else
+#define SOURCE_HASH_STR "-"
+#endif
 #define MAX_SELECTORS 2
 
 // Wiring.
@@ -163,7 +173,8 @@ void printState(const char *head) {
   Serial.print(F(" n="));
   Serial.print(settings.count);
   Serial.print(F(" fw="));
-  Serial.println(VERSION);
+  Serial.print(VERSION);
+  Serial.println(F(" sketch=selector src=" SOURCE_HASH_STR));
 }
 
 void fail(const char *why) {
