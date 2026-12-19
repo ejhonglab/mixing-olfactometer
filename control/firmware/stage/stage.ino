@@ -21,8 +21,8 @@
 //
 // Nothing moves until a command asks.  The motors are only powered while
 // they move.  The drivers' serial line (A2) sets their current and
-// microsteps, and reads their state; a driver that does not answer is run
-// from its pins alone.
+// microsteps, and reads their state; a move fails if its driver does not
+// answer (unless "set drivers 0": then it runs from its pins alone).
 
 #include <Arduino.h>
 #include <EEPROM.h>
@@ -50,23 +50,24 @@ const uint8_t UART_PIN = A2;
 // Settings, stored in EEPROM: floats, then bytes.  Their names, in order:
 const char NAMES[] PROGMEM =
     "tray_steps_per_mm lift_steps_per_mm group_mm home_mm lift_mm tol_mm tray_mm_s lift_mm_s "
-    "sets head_down hall tray_reverse lift_reverse tray_current lift_current";
+    "sets head_down hall tray_reverse lift_reverse tray_current lift_current drivers";
 enum { TRAY_SPMM, LIFT_SPMM, GROUP_MM, HOME_MM, LIFT_MM, TOL_MM, TRAY_SPEED, LIFT_SPEED, NF };
-enum { SETS, HEAD_DOWN, HALL, TRAY_REVERSE, LIFT_REVERSE, TRAY_CURRENT, LIFT_CURRENT, NB };
+enum { SETS, HEAD_DOWN, HALL, TRAY_REVERSE, LIFT_REVERSE, TRAY_CURRENT, LIFT_CURRENT, DRIVERS, NB };
 // default, least, most.  Steps per mm: 200 full steps x 8 microsteps per turn,
 // over the tray's 8 mm lead, and through the lift's 5.18:1 gearbox over 2 mm.
-// Currents are percent of what the driver's trimmer sets.
+// Currents are percent of what the driver's trimmer sets.  drivers: 1 if both
+// have to answer on the serial line.
 const float LIMITS[NF + NB][3] PROGMEM = {
     {200.0, 1, 100000}, {4145.5, 1, 100000}, {60.0, 1, 1000}, {1.0, 0, 50},
     {32.0, 1, 200},     {0.5, 0.01, 10},     {20.0, 0.1, 200}, {2.0, 0.05, 50},
-    {5, 1, 20}, {0, 0, 1}, {0, 0, 1}, {0, 0, 1}, {0, 0, 1}, {100, 5, 100}, {60, 5, 100}};
+    {5, 1, 20}, {0, 0, 1}, {0, 0, 1}, {0, 0, 1}, {0, 0, 1}, {100, 5, 100}, {60, 5, 100}, {1, 0, 1}};
 
 struct Settings {
   uint16_t magic;
   float f[NF];
   uint8_t b[NB];
 };
-const uint16_t MAGIC = 0x57A6;
+const uint16_t MAGIC = 0x57A7;
 Settings settings;
 
 const float RAMP_MM[2] = {2.0, 0.25};  // speeding up and slowing down
@@ -179,11 +180,14 @@ bool tmcRead(uint8_t address, uint8_t reg, uint32_t &value) {
   return true;
 }
 
-// Driver m is at address m (driver 2's MS1 bridge, JP8, closed).
+// Driver m is at address m (driver 2's MS1 bridge, JP8, closed).  Asks up to
+// three times, in case of noise on the line.
 void setupDriver(uint8_t m) {
   uint32_t v;
   driver[m] = 0;
-  if (!tmcRead(m, IOIN, v) || (v >> 24) != 0x21) return;
+  uint8_t tries = 0;
+  while (!tmcRead(m, IOIN, v) || (v >> 24) != 0x21)
+    if (++tries == 3) return;
   tmcWrite(m, GCONF, GCONF_VALUE);
   tmcWrite(m, CHOPCONF, CHOPCONF_VALUE);
   int run = (int)(settings.b[m == TRAY ? TRAY_CURRENT : LIFT_CURRENT] * 32L / 100) - 1;
@@ -207,6 +211,9 @@ Text move(uint8_t m, long target, int8_t stop, float speed) {
   between = false;
   if (target == pos[m]) return 0;
   setupDriver(m);
+  if (settings.b[DRIVERS] && !driver[m])
+    return m == TRAY ? F("the tray's driver does not answer on the serial line (motor supply off? JP6 or JP7 wrong for the module? or set drivers 0)")
+                     : F("the lift's driver does not answer on the serial line (motor supply off? JP8 open? JP12 or JP13 wrong for the module? or set drivers 0)");
   const bool forward = target > pos[m];
   const long total = labs(target - pos[m]);
   const long vmax = constrain((long)(speed * spmm(m)), 20L, 20000L), vmin = max(10L, vmax / 10);  // steps per second

@@ -42,21 +42,22 @@ from select_set import POSITIONS, Selector, SelectorError
 SUFFIXES = (".yaml", ".yml", ".json")
 
 
-def set_of(config: Path) -> int:
-    """The set a config runs on: the number its name ends in."""
+def set_of(config: Path, most: int = POSITIONS - 1) -> int:
+    """The set a config runs on: the number its name ends in, 1 to ``most``."""
     tail = config.stem.rsplit("_", 1)[-1]
-    if not tail.isdigit() or not 1 <= int(tail) < POSITIONS:
-        raise ValueError(f"{config.name}: its name has to end in _1 to _{POSITIONS - 1}, the set it runs on (or pass --sets)")
+    if not tail.isdigit() or not 1 <= int(tail) <= most:
+        raise ValueError(f"{config.name}: its name has to end in _1 to _{most}, the set it runs on (or pass --sets)")
     return int(tail)
 
 
-def jobs(configs: list[str], sets: list[int] | None = None) -> list[tuple[int, Path]]:
+def jobs(configs: list[str], sets: list[int] | None = None, most: int = POSITIONS - 1) -> list[tuple[int, Path]]:
     """(set, config) in the order to run them.
 
     Args:
         configs: config files, or one folder of them
         sets: the set of each config, in the order given (for a folder: sorted
             by the numbers their names end in); by default those numbers
+        most: the highest set there is
     """
     paths = [Path(c) for c in configs]
     if len(paths) == 1 and paths[0].is_dir():
@@ -71,12 +72,12 @@ def jobs(configs: list[str], sets: list[int] | None = None) -> list[tuple[int, P
     if missing:
         raise ValueError(f"not a file: {', '.join(missing)}")
     if sets is None:
-        sets = [set_of(f) for f in paths]
+        sets = [set_of(f, most) for f in paths]
     if len(sets) != len(paths):
         raise ValueError(f"{len(paths)} configs, but {len(sets)} sets")
     for n in sets:
-        if not 1 <= n < POSITIONS:
-            raise ValueError(f"set {n}: must be 1 to {POSITIONS - 1}")
+        if not 1 <= n <= most:
+            raise ValueError(f"set {n}: must be 1 to {most}")
     return list(zip(sets, paths))
 
 

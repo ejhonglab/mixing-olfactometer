@@ -372,7 +372,7 @@ Two of the six. The rest check that nothing went wrong, and can wait.
 **The firmware is written**, [control/firmware/stage](control/firmware/stage/stage.ino),
 and tested only in simulation: its commands, settings and checks are in
 [control/README.md](control/README.md#the-septum-stage). It does what this
-list asks, except the script. What it has to do:
+list asks. What it has to do:
 
 * **Firmware on the board's second controller**, in place of the selector's:
   `home`, `go N` (0 for the wash rows), `down`, `up`, and a status line.
@@ -386,7 +386,7 @@ list asks, except the script. What it has to do:
 * **If the Hall switches are fitted**, they must give the group asked for
   after each move of the tray, or the command fails. **If the head-down
   switch is fitted**, `down` ends at IN3 and fails if it does not close.
-* **A script like `control/run_sets.py`** (not written): for each set, wash (go 0, down,
+* **A script like `control/run_sets.py`**, now [`control/run_stage.py`](control/README.md#running-a-set-of-recordings): for each set, wash (go 0, down,
   vacuum on, flush the valves five at a time, up), go to the set, down, run
   its `olf` config. It tells `olf` the set, for the delay it saves.
 * **Motors off while recording.**

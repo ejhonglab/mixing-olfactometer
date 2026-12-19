@@ -4,21 +4,10 @@ lift, switches and drivers (control/sim/stage.cpp)."""
 import os
 import shutil
 import subprocess
-from pathlib import Path
 
 import pytest
 
-CONTROL = Path(__file__).resolve().parent.parent / "control"
-
 pytestmark = pytest.mark.skipif(shutil.which("g++") is None, reason="needs g++ to build the simulator")
-
-
-@pytest.fixture(scope="session")
-def simulator(tmp_path_factory):
-    exe = tmp_path_factory.mktemp("sim") / "stage"
-    sources = [str(CONTROL / "firmware" / "stage" / "stage.ino"), str(CONTROL / "sim" / "stage.cpp")]
-    subprocess.run(["g++", "-std=c++17", "-O1", "-Wall", "-Werror", "-I", str(CONTROL / "sim"), "-x", "c++", *sources, "-o", str(exe)], check=True)
-    return exe
 
 
 class Stage:
@@ -255,13 +244,23 @@ def test_drivers_are_set_over_the_serial_line(stage):
     assert (tray >> 8) & 31 == 15 and tray & 31 == 7 and (lift >> 8) & 31 == 18
 
 
-def test_a_driver_that_does_not_answer(stage):
-    s = stage(SIM_TMC="1,0", SIM_JP8=0)
+def test_a_driver_that_does_not_answer_stops_its_moves(stage):
+    s = stage(SIM_TMC="1,0", SIM_HEAD=5.0)
+    assert fields(s.ready)["drv"] == "ok,-"
+    s.err("home", "the lift's driver does not answer")
+    assert abs(safe(s)["head"] - 5.0) < 0.01
+    s = stage(SIM_TMC="0,1")
+    s.err("home", "the tray's driver does not answer")
+    safe(s)
+
+
+def test_a_driver_that_does_not_answer_runs_from_its_pins_if_set(stage):
+    s = stage("drivers 0", SIM_TMC="1,0", SIM_JP8=0)
     assert fields(s.ready)["drv"] == "ok,-"
     s.ok("home")
     s.ok("down")
     assert abs(s.sim()["head"] - 32.0) < 0.01  # from its pins: 8 microsteps
-    s = stage(SIM_TMC="1,0", SIM_HEAD=0.0)
+    s = stage("drivers 0", SIM_TMC="1,0", SIM_HEAD=0.0)
     s.ok("home")
     s.ok("down")
     assert abs(s.sim()["head"] - 8.0) < 0.01  # with JP8 closed: 32 microsteps, so a quarter of the way

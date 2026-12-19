@@ -198,6 +198,40 @@ Nothing moves until asked, and the motors are only powered while they move.
 | `set` | List the settings. `set lift_mm 31.5` changes one, kept in EEPROM |
 | `defaults` | The settings as made |
 
+`control/stage.py PORT home`, `go 3`, `down`, `up`, `status`, `set` sends one
+from the command line and fails unless the stage confirms it. Opening the port
+restarts the controller, so `go` and `down` home first.
+
+### Running a set of recordings
+
+`run_stage.py` runs one `olf` config per set, as `run_sets.py` does with the
+selector, and washes the needles before each:
+
+```sh
+control/run_stage.py /dev/ttyUSB1 configs/                 # every config in the folder
+control/run_stage.py /dev/ttyUSB1 configs/ -- -y           # what follows -- goes to olf
+control/run_stage.py /dev/ttyUSB1 --flush                  # olf-flush through every set
+control/run_stage.py /dev/ttyUSB1 --wash-only
+control/run_stage.py /dev/ttyUSB1 configs/ --dry-run       # only print what would run
+```
+
+* It homes, then for each config: tray to the wash rows, head down, wash, head
+  up, tray to the set, head down, `olf --cassette-set N`, head up. After the
+  last it washes again and leaves the needles down in the wash rows.
+* The wash is `olf-flush --at-once 5 --vacuum -n 1` (change it with `--wash`,
+  or `--no-wash`): the odor valves five at a time for 15 s, each group with the
+  vacuum valve. That needs `vacuum_pin: 8` (valve output 24) in the olfactometer's
+  hardware config. How long a wash has to be is not known yet (test 2 of
+  [septum_vials.md](../septum_vials.md)).
+* **Lost steps after a recording stop the run**, naming that recording: it may
+  have had the wrong vials, or the needles at the wrong depth. The lift is
+  checked as the head comes up, and the tray as it comes home to the wash rows,
+  after every recording, with or without a wash. It exits with 2.
+* A config runs on the set its file name ends in, or `--sets`, up to the
+  stage's `sets` setting. If anything fails or is interrupted, nothing more
+  runs and the stage stays where it is: shut the valves, then
+  `control/stage.py PORT up`.
+
 In the status line: `at`, the group under the head by the count (`-` between
 groups); `head`, up, down or `-`; `tray` and `lift`, mm from where IN1 and IN2
 close; `lost`, tray and lift, 1 if its switch closed away from the count since
@@ -226,9 +260,13 @@ move).
 * **Drivers**: before each move the sketch sets each driver's microsteps (8),
   its current (`tray_current`, `lift_current`, percent of what its trimmer
   sets: the lift's is lower, as it can push 1 kN), and reads its state during
-  the move. A driver that is hot or shorted stops the move. **A driver that
-  does not answer runs from its pins**, and the lift's then runs at 32
-  microsteps with JP8 closed: a quarter of the way. Check `drv=ok,ok` first.
+  the move. A driver that is hot or shorted stops the move. **A move fails if
+  its driver does not answer** (after three tries): the motor supply is off,
+  JP8 is open, or the serial line's bridge is the wrong one for the module.
+  Without that check, the lift would run from its pins at 32 microsteps (with
+  JP8 closed), a quarter of the way it counts. For modules without the serial
+  line (A4988, DRV8825), `set drivers 0`: each then runs from its pins, and
+  its steps per mm have to match its microstep pins.
 
 ### Optional sensors: configured, and what is detected
 
@@ -258,6 +296,7 @@ whether the head-down switch and the Hall switches are fitted is a setting:
 | `tray_mm_s`, `lift_mm_s` | 20, 2 | Speeds |
 | `sets` | 5 | `stage.sets` |
 | `head_down`, `hall` | 0, 0 | Which optional sensors are fitted |
+| `drivers` | 1 | Both drivers have to answer on the serial line; 0 for modules without it |
 | `tray_reverse`, `lift_reverse` | 0, 0 | 1 if the motor turns the other way (DIR high: away from home, and down) |
 | `tray_current`, `lift_current` | 100, 60 | Percent; the lift's is a guess, to lower until it still goes down |
 
