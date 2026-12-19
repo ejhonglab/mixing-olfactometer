@@ -5541,7 +5541,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Connector_USB:USB_B_OST_USB-B1HSxx_Horizontal"
+		(property "Footprint" "olf_driver:USB_B_OST_USB-B1HSxx_Horizontal"
 			(at 30.48 152.4 0)
 			(hide yes)
 			(effects

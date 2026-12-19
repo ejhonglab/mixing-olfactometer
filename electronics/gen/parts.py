@@ -35,7 +35,7 @@ FP = {
     "isp": "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical",
     "header_1x5": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
     "fuse_holder": "Fuse:Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal",
-    "button": "Button_Switch_THT:SW_PUSH_6mm",
+    "button": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
     "stepstick": "Module:Pololu_Breakout-16_15.2x20.3mm",
 }
 
@@ -48,13 +48,16 @@ HOLE = {
     "term508_2": 1.6,  # pins 1 mm square, data sheet 1.6; KiCad has 1.4
     **{f"term381_{n}": 1.4 for n in (3, 4, 6, 8)},  # pins 0.8 mm wide, data sheet 1.4; KiCad has 1.2
 }
+# Kind: the drawing of the part for KiCad's 3D view, where KiCad's library of
+# models has none for the footprint.  shapes.py draws them, as plain blocks.
+SHAPE = {"ptc1812": "fuse_1812", "button": "button", "usb_b": "usb_b", "fuse_holder": "fuse_clips", "stepstick": "socket_strips"}
 # Those footprints are copies in the project's own library, olf_driver/olf_driver.pretty,
 # which layout.py writes: KiCad's check compares each footprint on the board with its library.
 LOCAL = "olf_driver"
-WIDER = {}  # footprint: (KiCad's library it is copied from, hole)
-for _kind, _hole in HOLE.items():
+OWN = {}  # footprint: (KiCad's library it is copied from, its hole or None, its shape or None)
+for _kind in sorted(set(HOLE) | set(SHAPE)):
     _lib, _name = FP[_kind].split(":")
-    WIDER[_name] = (_lib, _hole)
+    OWN[_name] = (_lib, HOLE.get(_kind), SHAPE.get(_kind))
     FP[_kind] = f"{LOCAL}:{_name}"
 
 # kind: (symbol, value, footprint, JLCPCB number, manufacturer's number, by hand)
@@ -101,7 +104,7 @@ PART = {
     "jumper_closed": ("Jumper:SolderJumper_2_Bridged", "bridged", "jp_closed", "", "", False),
     "jumper_open": ("Jumper:SolderJumper_2_Open", "open", "jp_open", "", "", False),
     "fuse_holder": ("Device:Fuse", "5 A slow", "fuse_holder", "C3130", "5x20 mm fuse clip (two)", True),
-    "button": ("Switch:SW_Push", "RESET", "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", "C318884", "TS-1187A-B-A-B", False),
+    "button": ("Switch:SW_Push", "RESET", "button", "C318884", "TS-1187A-B-A-B", False),
     "term508_2": ("Connector_Generic:Conn_01x02", "", "term508_2", "C3697", "WJ2EDGRC-5.08-02P", True),
     "term381_3": ("Connector_Generic:Conn_01x03", "", "term381_3", "C8406", "WJ15EDGRC-3.81-03P", True),
     "term381_4": ("Connector_Generic:Conn_01x04", "", "term381_4", "C7245", "WJ15EDGRC-3.81-04P", True),

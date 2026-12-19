@@ -30,6 +30,7 @@ fi
 out="$here/olf_driver"
 cd "$here/gen"
 python3 build.py "$out"                 # schematics and project file
+python3 shapes.py "$out"                # 3D shapes of the parts KiCad has no model of
 "$kpy" layout.py "$out"                 # parts on the board
 "$kpy" route.py "$out"                  # tracks, by Freerouting
 cd "$out"

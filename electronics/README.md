@@ -14,8 +14,12 @@ shows it is consistent, not that it is right. Read "Before ordering" first.
 ![The board as KiCad draws it with its parts](../docs/driver_board_3d.png)
 
 KiCad's library has no 3D model for the USB socket, the fuse clips, the
-self-resetting fuses and the two buttons, so those are missing from the picture
-above, and the stepper modules are not plugged in.
+self-resetting fuses, the two buttons and the sockets of the stepper modules.
+In the picture those five are plain blocks of the outer sizes in their data
+sheets, drawn by `gen/shapes.py`: they show what stands where and how high,
+and are not drawings to check a fit against. The fuse is in its clips, the
+stepper modules are not plugged in, and the three connectors that are not
+fitted (J2, J7, J13) are bare holes.
 
 ![The copper: top in red, bottom in blue](../docs/driver_board.png)
 
@@ -262,7 +266,7 @@ Things the checks cannot show, most important first:
 
 1. **Have someone who lays out boards look at it in KiCad.** The tracks
    that matter are laid by hand, in `gen/circuit.py`: 0.5 m of the 7 m of
-   track, and 68 of the 357 vias. They are locked in KiCad. The rest are laid
+   track, and 68 of the 360 vias. They are locked in KiCad. The rest are laid
    by an autorouter, [Freerouting](https://github.com/freerouting/freerouting),
    which keeps widths and gaps and knows nothing else about the circuit, and
    which leaves the locked ones as they are. By hand:
@@ -370,8 +374,44 @@ Things the checks cannot show, most important first:
   I did not get a quote for the boards or the assembly.
 * By hand, or by JLCPCB as through-hole work: the connectors, the fuse clips,
   the socket strips for the stepper modules and the two programming headers,
-  in `fab/by_hand.csv`.
+  in `fab/by_hand.csv` and [below](#soldering-the-rest-by-hand).
 * Everything else, which no file in `fab/` lists, is in the next section.
+
+## Soldering the rest by hand
+
+JLCPCB places every surface-mount part. These are left, all with pins through
+the board; `fab/by_hand.csv` has the same list, one line for each reference.
+The numbers are LCSC's, the shop JLCPCB's parts come from.
+
+| Part | Where | How many | LCSC |
+|---|---|---|---|
+| Terminal block, 5.08 mm, 2 pins (WJ2EDGRC-5.08-02P) | J1, 12-24 V IN | 1 | C3697 |
+| Fuse clip for a 5 x 20 mm fuse | F1: a clip at each end | 2 | C3130 |
+| USB B socket (USB-B10-BRW) | J3 | 1 | C720549 |
+| Terminal block, 3.81 mm, 3 pins (WJ15EDGRC-3.81-03P) | J5, J6 (PRESSURE 1, 2), J21 (RS-485) | 3 | C8406 |
+| Terminal block, 3.81 mm, 4 pins (WJ15EDGRC-3.81-04P) | J17 to J20 (MFC 1 to 4) | 4 | C7245 |
+| Terminal block, 3.81 mm, 8 pins (WJ15EDGRC-3.81-8P) | J14, J15 (STEPPER 1, 2), J16 (SENSORS) | 3 | C14235 |
+| DB9 socket, right angle (DS1037-09FNAKT74-0CC) | J8 to J11 (VALVES) | 4 | C75749 |
+| Pin header, 2 x 3 (B-2100S06P-B110) | J4, J12 (ISP VALVES, ISP SELECTOR) | 2 | C124384 |
+| Socket strip, 1 x 8, 8.5 mm high (PM2.54-1X8PM-H85) | A1, A2 (DRIVER 1, 2): two strips each | 4 | C42431840 |
+
+Left off unless wanted:
+
+| Part | Where | What for | LCSC |
+|---|---|---|---|
+| Terminal block, 5.08 mm, 2 pins, as J1 | J2, VALVE SUPPLY | A supply for the valves apart from the board's: cut bridge JP1 as well | C3697 |
+| Terminal block, 3.81 mm, 6 pins (WJ15EDGRC-3.81-06P) | J7, TRIGGER | Arduino pins 20, 21, 18 and 19 of the valve controller | C7246 |
+| Pin header, 1 x 5, 2.54 mm | J13, SPARE | The selector controller's spare pins A2, A6 and A7, with 5 V and GND | any |
+
+* The terminal blocks lie on the board with their openings at its edge, and
+  the plugs go in from outside. Each reference is printed after its
+  connector's name.
+* A1 and A2 are sockets, so that a stepper module can be changed. Put the two
+  strips on a module's pins while soldering them, and they come out parallel.
+* The fuse (5 A slow), the stepper modules and the plugs for the terminal
+  blocks are in [the next section](#parts-to-buy-apart-from-the-board).
+* I have not soldered one of these boards: this is the list, not a tried
+  procedure.
 
 ## Parts to buy apart from the board
 
@@ -544,6 +584,7 @@ one way or the other.
 | `gen/fab.py` | The parts lists for JLCPCB |
 | `gen/jlc_check.py` | Checks the angles in the placement file against JLCPCB's footprints. Not part of `build.sh`: it reads the footprints from `tools/dl/easyeda/`, where they have to be saved first, one file for each part number. It names the address of any that is missing |
 | `build.sh` | All of it, with KiCad's checks. About two minutes |
+| `gen/shapes.py` | Draws the parts KiCad has no 3D model of, as plain blocks, into `olf_driver/shapes/` |
 | `render.sh` | The two pictures above, from the built board |
 
 `fab/schematic.pdf` has the schematics for reading without KiCad. Every pin

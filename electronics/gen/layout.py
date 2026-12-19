@@ -17,7 +17,7 @@ import pcbnew
 
 import circuit
 from model import uid
-from parts import LOCAL, WIDER
+from parts import LOCAL, OWN
 
 FP_DIR = Path(os.environ["KICAD10_FOOTPRINT_DIR"])
 OX, OY = 40.0, 40.0  # of the board's corner, on KiCad's page
@@ -85,16 +85,21 @@ class Layout:
 
     # ------------------------------------------------------------------
     def library(self, lib: str, name: str) -> Path:
-        """The folder a footprint is read from: KiCad's, or the project's own for a copy with other holes."""
+        """The folder a footprint is read from: KiCad's, or the project's own for a copy with other holes or its own 3D shape."""
         if lib != LOCAL:
             return FP_DIR / f"{lib}.pretty"
         folder = self.out / f"{LOCAL}.pretty"
         if name not in self.copied:
-            source, hole = WIDER[name]
+            source, hole, shape = OWN[name]
             fp = pcbnew.FootprintLoad(str(FP_DIR / f"{source}.pretty"), name)
             for pad in fp.Pads():
-                if pad.GetDrillSize().x:
+                if hole and pad.GetDrillSize().x:
                     pad.SetDrillSize(pcbnew.VECTOR2I(mm(hole), mm(hole)))
+            if shape:  # in place of a model that KiCad's library does not have
+                model = pcbnew.FP_3DMODEL()
+                model.m_Filename = f"${{KIPRJMOD}}/shapes/{shape}.wrl"
+                fp.Models().clear()
+                fp.Models().push_back(model)
             io = pcbnew.PCB_IO_MGR.FindPlugin(pcbnew.PCB_IO_MGR.KICAD_SEXP)
             folder.mkdir(exist_ok=True)  # a library is a folder of footprint files
             io.FootprintSave(str(folder), fp)

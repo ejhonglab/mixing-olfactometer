@@ -2,8 +2,9 @@
 
 ``models.py BOARD FOLDER`` downloads into FOLDER, from KiCad's library of 3D
 models (https://gitlab.com/kicad/libraries/kicad-packages3D), every model the
-board uses that is not there yet.  Some footprints name a model the library
-does not have; those parts are missing from the picture.  Any Python 3.
+board uses that is not there yet.  The parts that library has no model of
+have shapes of the board's own instead (``shapes.py``), which need no
+download.  Any Python 3.
 """
 
 import re

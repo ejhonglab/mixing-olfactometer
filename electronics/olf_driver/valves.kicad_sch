@@ -1914,7 +1914,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
+		(property "Footprint" "olf_driver:Fuse_1812_4532Metric"
 			(at 50.8 30.48 0)
 			(hide yes)
 			(effects
@@ -2728,7 +2728,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
+		(property "Footprint" "olf_driver:Fuse_1812_4532Metric"
 			(at 182.88 30.48 0)
 			(hide yes)
 			(effects
@@ -3542,7 +3542,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
+		(property "Footprint" "olf_driver:Fuse_1812_4532Metric"
 			(at 314.96 30.48 0)
 			(hide yes)
 			(effects
