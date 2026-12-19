@@ -184,6 +184,28 @@ they are. Set the trimmer for about 1 A RMS, and put the heat sink that comes
 with the module on it. This is from the modules' usual ratings, not from a
 test.
 
+### Heat sinks
+
+Only the stepper modules need one: stick the heat sink that comes with each
+module on it, for a selector's motor as for the stage's. A TMC2209 at about
+1 A RMS turns roughly 1 W into heat on a very small board. Leaving the motors
+off between moves, as the selectors and the stage both intend, lowers it
+further.
+
+Nothing soldered to the board needs one. These are sums from the data sheets,
+not measurements:
+
+| Part | Heat at its worst | Why that is little |
+|---|---|---|
+| A valve driver (U7 to U9) | About 20 mW with all eight valves on at 24 V, 80 mW at 12 V | A 0.67 W valve draws 28 mA (56 mA at 12 V), through 3.25 ohm at most |
+| The 3.3 V regulator (U2) | About 0.25 W | It drops 1.7 V at about 150 mA, which warms it by some 25 degrees C at the 90 degrees C per W of its data sheet |
+| The resistor that measures the valves' current (R21) | About 0.3 W at 1.25 A | It is a 3 W part |
+| The controllers, the USB chip, the serial chips | Tens of mW each | |
+
+The valve drivers' sum is for valves like the present ones. An output is rated
+for 0.5 A, but eight loads of, say, 0.3 A on one driver would be over 2 W in
+it, which is too much without a second look.
+
 ### Wiring the stage
 
 The [stage](../septum_stage.md) is not built, and no firmware for it exists
