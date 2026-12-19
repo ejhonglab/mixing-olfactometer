@@ -221,10 +221,10 @@ class Stage:
     lift_gear: float = 5.18
     lift_lead: float = 2.0
     row_lead: float = 8.0
-    sheet: float = 6.0
-    lid_sheet: float = 3.0
-    laser_x: float = 600.0
-    laser_y: float = 400.0
+    sheet: float = 6.35
+    lid_sheet: float = 3.175
+    laser_x: float = 609.6
+    laser_y: float = 304.8
 
 
 @dataclass

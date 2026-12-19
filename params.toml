@@ -326,9 +326,12 @@ lift_gear = 5.18
 lift_lead = 2.0
 # Lead of the leadscrew that moves the tray.
 row_lead = 8.0
-# Thickness of the laser-cut sheet for the plates, and for the lid.
-sheet = 6.0
-lid_sheet = 3.0
-# The laser cutter's bed.  A GUESS: set it to the lab's.
-laser_x = 600.0
-laser_y = 400.0
+# Thickness of the laser-cut sheet for the plates, and for the lid: 1/4 and
+# 1/8 in, as bought (septum_stage.md, "Parts to cut").  Cast acrylic can be
+# 0.7 mm off either way: measure the sheets and set these to them.
+sheet = 6.35
+lid_sheet = 3.175
+# The laser cutter's bed, or the largest sheet it takes: 12 x 24 in, which is
+# the sheets bought.  Set it to the lab's if that is smaller.
+laser_x = 609.6
+laser_y = 304.8

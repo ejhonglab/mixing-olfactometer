@@ -225,7 +225,7 @@ def pocket_plate(st: Geometry) -> Flat:
     holes = [(x, y, VIAL_HOLE) for g in range(1, st.groups) for y in st.rows_y(g) for x in st.xs]
     holes += [(x, y, M4) for x, y in _standoffs(st)]
     slots = [(-88.0, 88.0, y - 13.8, y + 13.8) for y in st.rows_y(0)]
-    return Flat("stage_tray_holes", -TRAY_X, TRAY_X, -st.length / 2, st.length / 2, st.t, st.z_pocket, holes, slots, f"{st.t:g} mm sheet. Thin between holes: plywood or acetal rather than acrylic")
+    return Flat("stage_tray_holes", -TRAY_X, TRAY_X, -st.length / 2, st.length / 2, st.t, st.z_pocket, holes, slots, f"{st.t:g} mm sheet. Thin between holes: acetal or plywood rather than acrylic")
 
 
 def lid(st: Geometry) -> Flat:

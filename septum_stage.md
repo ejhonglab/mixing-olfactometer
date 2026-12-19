@@ -200,8 +200,9 @@ For the stage as set: 2 rows of six, 5 sets. Counts and lengths are those of
 | Standoff M4, male-female, 20 mm: Keystone 24353 | Under the plate that holds the vials | [Digi-Key](https://www.digikey.com/en/products/detail/keystone-electronics/24353/1532148) $0.86 at 10 | 14 | $12.04 |
 | Standoff M4, male-female, 35 mm | From that plate to the lid | not found | 14 | |
 | Thumb nut M4: Essentra 08M040070TNB | Holds the lid | Digi-Key 145-08M040070TNB-ND, $0.43 | 14 | $6.02 |
-| Cast acrylic or plywood, 6 mm, 12 x 24 in | Tray floor, tray holes, head plate | McMaster [8560K355](https://www.mcmaster.com/product/8560K355/): price not read ($25.36 for 12 x 12 in) | 2 | |
-| Cast acrylic, 3 mm, 12 x 24 in | Lid, wash clamps | McMaster [8560K257](https://www.mcmaster.com/product/8560K257/): price not read | 1 | |
+| Clear cast acrylic, 1/4 in, 12 x 24 in: McMaster 8560K355 | Tray floor and head plate, from one sheet | [McMaster](https://www.mcmaster.com/product/8560K355/): price not read; $25.36 for 12 x 12 in, so about $50 | 1 | about $50 |
+| Black Delrin (acetal), 1/4 in, 12 x 24 in: McMaster 8575K215 | Tray holes | [McMaster](https://www.mcmaster.com/product/8575K215/): price not read; [8575K115](https://www.mcmaster.com/product/8575K115/), 12 x 12 in, is $50.16, so about $95 | 1 | about $95 |
+| Clear cast acrylic, 1/8 in, 12 x 24 in: McMaster 8560K257 | Lid and wash clamps, from one sheet | [Fisher](https://www.fishersci.com/shop/products/acrylic-sheet-12x24x1-8/NC1890130) resells it at $36.45 | 1 | $36.45 |
 | Microswitch with lever: SS-5GL | Tray home, head up, head down | [Digi-Key](https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/SS-5GL/272367) $2.09 | 3 | $6.27 |
 | Hall switch, open drain: Allegro A1120EUA-T | Read the row's number | Digi-Key $1.35 | 3 | $4.05 |
 | Magnet, 1/8 x 1/16 in, 10: K&J D21 | In the tray's floor: nine as set | [K&J](https://kjmagnetics.com/proddetail.asp?prod=d21) $1.32 | 1 | $1.32 |
@@ -219,10 +220,10 @@ For the stage as set: 2 rows of six, 5 sets. Counts and lengths are those of
 | Needles, 20 gauge, 2 in, 6: Hamilton 90020 | Inlets | [Hamilton](https://www.hamiltoncompany.com/needles/90020): not found | 2 | |
 | Male luer lock to 1/16 in barb, 10: McMaster 51525K141 | One on every needle's hub | [McMaster](https://www.mcmaster.com/product/51525K141/): price not read | 3 | |
 | Caps with septa, 100: Wheaton W240844 | One per vial, 60 as set | [Thomas Scientific](https://www.thomassci.com/Laboratory-Supplies/Caps/_/Polypropylene-Open-Top-Screw-Caps) $192.80 | 1 | $192.80 |
-| **Sum of the prices found** | | | | **about $695** |
+| **Sum of the prices found** | | | | **about $875** |
 
-* **About $360 of that is the stage itself**; the rest is needles and caps,
-  which test 1 buys anyway. A dozen kinds of part have no price here.
+* **About $540 of that is the stage itself**, $180 of it the three sheets;
+  the rest is needles and caps, which test 1 buys anyway. A dozen kinds of part have no price here.
 * **Have already:** posts, needle clamps, the carrier tube, tubing, and
   probably the extrusion.
 * **A first test with one row and two sets** needs rails of 200 mm, a 200 mm
@@ -236,16 +237,36 @@ For the stage as set: 2 rows of six, 5 sets. Counts and lengths are those of
 
 `make` writes these to `out/laser/`, at full size in mm, for the stage as
 set. Red lines are cuts. A build fails if one does not fit the laser's bed
-(`stage.laser_x`, `stage.laser_y`: **a guess of 600 x 400 mm**, set it to the
-lab's), or if two holes are closer than 0.8 mm.
+(`stage.laser_x`, `stage.laser_y`: 12 x 24 in, the sheets bought; set it to
+the lab's if that is smaller), or if two holes are closer than 0.8 mm.
 
 | File | Size as set | Sheet | What it is |
 |---|---|---|---|
-| `stage_tray_floor.svg` | 202 x 400 mm | 6 mm | The vials stand on it. Holes for the four blocks, the leadscrew's nut, the standoffs, and the magnets that number the rows |
-| `stage_tray_holes.svg` | 202 x 400 mm | 6 mm | Holds the vials upright, 20 mm above the floor, with an opening for each wash block. Only 1.4 mm between holes: plywood or acetal, not acrylic |
-| `stage_lid.svg` | 202 x 400 mm | 3 mm | A 3.5 mm hole per needle. Countersink them from above by hand |
-| `stage_head_plate.svg` | 253 x 104 mm | 6 mm | The needle bars hang under it, and it presses the outlet hubs down. Holes for the fittings, the inlet tubes and the posts |
-| `stage_wash_clamp.svg` | 175 x 27 mm | 3 mm | Holds a silicone strip on a wash block. One per row |
+| `stage_tray_floor.svg` | 202 x 400 mm | A: 1/4 in acrylic | The vials stand on it. Holes for the four blocks, the leadscrew's nut, the standoffs, and the magnets that number the rows |
+| `stage_head_plate.svg` | 253 x 104 mm | A | The needle bars hang under it, and it presses the outlet hubs down. Holes for the fittings, the inlet tubes and the posts |
+| `stage_tray_holes.svg` | 202 x 400 mm | B: 1/4 in acetal | Holds the vials upright, 20 mm above the floor, with an opening for each wash block |
+| `stage_lid.svg` | 202 x 400 mm | C: 1/8 in acrylic | A 3.5 mm hole per needle. Countersink them from above by hand |
+| `stage_wash_clamp.svg` | 175 x 27 mm | C | Holds a silicone strip on a wash block. One per row |
+
+* **Three sheets of 12 x 24 in.** Two 202 x 400 mm plates do not fit on one
+  sheet either way, so each large plate has its own. The rest of A, 305 x
+  210 mm at one end, takes the head plate, and the rest of C, a strip 103 mm
+  wide, the two wash clamps, with 5 cm or more to spare around each. The
+  tray's plates are 400 mm long at most, for every number of rows and sets
+  that fits the room.
+* **Why acrylic:** it cuts cleanly, is flat, and lets the vials be seen
+  through the lid. Cast rather than extruded: it cracks less around holes.
+* **Why acetal for the tray holes:** there is only 1.4 mm of sheet between
+  two vials' holes, which acrylic cracks at. Acetal bends instead, cuts
+  cleanly on a CO2 laser, and takes up little odor. It gives off
+  formaldehyde as it is cut, so check that the lab's laser allows it. If not,
+  1/4 in baltic birch plywood, which McMaster does not sell, is $6.95 for
+  12 x 24 in at [OnlineMetals](https://www.onlinemetals.com/en/buy/0-25-inch-baltic-birch-plywood/pid/mp-00041688);
+  wood takes up odor, which matters if a vial leaks.
+* **Thickness:** `stage.sheet` and `stage.lid_sheet` are the sheets' 6.35
+  and 3.175 mm. Cast acrylic may be up to 0.7 mm off: measure the sheets, set
+  these, and build again. At the thinnest McMaster allows, the lid is 0.3 mm
+  above the wash clamps, and the build says so.
 
 A laser's cut is 0.1 to 0.2 mm wide, so holes come out that much larger. The
 holes for vials (28.0 mm) and for needles assume the sizes in septum.py, of
