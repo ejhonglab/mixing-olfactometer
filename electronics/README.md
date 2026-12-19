@@ -11,11 +11,19 @@ schematics, the placement and the tracks are written by the scripts in
 rule violations, nothing unconnected, and the board matches the schematics. That
 shows it is consistent, not that it is right. Read "Before ordering" first.
 
-![The board as KiCad draws it with its parts](../docs/driver_board_3d.png)
+![The board as JLCPCB delivers it, as KiCad draws it](../docs/driver_board_from_jlc.png)
+
+As JLCPCB delivers it: the 183 parts it places, and bare holes for the rest.
+
+![The same with the parts that are soldered by hand](../docs/driver_board_3d.png)
+
+And with the 21 that are then soldered by hand (`olf_driver/fab/by_hand.csv`):
+the connectors, the fuse clips, the socket strips for the stepper modules and
+the two programming headers.
 
 KiCad's library has no 3D model for the USB socket, the fuse clips, the
 self-resetting fuses (of the flow controllers' ports), the two buttons and the sockets of the stepper modules.
-In the picture those five are plain blocks of the outer sizes in their data
+In the pictures those five are plain blocks of the outer sizes in their data
 sheets, drawn by `gen/shapes.py`: they show what stands where and how high,
 and are not drawings to check a fit against. The fuse is in its clips, the
 stepper modules are not plugged in, and the three connectors that are not
@@ -670,7 +678,7 @@ one way or the other.
 | `gen/jlc_check.py` | Checks the angles in the placement file against JLCPCB's footprints. Not part of `build.sh`: it reads the footprints from `tools/dl/easyeda/`, where they have to be saved first, one file for each part number. It names the address of any that is missing |
 | `build.sh` | All of it, with KiCad's checks. About two minutes |
 | `gen/shapes.py` | Draws the parts KiCad has no 3D model of, as plain blocks, into `olf_driver/shapes/` |
-| `render.sh` | The two pictures above, from the built board |
+| `render.sh` | The three pictures above, from the built board. `gen/bare.py` writes it the copy of the board without the parts that are soldered by hand |
 
 `fab/schematic.pdf` has the schematics for reading without KiCad. Every pin
 ends in a named label there, rather than in drawn wires.
