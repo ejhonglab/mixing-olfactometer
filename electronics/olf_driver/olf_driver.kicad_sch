@@ -156,6 +156,36 @@
 			)
 		)
 	)
+	(sheet
+		(at 170 95)
+		(size 55 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.15) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "a97c8f7c-2539-5d5a-9635-1ff3c7da592c")
+		(property "Sheetname" "The valve drivers' fuses"
+			(at 170 94.2 0)
+			(effects
+				(font (size 1.5 1.5))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "fuses.kicad_sch"
+			(at 170 120.8 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "olf_driver"
+				(path "/2d675d71-c7b9-5233-9782-e24785520ea5" (page "7"))
+			)
+		)
+	)
 	(sheet_instances
 		(path "/" (page "1"))
 	)

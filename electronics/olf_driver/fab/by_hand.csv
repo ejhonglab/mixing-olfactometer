@@ -23,3 +23,4 @@ PRESSURE 2,WJ15EDGRC-3.81-03P,C8406,"PhoenixContact_MC_1,5_3-G-3.81_1x03_P3.81mm
 TRIGGER,WJ15EDGRC-3.81-06P,C7246,"PhoenixContact_MC_1,5_6-G-3.81_1x06_P3.81mm_Horizontal",J7,1,no: only if wanted
 VALVES 1-6,DS1037-09FNAKT74-0CC,C75749,DSUB-9_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm,J8,1,yes
 VALVES 7-12,DS1037-09FNAKT74-0CC,C75749,DSUB-9_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm,J9,1,yes
+more current,a resistor: see the README,,R_0603_1608Metric,R51 R56 R61,3,no: only if wanted

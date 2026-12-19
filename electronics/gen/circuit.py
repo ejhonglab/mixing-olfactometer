@@ -47,7 +47,7 @@ MFC_PORTS = 4
 # The three valve drivers, each next to the pins of the controller that feed it: x, y, angle.
 # Their outputs cross the board to the connectors on the bottom layer.
 DRIVERS = [(50.0, 84.0, 270), (33.0, 84.0, 270), (20.0, 59.0, 180)]
-FUSES = [(54.92, 72.85, 180), (21.92, 77.35, 270), (21.15, 46.92, 270)]  # the fuse of each: its pad 1 is on the valves' supply
+FUSE_AT = [(64.0, 56.0), (76.0, 56.0), (64.0, 73.0)]  # the electronic fuse of each (U14 to U16), in the middle of the board: its middle
 
 # Arduino Mega pin of each valve output, in order, and the ATmega2560 port pin
 # it is.  Outputs 1 to 18 are the pins the 18-valve rig uses now (37 to 53,
@@ -166,11 +166,13 @@ def build() -> Board:
     d.sheet("valves", "Valve outputs")
     d.sheet("selector", "Selector controller (Arduino Nano compatible) and steppers", "A2")
     d.sheet("mfc", "Serial ports for flow controllers")
+    d.sheet("fuses", "The valve drivers' fuses")
     power(d)
     valve_mcu(d)
-    valves(d)
+    drivers, cin = valves(d)
     selector(d)
     mfc(d)
+    fuses(d, drivers, cin)  # last, so that the parts that were there before keep their references
     d.classes.update({n: "Power" for n in d.nets() if n.startswith(("VVALVE", "VMFC")) or (n.startswith("M") and n[1:2].isdigit())})
     d.classes.update({n: "Feed" for n in d.nets() if n.startswith("VVALVE") and n not in ("VVALVE", "VVALVE_S")})
     d.classes.update({n: "Supply" for n in ("+5V", "+3V3", "VBUS", "+1V8", "+3V3_PHY", "+3V3_PLL", "AVCC_V", "AVCC_S")})
@@ -391,6 +393,7 @@ def valve_mcu(d: Board) -> None:
     for n, pin in enumerate(VALVE_PINS, 1):
         u[MEGA_PINS[pin]] = f"IN{n}"
     u.connect(PB7="V_D13", PF0="V_A0", PF1="V_A1", PF2="V_A2")
+    u.connect(PF3="V_A3", PK0="V_A8", PK1="V_A9", PK2="V_A10", PK3="V_A11")  # the valves' supply, and their fuses
     for (pin, port) in TRIGGER_PINS:
         u[port] = f"V_D{pin}"
     u.open_rest()
@@ -446,17 +449,20 @@ def valve_mcu(d: Board) -> None:
 
 
 # ----------------------------------------------------------------------
-def valves(d: Board) -> None:
+def valves(d: Board) -> tuple[list, list]:
+    """Returns the three drivers, and their three large capacitors, which are at the drivers' fuses and on their sheet."""
     s = "valves"
     d.text(s, g(8), g(6), "Each output switches the valve supply onto its valve. The valves' other wires share GND (pins 7 to 9 of each cable).")
-    fuses = []
+    d.text(s, g(8), g(9), "Each driver's supply comes through a fuse of its own: see their sheet.")
+    drivers, cin = [], []
     for k in range(3):
         x, y = g(24 + 52 * k), g(24)
         supply = f"VVALVE{k + 1}"
         u = d.part("U", "tbd62783", s, (x, y), pos=DRIVERS[k]).connect(VCC=supply, GND="GND")
-        fuses.append(d.r(s, x - g(4), y - g(12), "ptc_24", "VVALVE_S", supply, prefix="F", pos=FUSES[k]))
-        d.caps(s, x + g(12), y - g(10), ["c100n", "c10u50"], supply, near=u)
-        d.flag(s, x + g(6), y - g(14), supply)
+        drivers.append(u)
+        d.caps(s, x + g(12), y - g(10), ["c100n"], supply, near=u)
+        # in front of the fuse, not behind it: behind it, it would empty itself into a short past the fuse
+        cin.append(d.c("fuses", g(10 + 44 * k), g(34), "c10u50", "VVALVE_S", pos=(FUSE_AT[k][0] - 2.0, FUSE_AT[k][1] - 4.4, 0)))
         for i in range(8):
             n = 8 * k + i + 1
             u[f"I{i + 1}"] = f"IN{n}"
@@ -480,12 +486,13 @@ def valves(d: Board) -> None:
     a.connect(**{"+": "VVALVE", "-": "VVALVE_S", "V+": "VVALVE", "GND": "GND", "1": "VALVE_I"})
     c = d.c(s, x + g(40), y - g(2), "c100n", "VVALVE", pos=(15.6, 19.05, 180))
     r = d.r(s, x + g(40), y + g(6), "r20k", "VALVE_I", "GND", pos=(15.6, 17.15, 180))
-    valve_supply_tracks(d, sh.ref, jp.ref, a.ref, c.ref, r.ref, [f.ref for f in fuses])
+    valve_supply_tracks(d, sh.ref, jp.ref, a.ref, c.ref, r.ref)
     d.r(s, x + g(54), y + g(2), "r10k", "VALVE_I", "V_A2")
     d.c(s, x + g(66), y + g(4), "c10n", "V_A2")
+    return drivers, cin
 
 
-def valve_supply_tracks(d: Board, sh: str, jp: str, amp: str, c: str, r: str, fuses: list[str]) -> None:
+def valve_supply_tracks(d: Board, sh: str, jp: str, amp: str, c: str, r: str) -> None:
     """The valves' supply, all laid by hand: from the supply terminal to the fuse, through the resistor that
     measures the current, and on the bottom layer to the three drivers' fuses."""
     d.track("VIN_RAW", "J1.1", (18.54, 10.8), (16.5, 12.84), (16.5, 22.5), (15.0, 24.0), (15.0, 25.5), (10.0, 25.5), width=2.0, layer="B.Cu")
@@ -504,14 +511,97 @@ def valve_supply_tracks(d: Board, sh: str, jp: str, amp: str, c: str, r: str, fu
     d.track("GND", f"{r}.2", (13.9, 18.1))
     d.ground(f"{c}.2", (13.9, 18.1))
     d.track("VALVE_I", f"{r}.1", f"{amp}.1", width=0.2)
-    # after the resistor: down, through two vias at a time, and along the bottom layer past the three fuses
-    feeds = [((26.4, 21.3), (27.4, 21.3)), ((58.6, 72.2), (58.6, 73.5)), ((21.3, 73.7), (22.5, 73.7)), ((20.6, 43.3), (21.7, 43.3))]
-    for pad, vias in zip([f"{sh}.2"] + [f"{f}.1" for f in fuses], feeds):
-        for x, y in vias:
-            d.track("VVALVE_S", pad, (x, y), width=0.8)
-            d.via("VVALVE_S", x, y, wide=True)
-    d.track("VVALVE_S", (27.4, 21.3), (22.1, 21.3), (20.6, 22.8), (20.6, 43.3), (21.7, 43.3), width=1.0, layer="B.Cu")
-    d.track("VVALVE_S", (20.6, 43.3), (20.6, 73.0), (21.3, 73.7), (22.5, 73.7), (24.3, 75.5), (24.3, 77.5), (25.8, 79.0), (55.9, 79.0), (58.6, 76.3), (58.6, 72.2), width=1.0, layer="B.Cu")
+    # after the resistor: down through two vias, and along the bottom layer to a via at each of the three fuses
+    for x, y in ((26.4, 21.3), (27.4, 21.3)):
+        d.track("VVALVE_S", f"{sh}.2", (x, y), width=0.8)
+        d.via("VVALVE_S", x, y, wide=True)
+    (ax, ay), (bx, by), (cx, cy) = [(x - 5.0, y - 4.4) for x, y in FUSE_AT]
+    d.track("VVALVE_S", (27.4, 21.3), (22.1, 21.3), (20.6, 22.8), (20.6, 76.9), (22.7, 79.0), (cx - 2.9, 79.0), (cx, 76.1), (cx, cy), (ax, ay), (bx, by), width=1.0, layer="B.Cu")
+
+
+def fuses(d: Board, drivers: list, cin: list) -> None:
+    """An electronic fuse (TPS26600) in the supply of each valve driver, which has no protection of its own."""
+    s = "fuses"
+    d.text(s, g(8), g(6), "Each valve driver's supply comes through a fuse that holds the current at its limit, and is off within a microsecond at twice that.")
+    d.text(s, g(8), g(9), "The limit is 12 / R in A, R in k: 0.31 A with 39 k, which the supply's voltage doubles to 0.62 A below 17 V, for 12 V valves.")
+    d.text(s, g(8), g(12), "For more: a resistor in the empty place of a fuse (as much again with 39 k, 0.6 A more with 20 k), or the bridge, for twice the limit at 24 V too.")
+    d.flag(s, g(8), g(20), "VVALVE_S")
+    for k, (cx, cy) in enumerate(FUSE_AT):
+        n = k + 1
+        x, y = g(30 + 44 * k), g(40)
+        ilim, rtn, sw, flt = f"ILIM{n}", f"RTN{n}", f"LIMIT{n}_SW", f"FUSE{n}_FLT"
+        u = d.part(f"U{14 + k}", "efuse", s, (x, y), pos=(cx, cy, 0))
+        u.connect(IN="VVALVE_S", UVLO="VVALVE_S", OVP=rtn, MODE=rtn, RTN=rtn, GND="GND", ILIM=ilim, OUT=f"VVALVE{n}")
+        u["~{FLT}"] = flt
+        u.open("~{SHDN}", "IMON", "dVdT", "NC")
+        ra = d.r(s, x + g(20), y + g(4), "r39k", ilim, rtn, pos=(cx + 3.8, cy + 4.2, 180))
+        rc = d.r(s, x + g(20), y + g(7), "r_slot", ilim, rtn, dnp=True, pos=(cx + 3.8, cy + 5.9, 180))
+        rb = d.r(s, x + g(20), y + g(10), "r39k", ilim, sw, pos=(cx + 3.8, cy + 7.6, 180))
+        q = d.part("Q", "nmos", s, (x + g(32), y + g(13)), pos=(cx + 0.3, cy + 7.6, 0)).connect(G="LIMIT_12V", D=sw, S=rtn)
+        d.r(s, x + g(20), y - g(2), "r10k", "+5V", flt, near=(u.ref, flt))
+        d.r(s, x + g(20), y - g(5), "r100k", flt, f"V_A{8 + k}", near=(u.ref, flt))
+        out = d.c(s, x + g(32), y - g(8), "c100n", f"VVALVE{n}", pos=(cx + 2.2, cy - 4.4, 180))
+
+        def at(dx: float, dy: float) -> tuple[float, float]:
+            return (round(cx + dx, 4), round(cy + dy, 4))
+
+        # By hand.  The supply: up from the bottom layer at the capacitor, and to pins 1 to 3.
+        d.track("VVALVE_S", at(-5.0, -4.4), f"{cin[k].ref}.1", width=0.8)
+        d.via("VVALVE_S", *at(-5.0, -4.4), wide=True)
+        d.track("VVALVE_S", f"{cin[k].ref}.1", at(-3.475, -3.1), f"{u.ref}.1", f"{u.ref}.2", f"{u.ref}.3")
+        d.ground(f"{cin[k].ref}.2", at(-0.525, -5.6))
+        d.track(f"VVALVE{n}", f"{u.ref}.15", f"{u.ref}.16", f"{out.ref}.1", width=0.4)
+        d.track("GND", f"{out.ref}.2", f"{cin[k].ref}.2")
+        d.track("GND", f"{u.ref}.9", at(3.9, 2.275), at(4.3, 2.6))
+        d.via("GND", *at(4.3, 2.6))
+        # The chip's own ground (RTN) is not the board's: that is how it stands a supply the wrong way round.
+        # Pins 5, 6 and 8 to the pad under the chip, and from there to the resistors and the transistor.
+        for pin in (5, 6, 8):
+            d.track(rtn, f"{u.ref}.{pin}", at(-1.5, {5: 0.325, 6: 0.975, 8: 2.275}[pin]))
+        d.track(rtn, at(1.2, 2.0), at(1.2, 4.2), f"{ra.ref}.2", f"{rc.ref}.2")
+        d.track(rtn, at(-1.0, 2.0), at(-1.0, 3.2), at(-2.2, 4.4), at(-2.2, 8.55), f"{q.ref}.2")
+        # The resistors that set the limit: the first always, the second through the transistor, and the empty place.
+        d.track(ilim, f"{u.ref}.11", at(5.4, 0.975), at(5.4, 7.6), f"{rb.ref}.1", width=0.2)
+        d.track(ilim, at(5.4, 4.2), f"{ra.ref}.1", width=0.2)
+        d.track(ilim, at(5.4, 5.9), f"{rc.ref}.1", width=0.2)
+        d.track(sw, f"{rb.ref}.2", f"{q.ref}.3", width=0.2)
+        d.track("LIMIT_12V", f"{q.ref}.1", at(-0.3, 4.9), width=0.2)
+        d.via("LIMIT_12V", *at(-0.3, 4.9))
+
+    # Which limit: a transistor that is on above 17 V takes the gates of the three others to GND.
+    d.text(s, g(8), g(80), "Above about 17 V the first transistor is on, and the other three, which add the second resistor to each fuse, are off. The bridge keeps them on.")
+    d.text(s, g(8), g(83), "To the controller: A3 the supply's voltage, a sixth of it; A11 high while the limit is the double one; A8 to A10 low while fuse 1 to 3 is off or limiting.")
+    x, y = g(20), g(92)
+    top = d.r(s, x, y, "r100k", "VVALVE_S", "LIMIT_B", pos=(73.5, 68.2, 0))
+    d.r(s, x + g(14), y, "r3k6", "LIMIT_B", "GND", pos=(77.0, 68.2, 0))
+    d.r(s, x + g(28), y, "jumper_open", "LIMIT_B", "GND", prefix="JP17", pos=(80.6, 68.2, 0))
+    d.part("Q", "npn", s, (x + g(8), y + g(10)), pos=(77.6, 71.3, 0)).connect(B="LIMIT_B", E="GND", C="LIMIT_12V")
+    up = d.r(s, x + g(22), y + g(7), "r100k", "VVALVE_S", "LIMIT_12V", pos=(73.5, 69.9, 0))
+    d.r(s, x + g(36), y + g(7), "r100k", "LIMIT_12V", "GND", pos=(73.5, 71.6, 0))
+    d.r(s, x + g(36), y + g(10), "c100n_r", "LIMIT_12V", "GND", prefix="C", pos=(73.5, 75.0, 0))
+    d.r(s, x + g(50), y + g(7), "r100k", "LIMIT_12V", "V_A11", pos=(73.5, 73.3, 0))
+    sense = d.r(s, x + g(70), y, "r100k", "VVALVE_S", "V_A3", pos=(73.5, 76.7, 0))
+    d.r(s, x + g(84), y, "r20k", "V_A3", "GND", pos=(77.0, 76.7, 0))
+    d.r(s, x + g(84), y + g(3), "c100n_r", "V_A3", "GND", prefix="C", pos=(77.0, 75.0, 0))
+    # By hand: the supply to these, down between the first two fuses.
+    (ax, ay), (bx, by), (cx, cy) = FUSE_AT
+    d.track("VVALVE_S", (bx - 5.0, by - 4.4), (bx - 5.0, 76.7), f"{sense.ref}.1", width=0.4)
+    d.track("VVALVE_S", (bx - 5.0, 68.2), f"{top.ref}.1", width=0.4)
+    d.track("VVALVE_S", (bx - 5.0, 69.9), f"{up.ref}.1", width=0.4)
+    # And from each fuse to its driver: on the bottom layer, in lanes beside the supply's own track.  The third
+    # ends beyond that track, and crosses it on top.
+    lanes = [
+        [(ax + 4.3, ay - 2.275), (60.2, ay - 2.275), (60.2, 76.6), (56.6, 80.2), (43.7, 80.2)],
+        [(bx + 4.3, by - 2.275), (81.6, 55.0), (81.6, 59.8), (61.4, 59.8), (61.4, 77.8), (57.8, 81.4), (26.7, 81.4)],
+        [(cx + 4.3, cy - 2.275), (62.6, cy - 2.275), (62.6, 78.3), (58.3, 82.6), (25.5, 82.6), (23.1, 80.2), (22.2, 80.2), (19.4, 77.4), (19.4, 52.3)],
+    ]
+    for n, (lane, u) in enumerate(zip(lanes, drivers), 1):
+        net = f"VVALVE{n}"
+        d.track(net, f"U{13 + n}.16", lane[0], width=0.4)
+        d.track(net, *lane, width=0.6, layer="B.Cu")
+        d.track(net, lane[-1], *([(24.65, 52.3)] if n == 3 else []), f"{u.ref}.9", width=0.4)
+        for x, y in (lane[0], lane[-1]):
+            d.via(net, x, y)
 
 
 # ----------------------------------------------------------------------
@@ -620,7 +710,7 @@ def mfc(d: Board) -> None:
         x, y = g(100), g(20 + 14 * i)
         j = d.part("J", "term381_4", s, (x, y), 180, value=f"MFC {i + 1}", pos=top(MFC_X[i], 4))
         j.connect(Pin_1=f"VMFC{i + 1}", Pin_2="GND", Pin_3="RS232_TX", Pin_4="RS232_RX")
-        d.r(s, x + g(16), y - g(3), "ptc_24", "VIN", f"VMFC{i + 1}", prefix="F", pos=(MFC_X[i] - 4.0, 14.75, 0))
+        d.r(s, x + g(16), y - g(3), "ptc_24", "VIN", f"VMFC{i + 1}", prefix=f"F{6 + i}", pos=(MFC_X[i] - 4.0, 14.75, 0))
     d.text(s, g(86), g(74), "Terminals: 1 supply, 2 GND, 3 to the controller's RX, 4 from its TX")
 
     d.text(s, g(8), g(84), "RS-485, half duplex. It only transmits once TXDEN is turned on in the settings memory.")

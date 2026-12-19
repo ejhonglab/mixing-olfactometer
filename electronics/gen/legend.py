@@ -309,6 +309,12 @@ def draw(lay) -> None:
     s.label("LEDS", around(C.LED_BRIDGE[0], C.LED_BRIDGE[1] + 2.2))
     c = courtyard(lay.fps["JP15"])
     s.label("NO SENSE", around((c[0] + c[2]) / 2, c[3] + 0.9))
+    c = courtyard(lay.fps["JP17"])
+    s.label("LIMIT X2", around((c[0] + c[2]) / 2, c[3] + 0.9))
+    # the three places left empty for a resistor that raises a fuse's limit
+    for n, ref in enumerate(sorted((p.ref for p in lay.d.parts.values() if p.value == C.PART["r_slot"][1]), key=lambda r: int(r[1:])), 1):
+        c = courtyard(lay.fps[ref])
+        s.label(f"+{n}", around(c[2] + 1.2, (c[1] + c[3]) / 2, wide=0.5))
 
 
 def finish(lay) -> None:

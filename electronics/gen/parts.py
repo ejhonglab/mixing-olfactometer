@@ -2,8 +2,8 @@
 manufacturer's number, and whether it is soldered by hand.
 
 The JLCPCB numbers were read from jlcpcb.com on 2026-12-16, and those of the
-valves' current sensor on 2026-12-18.  Parts without a
-number are fitted by hand, or not at all.
+valves' current sensor and of the valve drivers' fuses on 2026-12-18.  Parts
+without a number are fitted by hand, or not at all.
 
 ``JLC_TURN`` is how far JLCPCB's footprint of each placed part is turned from
 KiCad's: ``jlc_check.py`` finds it, and fails if a number here is wrong.
@@ -11,6 +11,8 @@ KiCad's: ``jlc_check.py`` finds it, and fails if a number here is wrong.
 
 FP = {
     "r0603": "Resistor_SMD:R_0603_1608Metric",
+    "sot23": "Package_TO_SOT_SMD:SOT-23",
+    "htssop16": "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.66x2.46mm",
     "r2512": "Resistor_SMD:R_2512_6332Metric",
     "c0603": "Capacitor_SMD:C_0603_1608Metric",
     "c0805": "Capacitor_SMD:C_0805_2012Metric",
@@ -67,6 +69,9 @@ PART = {
     "ft4232": ("Interface_USB:FT4232H", "FT4232HL", "Package_QFP:LQFP-64_10x10mm_P0.5mm", "C56742", "FT4232HL-REEL", False),
     "tbd62783": ("Transistor_Array:TBD62783A", "TBD62783AFWG", "Package_SO:SOIC-18W_7.5x11.6mm_P1.27mm", "C146353", "TBD62783AFWG,EL", False),
     "ina169": ("Amplifier_Current:INA169", "INA169", "Package_TO_SOT_SMD:SOT-23-5", "C44322", "INA169NA/3K", False),
+    "efuse": ("Power_Management:TPS26600PWP", "TPS26600", "htssop16", "C544399", "TPS26600PWPR", False),
+    "nmos": ("Transistor_FET:2N7002", "2N7002", "sot23", "C8545", "2N7002", False),
+    "npn": ("Transistor_BJT:MMBT3904", "MMBT3904", "sot23", "C20526", "MMBT3904", False),
     "buffer": ("74xx:74AHCT125", "SN74AHCT125PWR", "Package_SO:TSSOP-14_4.4x5mm_P0.65mm", "C36365", "SN74AHCT125PWR", False),
     "max3232": ("Interface_UART:MAX3232", "SP3232EEY", "Package_SO:TSSOP-16_4.4x5mm_P0.65mm", "C13482", "SP3232EEY-L/TR", False),
     "sp3485": ("Interface_UART:SP3485EN", "SP3485EN", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "C8963", "SP3485EN-L/TR", False),
@@ -94,6 +99,9 @@ PART = {
     "r12k": ("Device:R", "12k 1%", "r0603", "C22790", "0603WAF1202T5E", False),
     "r20k": ("Device:R", "20k 1%", "r0603", "C4184", "0603WAF2002T5E", False),
     "r100k": ("Device:R", "100k", "r0603", "C25803", "0603WAF1003T5E", False),
+    "r39k": ("Device:R", "39k 1%", "r0603", "C23153", "0603WAF3902T5E", False),
+    "r3k6": ("Device:R", "3.6k 1%", "r0603", "C22980", "0603WAF3601T5E", False),
+    "r_slot": ("Device:R", "more current", "r0603", "", "a resistor: see the README", False),  # a place left empty
     "shunt": ("Device:R", "0.2 1% 3W", "r2512", "C2903473", "HoJLR2512-3W-200mR-1%", False),
     "ferrite": ("Device:FerriteBead", "600R@100MHz", "fb0603", "C1002", "GZ1608D601TF", False),
     "led_green": ("Device:LED", "green", "led0805", "C2297", "KT-0805G", False),
@@ -146,4 +154,8 @@ JLC_TURN = {
     **{n: 0 for n in ("C22962", "C21190", "C4190", "C25804", "C22790", "C25803", "C22787")},
     **{n: 0 for n in ("C2903473", "C4184", "C57112")},
     "C44322": 180,  # INA169NA/3K, SOT-23-5
+    "C544399": 270,  # TPS26600PWPR, HTSSOP-16
+    "C8545": 180,  # 2N7002, SOT-23
+    "C20526": 180,  # MMBT3904, SOT-23
+    **{n: 0 for n in ("C23153", "C22980")},
 }

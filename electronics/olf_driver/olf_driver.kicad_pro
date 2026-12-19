@@ -550,19 +550,19 @@
       },
       {
         "netclass": "Feed",
-        "pattern": "/Valve outputs/VVALVE1"
+        "pattern": "VVALVE1"
       },
       {
         "netclass": "Feed",
-        "pattern": "/Valve outputs/VVALVE2"
+        "pattern": "VVALVE2"
       },
       {
         "netclass": "Feed",
-        "pattern": "/Valve outputs/VVALVE3"
+        "pattern": "VVALVE3"
       },
       {
         "netclass": "Power",
-        "pattern": "/Valve outputs/VVALVE_S"
+        "pattern": "VVALVE_S"
       },
       {
         "netclass": "Short",

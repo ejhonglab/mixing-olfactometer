@@ -492,126 +492,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:Polyfuse"
-			(pin_numbers (hide yes))
-			(pin_names (offset 0))
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "F"
-				(at -2.54 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Value" "Polyfuse"
-				(at 2.54 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Footprint" ""
-				(at 1.27 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-					(justify left)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "ki_keywords" "resettable fuse PTC PPTC polyfuse polyswitch"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "ki_fp_filters" "*polyfuse* *PTC*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(symbol "Polyfuse_0_1"
-				(polyline
-					(pts (xy -1.524 2.54) (xy -1.524 1.524) (xy 1.524 -1.524) (xy 1.524 -2.54))
-					(stroke (width 0) (type default))
-					(fill (type none))
-				)
-				(rectangle
-					(start -0.762 2.54)
-					(end 0.762 -2.54)
-					(stroke (width 0.254) (type default))
-					(fill (type none))
-				)
-				(polyline
-					(pts (xy 0 2.54) (xy 0 -2.54))
-					(stroke (width 0) (type default))
-					(fill (type none))
-				)
-			)
-			(symbol "Polyfuse_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name ""
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-					(number "1"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name ""
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-					(number "2"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:C"
 			(pin_numbers (hide yes))
 			(pin_names (offset 0.254))
@@ -723,93 +603,6 @@
 							(font (size 1.27 1.27))
 						)
 					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "power:PWR_FLAG"
-			(power global)
-			(pin_numbers (hide yes))
-			(pin_names (offset 0) (hide yes))
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#FLG"
-				(at 0 1.905 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Value" "PWR_FLAG"
-				(at 0 3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "Description" "Special symbol for telling ERC where power comes from"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "ki_keywords" "flag power"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(symbol "PWR_FLAG_0_0"
-				(pin power_out line
-					(at 0 0 90)
-					(length 0)
-					(name ""
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-					(number "1"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-				)
-			)
-			(symbol "PWR_FLAG_0_1"
-				(polyline
-					(pts (xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27))
-					(stroke (width 0) (type default))
-					(fill (type none))
 				)
 			)
 			(embedded_fonts no)
@@ -1721,13 +1514,14 @@
 		(stroke (width 0) (type default))
 		(uuid "a3bf1ef9-75e4-5233-8f8f-7f7e770d98b1")
 	)
-	(label "VVALVE1"
+	(global_label "VVALVE1"
+		(shape passive)
 		(at 60.96 45.72 90)
 		(effects
 			(font (size 1.27 1.27))
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "8c69ab08-7f85-59ee-bcbf-c1fca90f651d")
+		(uuid "be1cd403-a30a-5620-90d0-ae002c9ee0f0")
 	)
 	(wire
 		(pts (xy 60.96 76.2) (xy 60.96 78.74))
@@ -1893,100 +1687,6 @@
 		(uuid "19fe3f12-cdf9-5133-bd67-efa8c197d113")
 	)
 	(symbol
-		(lib_id "Device:Polyfuse")
-		(at 50.8 30.48 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4056b09a-fc38-5f52-9ce5-c901a5c0357e")
-		(property "Reference" "F3"
-			(at 53.1 30.48 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "1.1 A 33V"
-			(at 48.2 30.48 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "olf_driver:Fuse_1812_4532Metric"
-			(at 50.8 30.48 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 50.8 30.48 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
-			(at 50.8 30.48 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C269134"
-			(at 50.8 30.48 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "SMD1812B110TF/33"
-			(at 50.8 30.48 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "70a78ae4-e3a6-565c-b2b8-a1c7826f27e1"))
-		(pin "2" (uuid "87d3b1d5-3a45-5b6c-a415-6e957760191b"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "F3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 46.99 30.48) (xy 44.45 30.48))
-		(stroke (width 0) (type default))
-		(uuid "19d3a8de-5684-5d71-af71-114335be8d36")
-	)
-	(label "VVALVE_S"
-		(at 44.45 30.48 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "d59e3655-ecac-54f1-bdb7-6d4970353105")
-	)
-	(wire
-		(pts (xy 54.61 30.48) (xy 57.15 30.48))
-		(stroke (width 0) (type default))
-		(uuid "cc7a2a47-6be9-5b00-8bf8-690731b5ddd9")
-	)
-	(label "VVALVE1"
-		(at 57.15 30.48 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "410d9228-1d71-5e9c-b53e-ab1a73ffc930")
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 91.44 35.56 0)
 		(unit 1)
@@ -2059,13 +1759,14 @@
 		(stroke (width 0) (type default))
 		(uuid "32feab9f-7091-58d4-99da-5ed2af693c63")
 	)
-	(label "VVALVE1"
+	(global_label "VVALVE1"
+		(shape passive)
 		(at 91.44 29.21 90)
 		(effects
 			(font (size 1.27 1.27))
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "d1ac9f46-2855-539d-b0ae-9eeea6126f3e")
+		(uuid "359caa84-c34e-5b55-b829-ad10a10df66d")
 	)
 	(wire
 		(pts (xy 91.44 39.37) (xy 91.44 41.91))
@@ -2125,214 +1826,6 @@
 				)
 			)
 		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 101.6 35.56 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0d97c0a3-9ba1-5944-8f00-ecbce36c1133")
-		(property "Reference" "C41"
-			(at 105.6 34.56 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10u 50V"
-			(at 105.6 36.86 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 101.6 35.56 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.6 35.56 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 101.6 35.56 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C13585"
-			(at 101.6 35.56 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "CL31A106KBHNNNE"
-			(at 101.6 35.56 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "438ef5dc-ed7b-5001-a915-9db6b2b547af"))
-		(pin "2" (uuid "35adf46d-3088-5837-bd89-d7fbefbf92c5"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "C41")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 101.6 31.75) (xy 101.6 29.21))
-		(stroke (width 0) (type default))
-		(uuid "5b24e018-c793-574e-b17d-1e32475677b8")
-	)
-	(label "VVALVE1"
-		(at 101.6 29.21 90)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "6e8e43f1-d76e-5831-ad08-9b2a7a9b6727")
-	)
-	(wire
-		(pts (xy 101.6 39.37) (xy 101.6 41.91))
-		(stroke (width 0) (type default))
-		(uuid "83e3991e-d7cc-5004-bfc1-4457ce3bba81")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 101.6 41.91 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "b6101cad-9d86-5ba1-9b24-08bf105e116d")
-		(property "Reference" "#PWRVAL003"
-			(at 101.6 41.91 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 101.6 45.51 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 101.6 41.91 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.6 41.91 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 101.6 41.91 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "57927938-a4dc-5e54-82be-eaba53a22127"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL003")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 76.2 25.4 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "a1a82bfd-891a-5ded-afc1-43eb9d6db606")
-		(property "Reference" "#FLG8"
-			(at 76.2 25.4 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 76.2 21.4 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 76.2 25.4 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 76.2 25.4 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 76.2 25.4 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "ec296f74-0da8-5121-9b79-d0cbdc4c64a3"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#FLG8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 76.2 25.4) (xy 78.74 25.4))
-		(stroke (width 0) (type default))
-		(uuid "01591e54-3b1f-5fc1-ae12-c9e2983cf303")
-	)
-	(label "VVALVE1"
-		(at 78.74 25.4 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "40c13784-4317-54c9-8464-f08b422306cb")
 	)
 	(symbol
 		(lib_id "Transistor_Array:TBD62783A")
@@ -2535,13 +2028,14 @@
 		(stroke (width 0) (type default))
 		(uuid "fad37a67-4603-59f0-b4ea-8b690fe9a36d")
 	)
-	(label "VVALVE2"
+	(global_label "VVALVE2"
+		(shape passive)
 		(at 193.04 45.72 90)
 		(effects
 			(font (size 1.27 1.27))
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "b340e0d3-7f25-54d6-a982-1b1bae58038e")
+		(uuid "2234a289-25f0-52c3-8d96-7cfdaac16385")
 	)
 	(wire
 		(pts (xy 193.04 76.2) (xy 193.04 78.74))
@@ -2558,7 +2052,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "8a5c9610-fa5d-51b9-9c44-305d13629651")
-		(property "Reference" "#PWRVAL004"
+		(property "Reference" "#PWRVAL003"
 			(at 193.04 78.74 0)
 			(hide yes)
 			(effects
@@ -2596,7 +2090,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL004")
+					(reference "#PWRVAL003")
 					(unit 1)
 				)
 			)
@@ -2707,100 +2201,6 @@
 		(uuid "0f475089-f7b9-5701-9897-a6f974ced68a")
 	)
 	(symbol
-		(lib_id "Device:Polyfuse")
-		(at 182.88 30.48 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "38657e3e-335d-5504-a4db-dbac38b02bc2")
-		(property "Reference" "F4"
-			(at 185.18 30.48 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "1.1 A 33V"
-			(at 180.28 30.48 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "olf_driver:Fuse_1812_4532Metric"
-			(at 182.88 30.48 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 182.88 30.48 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
-			(at 182.88 30.48 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C269134"
-			(at 182.88 30.48 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "SMD1812B110TF/33"
-			(at 182.88 30.48 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "76470ff8-5a2e-5fd3-a6ef-f2518eadcca6"))
-		(pin "2" (uuid "323db1b4-4f0f-509c-8505-f33eb8b95f1b"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "F4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 179.07 30.48) (xy 176.53 30.48))
-		(stroke (width 0) (type default))
-		(uuid "71b83ca4-2156-5279-b58f-0d50a9e42030")
-	)
-	(label "VVALVE_S"
-		(at 176.53 30.48 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "2d895ed6-00c7-59f4-bf16-39866da928a9")
-	)
-	(wire
-		(pts (xy 186.69 30.48) (xy 189.23 30.48))
-		(stroke (width 0) (type default))
-		(uuid "931e083e-1be7-52cb-8ae9-228753f2edb2")
-	)
-	(label "VVALVE2"
-		(at 189.23 30.48 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "ce06f246-78bb-59e5-bc1e-108793ad4d30")
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 223.52 35.56 0)
 		(unit 1)
@@ -2873,13 +2273,14 @@
 		(stroke (width 0) (type default))
 		(uuid "f7350050-53ab-5898-b786-2352ab352b48")
 	)
-	(label "VVALVE2"
+	(global_label "VVALVE2"
+		(shape passive)
 		(at 223.52 29.21 90)
 		(effects
 			(font (size 1.27 1.27))
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "fcbc6350-2a7e-5975-8d66-909633284bf1")
+		(uuid "62a0f9f1-f59a-5846-9298-9839c218d014")
 	)
 	(wire
 		(pts (xy 223.52 39.37) (xy 223.52 41.91))
@@ -2896,7 +2297,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "b4dc21b3-04a3-5660-adcf-7b36d3c90bf9")
-		(property "Reference" "#PWRVAL005"
+		(property "Reference" "#PWRVAL004"
 			(at 223.52 41.91 0)
 			(hide yes)
 			(effects
@@ -2934,219 +2335,11 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL005")
+					(reference "#PWRVAL004")
 					(unit 1)
 				)
 			)
 		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 233.68 35.56 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bdebfdbc-46f5-540f-bb55-2bea4a212c4b")
-		(property "Reference" "C43"
-			(at 237.68 34.56 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10u 50V"
-			(at 237.68 36.86 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 233.68 35.56 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 233.68 35.56 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 233.68 35.56 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C13585"
-			(at 233.68 35.56 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "CL31A106KBHNNNE"
-			(at 233.68 35.56 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "0c6832ae-b987-52b0-a5f6-d7ba46bf3ecf"))
-		(pin "2" (uuid "dfb7dca1-59e6-5828-a71b-3cc3c477180f"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "C43")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 233.68 31.75) (xy 233.68 29.21))
-		(stroke (width 0) (type default))
-		(uuid "0a061f80-7fad-5fe4-a68d-45b25e9dd23f")
-	)
-	(label "VVALVE2"
-		(at 233.68 29.21 90)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "2d1117c6-44fa-54ab-8f9c-5115606436f2")
-	)
-	(wire
-		(pts (xy 233.68 39.37) (xy 233.68 41.91))
-		(stroke (width 0) (type default))
-		(uuid "5511bf15-9fdb-5bb8-8d86-b083efffd7fa")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 233.68 41.91 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "857033a7-cc77-584f-b905-607a691414a0")
-		(property "Reference" "#PWRVAL006"
-			(at 233.68 41.91 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 233.68 45.51 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 233.68 41.91 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 233.68 41.91 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 233.68 41.91 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "61279294-79bc-5f25-b9c7-8b8d79c0c131"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL006")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 208.28 25.4 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "a1d957e9-268b-559f-9185-9cb11df64f71")
-		(property "Reference" "#FLG9"
-			(at 208.28 25.4 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 208.28 21.4 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 208.28 25.4 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 208.28 25.4 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 208.28 25.4 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "a3d8c2fb-827f-5dac-afdc-d1bcb152f463"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#FLG9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 208.28 25.4) (xy 210.82 25.4))
-		(stroke (width 0) (type default))
-		(uuid "0c04084f-f9c6-5536-ac75-f9b4c80507e6")
-	)
-	(label "VVALVE2"
-		(at 210.82 25.4 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "aaee9378-c3cb-52a3-af62-c730110a452d")
 	)
 	(symbol
 		(lib_id "Transistor_Array:TBD62783A")
@@ -3349,13 +2542,14 @@
 		(stroke (width 0) (type default))
 		(uuid "f2e3b1f1-9a28-573e-b9ce-4c1d910164c6")
 	)
-	(label "VVALVE3"
+	(global_label "VVALVE3"
+		(shape passive)
 		(at 325.12 45.72 90)
 		(effects
 			(font (size 1.27 1.27))
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "37996ff4-39d7-5a67-ae45-ca89e1e05956")
+		(uuid "f4ed3ea9-2fe9-563a-b7af-c1c3bc74c75f")
 	)
 	(wire
 		(pts (xy 325.12 76.2) (xy 325.12 78.74))
@@ -3372,7 +2566,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "f8e41dae-d02b-5832-8dfc-d515fb25b590")
-		(property "Reference" "#PWRVAL007"
+		(property "Reference" "#PWRVAL005"
 			(at 325.12 78.74 0)
 			(hide yes)
 			(effects
@@ -3410,7 +2604,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL007")
+					(reference "#PWRVAL005")
 					(unit 1)
 				)
 			)
@@ -3521,100 +2715,6 @@
 		(uuid "02ca0e2c-abd8-5844-97f7-15442074c1e2")
 	)
 	(symbol
-		(lib_id "Device:Polyfuse")
-		(at 314.96 30.48 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "272de894-3048-53eb-a50e-2f31a3cd431b")
-		(property "Reference" "F5"
-			(at 317.26 30.48 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "1.1 A 33V"
-			(at 312.36 30.48 90)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "olf_driver:Fuse_1812_4532Metric"
-			(at 314.96 30.48 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 314.96 30.48 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
-			(at 314.96 30.48 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C269134"
-			(at 314.96 30.48 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "SMD1812B110TF/33"
-			(at 314.96 30.48 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "6f42e316-449e-5e32-9f13-31055d4395c2"))
-		(pin "2" (uuid "c155414d-baea-597d-b1c1-e4feb64d8ad0"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "F5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 311.15 30.48) (xy 308.61 30.48))
-		(stroke (width 0) (type default))
-		(uuid "a1a865d1-d4b9-53d0-8a8d-f21e2b809f7b")
-	)
-	(label "VVALVE_S"
-		(at 308.61 30.48 180)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right bottom)
-		)
-		(uuid "66f82585-e3ad-5e9f-bf76-19192a6b1ee7")
-	)
-	(wire
-		(pts (xy 318.77 30.48) (xy 321.31 30.48))
-		(stroke (width 0) (type default))
-		(uuid "0ed08261-1196-50e4-97cb-496f8753eb92")
-	)
-	(label "VVALVE3"
-		(at 321.31 30.48 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "a3041823-d567-5d13-bb34-3890d3529b7c")
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 355.6 35.56 0)
 		(unit 1)
@@ -3687,13 +2787,14 @@
 		(stroke (width 0) (type default))
 		(uuid "4ca271c8-078d-5fda-b971-d509514d7099")
 	)
-	(label "VVALVE3"
+	(global_label "VVALVE3"
+		(shape passive)
 		(at 355.6 29.21 90)
 		(effects
 			(font (size 1.27 1.27))
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "efe964d9-a817-52e7-a855-6fc52ef9ed0b")
+		(uuid "9ae0fa2b-180e-5e3a-a314-163fcf1e9ca8")
 	)
 	(wire
 		(pts (xy 355.6 39.37) (xy 355.6 41.91))
@@ -3710,7 +2811,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "5087d097-38a1-56ec-81ba-631da2648d0f")
-		(property "Reference" "#PWRVAL008"
+		(property "Reference" "#PWRVAL006"
 			(at 355.6 41.91 0)
 			(hide yes)
 			(effects
@@ -3748,219 +2849,11 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL008")
+					(reference "#PWRVAL006")
 					(unit 1)
 				)
 			)
 		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 365.76 35.56 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "23f22b0c-1e17-574c-8278-9dba5a0aa1f9")
-		(property "Reference" "C45"
-			(at 369.76 34.56 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "10u 50V"
-			(at 369.76 36.86 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 365.76 35.56 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 365.76 35.56 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 365.76 35.56 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C13585"
-			(at 365.76 35.56 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "CL31A106KBHNNNE"
-			(at 365.76 35.56 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "91ecf762-6a8c-529a-89ae-b91e57cd0f90"))
-		(pin "2" (uuid "fd0eedab-a00d-5a59-8a07-a88a4e564027"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "C45")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 365.76 31.75) (xy 365.76 29.21))
-		(stroke (width 0) (type default))
-		(uuid "da7b9de6-4706-548f-8871-1c6c1c188d3d")
-	)
-	(label "VVALVE3"
-		(at 365.76 29.21 90)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "38a482cb-474f-5d6a-afeb-60f57fa82cc5")
-	)
-	(wire
-		(pts (xy 365.76 39.37) (xy 365.76 41.91))
-		(stroke (width 0) (type default))
-		(uuid "c535f510-d771-5a3b-bf97-e00f25ef418f")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 365.76 41.91 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "0f821116-cd07-5351-bb3e-bda2ba1a8f49")
-		(property "Reference" "#PWRVAL009"
-			(at 365.76 41.91 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "GND"
-			(at 365.76 45.51 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 365.76 41.91 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 365.76 41.91 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 365.76 41.91 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "a9901be3-06df-5fc3-af66-324647f80969"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL009")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 340.36 25.4 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "77277bc0-caa6-58be-bffb-783b434d4919")
-		(property "Reference" "#FLG10"
-			(at 340.36 25.4 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 340.36 21.4 90)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 340.36 25.4 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 340.36 25.4 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 340.36 25.4 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "ef432150-77bb-5589-b2ad-6fd6f86c7adb"))
-		(instances
-			(project "olf_driver"
-				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#FLG10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 340.36 25.4) (xy 342.9 25.4))
-		(stroke (width 0) (type default))
-		(uuid "066fc921-e789-5d21-b20b-28fb5fee2178")
-	)
-	(label "VVALVE3"
-		(at 342.9 25.4 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "5d42d1cb-33cc-5d1f-bb59-c2452831a0d1")
 	)
 	(symbol
 		(lib_id "Connector:DE9_Socket_MountingHoles")
@@ -4138,7 +3031,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "d5746d0a-1f09-5d65-a6be-d0e3aed6ce1f")
-		(property "Reference" "#PWRVAL010"
+		(property "Reference" "#PWRVAL007"
 			(at 60.96 195.58 90)
 			(hide yes)
 			(effects
@@ -4176,7 +3069,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL010")
+					(reference "#PWRVAL007")
 					(unit 1)
 				)
 			)
@@ -4197,7 +3090,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "b2c0da1a-af66-5780-929d-057b2be6d3be")
-		(property "Reference" "#PWRVAL011"
+		(property "Reference" "#PWRVAL008"
 			(at 60.96 190.5 90)
 			(hide yes)
 			(effects
@@ -4235,7 +3128,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL011")
+					(reference "#PWRVAL008")
 					(unit 1)
 				)
 			)
@@ -4256,7 +3149,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "e0a90866-919e-56c7-a83c-13dc9030c324")
-		(property "Reference" "#PWRVAL012"
+		(property "Reference" "#PWRVAL009"
 			(at 60.96 185.42 90)
 			(hide yes)
 			(effects
@@ -4294,7 +3187,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL012")
+					(reference "#PWRVAL009")
 					(unit 1)
 				)
 			)
@@ -4315,7 +3208,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "4d7b774e-5ef2-5401-9c59-87d6e7912e0c")
-		(property "Reference" "#PWRVAL013"
+		(property "Reference" "#PWRVAL010"
 			(at 50.8 175.26 0)
 			(hide yes)
 			(effects
@@ -4353,7 +3246,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL013")
+					(reference "#PWRVAL010")
 					(unit 1)
 				)
 			)
@@ -4535,7 +3428,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "8a73bcaa-af10-5a49-99b4-e6e488241245")
-		(property "Reference" "#PWRVAL014"
+		(property "Reference" "#PWRVAL011"
 			(at 152.4 195.58 90)
 			(hide yes)
 			(effects
@@ -4573,7 +3466,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL014")
+					(reference "#PWRVAL011")
 					(unit 1)
 				)
 			)
@@ -4594,7 +3487,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "f165babb-5d8e-5cdc-b1c4-eeb37df13056")
-		(property "Reference" "#PWRVAL015"
+		(property "Reference" "#PWRVAL012"
 			(at 152.4 190.5 90)
 			(hide yes)
 			(effects
@@ -4632,7 +3525,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL015")
+					(reference "#PWRVAL012")
 					(unit 1)
 				)
 			)
@@ -4653,7 +3546,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "c7288777-567d-591f-a62b-e6924d9cbe06")
-		(property "Reference" "#PWRVAL016"
+		(property "Reference" "#PWRVAL013"
 			(at 152.4 185.42 90)
 			(hide yes)
 			(effects
@@ -4691,7 +3584,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL016")
+					(reference "#PWRVAL013")
 					(unit 1)
 				)
 			)
@@ -4712,7 +3605,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "51d0576a-138b-5f80-afba-9380e5c5f03e")
-		(property "Reference" "#PWRVAL017"
+		(property "Reference" "#PWRVAL014"
 			(at 142.24 175.26 0)
 			(hide yes)
 			(effects
@@ -4750,7 +3643,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL017")
+					(reference "#PWRVAL014")
 					(unit 1)
 				)
 			)
@@ -4932,7 +3825,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "009ada34-0cd3-5385-b364-1a75b6c125d2")
-		(property "Reference" "#PWRVAL018"
+		(property "Reference" "#PWRVAL015"
 			(at 243.84 195.58 90)
 			(hide yes)
 			(effects
@@ -4970,7 +3863,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL018")
+					(reference "#PWRVAL015")
 					(unit 1)
 				)
 			)
@@ -4991,7 +3884,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "bbe0903e-035b-53cb-86a2-65f728ea7ee5")
-		(property "Reference" "#PWRVAL019"
+		(property "Reference" "#PWRVAL016"
 			(at 243.84 190.5 90)
 			(hide yes)
 			(effects
@@ -5029,7 +3922,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL019")
+					(reference "#PWRVAL016")
 					(unit 1)
 				)
 			)
@@ -5050,7 +3943,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "0cee176e-3458-5de7-8aae-fe1db04dacfb")
-		(property "Reference" "#PWRVAL020"
+		(property "Reference" "#PWRVAL017"
 			(at 243.84 185.42 90)
 			(hide yes)
 			(effects
@@ -5088,7 +3981,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL020")
+					(reference "#PWRVAL017")
 					(unit 1)
 				)
 			)
@@ -5109,7 +4002,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "2a0dc708-3284-523d-9091-58e372e28c5c")
-		(property "Reference" "#PWRVAL021"
+		(property "Reference" "#PWRVAL018"
 			(at 233.68 175.26 0)
 			(hide yes)
 			(effects
@@ -5147,7 +4040,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL021")
+					(reference "#PWRVAL018")
 					(unit 1)
 				)
 			)
@@ -5329,7 +4222,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "ad4667da-9026-5d0f-ae68-2ca2efb30312")
-		(property "Reference" "#PWRVAL022"
+		(property "Reference" "#PWRVAL019"
 			(at 335.28 195.58 90)
 			(hide yes)
 			(effects
@@ -5367,7 +4260,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL022")
+					(reference "#PWRVAL019")
 					(unit 1)
 				)
 			)
@@ -5388,7 +4281,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "12a72a04-6952-525e-94d2-614f98951533")
-		(property "Reference" "#PWRVAL023"
+		(property "Reference" "#PWRVAL020"
 			(at 335.28 190.5 90)
 			(hide yes)
 			(effects
@@ -5426,7 +4319,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL023")
+					(reference "#PWRVAL020")
 					(unit 1)
 				)
 			)
@@ -5447,7 +4340,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "5499dd9a-da33-5818-9483-e2452c4d7665")
-		(property "Reference" "#PWRVAL024"
+		(property "Reference" "#PWRVAL021"
 			(at 335.28 185.42 90)
 			(hide yes)
 			(effects
@@ -5485,7 +4378,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL024")
+					(reference "#PWRVAL021")
 					(unit 1)
 				)
 			)
@@ -5506,7 +4399,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "701c1fd9-1f10-56c1-aa12-0cc9de4a86c5")
-		(property "Reference" "#PWRVAL025"
+		(property "Reference" "#PWRVAL022"
 			(at 325.12 175.26 0)
 			(hide yes)
 			(effects
@@ -5544,7 +4437,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL025")
+					(reference "#PWRVAL022")
 					(unit 1)
 				)
 			)
@@ -5637,13 +4530,14 @@
 		(stroke (width 0) (type default))
 		(uuid "3feb13e8-cdb0-584c-9c6f-76c100397b88")
 	)
-	(label "VVALVE_S"
+	(global_label "VVALVE_S"
+		(shape passive)
 		(at 67.31 259.08 0)
 		(effects
 			(font (size 1.27 1.27))
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "16dfee00-b025-5225-ba4d-786af151f1ac")
+		(uuid "84ac4776-b050-55b3-8344-764f34913f92")
 	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_2_Open")
@@ -5718,13 +4612,14 @@
 		(stroke (width 0) (type default))
 		(uuid "f6d6caf1-adb8-57f7-afe0-bfa6c2f08eaf")
 	)
-	(label "VVALVE_S"
+	(global_label "VVALVE_S"
+		(shape passive)
 		(at 68.58 274.32 0)
 		(effects
 			(font (size 1.27 1.27))
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "51018eda-7a70-543b-9f94-acc8564f9df3")
+		(uuid "d9257e90-b8b0-530b-94a4-e045c9cef957")
 	)
 	(symbol
 		(lib_id "Amplifier_Current:INA169")
@@ -5825,7 +4720,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "a929b294-f93d-5b31-8afc-ff05fcbea926")
-		(property "Reference" "#PWRVAL026"
+		(property "Reference" "#PWRVAL023"
 			(at 119.38 274.32 0)
 			(hide yes)
 			(effects
@@ -5863,7 +4758,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL026")
+					(reference "#PWRVAL023")
 					(unit 1)
 				)
 			)
@@ -5888,13 +4783,14 @@
 		(stroke (width 0) (type default))
 		(uuid "6e56465e-6375-5af2-871f-90a6ca2937c1")
 	)
-	(label "VVALVE_S"
+	(global_label "VVALVE_S"
+		(shape passive)
 		(at 111.76 266.7 180)
 		(effects
 			(font (size 1.27 1.27))
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid "aac4d8af-abb6-59d9-86bd-3d6f3198d099")
+		(uuid "72d28ac9-82c3-560a-b9b3-df96bc4255e4")
 	)
 	(wire
 		(pts (xy 119.38 256.54) (xy 119.38 254))
@@ -6007,7 +4903,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "fe69750b-0c69-5fb6-aa8c-96632d9ea93c")
-		(property "Reference" "#PWRVAL027"
+		(property "Reference" "#PWRVAL024"
 			(at 162.56 260.35 0)
 			(hide yes)
 			(effects
@@ -6045,7 +4941,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL027")
+					(reference "#PWRVAL024")
 					(unit 1)
 				)
 			)
@@ -6147,7 +5043,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "9fc843cd-bfbf-5b1a-967d-364071af3f4d")
-		(property "Reference" "#PWRVAL028"
+		(property "Reference" "#PWRVAL025"
 			(at 168.91 274.32 90)
 			(hide yes)
 			(effects
@@ -6185,7 +5081,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL028")
+					(reference "#PWRVAL025")
 					(unit 1)
 				)
 			)
@@ -6383,7 +5279,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "6f727f03-7b1c-59e7-b098-29987d80e984")
-		(property "Reference" "#PWRVAL029"
+		(property "Reference" "#PWRVAL026"
 			(at 228.6 275.59 0)
 			(hide yes)
 			(effects
@@ -6421,7 +5317,7 @@
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/5a2fd4df-dbe5-51d8-a91e-737636078381"
-					(reference "#PWRVAL029")
+					(reference "#PWRVAL026")
 					(unit 1)
 				)
 			)
@@ -6435,6 +5331,15 @@
 			(justify left bottom)
 		)
 		(uuid "d0f560f5-0263-58aa-bf78-c0d1fb9744ed")
+	)
+	(text "Each driver's supply comes through a fuse of its own: see their sheet."
+		(exclude_from_sim no)
+		(at 20.32 22.86 0)
+		(effects
+			(font (size 2.5 2.5))
+			(justify left bottom)
+		)
+		(uuid "d2e19e82-0c0d-5307-a856-3b39c13bb670")
 	)
 	(text "The valves' supply current, to pin A2: 4 V for each A, so 0.11 V (23 counts) for one 24 V valve of 0.67 W. Up to 1.25 A."
 		(exclude_from_sim no)

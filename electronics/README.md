@@ -14,7 +14,7 @@ shows it is consistent, not that it is right. Read "Before ordering" first.
 ![The board as KiCad draws it with its parts](../docs/driver_board_3d.png)
 
 KiCad's library has no 3D model for the USB socket, the fuse clips, the
-self-resetting fuses, the two buttons and the sockets of the stepper modules.
+self-resetting fuses (of the flow controllers' ports), the two buttons and the sockets of the stepper modules.
 In the picture those five are plain blocks of the outer sizes in their data
 sheets, drawn by `gen/shapes.py`: they show what stands where and how high,
 and are not drawings to check a fit against. The fuse is in its clips, the
@@ -30,6 +30,7 @@ fitted (J2, J7, J13) are bare holes.
 | Valve controller | ATmega2560, wired and numbered as an Arduino Mega 2560, so the [olfactometer](https://github.com/tom-f-oconnell/olfactometer) firmware and its configs work unchanged |
 | 24 valve outputs | Three TBD62783A drivers (what replaced the MIC2981): each output switches the valve supply onto its valve, and the valves share GND, as now |
 | Valve current | What all the valves draw together, on Arduino pin A2 of the valve controller, so that firmware can tell a valve that is not plugged in. No firmware reads it yet ([below](#the-valves-current)) |
+| Valve fuses | An electronic fuse in the supply of each driver, since a shorted valve or cable would otherwise destroy the driver. Its limit follows the supply, 12 or 24 V, by itself ([below](#the-valves-fuses)) |
 | 4 LEDs | Supply, USB, and pin 13 of each controller. One bridge turns them all off ([below](#leds)) |
 | Selector controller | ATmega328P, wired as an Arduino Nano, for [control/firmware/selector](../control/firmware/selector) |
 | 2 stepper sockets | For TMC2209 "StepStick" modules, each with an encoder input: for two selectors, or for the two axes of the [stage](../septum_stage.md) that changes sets of septum vials |
@@ -81,7 +82,8 @@ on the board.
 | Arduino Mega pin | 37 to 53 | 2 to 8 |
 
 Outputs 1 to 18 are the pins the 18-valve rig uses now (37 to 53, and 2).
-Pin 13 has an LED, as on a Mega, and A2 reads the valves' current. The stage's vacuum valve, which is an
+Pin 13 has an LED, as on a Mega, and A2 reads the valves' current. A3 and
+A8 to A11 read the valves' supply and its fuses. The stage's vacuum valve, which is an
 ordinary 24 V valve, is meant for output 24 (pin 8): the board needs nothing
 more for it.
 
@@ -107,9 +109,70 @@ broken, draws nothing, so the controller can tell.
   follows the current within 1 ms. How fast a valve's current rises I did not
   measure.
 * The resistor takes 0.1 V from the valves with 18 of them on.
+* The fuses behind it and their resistors draw about 1.6 mA all the time,
+  which is one count: the same before and after a valve is switched.
 * **To do without it**, close the bridge JP15 ("NO SENSE"), which joins the
   resistor's two ends. The six parts (R21 to R23, U13, C46, C47) can then also
   be left off the order.
+
+### The valves' fuses
+
+A valve driver (TBD62783A) has no protection: its data sheet says that a
+short to GND destroys it, and each output is rated for 0.5 A. So the supply of
+each driver comes through an electronic fuse (U14 to U16, TPS26600), in the
+middle of the board. It holds the current of that driver's eight outputs at a
+limit, and above about twice the limit it is off within a microsecond. While
+the short lasts it heats up, switches itself off, and tries again every half
+second, and the driver's eight valves are without supply. It needs no
+firmware.
+
+| Supply | Limit | Eight 0.67 W valves draw | Off at once above |
+|---|---|---|---|
+| Above about 17 V: 24 V valves | 0.31 A | 0.22 A | 0.59 A |
+| Below: 12 V valves | 0.62 A | 0.45 A | 1.17 A |
+
+The board sets the limit by the supply's voltage: a transistor (Q4) is on
+above about 17 V and holds three others (Q1 to Q3) off, which at 12 V put a
+second resistor beside the first at each fuse. Driver 1 has outputs 1 to 8,
+driver 2 outputs 9 to 16 and driver 3 outputs 17 to 24, so a cable of six
+valves is not one fuse: valves 7 to 12 are on fuses 1 and 2.
+
+**For other valves** the limit can be changed with a soldering iron. It is
+12 / R in A, with R in kilo-ohm, for all the resistors that are in circuit at
+a fuse side by side: 39 k is fitted, and at 12 V another 39 k.
+
+* **The bridge JP17 ("LIMIT X2")**, closed, gives the double limit at 24 V
+  too, at all three fuses: 0.62 A.
+* **An empty place for a resistor (0603) beside each fuse**, printed "+1",
+  "+2" and "+3" (R51, R56, R61), adds to that fuse's limit at either voltage:
+  0.31 A with 39 k, 0.6 A with 20 k, 1 A with 12 k.
+
+Keep the limit a third above what the driver's eight valves draw together.
+The fuse itself goes to 2.2 A, but a driver's output is rated for 0.5 A: with
+a limit above that, a short at one valve is still cut off within the
+microsecond, and then held at more than the output is rated for until the fuse
+switches itself off.
+
+What the valve controller can read, if firmware is written for it (none is
+yet):
+
+| Arduino pin | |
+|---|---|
+| A3 | The valves' supply, a sixth of it: 24 V reads 4 V (818 counts), 12 V reads 2 V (409) |
+| A8, A9, A10 | Low while the fuse of driver 1, 2, 3 limits or is off, and for a moment when the supply comes on. These pins can raise a pin-change interrupt |
+| A11 | High while the double limit is on: at 12 V, or with JP17 closed |
+
+With a fuse off, switching that driver's valves off and then on one at a time
+finds the valve: the fuse trips again at the shorted one.
+
+* A fuse takes under 0.1 V from the valves (0.15 ohm), and switches off above
+  about 33 V, which the supply never is.
+* Each fuse has 10 uF in front of it and 0.2 uF behind it, not the other way
+  round: what is behind it empties into a short past the fuse.
+* None of this is tried. The numbers are from TI's data sheet; the data sheet
+  shows one resistor at the limit pin, not a second one that is switched.
+  Whether a driver's output stands the microsecond at twice the limit is not
+  in its data sheet.
 
 ### LEDs
 
@@ -200,6 +263,7 @@ not measurements:
 | A valve driver (U7 to U9) | About 20 mW with all eight valves on at 24 V, 80 mW at 12 V | A 0.67 W valve draws 28 mA (56 mA at 12 V), through 3.25 ohm at most |
 | The 3.3 V regulator (U2) | About 0.25 W | It drops 1.7 V at about 150 mA, which warms it by some 25 degrees C at the 90 degrees C per W of its data sheet |
 | The resistor that measures the valves' current (R21) | About 0.3 W at 1.25 A | It is a 3 W part |
+| A valve driver's fuse (U14 to U16) | About 30 mW with all eight valves on at 12 V. Some W while it holds a short at its limit | 0.15 ohm. In a short it switches itself off at 157 degrees C inside, within a fraction of a second, and tries again half a second after it has cooled |
 | The controllers, the USB chip, the serial chips | Tens of mW each | |
 
 The valve drivers' sum is for valves like the present ones. An output is rated
@@ -287,8 +351,8 @@ Arduino Mega 2560 and the Arduino Nano (new bootloader).
 Things the checks cannot show, most important first:
 
 1. **Have someone who lays out boards look at it in KiCad.** The tracks
-   that matter are laid by hand, in `gen/circuit.py`: 0.5 m of the 7 m of
-   track, and 68 of the 360 vias. They are locked in KiCad. The rest are laid
+   that matter are laid by hand, in `gen/circuit.py`: 0.9 m of the 7.9 m of
+   track, and 80 of the 395 vias. They are locked in KiCad. The rest are laid
    by an autorouter, [Freerouting](https://github.com/freerouting/freerouting),
    which keeps widths and gaps and knows nothing else about the circuit, and
    which leaves the locked ones as they are. By hand:
@@ -299,22 +363,20 @@ Things the checks cannot show, most important first:
    | The three crystals | 3 to 6.5 mm from the chip's pins, each capacitor 2 mm from its crystal (one 4.6 mm), no via. One of the two lines passes between the crystal's pads |
    | The USB chip's supplies | A capacitor 2 to 3 mm from each of its nine supply pins, and a via into the GND layer under the chip at each GND pin. Its 1.8 V pins are joined under the chip; its 3.3 V pins are fed there on the bottom layer, by a track of their own from the regulator. The resistor of pin 6 is 2.4 mm from it |
    | The two controllers' supplies | A capacitor 2 to 4 mm from each supply pin, those of the analogue side and its reference too |
-   | The valves' supply | 2 mm wide from the terminal to the fuse; 1 mm through the resistor that measures the current and on to the three drivers' fuses, with two vias at each end. The amplifier's two lines leave the resistor's pads on the inside, apart from the tracks that carry the current |
+   | The valves' supply | 2 mm wide from the terminal to the fuse; 1 mm through the resistor that measures the current and on to the three drivers' fuses in the middle of the board, on the bottom layer; 0.6 mm from each fuse to its driver, in lanes beside that. Each fuse's resistors and its own ground are beside it on top. The amplifier's two lines leave the resistor's pads on the inside, apart from the tracks that carry the current |
 
    What I then looked at on the built board, which KiCad's checks do not
    show. Neither inner layer is cut (a row of vias can make a slot). No via
    has its hole in a pad, where it would draw the solder off the part
-   (`gen/route.py` now fails the build on one); 48 vias touch the edge of
+   (`gen/route.py` now fails the build on one); 54 vias touch the edge of
    their own pad with their ring. No part's GND pad is more than 7 mm of
    track from its via into the GND layer. The other chips' supply capacitors
-   (the valve drivers', the buffer's, the RS-232 chip's, the settings
-   memory's) are 5 to 6 mm of track from their pins, and the RS-485 chip's
-   12 mm: these chips are slow. The 5 V and 3.3 V tracks are 0.3 mm wide
-   throughout, as wide as the pads they begin at. The longest run of an input
-   that is read as a voltage close beside another line is 22 mm, an encoder's
-   beside a stepper driver's enable line, which does not switch while the
-   motor turns. Those of the autorouter's numbers change a little with each
-   build.
+   (the valve drivers', the buffer's, the RS-232 and RS-485 chips', the
+   settings memory's) are 5 to 9 mm of track from their pins: these chips
+   are slow. The 5 V and 3.3 V tracks are 0.3 mm wide throughout, as wide as
+   the pads they begin at. The longest run of an input that is read as a
+   voltage close beside another line is 10 mm. Those of the autorouter's
+   numbers change a little with each build.
 
    What is left for a person is the autorouter's part: it is untidy, with
    more vias and longer ways than a person would lay, and carries nothing
@@ -341,7 +403,7 @@ Things the checks cannot show, most important first:
 3. **JLCPCB's placement preview.** JLCPCB counts a part's angle from the way
    its own footprint of that part is drawn, which for 12 chips here is not
    KiCad's way. `fab/cpl_jlcpcb.csv` has their angles: `gen/jlc_check.py`
-   puts JLCPCB's footprint of each of the 155 parts on the board as that file
+   puts JLCPCB's footprint of each of the 183 parts on the board as that file
    says and compares its pads with the board's, pin for pin
    (`fab/rotation_check.csv`). It takes JLCPCB's footprints to be EasyEDA's,
    which JLCPCB does not promise, so it was compared with their preview too:
@@ -379,19 +441,20 @@ Things the checks cannot show, most important first:
 ## Ordering
 
 * Board: upload `fab/gerber_jlcpcb.zip`. Four layers, 1.6 mm, 160 x 120 mm.
-* Assembly, top side: `fab/bom_jlcpcb.csv` and `fab/cpl_jlcpcb.csv`. 155 parts
-  of 37 kinds, all of them ones JLCPCB places in its Economic service: the
+* Assembly, top side: `fab/bom_jlcpcb.csv` and `fab/cpl_jlcpcb.csv`. 183 parts
+  of 42 kinds, all of them ones JLCPCB places in its Economic service: the
   100 uF capacitors were ROQANG's (C3151829), which it places only in the
   Standard service, at $25 more for the setup and with rails on the board.
   They are KNSCHA's 189RV0057 (C18203137) now, of the same size; if that is
   short, ACMECON's RVT1H101M0607 (C22383806) is another that JLCPCB lists for
-  both services. The chips come to roughly $36 a board (ATmega2560 $12.70,
-  FT4232HL $13.46). At least twelve kinds are "extended" parts, at about $3
-  each per order: JLCPCB's parts table for an upload of 2026-12-18 marks
-  twelve of the 33 kinds the board had then, and for five boards priced those
-  33 at $182 together. Every number in the parts list was read from
-  jlcpcb.com on 2026-12-16 (the four kinds of the valves' current sensor and
-  the 100 uF capacitor on 2026-12-18), and all kinds were in stock then but
+  both services. The chips come to roughly $41 a board (ATmega2560 $12.70,
+  FT4232HL $13.46, the three valve fuses $4.58). At least thirteen kinds are
+  "extended" parts, at about $3 each per order: JLCPCB's parts table for an
+  upload of 2026-12-18 marks twelve of the 33 kinds the board had then, and
+  for five boards priced those 33 at $182 together; the valve fuse is one
+  more, and the other four kinds that came with it are "basic". Every number in the parts list was read from
+  jlcpcb.com on 2026-12-16 (the four kinds of the valves' current sensor, the
+  five of the valve fuses and the 100 uF capacitor on 2026-12-18), and all kinds were in stock then but
   the new capacitor, whose stock I could not read.
   I did not get a quote for the boards or the assembly.
 * By hand, or by JLCPCB as through-hole work: the connectors, the fuse clips,
@@ -579,9 +642,9 @@ been tried on hardware.
 
 ## Limits
 
-* A valve output shorted to GND can destroy its driver: the drivers have no
-  protection of their own, as the MIC2981 has none. A self-resetting fuse per
-  driver (1.1 A) limits what follows.
+* The valve drivers have no protection of their own, as the MIC2981 has none:
+  what keeps a valve output shorted to GND from destroying its driver is the
+  driver's fuse ([above](#the-valves-fuses)), which is not tried.
 * The valve controller's programming pins are also valve outputs 14 to 16.
   Switch the supply off while burning its bootloader.
 * It has the same 8 KB of memory as a Mega. The firmware's limit on the length

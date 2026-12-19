@@ -3891,15 +3891,80 @@
 	(no_connect (at 157.48 142.24) (uuid "55e812e0-d60e-5732-9de7-c2c30c8beee9"))
 	(no_connect (at 157.48 139.7) (uuid "17c88b57-43b1-59e6-9e15-a28a39c4732f"))
 	(no_connect (at 157.48 137.16) (uuid "3102add4-a321-5346-b43e-46e876ed7ae4"))
-	(no_connect (at 157.48 134.62) (uuid "87f70558-76fd-56d0-9943-92314c3d01b5"))
-	(no_connect (at 157.48 132.08) (uuid "e14c29ee-0b0c-5f98-82bd-36debcb2d58c"))
-	(no_connect (at 157.48 129.54) (uuid "0d29d272-f20c-5d02-bdc4-e9a6839b2fde"))
-	(no_connect (at 157.48 127) (uuid "963ba118-0f02-5140-9512-72a7f9820a19"))
+	(wire
+		(pts (xy 157.48 134.62) (xy 154.94 134.62))
+		(stroke (width 0) (type default))
+		(uuid "1065cdc3-7ece-574b-9783-60e0cbc46383")
+	)
+	(global_label "V_A11"
+		(shape passive)
+		(at 154.94 134.62 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "a54c9075-1cad-5789-9bef-514405f11f98")
+	)
+	(wire
+		(pts (xy 157.48 132.08) (xy 154.94 132.08))
+		(stroke (width 0) (type default))
+		(uuid "355bfe16-61ee-5e8e-a55e-b6a8405b2360")
+	)
+	(global_label "V_A10"
+		(shape passive)
+		(at 154.94 132.08 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "a0855225-44ee-5976-a326-bd6e83276e15")
+	)
+	(wire
+		(pts (xy 157.48 129.54) (xy 154.94 129.54))
+		(stroke (width 0) (type default))
+		(uuid "6a2a77d8-c128-5591-b84c-8f7c5e0768b4")
+	)
+	(global_label "V_A9"
+		(shape passive)
+		(at 154.94 129.54 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "61ac9480-249f-57aa-8308-7ea115c9f6d0")
+	)
+	(wire
+		(pts (xy 157.48 127) (xy 154.94 127))
+		(stroke (width 0) (type default))
+		(uuid "674a08a2-02d9-5830-b404-907aa7881a03")
+	)
+	(global_label "V_A8"
+		(shape passive)
+		(at 154.94 127 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "6a49d5d1-8e4b-56af-af00-6e10f0a2de2e")
+	)
 	(no_connect (at 198.12 213.36) (uuid "d3ff3755-c8c7-5cbe-aa0a-fd350f5a4e57"))
 	(no_connect (at 198.12 210.82) (uuid "7818eac5-3665-5384-bb56-2016fe9d52a1"))
 	(no_connect (at 198.12 208.28) (uuid "3be827bc-34a1-565d-95f3-9d357dcd2031"))
 	(no_connect (at 198.12 205.74) (uuid "a2cbd7a5-5a9e-5fee-9f38-79a46946c7bc"))
-	(no_connect (at 198.12 203.2) (uuid "d813bb48-e526-557f-aaca-53a277d3778e"))
+	(wire
+		(pts (xy 198.12 203.2) (xy 200.66 203.2))
+		(stroke (width 0) (type default))
+		(uuid "4583cd9e-d6a9-5b9b-90bd-bb163acd57ca")
+	)
+	(global_label "V_A3"
+		(shape passive)
+		(at 200.66 203.2 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "008da6ac-f840-5aa7-818c-9cabb8fd92fc")
+	)
 	(wire
 		(pts (xy 198.12 200.66) (xy 200.66 200.66))
 		(stroke (width 0) (type default))

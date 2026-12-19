@@ -8,7 +8,7 @@
 	(property "Reference" "REF**"
 		(at 5.72 -3 0)
 		(layer "F.SilkS")
-		(uuid "cb2a3597-d03a-47c6-b732-c2a291ee5dbf")
+		(uuid "0296ce97-93ed-41de-929f-1f22672e1491")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +19,7 @@
 	(property "Value" "PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal"
 		(at 5.72 9.2 0)
 		(layer "F.Fab")
-		(uuid "a1cee367-0b48-4b71-ad48-d7cc4fa325bc")
+		(uuid "b1838e11-20e4-4d3c-93c6-604948af13ec")
 		(effects
 			(font
 				(size 1 1)
@@ -31,7 +31,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "f9838219-7631-4019-b709-eba62d0d9a02")
+		(uuid "44c303e2-84c7-4dc7-b127-08ce9e8dd1c0")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -42,7 +42,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "d419f899-a153-4809-9270-fc53879e253e")
+		(uuid "d448bfba-7dd4-4f7f-b186-46a48d8535e9")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -53,7 +53,7 @@
 		(at 0 0 0)
 		(layer "F.SilkS")
 		(hide yes)
-		(uuid "893ac3f5-5a34-4715-9009-bfe2ffe08e8f")
+		(uuid "279d6dd8-e487-4271-b37d-8fc0d81cf878")
 		(effects
 			(font
 				(size 1 1)
@@ -71,7 +71,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "bcb412f6-d10f-4862-9a30-f59c96f08762")
+		(uuid "9f25841b-806a-45bb-9d6c-0a134573be6f")
 	)
 	(fp_line
 		(start -2.71 -1.31)
@@ -81,7 +81,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "ae583c9d-d508-4982-9e77-cb62113f944b")
+		(uuid "77da6894-8548-4dd5-9e3f-db6759876e8b")
 	)
 	(fp_line
 		(start -2.71 4.8)
@@ -91,7 +91,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "1d517e53-c395-4c6c-9494-718080d93189")
+		(uuid "89dff04e-6737-4016-acca-5952d17b7692")
 	)
 	(fp_line
 		(start -2.71 8.11)
@@ -101,7 +101,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "a732aed2-5a53-469a-acc6-096a13cb332e")
+		(uuid "600a77ba-1b57-424a-8180-ae3516735284")
 	)
 	(fp_line
 		(start -0.3 -2.6)
@@ -111,7 +111,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "21ff8c43-5acf-4313-b8e7-4b07c60332f8")
+		(uuid "0c382d58-5948-41b2-9804-0e6052f3849e")
 	)
 	(fp_line
 		(start 0 -2)
@@ -121,7 +121,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "b0df8d90-fe22-4881-ab87-554733f4b462")
+		(uuid "cad9f4af-249b-4f1a-8605-6e6e7c62a8f0")
 	)
 	(fp_line
 		(start 0.3 -2.6)
@@ -131,7 +131,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "6ef9828e-a7c3-4f06-8f10-e56fc16cdc45")
+		(uuid "790e45d0-c2ca-4139-998c-a772162f2dd0")
 	)
 	(fp_line
 		(start 1.05 -1.31)
@@ -141,7 +141,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "c67b2b27-78f7-45f9-8330-61c4622f0588")
+		(uuid "1dc67001-836a-46a6-86bd-ece6de2609de")
 	)
 	(fp_line
 		(start 4.86 -1.31)
@@ -151,7 +151,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "28e79465-00b5-4128-8ae9-d0bac06b0dc7")
+		(uuid "182a68a0-8ef2-41b6-b79d-647209141d02")
 	)
 	(fp_line
 		(start 8.67 -1.31)
@@ -161,7 +161,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "6e786104-c29f-4467-8b44-d8719e2098d0")
+		(uuid "6dedc090-5c60-4afd-91e7-4b4bc7659d75")
 	)
 	(fp_line
 		(start 14.14 -1.31)
@@ -171,7 +171,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "74ba71b3-fa38-437c-affc-4635fa50b702")
+		(uuid "a4490f1d-0ef8-4334-9443-7643d744838b")
 	)
 	(fp_line
 		(start 14.14 8.11)
@@ -181,7 +181,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "8f5c3826-6da6-48df-92f6-9a2f69f8526e")
+		(uuid "4336bb6d-a3bd-420c-979d-f4e0a7f1a16e")
 	)
 	(fp_rect
 		(start -3.21 -2.3)
@@ -192,7 +192,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "bd8b19ed-1910-4a39-a3d2-208aad7d8db9")
+		(uuid "1f8ba867-0ce9-4dde-a24b-9c08b50bd1c8")
 	)
 	(fp_line
 		(start 0 0)
@@ -202,7 +202,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "21d621ec-b953-40ea-ad10-9dfde9957c4b")
+		(uuid "fb24f099-f017-4b22-8498-27df0991ba07")
 	)
 	(fp_line
 		(start 0.8 -1.2)
@@ -212,7 +212,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "d5462696-ec7a-44db-b3ba-752a0a470937")
+		(uuid "42d59d3a-74f0-4962-afbb-60d5764d4782")
 	)
 	(fp_rect
 		(start -2.6 -1.2)
@@ -223,12 +223,12 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "96811376-aea7-458f-a7f0-605422c7de23")
+		(uuid "d00f39ac-773a-44a7-b4fd-763848c4a1a7")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 5.72 -0.5 0)
 		(layer "F.Fab")
-		(uuid "279fecd0-de62-4894-9ce3-34768d0dc4b3")
+		(uuid "a03a96d1-6994-4a83-90b3-0eaa72c7b79a")
 		(effects
 			(font
 				(size 1 1)
@@ -243,7 +243,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(roundrect_rratio 0.138889)
-		(uuid "b6b9befa-aebf-4454-abef-10c915070bf3")
+		(uuid "9bd3d15d-8f18-4f4e-b496-559005178785")
 	)
 	(pad "2" thru_hole oval
 		(at 3.81 0)
@@ -251,7 +251,7 @@
 		(drill 1.4)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "8e73cc5d-0e4d-4df1-87ba-b78eb4fd1546")
+		(uuid "f00665b9-e31e-4ba8-b570-d56a3e7d8369")
 	)
 	(pad "3" thru_hole oval
 		(at 7.62 0)
@@ -259,7 +259,7 @@
 		(drill 1.4)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "3be85365-98f8-41d3-aff3-1031ea3c534a")
+		(uuid "a9d2c5e5-1439-4192-b215-20d94221a04d")
 	)
 	(pad "4" thru_hole oval
 		(at 11.43 0)
@@ -267,7 +267,7 @@
 		(drill 1.4)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "55d09551-76b3-4c83-b4a2-f55e9561f557")
+		(uuid "a276239d-4837-4b09-8e47-c20cd9bcb3d0")
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Connector_Phoenix_MC.3dshapes/PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal.step"

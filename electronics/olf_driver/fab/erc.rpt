@@ -1,4 +1,4 @@
-ERC report (2026-12-18T16:13:11, Encoding UTF8)
+ERC report (2026-12-18T16:50:10, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
@@ -12,6 +12,8 @@ Report includes: Errors, Warnings, Exclusions
 ***** Sheet /Selector controller (Arduino Nano compatible) and steppers/
 
 ***** Sheet /Serial ports for flow controllers/
+
+***** Sheet /The valve drivers' fuses/
 
  ** ERC messages: 0  Errors 0  Warnings 0
 

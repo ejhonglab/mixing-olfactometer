@@ -4830,8 +4830,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "8ce1382b-0911-5bbf-b502-7dcc6db4c438")
-		(property "Reference" "#FLG11"
+		(uuid "a1a82bfd-891a-5ded-afc1-43eb9d6db606")
+		(property "Reference" "#FLG8"
 			(at 203.2 99.06 90)
 			(hide yes)
 			(effects
@@ -4866,11 +4866,11 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "317317c2-d23f-599e-a2e6-21a0af14f634"))
+		(pin "1" (uuid "ec296f74-0da8-5121-9b79-d0cbdc4c64a3"))
 		(instances
 			(project "olf_driver"
 				(path "/2d675d71-c7b9-5233-9782-e24785520ea5/fb496584-cb46-52a6-9dc6-297794828a10"
-					(reference "#FLG11")
+					(reference "#FLG8")
 					(unit 1)
 				)
 			)
@@ -4879,7 +4879,7 @@
 	(wire
 		(pts (xy 203.2 99.06) (xy 205.74 99.06))
 		(stroke (width 0) (type default))
-		(uuid "a1930a9d-6d0b-54f2-9eef-7971e3d4467d")
+		(uuid "01591e54-3b1f-5fc1-ae12-c9e2983cf303")
 	)
 	(label "AVCC_S"
 		(at 205.74 99.06 0)
@@ -4887,7 +4887,7 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "af960977-e336-5d68-b1d8-9d048670e4ce")
+		(uuid "40c13784-4317-54c9-8464-f08b422306cb")
 	)
 	(symbol
 		(lib_id "Device:C")
