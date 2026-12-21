@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from build123d import Align, Cone, Location, Pos, Rot, Sphere, Torus
@@ -154,6 +155,54 @@ def valve_manifold(g: Geometry, lift: float = 0.0, tubes: bool = True, ends: boo
             x1 = g.port_x[i]
             pts = [(x, 0.0, z - 4.0), (x1, 0.0, g.rig_top + lift + 4.0)]
             out.append(Placed(f"rig_tube_{i + 1}", ref.tube(pts, (0, 0, -1), (0, 0, -1)), "tube", "fixed"))
+    return out
+
+
+def labels(g: Geometry, *names: str) -> dict[str, str]:
+    """What the pictures write next to these items, with the sizes of their fittings.
+
+    Args:
+        g: dimensions
+        *names: of placed items; those that end in a number, like
+            ``valve_2f``, share the text of the others of their kind
+    """
+    orifice, barb = f"Orifice fitting ({g.p.restrictor.part}-BR)\n10-32 male,\nbarb for 1/16 in ID tube", "Barb fitting\n10-32 male,\nbarb for 1/16 in ID tube"
+    at_valve = g.p.restrictor.at == "valve"
+    text = {
+        "sensor": "Pressure sensor\n1/8 NPT male",
+        "tee": "Tee\n1/8 NPT male to valve block,\n1/8 NPT female to sensor\nand to inlet barb",
+        "inlet_barb": "Air inlet barb, from the MFCs\n1/8 NPT male,\nbarb for 1/8 in ID tube",
+        "manifold": "Valve block\nends: 1/8 NPT female,\noutlets: 10-32 female",
+        "valve": "Odor valve (normally closed)\n10-32 male stud",
+        "valve_{}{}".format(NORMALLY_OPEN[0] + 1, "f" if NORMALLY_OPEN[1] < 0 else "b"): "Normally open valve\n(unplugged)\n10-32 male stud",
+        "valve_fitting": orifice if at_valve else barb,
+        "outlet_plug": "Plug with gasket\n10-32 male",
+        "nipple": "Nipple\n1/8 NPT male, both ends",
+        "regulator": "Back-pressure regulator\n1/8 NPT female, in and out",
+        "carrier_barb": "Carrier air outlet barb\n1/8 NPT male,\nbarb for 1/4 in ID tube",
+        "rig_tube": "Odor line tube\n1/16 in ID",
+        "carrier_tube": "Tube to the filter\n1/16 in ID",
+        "rig_frame": "Dock, upper half\n(lifts off with the tubes)",
+        "carrier_frame": "Dock, lower half\n(stays with the vials)",
+        "rig_block": "Upper junction block\n10-32 female ports",
+        "carrier_block": "Lower junction block\n10-32 female ports",
+        "rig_barb": barb if at_valve else orifice,
+        "dock_barb": barb,
+        "oring": "O-ring in the seal plate,\none per line",
+        "handle": "Lever",
+        "needles": "Needle hub\n(female luer)",
+        "filter": "Charcoal filter\n(3 mL syringe)",
+        "outlet_needle": "Outlet needle,\nto the carrier tube",
+        "vial": "Odor vial",
+        "vial_holder": "Vial holder",
+        "extrusion": "20 mm extrusion",
+    }
+    out = {}
+    for name in names:
+        kind = re.sub(r"_\d+[fb]?$", "", name)
+        # the lower block's barbs are carrier_barb_1 and so on, but carrier_barb is the regulator's
+        kind = "dock_barb" if kind == "carrier_barb" and kind != name else kind
+        out[name] = text.get(name) or text[kind]
     return out
 
 

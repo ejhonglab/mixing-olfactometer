@@ -140,3 +140,29 @@ def test_report(tmp_path):
     g = geometry("restrictor.at=dock")
     text = report.write(g, [("a check", False, "why")], tmp_path / "r.md").read_text()
     assert "| **FAIL** | a check | why |" in text and "M-5-BR" in text
+
+
+def test_labels_point_at_what_can_be_seen():
+    """A label's line ends on its part, and a hidden part cannot be labeled."""
+    from build123d import Box, Pos
+
+    from dock import pictures
+
+    items = [A.Placed("vial_1", Pos(-30, 0, 0) * Box(20, 20, 20), "glass", ""), A.Placed("sensor", Pos(30, 0, 0) * Box(20, 20, 20), "sensor", "")]
+    items.append(A.Placed("tee", Pos(30, 0, 0) * Box(5, 5, 5), "barb", ""))  # inside the sensor
+    kw = dict(view_dir=(0, 1, 0), size=(400, 300), dimensions=None)
+    made = [pictures.mesh_of(p.shape, A.PALETTE[p.color]) for p in items]
+    at = pictures.visible_points([p.name for p in items], made, ["vial_1", "sensor"], **kw)
+    assert at["vial_1"][0] < 130 and at["sensor"][0] > 270 and all(abs(y - 150) < 5 for _, y in at.values())
+    with pytest.raises(ValueError, match="tee cannot be seen"):
+        pictures.visible_points([p.name for p in items], made, ["tee"], **kw)
+    img = pictures.draw(items, (0, 1, 0), (400, 300), labels=A.labels(geometry(), "vial_1", "sensor"), title="Title")
+    assert img.size == (400 + 2 * pictures.SIDE, 350)
+
+
+@pytest.mark.parametrize("at", ["valve", "dock"])
+def test_labels_name_the_fitting_that_is_there(at):
+    said = A.labels(geometry(f'restrictor.at={at}'), "valve_fitting_1f", "rig_barb_1", "carrier_barb_1", "carrier_barb", "valve_1f", "valve_6b")
+    assert ("Orifice" in said["valve_fitting_1f"], "Orifice" in said["rig_barb_1"]) == (at == "valve", at == "dock")
+    assert "10-32" in said["carrier_barb_1"] and "1/8 NPT" in said["carrier_barb"]
+    assert "normally closed" in said["valve_1f"] and "Normally open" in said["valve_6b"]

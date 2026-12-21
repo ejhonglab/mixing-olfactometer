@@ -443,11 +443,13 @@ shopping list, per dock and per carrier.
 The restrictors are orifices in an ordinary 10-32 to 1/16" barb fitting
 ([O'Keefe Controls type M](https://catalog.okeefecontrols.com/item/precision-metal-orifices-barb-connections/precision-metal-orifices-adapter-barb-x-10-32-unf/m-5-br)),
 which screw in where the plain barbs are now. They go in the valve manifold
-(upper pictures) or in the dock's upper block (lower pictures).
+(first two pictures) or in the dock's upper block (last two).
 
 The normally open valve (light gray) does not get one: it is unplugged, and its
 outlet capped. The regulator (green) and pressure sensor (purple) go on the
 manifold's ends. They are only sketched, and any valve may be the normally open one.
+The pictures give the size of each fitting. That of the air inlet's barb is assumed
+from the Y before it, so check it on the rig.
 
 ![Orifices in the valve manifold or in the dock](docs/restrictors.png)
 

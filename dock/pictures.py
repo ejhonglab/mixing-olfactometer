@@ -5,9 +5,11 @@ from __future__ import annotations
 import dataclasses
 from pathlib import Path
 
+import numpy as np
 from build123d import Pos
 from cad_build.geom import box, to_print
-from cad_render import contact_sheet, extent_of, mesh_of, render, save
+from cad_render import Mesh, contact_sheet, draw_callouts, extent_of, mesh_of, render, save
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from . import assembly as A
 from . import frame as F
@@ -20,9 +22,12 @@ from . import tops as T
 from .params import Geometry
 
 FRONT = (-0.55, 1.0, -0.45)
+SIDE = 400  # pixels added on each side of a picture for its labels
+LABEL_PX = 25
+LABEL_INK = (25, 45, 120)
 
 
-def draw(items, view=FRONT, size=(1000, 800), tolerance=0.08, dims=True, rest: str | None = "all"):
+def draw(items, view=FRONT, size=(1000, 800), tolerance=0.08, dims=True, rest: str | None = "all", labels: dict | None = None, title: str = ""):
     """A picture of ``items``, with dimension lines for their size along x, y and z.
 
     Args:
@@ -33,6 +38,9 @@ def draw(items, view=FRONT, size=(1000, 800), tolerance=0.08, dims=True, rest: s
         rest: with a function for ``dims``, the name under which everything
             drawn is dimensioned too, along the axes where that is larger; or
             None to leave it out.
+        labels: what to write next to the drawing, by the name of the item it
+            points to.  The picture gets ``SIDE`` wider on both sides for them.
+        title: written above a labeled picture
     """
     meshes = [mesh_of(p.shape, A.PALETTE[p.color], tolerance) for p in items]
     extents = []
@@ -46,7 +54,54 @@ def draw(items, view=FRONT, size=(1000, 800), tolerance=0.08, dims=True, rest: s
             every.axes = "".join(a for i, a in enumerate("xyz") if (every.hi[i] - every.lo[i]) - (extents[0].hi[i] - extents[0].lo[i]) > 1.0)
             if every.axes:
                 extents.append(every)
-    return render(meshes, view_dir=view, size=size, dimensions=extents or None)
+    img = render(meshes, view_dir=view, size=size, dimensions=extents or None)
+    if not labels:
+        return img
+    top = 50 if title else 0
+    at = visible_points([p.name for p in items], meshes, list(labels), view_dir=view, size=size, dimensions=extents or None)
+    out = Image.new("RGB", (size[0] + 2 * SIDE, size[1] + top), "white")
+    out.paste(img, (SIDE, top))
+    marks = [(text, (at[name][0] + SIDE, at[name][1] + top), LABEL_INK) for name, text in labels.items()]
+    # a white edge around the labels' lines, which would not show on dark parts
+    lines = Image.new("RGB", out.size, "white")
+    draw_callouts(lines, marks, top=top, font_px=LABEL_PX)
+    out.paste("white", mask=lines.convert("L").point(lambda v: 255 * (v < 250)).filter(ImageFilter.MaxFilter(5)))
+    draw_callouts(out, marks, top=top, font_px=LABEL_PX)
+    if title:
+        ImageDraw.Draw(out).text((14, 10), title, fill=(20, 20, 20), font=ImageFont.load_default(size=28))
+    return out
+
+
+def visible_points(names: list[str], meshes: list[Mesh], wanted: list[str], **kw) -> dict[str, tuple[float, float]]:
+    """A pixel on each wanted item, well inside the part of it that can be seen.
+
+    Args:
+        names: of the item each mesh belongs to
+        wanted: names of the items to find
+        **kw: as the picture was rendered with
+
+    Raises:
+        ValueError: if a wanted item is missing or hidden
+    """
+    # Shading scales a colour, so the ratio of green to red still tells the items apart.
+    code = {n: (i + 1) / (len(wanted) + 1) for i, n in enumerate(wanted)}
+    coded = [Mesh(m.vertices, m.triangles, (1.0, code[n], 0.0) if n in code else (0.0, 0.0, 1.0)) for n, m in zip(names, meshes)]
+    r, g, b = np.moveaxis(np.asarray(render(coded, supersample=1, **kw)).astype(float), 2, 0)
+    item = np.where((r > 90) & (b < 10), np.round(g / np.maximum(r, 1) * (len(wanted) + 1)), 0)
+    out = {}
+    for i, name in enumerate(wanted):
+        seen = np.pad(item == i + 1, 1)
+        if not seen.any():
+            raise ValueError(f"{name} cannot be seen, so it cannot be labeled")
+        while True:  # peel off its edge until nothing would be left
+            less = seen[1:-1, 1:-1] & seen[:-2, 1:-1] & seen[2:, 1:-1] & seen[1:-1, :-2] & seen[1:-1, 2:]
+            if not less.any():
+                break
+            seen = np.pad(less, 1)
+        pts = np.argwhere(seen) - 1
+        y, x = pts[np.argmin(((pts - pts.mean(axis=0)) ** 2).sum(axis=1))]
+        out[name] = (float(x), float(y))
+    return out
 
 
 def not_named(*names: str):
@@ -69,7 +124,12 @@ def cut_front(items, y: float, zlim=None, xlim=None):
 
 def whole(g: Geometry):
     items = A.carrier_half(g) + A.mount(g) + A.vials(g) + A.rig_half(g, g.shut_deg) + A.valve_manifold(g)
-    return draw(items, (-0.5, 1, -0.3), (1100, 1500))
+    labels = A.labels(
+        g, "sensor", "tee", "inlet_barb", "valve_2f", "manifold", "nipple", "regulator", "carrier_barb", "rig_tube_1", "rig_frame", "carrier_frame",
+        "handle", "carrier_tube_6", "needles_6", "filter_6", "outlet_needle_1", "vial_1", "vial_holder", "extrusion",
+        *(["valve_fitting_6f"] if g.p.restrictor.at == "valve" else []),
+    )
+    return draw(items, (-0.5, 1, -0.3), (1100, 1500), labels=labels)
 
 
 def steps(g: Geometry):
@@ -90,19 +150,24 @@ def section(g: Geometry):
 def restrictors(g: Geometry):
     """Both places the orifices can go, each from outside and cut through."""
     views = []
-    for at, label in (("valve", 'at = "valve": in the valve manifold (from below)'), ("dock", 'at = "dock": in the dock\'s upper block')):
+    cut = "cut through the ports (orifice drawn wider than it is)"
+    for at, where in (("valve", "In the valve block"), ("dock", "In the dock's upper block")):
         gg = A.Geometry(dataclasses.replace(g.p, restrictor=dataclasses.replace(g.p.restrictor, at=at)))
-        items = A.valve_manifold(gg, tubes=False) if at == "valve" else A.rig_half(gg, gg.shut_deg) + A.carrier_half(gg) + A.mount(gg)
-        if at == "dock":
+        if at == "valve":
+            items, view, side, lim = A.valve_manifold(gg, tubes=False), (-0.4, 1, 0.75), 75, (A.MANIFOLD_Z - 12, 1000)
+            inside = A.valve_manifold(gg, tubes=False, ends=False)
+            outer = ("sensor", "tee", "inlet_barb", "valve_1f", "valve_6b", "outlet_plug", "manifold", "valve_fitting_3f", "nipple", "regulator", "carrier_barb")
+            inner = ("manifold", "valve_fitting_1f", "outlet_plug")
+        else:
+            items, view, side, lim = A.rig_half(gg, gg.shut_deg) + A.carrier_half(gg) + A.mount(gg), (-0.4, 1, -0.9), 48, (-12, 60)
             short = box(-200, 200, -200, 200, -30, 200)
             items = [dataclasses.replace(p, shape=p.shape & short) if p.name == "extrusion" else p for p in items]
-        views.append((draw(items, (-0.4, 1, 0.75) if at == "valve" else (-0.4, 1, -0.9)), label))
-        lim = (A.MANIFOLD_Z - 12, 1000) if at == "valve" else (-12, 60)
-        side = 75 if at == "valve" else 48
-        if at == "valve":
-            items = A.valve_manifold(gg, tubes=False, ends=False)
-        views.append((draw(cut_front(items, 0.0, lim, (-side, side)), (0, 1, 0), tolerance=0.02), "Cut through the ports (orifice drawn wider than it is)"))
-    return contact_sheet([v for v, _ in views], [n for _, n in views], 2)
+            inside = items
+            outer = ("rig_frame", "carrier_frame", "rig_block", "rig_barb_2", "handle", "extrusion")
+            inner = ("rig_block", "carrier_block", "rig_barb_1", "carrier_barb_1", "oring_1")
+        views.append(draw(items, view, (1000, 720), labels=A.labels(gg, *outer), title=where + (", from below" if at == "valve" else "")))
+        views.append(draw(cut_front(inside, 0.0, lim, (-side, side)), (0, 1, 0), (1000, 720), 0.02, labels=A.labels(gg, *inner), title=f"{where}, {cut}"))
+    return contact_sheet(views, columns=1, frame=True)
 
 
 def exploded(g: Geometry):
