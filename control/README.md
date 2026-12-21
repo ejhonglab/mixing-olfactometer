@@ -142,7 +142,7 @@ control/run_sets.py /dev/ttyUSB0 configs/ --dry-run       # only print what woul
   different places along the carrier tube, so odor from each arrives at a
   different time, and `olf` saves its estimate of that delay in the YAML of
   the recording (`odor_delay`, from the section of the hardware config that
-  [the report](../README.md#the-magazine) prints). An `olf` without that
+  [the report](../selector.md#the-magazine) prints). An `olf` without that
   option stops at once with "unrecognized arguments": update it, or pass
   `--no-cassette-set`.
 

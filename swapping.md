@@ -1,7 +1,7 @@
 # Handoff: exchanging a few vial cassettes automatically
 
 Notes for whoever continues this. **Option A below is now designed, as the pinch
-selector and the magazine in the [README](README.md). Nothing is built or tested
+selector and the magazine in [selector.md](selector.md). Nothing is built or tested
 yet.** Read
 [design.md](design.md) first. "What is designed now" says where the design ended
 up, and "Suggested next steps" what to do first. The rest is as it was written
@@ -72,7 +72,7 @@ fit close enough to the animal. If they do not, see "If they do not fit".
 
 ## What is designed now
 
-* **The pinch selector** (`dock/selector.py`, pictures in the README): option A,
+* **The pinch selector** (`dock/selector.py`, pictures in [selector.md](selector.md)): option A,
   for one cassette of each set. It is built from `params.toml` for 6 or 5 lines
   and 2 to 5 sets, and a build checks it: nothing collides as the shaft turns,
   only one set is open at a position, the springs and the motor are strong enough.
@@ -89,8 +89,8 @@ fit close enough to the animal. If they do not, see "If they do not fit".
 * **The filter bar** (`dock/tops.py`): one per cassette, in place of the luer
   locks. It follows "Fewer connections by hand" below, with an O-ring on each
   filter's hub rather than a slip tip. Its sizes are guesses about the filters.
-* **Parts with sources and prices**, in the README, including two check valves
-  to test in place of filters.
+* **Parts with sources and prices**, in [selector.md](selector.md#parts-to-order), and two check
+  valves to test in place of filters, in the [README](README.md#for-trying-other-vials).
 
 Where it differs from the notes below:
 
@@ -106,7 +106,7 @@ Where it differs from the notes below:
   come to 810 mm, of the meter there is. It is 431 mm long and 237 mm wide with
   the filter bars (476 mm with the docks' levers on top), so the two sides are
   97 mm apart, and weighs roughly 11 kg. It is that narrow to stand beside the
-  microscope's head (README, "On the downstairs rig").
+  microscope's head (selector.md, "On the downstairs rig").
   Three levels (`magazine.levels=3`) would free the end, but make the outlet
   tubes longer.
 * **Fewer sets do not save a level.** One level holds two sets. Three or four
@@ -114,7 +114,7 @@ Where it differs from the notes below:
 * **Sets differ in onset** by where their needles are along the carrier tube: up
   to 159 ms between the first and last of five rows. Outlet tubes
   are 300 mm, about 119 ms, for every vial. The olfactometer software saves its
-  estimate of the whole delay with each recording (README, "The magazine").
+  estimate of the whole delay with each recording (selector.md, "The magazine").
 * **The cassettes' blocks and a dock per cassette are not used.** A cassette's
   tubes come straight from the selector to its filter bar. Two docks join the
   whole magazine to the valves.
@@ -316,7 +316,7 @@ The pinch selector does not help the filters: it shuts the tube before them, not
 
 ## Options
 
-### A. Fixed cassettes, with a motorized pinch selector (designed: see the README)
+### A. Fixed cassettes, with a motorized pinch selector (designed: see selector.md)
 
 Split each line after its orifice into one soft tube per set. One bar per set pinches its
 tubes shut, held by springs. A camshaft turned by a stepper lifts one bar at a time, with

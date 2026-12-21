@@ -602,8 +602,9 @@ Only if needed:
 | Shielded cable, 4 wires of 22 AWG, 100 ft: [Alpha Wire 1294C SL005](https://www.digikey.com/en/products/detail/alpha-wire/1294C-SL005/A1294C-100-ND/3702143) | From the board to each motor, and to each encoder | not read |
 | Ferrules for 22 AWG wire, and their crimper | So that stranded wire pushes into a spring plug | not looked up |
 
-* The motors, the encoders and the pressure sensor are in the
-  [main README's parts list](../README.md#parts-to-order).
+* The pressure sensor is in the
+  [main README's parts list](../README.md#parts-to-order), and the selectors' motors and
+  encoders in [selector.md's](../selector.md#parts-to-order).
 * The flow controllers keep the cables they have now.
 * For the bootloaders: an Arduino you have, six jumper wires and a 10 µF
   capacitor.

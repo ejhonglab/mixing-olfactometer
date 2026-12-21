@@ -163,8 +163,8 @@ def labels(g: Geometry, *names: str) -> dict[str, str]:
 
     Args:
         g: dimensions
-        *names: of placed items; those that end in a number, like
-            ``valve_2f``, share the text of the others of their kind
+        *names: of placed items; those that end in a number or a side, like
+            ``valve_2f`` or ``pin_left``, share the text of the others of their kind
     """
     orifice, barb = f"Orifice fitting ({g.p.restrictor.part}-BR)\n10-32 male,\nbarb for 1/16 in ID tube", "Barb fitting\n10-32 male,\nbarb for 1/16 in ID tube"
     at_valve = g.p.restrictor.at == "valve"
@@ -189,7 +189,16 @@ def labels(g: Geometry, *names: str) -> dict[str, str]:
         "rig_barb": barb if at_valve else orifice,
         "dock_barb": barb,
         "oring": "O-ring in the seal plate,\none per line",
+        "seal_plate": "Seal plate,\nholds the O-rings",
         "handle": "Lever",
+        "lever_arm": "Lever arm",
+        "handle_screw": "Cap screw for the handle\n10-24 x 1 in",
+        "pivot": "Shoulder screw, lever's pivot\n1/4 in shoulder, 10-24 thread",
+        "pin": "Shoulder screw, pulled by lever\n1/4 in shoulder, 10-24 thread",
+        "pivot_nut": "Nut, 10-24",
+        "pin_nut": "Nut, 10-24",
+        "rig_screw": "Cap screw and nut\n10-32 x 1 in",
+        "carrier_screw": "Cap screw and nut\n10-32 x 1-1/4 in",
         "needles": "Needle hub\n(female luer)",
         "filter": "Charcoal filter\n(3 mL syringe)",
         "outlet_needle": "Outlet needle,\nto the carrier tube",
@@ -199,7 +208,7 @@ def labels(g: Geometry, *names: str) -> dict[str, str]:
     }
     out = {}
     for name in names:
-        kind = re.sub(r"_\d+[fb]?$", "", name)
+        kind = re.sub(r"_(\d+[fb]?|left|right)$", "", name)
         # the lower block's barbs are carrier_barb_1 and so on, but carrier_barb is the regulator's
         kind = "dock_barb" if kind == "carrier_barb" and kind != name else kind
         out[name] = text.get(name) or text[kind]

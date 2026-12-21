@@ -144,7 +144,11 @@ def steps(g: Geometry):
 def section(g: Geometry):
     """Through the middle of the ports, dock shut."""
     items = A.carrier_half(g) + A.mount(g) + A.rig_half(g, g.shut_deg)
-    return draw(cut_front(items, 0.0, (-12, 60)), (0, 1, 0), (1500, 600), 0.03)
+    labels = A.labels(
+        g, "rig_barb_1", "rig_block", "oring_1", "carrier_block", "carrier_barb_1",
+        "rig_frame", "lever_arm_left", "pivot_right", "pin_right", "carrier_frame", "rig_screw_right", "carrier_screw_right",
+    )
+    return draw(cut_front(items, 0.0, (-12, 60)), (0, 1, 0), (1500, 760), 0.03, labels=labels)
 
 
 def restrictors(g: Geometry):
@@ -204,7 +208,11 @@ def exploded(g: Geometry):
         else:  # carrier screws
             d = (0, -75, 0)
         out.append(p.moved(*d))
-    return draw(out, FRONT, (1300, 1100), dims=False)
+    labels = A.labels(
+        g, "rig_barb_1", "rig_block", "rig_frame", "handle_screw_left", "lever_arm_left", "pivot_right", "pivot_nut_right", "seal_plate", "oring_6",
+        "carrier_block", "carrier_frame", "pin_left", "pin_nut_right", "carrier_screw_left",
+    )
+    return draw(out, FRONT, (1300, 1100), dims=False, labels=labels | {"handle": "Lever's handle"})
 
 
 def print_plate(g: Geometry, positions: dict):

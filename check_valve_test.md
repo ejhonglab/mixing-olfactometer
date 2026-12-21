@@ -26,7 +26,7 @@ The test answers three questions, in this order:
 
 | What | Notes |
 |---|---|
-| Check valves, 6 of each kind | The two in the [README](README.md#for-the-selectors-and-the-magazine). Six, to see how much they differ, and to fill one cassette later |
+| Check valves, 6 of each kind | The two in the [README](README.md#for-trying-other-vials). Six, to see how much they differ, and to fill one cassette later |
 | A PID (photoionization detector) | The same one as for onset timing. Without one, see "Without a PID" |
 | A strong odor the PID reads well | At the highest concentration the lab uses, or neat as the worst case. Ideally a second one that sticks to tubing |
 | 8 vials with caps | 2 per kind of valve, 2 with a filter as now, 2 with an open inlet |
