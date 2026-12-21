@@ -50,7 +50,8 @@ at about 8 psi. Every open odor line then gets 200 mL/min, however many are
 open, and the air that leaves through the regulator is the carrier flow.
 
 A "system" is a set of valves with its own pair of MFCs. The 18-valve system is
-a 12-valve and a 6-valve block fed together. Parts the rigs already have are not
+a 12-valve and a 6-valve block fed together
+([how to plumb them](#plumbing-two-valve-blocks-together)). Parts the rigs already have are not
 listed.
 
 | Part | What it is for | Price | How many | 12-valve | 18-valve | Both |
@@ -111,6 +112,32 @@ may then need a second 30 psi one. Stay under 15 psi, the limit of the sensor.
 **Only if the regulator's rubber seals add a smell:** a charcoal filter after it,
 1 per system ([Whatman Carbon Cap 75, 6704-7500](https://tischscientific.com/whatman/filtration-devices-capsule-filters-carbon-cap-6704-7500),
 $204.95). It has 1/2 in barbs, so it also needs reducers, and no flow rating was found.
+
+### Plumbing two valve blocks together
+
+Two blocks fed by the same pair of MFCs (e.g. the 18-valve system's) can share one
+regulator and one sensor:
+
+```
+MFC 1 --+          +-- [12-valve block] -- regulator -- carrier line
+        Y -------- Y
+MFC 2 --+          +-- [6-valve block] --- pressure sensor
+```
+
+* The second Y comes from the same pack as the first. The regulator and the sensor each
+  replace the plug at the far end of a block, so the sensor needs no tee.
+* **Both blocks should be at nearly the same pressure.** The expected drop is under
+  0.04 psi per meter of 1/8 in ID tube, at the full 2 L/min, and the regulator only has to
+  hold within about 0.8 psi for flows within 5%. That leaves out the fittings and the
+  blocks themselves, so keep the tubes short and avoid narrow fittings. To check, swap the
+  regulator and the sensor, and compare readings.
+* Every odor valve still needs its own orifice, and every normally open valve a plug on its
+  outlet.
+* `olf` only reads the sensor with a single manifold config, so configure the valves of
+  both blocks as one manifold.
+
+This has not been tested on a rig. Blocks that each have their own pair of MFCs are two
+systems, and need a regulator and a sensor each.
 
 ### If the regulator does not work out
 
