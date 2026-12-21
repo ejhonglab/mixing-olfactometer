@@ -152,25 +152,15 @@ def section(g: Geometry):
 
 
 def restrictors(g: Geometry):
-    """Both places the orifices can go, each from outside and cut through."""
-    views = []
-    cut = "cut through the ports (orifice drawn wider than it is)"
-    for at, where in (("valve", "In the valve block"), ("dock", "In the dock's upper block")):
-        gg = A.Geometry(dataclasses.replace(g.p, restrictor=dataclasses.replace(g.p.restrictor, at=at)))
-        if at == "valve":
-            items, view, side, lim = A.valve_manifold(gg, tubes=False), (-0.4, 1, 0.75), 75, (A.MANIFOLD_Z - 12, 1000)
-            inside = A.valve_manifold(gg, tubes=False, ends=False)
-            outer = ("sensor", "tee", "inlet_barb", "valve_1f", "valve_6b", "outlet_plug", "manifold", "valve_fitting_3f", "nipple", "regulator", "carrier_barb")
-            inner = ("manifold", "valve_fitting_1f", "outlet_plug")
-        else:
-            items, view, side, lim = A.rig_half(gg, gg.shut_deg) + A.carrier_half(gg) + A.mount(gg), (-0.4, 1, -0.9), 48, (-12, 60)
-            short = box(-200, 200, -200, 200, -30, 200)
-            items = [dataclasses.replace(p, shape=p.shape & short) if p.name == "extrusion" else p for p in items]
-            inside = items
-            outer = ("rig_frame", "carrier_frame", "rig_block", "rig_barb_2", "handle", "extrusion")
-            inner = ("rig_block", "carrier_block", "rig_barb_1", "carrier_barb_1", "oring_1")
-        views.append(draw(items, view, (1000, 720), labels=A.labels(gg, *outer), title=where + (", from below" if at == "valve" else "")))
-        views.append(draw(cut_front(inside, 0.0, lim, (-side, side)), (0, 1, 0), (1000, 720), 0.02, labels=A.labels(gg, *inner), title=f"{where}, {cut}"))
+    """The orifices in the valve block, from outside and cut through (wherever ``restrictor.at`` puts them)."""
+    g = A.Geometry(dataclasses.replace(g.p, restrictor=dataclasses.replace(g.p.restrictor, at="valve")))
+    outer = A.labels(g, "sensor", "tee", "inlet_barb", "valve_1f", "valve_6b", "outlet_plug", "manifold", "valve_fitting_3f", "nipple", "regulator", "carrier_barb")
+    inner = A.labels(g, "manifold", "valve_fitting_1f", "outlet_plug")
+    cut = cut_front(A.valve_manifold(g, tubes=False, ends=False), 0.0, (A.MANIFOLD_Z - 12, 1000), (-75, 75))
+    views = [
+        draw(A.valve_manifold(g, tubes=False), (-0.4, 1, 0.75), (1000, 720), labels=outer, title="Orifices in the valve block, from below"),
+        draw(cut, (0, 1, 0), (1000, 720), 0.02, labels=inner, title="Cut through the ports (orifice drawn wider than it is)"),
+    ]
     return contact_sheet(views, columns=1, frame=True)
 
 
