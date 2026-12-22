@@ -154,6 +154,24 @@ larger orifice:
 Each system uses one of these, whichever keeps the pressure closer to the same
 with the odor lines open and shut. The odor MFC has to supply 1 L/min.
 
+**An option to use fewer solvent valves** (not tested, and only worth it if the regulator
+fails): five solvent lines like the odor lines leave 6 odors on the 12-valve system, or 12
+on the 18-valve one. Three solvent lines, one with the flow of an odor line (1x) and two
+with twice that (2x), can fill in for any number of odors, and leave 8 or 14:
+
+| Odors open | Solvent lines open |
+|---|---|
+| 5 | none |
+| 4 | 1x |
+| 3 | one 2x |
+| 2 | 1x and one 2x |
+| 1 | both 2x |
+| 0 (solvent only) | all three |
+
+The 2x lines need orifices of roughly 0.007 in, measured and matched to twice the flow of
+the odor lines, and their vials lose solvent faster. The config also has to pick the solvent
+valves for each mixture, which `olf` has not been checked to support.
+
 ### For the docks
 
 Nothing else here needs a dock: the restrictors work with the quick disconnects the
