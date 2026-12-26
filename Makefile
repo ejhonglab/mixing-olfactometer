@@ -6,13 +6,16 @@
 # make sketch       draw the sketches of vials with septa and of the stage (septum_vials.md,
 #                   septum_stage.md) into out/ and docs/; not part of a build, as it takes
 #                   about 15 minutes
+# make mixing       simulate how evenly odors are mixed when they reach the fly (mixing.md), into
+#                   out/mixing/ and docs/, which takes about 50 minutes on a GPU; or one case,
+#                   with ARGS="--depth 3 --open 1,2"
 # make test         run the test suite
 # make clean        delete the generated files (the next make builds from scratch)
 
 PY   := venv/bin/python
 ARGS ?=
 
-.PHONY: all build docs sketch setup test clean
+.PHONY: all build docs sketch mixing setup test clean
 
 all: build
 
@@ -39,6 +42,14 @@ docs: build
 sketch: venv/.ready
 	$(PY) -m dock.septum_pictures --out out
 	cp out/septum_*.png out/septum_*.gif docs/
+
+venv/.mixing-ready: venv/.ready cfd/requirements.txt
+	$(PY) -m pip install --quiet -r cfd/requirements.txt
+	touch $@
+
+mixing: venv/.mixing-ready
+	$(PY) -m cfd $(or $(ARGS),--all)
+	$(if $(filter-out --more,$(ARGS)),,cp out/mixing/*.png docs/)
 
 test: setup
 	$(PY) -m pytest

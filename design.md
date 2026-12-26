@@ -46,6 +46,8 @@ to a fixed number of open lines instead: the odors, and solvent vials for the
 rest. The orifices are the same, but the normally open valve then carries all of
 that flow between pulses. It needs a larger one, M-11 or M-12, and has to switch
 together with the odor valves. The other MFC supplies the carrier, also 1 L/min.
+It should also mix a single odor better, as the other lines' air stirs the carrier
+tube, but only if the needles hardly stick into it ([mixing.md](mixing.md)).
 
 A needle valve in the regulator's place is cheaper, but the flow per odor would
 fall from 200 mL/min with one line open to about 140 with five.
@@ -113,6 +115,9 @@ and a 10 kg magazine on locators cannot be nudged like that. The free stretch
 of tube between the two takes up the difference. Held level at both ends and
 offset by d over a length L, it bends no tighter than L squared over 6 d: a
 30 mm drop over 117 mm is a 76 mm radius.
+
+This bend and the quarter turn before it also mix the odors, which a straight tube
+of the same length hardly does ([mixing.md](mixing.md)).
 
 ## Swapping sets: pinched tubes, rather than cassettes that move
 
@@ -266,6 +271,9 @@ made by hand most often:
 
 ## Not settled
 
+* How evenly odors are mixed when they reach the fly. A simulation says poorly on the
+  rig as it is now, and well with a bend in the tube, but nothing was measured
+  ([mixing.md](mixing.md)).
 * Whether the cheap regulator holds its pressure at 1 to 2 L/min, and how fast it
   responds when valves switch. It can be tested with the MFCs alone, by stepping
   their total from 2 down to 1 L/min.

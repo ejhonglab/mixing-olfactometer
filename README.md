@@ -38,6 +38,15 @@ for both.
 
 ![The driver board, as KiCad draws it](docs/driver_board_3d.png)
 
+## How evenly odors reach the fly
+
+Not very, on the rig as it is now, according to [a simulation](mixing.md) that nobody
+has checked with a measurement. An odor that is open alone mostly stays on one side of
+the tube: within 1 mm of the tube's axis, a fly usually gets 0.4 to 1.5 times what
+perfect mixing would give it, and at worst almost nothing or three times that. One
+quarter turn of the tube, towards or away from a row of needles, would bring that to 0.7
+to 1.35 at worst. The magazine's tube has bends, and mixes to 0.8 to 1.25.
+
 ## Parts to order
 
 The first table is for the restrictors only, which work with the current quick
@@ -293,7 +302,9 @@ parts pulled apart have none.
 [design.md](design.md) explains why the dock, the restrictors and the selector are
 the way they are. `control/` holds the firmware of the selector and of the septum
 stage, and the commands that select a set and run a config per set; `make test` also
-runs the firmware on this computer, against simulated hardware (it needs `g++`).
+runs the firmware on this computer, against simulated hardware (it needs `g++`). `cfd/`
+simulates how odors mix on their way to the fly ([mixing.md](mixing.md) says how to run
+it); `make test` skips its tests until `make mixing` has installed what it needs.
 
 ```sh
 make test
