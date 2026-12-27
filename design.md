@@ -46,8 +46,8 @@ to a fixed number of open lines instead: the odors, and solvent vials for the
 rest. The orifices are the same, but the normally open valve then carries all of
 that flow between pulses. It needs a larger one, M-11 or M-12, and has to switch
 together with the odor valves. The other MFC supplies the carrier, also 1 L/min.
-It should also mix a single odor better, as the other lines' air stirs the carrier
-tube, but only if the needles hardly stick into it ([mixing.md](mixing.md)).
+It should also usually mix a single odor better, as the other lines' air stirs the
+carrier tube, but not in every case ([mixing.md](mixing.md)).
 
 A needle valve in the regulator's place is cheaper, but the flow per odor would
 fall from 200 mL/min with one line open to about 140 with five.

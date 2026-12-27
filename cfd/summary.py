@@ -73,11 +73,11 @@ def tables(out: Path) -> dict[str, str]:
             chosen = [next((r for r in rows if name(r) == f"rig|{n}|{d:g}|{K.STAGGER:g}|{second:g}" and r["end"] == "True" and r["diffusivity"] == K.DIFFUSIVITY), None) for n in (1, 3, 6)]
             in_row.append(f"| {d:g} mm | {words} | " + " | ".join(f"{r['low']:.2f} to {r['high']:.2f}, CV {r['cv']:.0%}" if r else "" for r in chosen) + " |")
 
-    mixtures = [f"| | Two odors of a mixture differ by up to, at the axis | w{near}axis | An odor in a mixture, over the same one alone, at the axis | w{near}axis |", "|---" * 5 + "|"]
+    mixtures = [f"| | Two odors of a mixture differ by up to, at the axis | w{near}axis | An odor in a mixture, over the same one alone, at the axis | in half of all cases | w{near}axis |", "|---" * 6 + "|"]
     for place, title in PLACES.items():
         apart, over = _mixtures(place, ends)
         if len(apart) and len(over):
-            mixtures.append(f"| {title} | {apart[:, 0].max():.1f} x | {apart[:, 1].max():.1f} x | {over[:, 0].min():.1f} to {over[:, 0].max():.1f} | {over[:, 1].min():.1f} to {over[:, 2].max():.1f} |")
+            mixtures.append(f"| {title} | {apart[:, 0].max():.1f} x | {apart[:, 1].max():.1f} x | {over[:, 0].min():.2f} to {over[:, 0].max():.1f} | {np.percentile(over[:, 0], 25):.2f} to {np.percentile(over[:, 0], 75):.2f} | {over[:, 1].min():.2f} to {over[:, 2].max():.1f} |")
 
     readings = ["| Highest reading over the lowest, if the PID draws in | " + " | ".join(f"{draw:g} mL/min | Usually | At least 1.5 in" for draw in K.PIDS) + " |", "|---" * (1 + 3 * len(K.PIDS)) + "|"]
     for place, title in PLACES.items():

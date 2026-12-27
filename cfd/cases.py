@@ -197,11 +197,11 @@ def everything() -> list[tuple[Case, list[Place]]]:
     ways, turns = [rig(), *(bowed(w) for w in (0.0, 90.0, 180.0, 270.0))], [*(turned(w) for w in (0.0, 90.0, 135.0, 315.0)), twice()]
     alone, several, magazines = [], [], []
     for depth in sorted(DEPTHS, key=lambda d: abs(d - 2)):  # the likeliest first
-        alone += [(Case((n,), depth, RANGE), ways + (turns if n in (3, 9) else [])) for n in (3, 1, 6, 9)]
+        alone += [(Case((n,), depth, RANGE), ways + (turns if n in (3, 9) else []) + ([long] if n == 3 and depth in (0.0, 1.5, 4.5) else [])) for n in (3, 1, 6, 9)]
         if depth > 0:  # or else a second row does not matter
             alone += [(Case((n,), depth, RANGE, second=math.nan), ways) for n in (3, 1, 6)]
         several += [(Case(n, depth, ENDS), ways + turns) for n in ((1, 2, 3, 4, 5), (3, 4), (1, 6), (3, 9), (1, 3, 5, 8, 10))]
-        magazines += [(Case((3,), depth, RANGE, second=OPPOSITE), [outside, inside] + ([long] if depth in (0.0, 1.5, 4.5) else [])), (Case((1, 2, 3, 4, 5), depth, ENDS, second=OPPOSITE), [outside, inside])]
+        magazines += [(Case((3,), depth, RANGE, second=OPPOSITE), [outside, inside]), (Case((1, 2, 3, 4, 5), depth, ENDS, second=OPPOSITE), [outside, inside])]
         magazines += [(Case((n,), depth, RANGE, second=OPPOSITE), [outside]) for n in (1, 6)]
         magazines += [(Case(n, depth, ENDS, second=OPPOSITE), [outside]) for n in ((3, 4), (1, 6), (3, 9), (1, 3, 5, 8, 10))]
     return alone + several + magazines + [(Case((3, 8), depth, ENDS, PITCH, OPPOSITE), [outside]) for depth in FACING]  # as the magazine has them

@@ -106,7 +106,7 @@ def test_tables(tmp_path):
         f.write("rig,False,3,0,2.5,90,3,0.07,30,True,9,9,9,9,9,9\n")  # not at the end of the tube
     found = summary.tables(tmp_path)
     assert "| Rig as it is now | 1 | 0.40 to 0.80 | 0.35 to 0.90 | 0.30 to 1.00 | 0.50 to 0.70 | 5.0% to 5.0% |" in found["bounds"]
-    assert "| Rig as it is now | 2.0 x | 2.0 x | 2.0 to 2.0 | 2.0 to 2.0 |" in found["mixtures"]
+    assert "| Rig as it is now | 2.0 x | 2.0 x | 2.00 to 2.0 | 2.00 to 2.00 | 2.00 to 2.0 |" in found["mixtures"]
     assert "| 0 mm | makes no difference |  | 0.40 to 0.80, CV 5% |  |" in found["row"]
     assert "| Rig as it is now | 1.00 to 3.5 | 2.24 | 50% of cases | 1.00 to 2 | 1.52 | 50% of cases |" in found["pid"]
 

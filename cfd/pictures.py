@@ -127,7 +127,7 @@ def distance(rows: list[dict]) -> plt.Figure:
         ("rig", "Rig as it is now", RIG, 0, (72, 0.205)),
         ("rig, turned", "Rig with a\nquarter turn", RIG, 0, (196, 0.043)),
         ("rig, turned twice", "Rig with\ntwo turns", RIG, -5, (320, 0.035)),
-        ("magazine", "Magazine", MAGAZINE, 5, (416, 0.04)),
+        ("magazine", "Magazine", MAGAZINE, 5, (420, 0.024)),
     ):  # fmt: skip
         chosen = [r for r in ended if r["group"] == place]
         x = np.mean([r["distance"] for r in chosen]) + aside

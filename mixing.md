@@ -12,8 +12,8 @@ through each open needle. **Nothing here was measured**, but it is
   where it is, to within a millimeter: usually 0.36 to 1.51 times what perfect mixing would
   give, and at worst almost nothing or 2.8 times that. A tube that is bowed by 2 mm
   is enough to bring the odor to the axis, or to keep it away from there.
-* **Several open needles mix better, but not reliably**, above all if they stick out by
-  3 mm or more.
+* **Several open needles mix better, but not reliably**: usually 0.78 to 1.20, but at
+  worst about as badly as one.
 * **A quarter turn of the tube would help a lot**, in any direction, and **a second one at a
   right angle to it** would mix well. The rig has none now. The magazine's tube has two
   bends, and mixes well too.
@@ -25,16 +25,15 @@ needle. CV is the standard deviation over all the air in the tube, over the mean
 | Within 1 mm of the tube's axis | Needles open | Best case | Usually | Worst case | At the axis, in all cases | CV, in all cases |
 |---|---|---|---|---|---|---|
 | Rig as it is now | 1 | 0.99 to 1.29 | 0.36 to 1.51 | 0.14 to 2.68 | 0.20 to 1.95 | 15% to 87% |
+| Rig as it is now | 2 or 5 | 0.99 to 1.02 | 0.78 to 1.20 | 0.05 to 2.56 | 0.20 to 2.07 | 0.9% to 84% |
 | Rig with a quarter turn in its tube | 1 | 0.95 to 1.02 | 0.82 to 1.17 | 0.56 to 1.55 | 0.73 to 1.15 | 2.6% to 36% |
+| Rig with a quarter turn in its tube | 2 or 5 | 1.00 to 1.00 | 0.95 to 1.06 | 0.39 to 1.56 | 0.82 to 1.20 | 0.1% to 41% |
 | Rig with two, at a right angle to each other | 1 | 0.99 to 1.00 | 0.92 to 1.04 | 0.81 to 1.13 | 0.87 to 1.00 | 0.7% to 13% |
+| Rig with two, at a right angle to each other | 2 or 5 | 1.00 to 1.00 | 0.99 to 1.01 | 0.83 to 1.20 | 0.92 to 1.08 | 0.0% to 13% |
 | Magazine | 1 | 0.99 to 1.01 | 0.93 to 1.08 | 0.80 to 1.24 | 0.98 to 1.03 | 0.6% to 14% |
 | Magazine | 2 or 5 | 1.00 to 1.00 | 0.98 to 1.02 | 0.83 to 1.21 | 0.97 to 1.10 | 0.0% to 12% |
 | 100 to 150 mm of straight tube, if an odor started along the wall and nothing stirred it |  | 0.00 to 1.37 | 0.04 to 1.70 | 0.06 to 1.79 | 0.13 to 0.80 | 76% to 153% |
 | 100 to 150 mm of straight tube, if an odor started in the middle and nothing stirred it |  | 1.20 to 1.46 | 1.62 to 2.59 | 1.91 to 4.03 | 1.42 to 3.70 | 22% to 108% |
-
-**With several needles open on the rig**, there are only results so far for rows that are
-opposite each other, and not yet 90 degrees apart: 0.81 to 1.21 usually, and 0.11 to 2.76
-at worst.
 
 The cases differ in what is not known, or can change: how far the needles stick into the
 tube, which ones are open, how fast the odor diffuses, and, on the rig, whether its tube
@@ -46,13 +45,13 @@ needles open, the real spread is probably somewhat larger than here
 The lowest and the highest over all cases, by how far the needles stick out (-1.5 mm is a
 needle that ends that far inside its hole):
 
-| Needles stick out by | Rig as it is now | With a quarter turn | With two |
-|---|---|---|---|
-| -1.5 mm | 0.06 to 1.83 | 0.64 to 1.43 | 0.81 to 1.13 |
-| 0 mm | 0.12 to 1.65 | 0.78 to 1.30 | 0.87 to 1.09 |
-| 1.5 mm | 0.07 to 1.77 | 0.58 to 1.40 | 0.84 to 1.08 |
-| 3 mm | 0.11 to 2.72 | 0.52 to 1.55 | 0.80 to 1.11 |
-| 4.5 mm | 0.01 to 2.76 | 0.47 to 1.45 | 0.83 to 1.11 |
+| Needles stick out by | Rig as it is now, 1 open | 5 open | With a quarter turn, 1 open | 5 open | With two, 1 open | 5 open |
+|---|---|---|---|---|---|---|
+| -1.5 mm | 0.06 to 1.83 | 0.33 to 1.87 | 0.64 to 1.43 | 0.69 to 1.30 | 0.81 to 1.13 | 0.95 to 1.05 |
+| 0 mm | 0.12 to 1.65 | 0.51 to 1.52 | 0.78 to 1.30 | 0.76 to 1.20 | 0.87 to 1.09 | 0.92 to 1.06 |
+| 1.5 mm | 0.07 to 1.77 | 0.33 to 1.68 | 0.58 to 1.40 | 0.74 to 1.27 | 0.84 to 1.08 | 0.92 to 1.08 |
+| 3 mm | 0.11 to 2.72 | 0.15 to 2.62 | 0.52 to 1.55 | 0.58 to 1.45 | 0.80 to 1.11 | 0.84 to 1.19 |
+| 4.5 mm | 0.01 to 2.76 | 0.28 to 1.82 | 0.47 to 1.45 | 0.75 to 1.34 | 0.83 to 1.11 | 0.91 to 1.11 |
 
 ![An odor across the end of the tube, for five depths of the needles](docs/mixing_fly.png)
 
@@ -115,7 +114,9 @@ by 4.5 mm.
   how deep the needle is, and on the needles after it, which are obstacles.
 * **After that only diffusion is left, and it is slow.** In a straight tube, what is
   left of the unevenness halves every 250 mm, for an odor that diffuses at 0.07 cm²/s
-  (150 mm at 0.12, 350 mm at 0.05). A wider or narrower tube does not change that.
+  (150 mm at 0.12, 350 mm at 0.05), as long as it is a matter of one side of the tube
+  against the other. Finer patterns, as some needles that stick out by 4.5 mm make them,
+  even out almost three times as fast. A wider or narrower tube does not change that.
 * **A bend stirs.** The fast air in the middle of the tube is thrown outwards, and
   returns along the walls, in two swirls side by side. They carry an odor from one side
   of the tube to the other if the tube bends towards one of those sides. If it bends
@@ -132,10 +133,12 @@ The odors of a mixture do not all go the same way, so their proportions depend o
 the fly is. The other open needles also stir an odor, so there can be more or less of it
 at the fly than when it is open alone, although as much comes out of its needle:
 
-| | Two odors of a mixture differ by up to, at the axis | within 1 mm of the axis | An odor in a mixture, over the same one alone, at the axis | within 1 mm of the axis |
-|---|---|---|---|---|
-| Rig, with rows of needles opposite each other | 9.7 x | 34.5 x | 0.5 to 3.8 | 0.4 to 13.6 |
-| Magazine | 1.1 x | 1.4 x | 1.0 to 1.1 | 0.9 to 1.2 |
+| | Two odors of a mixture differ by up to, at the axis | within 1 mm of the axis | An odor in a mixture, over the same one alone, at the axis | in half of all cases | within 1 mm of the axis |
+|---|---|---|---|---|---|
+| Rig as it is now | 6.8 x | 29.9 x | 0.13 to 10.0 | 0.87 to 1.33 | 0.04 to 24.4 |
+| Rig with a quarter turn in its tube | 1.4 x | 3.5 x | 0.77 to 1.3 | 0.97 to 1.04 | 0.37 to 1.9 |
+| Rig with two, at a right angle to each other | 1.1 x | 1.3 x | 0.99 to 1.2 | 1.01 to 1.04 | 0.85 to 1.3 |
+| Magazine | 1.1 x | 1.4 x | 0.97 to 1.1 | 0.99 to 1.00 | 0.85 to 1.2 |
 
 On the rig as it is now, this can look like a mixture effect in an experiment that
 compares a mixture with its components.
@@ -150,9 +153,9 @@ compares a mixture with its components.
 * **Two quarter turns**, the second at a right angle to the first: 0.80 to 1.13, and usually
   0.92 to 1.04, for either row.
 * **Five open lines at all times**, with solvent vials for the rest, as in
-  [the fallback in design.md](design.md#the-fallback-always-five-lines-open), if the
-  needles stick out by at most 1.5 mm: 0.48 to 1.60, with rows that are opposite each
-  other. If they stick out further, it can be as bad as 0.06 to 2.05.
+  [the fallback in design.md](design.md#the-fallback-always-five-lines-open), help as a
+  rule, but not at worst. It is usually 0.83 to 1.15, and at worst 0.33 to 1.87
+  if the needles stick out by at most 1.5 mm, or 0.15 to 2.62 if they stick out further.
 * **More straight tube** helps too, but it takes a lot: 600 mm of it, instead of 106, does
   about as much as one quarter turn.
 
@@ -202,30 +205,40 @@ The first four are theory for laminar flow. The swirl is from
 [Selvam et al.](https://arxiv.org/abs/1602.07151), and the bend from the formulas in
 [De Amicis et al.](https://re.public.polimi.it/retrieve/e0c31c0d-6f66-4599-e053-1705fe0aef77/Experimental%20and%20numerical%20study%20of%20the%20laminar%20flow%20in%20helically%20coiled%20pipes_11311-861372_Cammi.pdf)
 
-**With one needle open**, and the rows 90 degrees apart, cells of 0.75 of the size gave
-these instead of the numbers above, on the straight rig:
+**With one needle open**, cells of 0.75 of the size gave these instead of the numbers above,
+on the straight rig:
 
-| Needles stick out by | Needle 1 | Needle 3 | Needle 6 |
-|---|---|---|---|
-| 1.5 mm | 0.34 to 1.52, CV 43% | 0.25 to 1.47, CV 46% | 0.29 to 1.64, CV 44% |
-| 3 mm | 0.19 to 2.34, CV 76% | 0.29 to 2.23, CV 68% | 0.40 to 1.08, CV 43% |
-| 4.5 mm | 0.67 to 1.05, CV 15% | 0.29 to 1.36, CV 42% | 0.26 to 2.07, CV 74% |
+| Needles stick out by | Other row | Needle 1 | Needle 3 | Needle 6 |
+|---|---|---|---|---|
+| 1.5 mm | none | 0.41 to 1.40, CV 38% | | 0.32 to 1.58, CV 52% |
+| 1.5 mm | yes | 0.34 to 1.52, CV 43% | 0.25 to 1.47, CV 46% | 0.29 to 1.64, CV 44% |
+| 3 mm | none | 0.46 to 1.50, CV 44% | | 0.32 to 1.76, CV 66% |
+| 3 mm | yes | 0.19 to 2.34, CV 76% | 0.29 to 2.23, CV 68% | 0.40 to 1.08, CV 43% |
+| 4.5 mm | yes | 0.67 to 1.05, CV 15% | 0.29 to 1.36, CV 42% | 0.26 to 2.07, CV 74% |
 
 So the unevenness holds, but where the odor ends up can shift, and with it the numbers
 near the axis: by up to 0.15 if needles stick out by 1.5 mm, and by 0.4 if they stick out
 further. The odor of needle 1 at 4.5 mm passes ten others that are in its way, and is the
 least certain: five sizes of cells gave CVs of 15% to 40%. On the rig, it would then also
-matter by how much each needle is off.
-Letting the air settle for longer changed nothing.
+matter by how much each needle is off. With a quarter turn, needle 3 had a CV of 8%, 15%
+and 11% at 1.5, 3 and 4.5 mm, instead of 7%, 11% and 11%. Letting the air settle for longer
+changed nothing.
 
-**With several open needles that stick out by 1.5 mm or less, the real spread is probably
-larger than in the tables.** Their jets are close to an instability, where little decides
-which way they go, and finer cells mixed them less well. With needles 1 to 5 open and
-1.5 mm deep, on the straight rig, the range within 1 mm of the axis was 0.60 to 1.48, but
-0.58 to 1.81 on cells of 0.6 of the size. At 4.5 mm, it was slightly smaller on finer
-cells instead.
+**With several open needles, the real spread is probably somewhat larger than in the
+tables.** Their jets are close to an instability, where little decides which way they go,
+and finer cells mixed most of them less well. On the straight rig, within 1 mm of the axis:
 
-In 20 of the 76 cases (and in some more on the finer cells) the flow never becomes quite
+| Open | Needles stick out by | Cells as for the tables | Cells of 0.75 of the size |
+|---|---|---|---|
+| 1, 2, 3, 4, 5 | 1.5 mm | 0.52 to 1.44, CV usually 13% | 0.44 to 1.55, CV usually 16% |
+| 1, 3, 5, 8, 10 | 1.5 mm | 0.45 to 1.62, CV usually 10% | 0.40 to 1.83, CV usually 17% |
+| 3, 9 | 0 mm | 0.54 to 1.71, CV usually 26% | 0.52 to 2.09, CV usually 27% |
+| 1, 3, 5, 8, 10 | 0 mm | 0.58 to 1.52, CV usually 12% | 0.36 to 2.16, CV usually 12% |
+| 1, 2, 3, 4, 5 | 3 mm | 0.28 to 2.29, CV usually 20% | 0.21 to 2.14, CV usually 18% |
+| 3, 9 | 3 mm | 0.25 to 2.40, CV usually 57% | 0.20 to 2.01, CV usually 53% |
+| 1, 3, 5, 8, 10 | 4.5 mm | 0.51 to 1.82, CV usually 19% | 0.24 to 2.11, CV usually 33% |
+
+In 24 of the 97 cases (and in some more on the finer cells) the flow never becomes quite
 steady. For those, the results are means over 0.1 s, and what a fly gets flickers around
 them.
 
