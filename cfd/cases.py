@@ -204,4 +204,4 @@ def everything() -> list[tuple[Case, list[Place]]]:
         magazines += [(Case((3,), depth, RANGE, second=OPPOSITE), [outside, inside]), (Case((1, 2, 3, 4, 5), depth, ENDS, second=OPPOSITE), [outside, inside])]
         magazines += [(Case((n,), depth, RANGE, second=OPPOSITE), [outside]) for n in (1, 6)]
         magazines += [(Case(n, depth, ENDS, second=OPPOSITE), [outside]) for n in ((3, 4), (1, 6), (3, 9), (1, 3, 5, 8, 10))]
-    return alone + several + magazines + [(Case((3, 8), depth, ENDS, PITCH, OPPOSITE), [outside]) for depth in FACING]  # as the magazine has them
+    return alone + several + magazines + [(Case((3, 8), depth, ENDS, PITCH, OPPOSITE), [outside]) for depth in FACING]  # if the magazine's rows were drilled at the same place

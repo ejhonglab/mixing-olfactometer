@@ -290,8 +290,9 @@ def magazine_lines(p) -> list[str]:
         f"Heights above the floor: lower ends of the cradles at {' and '.join(str(v) for v in cradles)} mm, "
         f"top of the bar under the carrier tube at {lay.spine_top + up:.0f} mm (it is screwed to the posts on both sides of it), "
         f"top of the posts at {lay.post_top + up:.0f} mm. The posts are {2 * lay.col:.0f} mm apart along the carrier tube and {2 * lay.post_y:.0f} mm across it, centre to centre. "
-        f"The carrier tube starts {p.magazine.elbow:.0f} mm from the post on the end. Along it from there, the middle of each row of holes: {rows} mm; "
-        f"the rows of the 6-vial and 5-vial cassettes are on opposite sides, {p.magazine.needle_pitch / 2} mm apart along the tube.",
+        f"The carrier tube starts {p.magazine.elbow:.0f} mm from the post on the end. Along it from there, the middle of each set's holes: {rows} mm. "
+        f"Its two rows are on opposite sides, each drilled with the guide for {M.CLAMP_PLACES} holes: the front one, for 6 vials, with the guide's middle {lay.aside} mm before that place, "
+        f"and the back one, for 5 vials, {lay.aside} mm after it and without the hole nearest the animal. So needles from the two sides alternate, {2 * lay.aside} mm apart.",
         *outlet_lines(lay),
         *odor_delay_lines(p),
         *R.lines(lay),

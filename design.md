@@ -234,7 +234,8 @@ the rig (`dock/magazine.py`, `dock/frame.py`):
   only in the screws' counterbores. The cradle carries its set's number, since
   a cassette in the wrong place means mislabeled odors.
 * Both cassettes of a set meet the carrier tube at the same place, on opposite
-  sides, as now. The tube lies on a bed whose top is the table the needle
+  sides. Their clamps are 2.5 mm apart along the tube, so that the needles
+  alternate and cannot touch. The tube lies on a bed whose top is the table the
   clamps slide on, with a fence between rows, so a row goes in straight next to
   nine others.
 * The post behind the end cassettes stands in the middle, where the carrier

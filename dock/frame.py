@@ -99,7 +99,8 @@ def bed_screws(lay: M.Layout) -> list[float]:
 
 
 def fences(lay: M.Layout) -> list[float]:
-    """x of the fences between the rows of needles (two rows with a post between them need none)."""
+    """x of the fences between the rows of needles (two rows with a post between them need none).
+    Those in front and at the back are ``lay.aside`` from there, as the clamps are."""
     xs = sorted(lay.row_x.values())
     return [(a + b) / 2 for a, b in zip(xs, xs[1:]) if b - a < lay.p.magazine.row_pitch + 1.0]
 
@@ -121,7 +122,8 @@ def tube_bed(lay: M.Layout):
     for x in fences(lay):
         for s in (-1, 1):
             a, b = sorted((s * (r + 1.5), s * w))
-            part += box(x - 1.0, x + 1.0, a, b, top, top + 5.0)
+            xs = x + s * lay.aside
+            part += box(xs - 1.0, xs + 1.0, a, b, top, top + 5.0)
     part -= cyl_x(r + 0.1, x0 - 1, x1 + 1, z=zt)
     for a, b in lay.post_zones():  # the posts stand against the bar that the bed lies on
         for s in (-1, 1):

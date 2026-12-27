@@ -49,6 +49,7 @@ RAIL = 20.0  # the extrusion
 TUBE_BORE, TUBE_OD = 6.35, 9.525  # the PTFE carrier tube
 CLAMP = (32.0, 21.0, 8.6)  # the needle clamp: along the tube, along the needles, thick
 CLAMP_UNDER = 4.0  # from the needles to the underside of their clamp
+CLAMP_PLACES = 6  # for needles, also in the clamps of cassettes with 5 vials
 ENDS = 20.0  # of an outlet tube, pushed onto its needles
 
 # How a cassette hangs (frame.py): from the back of its post to the frame's post.
@@ -220,7 +221,7 @@ class Layout:
             self.row_x = {s: slots[i] for i, s in enumerate(order)}
             for pl in self.places:
                 side = {"front": -1, "back": 1}.get(pl.face, -1 if pl.lines == 6 else 1)
-                pl.row = (self.row_x[pl.set] + (z.needle_pitch / 4) * side, side)
+                pl.row = (self.row_x[pl.set] + side * self.aside, side)
             lengths = self.tube_lengths().values()
             return max(lengths), sum(lengths)
 
@@ -232,6 +233,12 @@ class Layout:
         self.outlet_at = Location((self.turn_x + self.outlet.turn_r, 0, 0), (0, 0, 90))
 
     bed_end = 12.0  # the blocks at both ends of the bed, which clamp the tube
+
+    @property
+    def aside(self) -> float:
+        """How far the clamps of a set are from its place along the tube: the
+        front one back, the back one ahead, so that their needles alternate."""
+        return self.p.magazine.needle_pitch / 4
 
     def post_zones(self) -> list[tuple[float, float]]:
         """Stretches of the carrier tube (x0, x1) where a front or back post
@@ -399,10 +406,11 @@ class Layout:
     # Tubes
     # ------------------------------------------------------------------
     def needles(self, pl: Place) -> list[tuple[float, float, float]]:
-        """Where each of a cassette's outlet needles enters the carrier tube."""
+        """Where each of a cassette's outlet needles enters the carrier tube.
+        Five needles leave the place of their clamp nearest the animal empty."""
         x0, side = pl.row
         d = self.p.magazine.needle_pitch
-        return [(x0 + (i - (pl.lines - 1) / 2) * d, side * TUBE_OD / 2, self.tube_z) for i in range(pl.lines)]
+        return [(x0 + (i - (CLAMP_PLACES - 1) / 2) * d, side * TUBE_OD / 2, self.tube_z) for i in range(pl.lines)]
 
     def tube_lengths(self) -> dict[tuple[int, int], float]:
         """Shortest outlet tube that reaches, for every (set, lines) cassette."""

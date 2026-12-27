@@ -276,10 +276,15 @@ def test_magazine_places_every_cassette():
     assert sorted((pl.set, pl.lines) for pl in lay.places) == [(s, n) for s in range(1, 6) for n in (5, 6)]
     assert lay.overlaps() == []
     assert {pl.face for pl in lay.places if pl.set == 5} == {"left"}
-    # both cassettes of a set meet the carrier tube at the same place, on opposite sides
+    # both cassettes of a set meet the carrier tube at the same place, on opposite sides, where their needles alternate
+    pitch = lay.p.magazine.needle_pitch
     for s in range(1, 6):
-        (xa, sa), (xb, sb) = [pl.row for pl in lay.places if pl.set == s]
-        assert abs(xa - xb) < lay.p.magazine.needle_pitch and sa == -sb
+        a, b = [pl for pl in lay.places if pl.set == s]
+        assert abs(a.row[0] - b.row[0]) < pitch and a.row[1] == -b.row[1]
+        assert min(abs(x - y) for x, _, _ in lay.needles(a) for y, _, _ in lay.needles(b)) == pytest.approx(pitch / 2)
+    # the clamps have 6 places, also those for 5 vials
+    for pl in lay.places:
+        assert {round((x - pl.row[0]) / pitch, 6) for x, _, _ in lay.needles(pl)} <= {-2.5, -1.5, -0.5, 0.5, 1.5, 2.5}
     assert len(set(lay.row_x.values())) == 5
     # the sets on the right are nearer the animal than those on the left, and the tube starts clear of the end post
     assert min(lay.carrier_ms(s) for s in (1, 3)) > max(lay.carrier_ms(s) for s in (2, 4))
@@ -362,6 +367,11 @@ def test_frame():
     bed = F.tube_bed(lay)
     for b in bars:
         assert checks.overlap_volume(bed, ref.bar(b)) < 1.0, b.name
+    along, deep, thick = M.CLAMP
+    for pl in lay.places:  # which fit between its fences
+        x, (y0, y1) = pl.row[0], sorted(pl.row[1] * (M.TUBE_OD / 2 + d) for d in (0.5, 0.5 + deep))
+        clamp = box(x - along / 2, x + along / 2, y0, y1, lay.tube_z - M.CLAMP_UNDER, lay.tube_z - M.CLAMP_UNDER + thick)
+        assert checks.overlap_volume(bed, clamp) < 0.01, (pl.set, pl.lines)
     assert F.part_names(M.Layout(load(None, ["selector.sets=3"]))) == ("hanger", "cradle_1", "cradle_2", "cradle_3", "tube_bed", "locator", "outlet_guide")
 
 

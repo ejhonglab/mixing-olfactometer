@@ -172,9 +172,9 @@ A static mixer was not simulated. It would add surfaces that odors stick to.
   set is 170 mm further away.
 * **On the rig, the rows of needles are 90 degrees apart** around the tube, with 6 and 5
   needles, and the second row 2.5 mm further along, so that they alternate.
-* **In the magazine, they are opposite each other**, and also alternate. `dock/magazine.py`
-  has them exactly face to face, which mixes about as well: 0.90 to 1.11 with two facing
-  needles open.
+* **In the magazine, they are opposite each other**, and also alternate. If they were
+  drilled exactly face to face, it would mix about as well (0.90 to 1.11 with two facing
+  needles open), but needles deeper than about 3.2 mm would touch.
 * **The rig's tube is straight, or bowed by 2 mm** over its length, towards or away from
   either row. The quarter turn is one of 75 mm radius, right before the narrower tube.
 * **Clean air comes in smoothly**, as from a long straight tube.
