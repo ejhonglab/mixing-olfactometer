@@ -45,7 +45,7 @@ from . import septum as P
 from .assembly import PALETTE, Placed
 from .params import Params
 
-PALETTE.update({"brass": (0.80, 0.66, 0.35), "print": (0.93, 0.55, 0.20), "sensor": (0.75, 0.15, 0.15), "table": (0.35, 0.37, 0.42)})
+PALETTE.update({"brass": (0.80, 0.66, 0.35), "print": (0.93, 0.55, 0.20), "chip": (0.75, 0.15, 0.15), "table": (0.35, 0.37, 0.42)})
 
 LINES = 6  # vials in a row
 GRID = 25.4  # of the breadboard's holes
@@ -598,10 +598,10 @@ def items(st: Geometry, at: int = 0, down: bool = False) -> list[Placed]:
         Placed("roller_stands", wheel_stands, "print", ""),
         Placed("row_sensor_holder", holder, "print", ""),
         Placed("row_sensor_screw", holder_screw, "steel", ""),
-        Placed("row_sensors", chips, "sensor", ""),
-        Placed("home_switch", home, "sensor", ""),
+        Placed("row_sensors", chips, "chip", ""),
+        Placed("home_switch", home, "chip", ""),
         Placed("home_switch_post", home_post, "print", ""),
-        Placed("head_switches", head_sw, "sensor", ""),
+        Placed("head_switches", head_sw, "chip", ""),
         Placed("head_switch_clamps", head_clamps, "print", ""),
         Placed("carrier_tube", carrier(st), "odor", ""),
         Placed("clamps", P._sum(_clamp_at(st, x0) * P.clamp(LINES) for x0 in clamp_x(st)), "lever", ""),
@@ -639,7 +639,7 @@ def items(st: Geometry, at: int = 0, down: bool = False) -> list[Placed]:
         Placed("tray_holes", pocket_plate(st).solid(), "existing", ""),
         Placed("lid", lid(st).solid(), "hold_down", ""),
         Placed("standoffs", standoffs(st), "steel", ""),
-        Placed("magnets", magnets(st), "sensor", ""),
+        Placed("magnets", magnets(st), "chip", ""),
     ]
     up = Pos(0, 0, st.zb - P.ZB)
     for j, y in enumerate(st.rows_y(0)):
