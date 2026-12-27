@@ -42,16 +42,22 @@ class Bend:
 
 @dataclass
 class Needle:
-    """A needle across the tube, in its x-y plane.
+    """A needle that comes in at a right angle to the tube.
 
+    ``around`` is the side that it comes in from, in degrees: 0 is +y and 90 is +z.
     ``depth`` is how far it sticks out of the tube's wall.  If that is negative, it
     ends that far inside the hole it goes through, which is as wide as the needle.
     """
 
     x: float
-    side: int  # of the tube that it comes in from: -1 is y < 0, 1 is y > 0
+    around: float
     depth: float
     open: bool = False
+
+    @property
+    def side(self) -> tuple[float, float]:
+        """y and z of a step from the tube's axis towards where it comes in."""
+        return round(math.cos(math.radians(self.around)), 12), round(math.sin(math.radians(self.around)), 12)
 
 
 @dataclass
@@ -160,8 +166,9 @@ class Tube:
         wall = self.parts[0].bore / 2
         k = 0
         for n in self.needles:
-            off = (x - n.x) ** 2 + z**2
-            deep = wall - n.side * y  # from the wall that the needle comes through
+            a, b = n.side
+            off = (x - n.x) ** 2 + (a * z - b * y) ** 2
+            deep = wall - (a * y + b * z)  # from the wall that the needle comes through
             hole = off < (NEEDLE_OD / 2) ** 2
             out = np.where(hole & (deep < n.depth), grid.SOLID, out)
             if n.open:
@@ -177,7 +184,8 @@ class Tube:
             return developed(self.flow, self.parts[0].bore, np.hypot(p[:, 1], p[:, 2]))[:, None] * (1.0, 0.0, 0.0)
 
         def jet(n):
-            return lambda p: developed(self.each, NEEDLE_ID, np.hypot(p[:, 0] - n.x, p[:, 2]))[:, None] * (0.0, -n.side, 0.0)
+            a, b = n.side
+            return lambda p: developed(self.each, NEEDLE_ID, np.hypot(p[:, 0] - n.x, a * p[:, 2] - b * p[:, 1]))[:, None] * (0.0, -a, -b)
 
         return [grid.Inlet(start, self.flow)] + [grid.Inlet(jet(n), self.each) for n in self.opened]
 
@@ -246,13 +254,14 @@ class Tube:
         return Slice(at, np.einsum("ji,jkl->ikl", self.axes, values[:3]), np.divide(values[3:], air, out=np.zeros_like(values[3:]), where=air > 1e-6), self.bore, self.total)
 
     def side(self, g: Grid, c: np.ndarray, per_mm: int = 16) -> np.ndarray:
-        """The odors in the first part, in the plane of the needles: (odors, y, x), with y from one wall to the other, and nan in needles."""
+        """The odors in the first part, in its x-y plane: (odors, y, x), with y from one wall to the other, and nan in needles."""
         half = self.parts[0].bore / 2
         y, x = np.meshgrid(np.linspace(-half, half, round(2 * half * per_mm)), np.linspace(0, self.parts[0].length, round(self.parts[0].length * per_mm)), indexing="ij")
         solid = self.label(x, y, 0 * x) == grid.SOLID
         for n in self.opened:  # further back in a needle than where the air starts it is the same as there
-            start = n.side * (half - n.depth + LEAD - g.dx)
-            y = np.where((np.abs(x - n.x) < NEEDLE_ID / 2) & (n.side * (y - start) > 0), start, y)
+            a, b = n.side
+            start = a * (half - n.depth + LEAD - g.dx)
+            y = np.where((b == 0) & (np.abs(x - n.x) < NEEDLE_ID / 2) & (a * (y - start) > 0), start, y)
         values, air = grid.sample(g, c, np.stack([x, y, 0 * x], axis=-1).reshape(-1, 3))
         return np.where(solid, np.nan, np.divide(values, air, out=np.zeros_like(values), where=air > 1e-6).reshape(-1, *x.shape))
 

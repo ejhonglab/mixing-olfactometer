@@ -41,11 +41,12 @@ for both.
 ## How evenly odors reach the fly
 
 Not very, on the rig as it is now, according to [a simulation](mixing.md) that nobody
-has checked with a measurement. An odor that is open alone mostly stays on one side of
-the tube: within 1 mm of the tube's axis, a fly usually gets 0.4 to 1.5 times what
-perfect mixing would give it, and at worst almost nothing or three times that. One
-quarter turn of the tube, towards or away from a row of needles, would bring that to 0.7
-to 1.35 at worst. The magazine's tube has bends, and mixes to 0.8 to 1.25.
+has checked with a measurement yet ([how to](mixing.md#testing-it)). An odor that is open
+alone mostly stays on one side of the tube: within 1 mm of the tube's axis, a fly usually
+gets 0.4 to 1.5 times what perfect mixing would give it, and at worst almost nothing or
+nearly three times that. A quarter turn of the tube would usually bring that to 0.8 to
+1.2, and two, at a right angle to each other, to 0.8 to 1.15 at worst. The magazine's
+tube has bends, and mixes to 0.8 to 1.25.
 
 ## Parts to order
 

@@ -15,7 +15,8 @@ from .tube import Slice, Tube, mean_speed
 CELL = 2.5 / 12  # mm: needles are multiples of 2.5 mm apart, so all of them get the same cells
 FAR = 0.25  # mm: the same, for tubes without needles
 FLY = 1.0  # mm: how far from the tube's axis the fly's antennae may be
-ASKEW = 0.1  # how much faster the air is at first on one side of the needles' plane, or else it could stay symmetric where real air would not
+ASKEW = 0.1  # how much faster the air is at first on one side of the tube than in the middle, or else it could stay symmetric where real air would not
+SPOTS = ((0.0, 0.0), (-1.5, 0.0), (1.5, 0.0), (0.0, 1.5), (0.0, -1.5))  # y and z, mm: where to hold a PID, on the axis and at 180, 0, 90 and 270 degrees
 
 
 @dataclass
@@ -35,7 +36,7 @@ class Solved:
     """One piece of tube: what leaves it, the odors seen from the side, and whether the flow is steady."""
 
     end: Slice
-    side: np.ndarray  # (odors, y, x), in the plane of the needles; nan in walls
+    side: np.ndarray  # (odors, y, x), in the plane of the first row of needles; nan in walls
     steady: bool
 
 
@@ -51,7 +52,7 @@ def solve(tube: Tube, diffusivity: list[float], odors: list[int] = (), cell: flo
         device: of Warp
     """
     g = tube.cells(cell)
-    askew = 1 + ASKEW * np.clip(g.pos[:, 2:] / (tube.parts[0].bore / 2), -1, 1)
+    askew = 1 + ASKEW * np.clip(g.pos[:, 1:] @ [[0.5], [0.87]] / (tube.parts[0].bore / 2), -1, 1)  # not along a row of needles
     air = Air(g, tube.fastest, tube.guess(g) * askew, tube.near_outlet(g), device=device)
     if not air.settle(longest=max(0.4, 5e-3 * tube.length / mean_speed(tube.total, tube.parts[0].bore))):
         u, c = _average(tube, g, air, diffusivity, odors, device)
@@ -106,6 +107,23 @@ def mean(s: Slice) -> np.ndarray:
     """Of each odor, over all the air that passes a cross-section."""
     u = np.maximum(s.u[0], 0) * (s.r < s.bore / 2)
     return (s.c * u).sum(axis=(1, 2)) / u.sum()
+
+
+def pid(c: np.ndarray, bore: float, share: float) -> np.ndarray:
+    """What a PID would read at each of ``SPOTS``: (spots, odors).  It draws in the air that is the closest to it.
+
+    Args:
+        c: (odors, n, n), of a cross-section, up to the wall of a tube with this ``bore``
+        share: how much of the tube's air it draws in, from 0 to 1
+    """
+    y, z = (v.ravel() for v in np.meshgrid(*[np.linspace(-bore / 2, bore / 2, c.shape[1])] * 2, indexing="ij"))
+    flow = np.maximum(1 - (y**2 + z**2) / (bore / 2) ** 2, 0)
+    out = []
+    for a, b in SPOTS:
+        near = np.argsort(np.hypot(y - a, z - b))
+        near = near[: np.searchsorted(np.cumsum(flow[near]), share * flow.sum()) + 1]
+        out.append(c.reshape(len(c), -1)[:, near] @ flow[near] / flow[near].sum())
+    return np.array(out)
 
 
 def evenness(s: Slice, mixed: float) -> list[Evenness]:

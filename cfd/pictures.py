@@ -10,7 +10,7 @@ from matplotlib.colors import LinearSegmentedColormap
 
 from . import cases as K
 from .solve import FLY
-from .summary import group, read
+from .summary import at_the_end, bore, read
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -26,8 +26,8 @@ STYLE = {
 }  # fmt: skip
 
 
-def _key(place: str, opened: str, depth: float, stagger: float = K.STAGGER) -> str:
-    return f"{place}|{opened}|{depth:g}|{stagger:g}"
+def _key(place: str, opened: str, depth: float) -> str:
+    return f"{place}|{opened}|{depth:g}|{K.STAGGER:g}|{K.OPPOSITE if place == 'magazine' else K.SECOND:g}"
 
 
 def _scale(fig, box) -> None:
@@ -67,17 +67,18 @@ def jets(ends: dict[str, np.ndarray]) -> plt.Figure:
 def maps(ends: dict[str, np.ndarray], rows: list[dict]) -> plt.Figure:
     """The odor of needle 3 across the end of the tube, for every depth and each way to the fly."""
     ways = (
-        (K.RIG_END_BORE, "rig", "Rig as it is now:\n{:.0f} mm after\nthis needle"),
-        (K.RIG_END_BORE, "rig, turned", "Quarter turn\naway from this\nneedle's row"),
-        (K.RIG_END_BORE, "rig, turned, across", "Quarter turn\nacross both\nrows"),
-        (K.BORE, "magazine", "Magazine, with\ntwo bends:\n{:.0f} mm after it"),
+        ("rig", "Rig as it is now:\n{:.0f} mm after\nthis needle"),
+        ("rig, turned 135", "Quarter turn,\nmidway between\nthe two rows"),
+        ("rig, turned twice", "Two quarter turns,\nat a right angle\nto each other"),
+        ("magazine", "Magazine, with\ntwo bends:\n{:.0f} mm after it"),
     )  # fmt: skip
     size, step = 1.23, 1.53  # inches: the picture of the wider tube, and from row to row
     wide, height = 8.2, 1.41 + step * len(ways)
     fig = plt.figure(figsize=(wide, height))
-    found = {(r["place"], r["depth"]): r for r in rows if r["end"] == "True" and r["opened"] == "3" and r["diffusivity"] == K.DIFFUSIVITY}
-    fig.text(0.012, 1 - 0.28 / height, "The end of the tube, with the needle's side on the left. Circle: 1 mm around the axis, where\nthe fly may be. Under each: the lowest and the highest concentration in the circle.", va="center", color=SOFT)
-    for k, (bore, place, name) in enumerate(ways):
+    found = {(r["place"], r["depth"]): r for r in at_the_end(rows) if r["opened"] == "3" and r["diffusivity"] == K.DIFFUSIVITY}
+    fig.text(0.012, 1 - 0.28 / height, "The end of the tube. This needle came in from the left, and on the rig the other row from the top.\nCircle: 1 mm around the axis, where the fly may be. Under each: the lowest and the highest in it.", va="center", color=SOFT)
+    for k, (place, name) in enumerate(ways):
+        end = bore(place)
         middle = height - 1.58 - step * k
         for i, d in enumerate(K.DEPTHS):
             x = 2.12 + 1.35 * i
@@ -85,12 +86,12 @@ def maps(ends: dict[str, np.ndarray], rows: list[dict]) -> plt.Figure:
             c = ends[_key(place, "3", d)][K.RANGE.index(K.DIFFUSIVITY)] / (K.EACH / K.TOTAL)
             t = np.linspace(-1, 1, len(c))
             c = np.where(np.hypot(*np.meshgrid(t, t, indexing="ij")) < 0.99, c, np.nan)
-            a.imshow(c.T, cmap=RELATIVE.with_extremes(bad="#ffffff"), vmin=0, vmax=2, origin="lower", extent=(-bore / 2, bore / 2, -bore / 2, bore / 2), interpolation="bilinear")
+            a.imshow(c.T, cmap=RELATIVE.with_extremes(bad="#ffffff"), vmin=0, vmax=2, origin="lower", extent=(-end / 2, end / 2, -end / 2, end / 2), interpolation="bilinear")
             a.add_patch(plt.Circle((0, 0), FLY, fill=False, color=INK, lw=1.0))
             a.set(xlim=(-K.BORE / 2, K.BORE / 2), ylim=(-K.BORE / 2, K.BORE / 2))
             a.axis("off")
             r = found[place, d]
-            fig.text(x / wide, (middle - size / 2 * bore / K.BORE - 0.11) / height, f"{r['low']:.2f} to {r['high']:.2f}", ha="center", va="center")
+            fig.text(x / wide, (middle - size / 2 * end / K.BORE - 0.11) / height, f"{r['low']:.2f} to {r['high']:.2f}", ha="center", va="center")
             if k == 0:
                 fig.text(x / wide, (middle + 0.76) / height, {-1.5: "Needle ends\ninside its hole", 0.0: "Flush with\nthe wall"}.get(d, f"{d:g} mm\ndeep"), ha="center", va="center", color=SOFT, linespacing=1.15)
         fig.text(0.012, middle / height, name.format(found[place, 1.5]["distance"]), va="center")
@@ -121,13 +122,14 @@ def distance(rows: list[dict]) -> plt.Figure:
         a.annotate(name, (600, np.exp(np.interp(600, x, np.log(y)))), **beside)
     a.annotate("Straight tube, if", (600, 0.39), color=SOFT, **beside)
 
+    ended = [r for r in at_the_end(mine) if " " not in r["opened"]]
     for place, name, color, aside, at in (  # with where the name goes
         ("rig", "Rig as it is now", RIG, 0, (72, 0.205)),
-        ("rig, turned, across", "Quarter turn\nacross both rows", RIG, 7, (276, 0.115)),
-        ("rig, turned", "Quarter turn towards\nor away from a row", RIG, -7, (100, 0.075)),
-        ("magazine", "Magazine", MAGAZINE, 0, (414, 0.04)),
+        ("rig, turned", "Rig with a\nquarter turn", RIG, 0, (196, 0.043)),
+        ("rig, turned twice", "Rig with\ntwo turns", RIG, -5, (320, 0.035)),
+        ("magazine", "Magazine", MAGAZINE, 5, (416, 0.04)),
     ):  # fmt: skip
-        chosen = [r for r in mine if group(r["place"]) == place and r["end"] == "True" and r["opened"] in ("1", "3", "6")]
+        chosen = [r for r in ended if r["group"] == place]
         x = np.mean([r["distance"] for r in chosen]) + aside
         a.plot([x, x], [min(r["cv"] for r in chosen), max(r["cv"] for r in chosen)], color=color, lw=6, solid_capstyle="round", zorder=4)
         a.text(*at, name, va="center", linespacing=1.1)

@@ -7,7 +7,7 @@
 #                   septum_stage.md) into out/ and docs/; not part of a build, as it takes
 #                   about 15 minutes
 # make mixing       simulate how evenly odors are mixed when they reach the fly (mixing.md), into
-#                   out/mixing/ and docs/, which takes about 50 minutes on a GPU; or one case,
+#                   out/mixing/ and docs/, which takes about 2 hours on a GPU; or one case,
 #                   with ARGS="--depth 3 --open 1,2"
 # make test         run the test suite
 # make clean        delete the generated files (the next make builds from scratch)
