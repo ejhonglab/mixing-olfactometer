@@ -29,8 +29,9 @@ automatically, and how to make that. Known so far:
 * **5 sets is the goal**: 5 recordings, 10 cassettes, up to 55 different odors. 3 sets
   (6 cassettes, 33 vials) would still be useful. All are loaded before the animal's first
   recording.
-* The two cassettes of a set are now on opposite sides of the thick PTFE carrier tube that
-  their outlet needles go into. Tom expects the layout has to change to swap both at once.
+* The outlet needles of a set's two cassettes now go into the thick PTFE carrier tube in
+  two rows, about 90 degrees apart around it and interleaved. Tom expects the layout has to
+  change to swap both at once.
 * **As few connections by hand as possible**, and not two per vial as now. See "Fewer
   connections by hand".
 * **Vials do not stay in the rig, or in a fixed place.** There is not enough space to keep
